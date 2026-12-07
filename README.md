@@ -164,6 +164,14 @@ Two conditions hold across everything in this repository. Nothing may call for p
 
 ---
 
+## Author
+
+Huỳnh Mai Phúc (Plone Mraz), ORCID [0009-0009-0571-7151](https://orcid.org/0009-0009-0571-7151)
+
+Code written with AI agent run by Claude Code (Anthropic)
+
+---
+
 ## License
 
 Three licenses, one per kind of work. Full routing in [LICENSE.md](LICENSE.md).

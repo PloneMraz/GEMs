@@ -11,8 +11,8 @@ abstract: >-
   paper design — nothing in it has been built or physically validated.
 type: software
 authors:
-  - family-names: "Huynh"
-    given-names: "Mai Phuc"
+  - family-names: "Huỳnh"
+    given-names: "Mai Phúc"
     alias: "Plone Mraz"
     orcid: "https://orcid.org/0009-0009-0571-7151"
 repository-code: "https://github.com/PloneMraz/GEMs"

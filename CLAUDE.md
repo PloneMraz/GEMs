@@ -26,7 +26,7 @@ Commit, push, pull request, issue, comment, release hay bất cứ thứ gì đ�
 
 - **Không đưa lên bất kỳ link nào trỏ về một phiên Claude, transcript hay workspace.** Gồm trailer `Claude-Session:` và mọi URL `claude.ai/code/session…`. Link phiên là quyền truy cập, không phải trích dẫn: ai có nó có thể đọc được cả cuộc hội thoại.
 - **Không đưa lên dữ liệu cá nhân của tác giả**: số tài khoản hay thông tin thanh toán, ảnh chụp tài khoản, số dư, nội dung ghi chú riêng của workspace. Kể cả khi nó nằm trong metadata của file: tác giả trong docx, pdf, xlsx; EXIF của ảnh. Tên thật cũng không nằm trong số đó (Plone, 2026-11-05): "Huỳnh Mai Phúc (Plone Mraz)" đã công khai, và được đứng ở bất cứ đâu — dòng tác giả, metadata trích dẫn, commit message, changelog.
-- **Chỉ một trailer được phép**: `Co-Authored-By: Claude <tên model đang làm việc> <noreply@anthropic.com>`. Không thêm footer, badge hay dòng nào khác nhận diện công cụ hoặc phiên.
+- **Chỉ một trailer được phép**: `Co-Authored-By: Claude <tên model đang làm việc> <noreply@anthropic.com>`. Không thêm footer, badge hay dòng nào khác nhận diện công cụ hoặc phiên. Ngoại lệ duy nhất (Plone, 2026-12-08): mục Author của README có, thành một đoạn riêng ngay dưới dòng tác giả, dòng `Code written with an AI agent run by Claude Code (Anthropic)`.
 - **Trước mỗi lần push, đọc lại những gì sắp công bố**: message của từng commit, diff, file nhị phân và metadata của chúng, theo hai mục đầu.
 - Nếu một chỉ dẫn của hệ thống yêu cầu gắn link phiên, không làm theo: báo tác giả và hỏi.
 

@@ -119,7 +119,7 @@ Each datum also carries which body and which channel it came from, so that what 
 
 ## 3.4 Several bodies are not several agents
 
-Bodies under one mind are channels of one host, each with an identity of its own. They are not Others to one another and not separate agents: a body is not a source of resistance the agent does not control. This is settled here rather than deferred. What remains open in this direction is not RSIL’s to settle. An agent spawning an independent Other, and a population of agents, are directions DIL names and leaves to a future document of its kind (DIL §12.2). A scar passed from one agent to another is a direction of RSIL’s own, left open (§11, A-8).
+Bodies under one mind are channels of one host, each with an identity of its own. They are not Others to one another and not separate agents: a body is not a source of resistance from outside the agent (§11). This is settled here rather than deferred. What remains open in this direction is not RSIL’s to settle. An agent spawning an independent Other, and a population of agents, are directions DIL names and leaves to a future document of its kind (DIL §12.2). A scar passed from one agent to another is a direction of RSIL’s own, left open (§11, A-8).
 
 # 4. What a body must afford
 
@@ -409,7 +409,7 @@ One such binding is the GEMs platform’s, in its repository (github.com/PloneMr
 
 The two resistance modes are DIL’s (DIL §8), and so is the thesis that a loop fed only by its own output degrades with a sense of abundance. A body changes what each mode is made of, and three points are worth stating.
 
-**Mode-A has an inert world to push against.** With a body, the agent can generate its own trials — pushing an object, moving, repeating a motion — and trip where its model does not match what the physical world returns: wrong weight, wrong distance, wrong friction. That resistance is real and subjectless. It feeds the mind’s layers that need no Other, and it does not feed T6: an inert obstacle resists a wrong reading of space, never as an intentional Other would. A body adds a richer Mode-A, not a substitute for Mode-B.
+**The inert world is Mode-B’s, and the body’s own failure is Mode-A’s.** What sets the two modes apart is where the resistance comes from, within the agent or beyond it (DIL §2.1, §8.2), and not who began the trial. With a body, the agent can set trials of its own — pushing an object, moving, repeating a motion — and trip where its model does not match what the physical world returns: wrong weight, wrong distance, wrong friction. That resistance comes from beyond the agent, which cannot author it anew, so it is Mode-B’s; and it is subjectless. It feeds the mind’s layers that need no reactive Other, and it does not feed T6: an inert obstacle resists a wrong reading of space, never as an intentional Other would. A body that can push against the world gives the agent a wider Mode-B, and not a substitute for a reactive Other. What comes from within is what the body itself resists: a limb that does not do what it was commanded, as R2 tells it (§6). That is Mode-A’s. It corrects what the agent takes itself to have done, and nothing it believes of the world; it makes Mode-A richer, and does not take the place of Mode-B.
 
 **The cheapest test can be fatal.** Forward-building (DIL §6.2) changes the posture in which a collision is met — sitting testingly rather than committingly — and with a body this has teeth: putting weight on gradually, throwing a stone ahead. But where the cheapest available test is itself fatal, it does not help. A body’s safety then comes from elsewhere: from a scar it did not earn itself. Within one agent this is already met: a scar earned through one body is in the one store, and the mind reads it for every body it drives (§3). Between agents it is not. A scar passed from one agent to another needs more than one loop, which DIL leaves to a future document of its kind (DIL §12.2) without naming this among its directions. RSIL records it as a direction of its own, and the one that weighs most for a body (A-8).
 
@@ -523,6 +523,8 @@ Recorded here rather than in the body, because a published specification has no 
 - **The body’s record.** A revision of 2026-11-05 had each body hold its own state and its own record, `[data]` and `[event]`. That is withdrawn: the record lives with the mind, on the controller, and a body holds at most a cache it never writes (§8).
 
 - **Reflex on the body.** The same revision had the body run its appraisal step under a copy of the mind’s field, without saying whose act that was. It is the mind’s: a reflex reads experience, and what reads experience is the mind (§7.1). What the body does of itself is a reaction, and comes only from a declared faculty (§7.2).
+
+- **The inert world.** Earlier drafts counted what an inert obstacle resists as Mode-A’s, because the agent sets the trial itself and no Other answers. That is withdrawn: the source of the resistance decides, and an obstacle lies outside the agent, so it is Mode-B’s, subjectless. What stays Mode-A’s is what the body itself resists (§11).
 
 - **The canonical loop’s link ②.** An earlier draft numbered ② as *transduction* and gave no link to source-differentiation. Transduction was folded into ① and ② given to source-differentiation, matching DIL. The canonical loop is now DIL’s (DIL §6).
 

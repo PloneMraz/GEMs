@@ -130,7 +130,7 @@ GEM-13021,A,"Spine segment structure, lumbar",MFG,MAKE,EA,,,TM,L2,CONCEPT,hardwa
 GEM-13022,A,"Spine segment structure, lower thoracic",MFG,MAKE,EA,,,TM,L2,CONCEPT,hardware/mechanical 1,"CFRP long members, 7075-T6 at joints","Section sizing IMPL; structure allowance 24.9 kg in total (gems_budget, f_str 0.30)"
 GEM-13023,A,"Spine coupling mechanism, three axes over three segments",MFG,MAKE,SET,,,TM,L1,CONCEPT,hardware/kinematics.md 1.4; plan D-9,,"Gearing, cable or elastic continuum element: IMPL"
 GEM-13030,A,"IMU, torso",OTS,BUY,EA,0.0089,Xsens MTi-630 leaflet: 8.9 g,TM,L1,CONCEPT,spec 05.3; plan D-12,1 kHz,
-GEM-13040,A,Joint lock,OTS,BUY,EA,,,TM,L0,CONCEPT,spec 03.2; spec 07.8; hardware/mechanical 2,"closed without power; at the joint up to 127 Nm (knee), 108 (hip pitch), 90 (trunk pitch), 75 elsewhere","OPEN: no part chosen; it belongs inside the joint module, and the modules chosen are not sold with one"
+GEM-13040,A,Joint lock,OTS,BUY,EA,,,TM,L0,CONCEPT,spec 03.2; spec 07.8; hardware/mechanical 2,"closed without power; at the joint up to 127 Nm (knee), 108 (hip pitch), 90 (trunk pitch), 75 elsewhere","OPEN: no part chosen; it belongs inside the joint module, and the modules declared are not sold with one; three modules that are, as candidates in avl.csv"
 GEM-13100,A,Power assembly,ASSY,MAKE,EA,,,TM,L1,CONCEPT,plan E-2,,
 GEM-13110,A,Cell stack,ASSY,MAKE,EA,4.9,"cells only: 48 x 102 g, 1.93 kWh (Amprius SA03)",TM,L2,CONCEPT,spec 03.1; hardware/electrical 3,400-500 Wh/kg,
 GEM-13111,A,"Cell, durable tier",OTS,BUY,EA,,,TM,L2,CONCEPT,spec 03.1; hardware/electrical 3,400-500 Wh/kg,"SA03, 12 in series and 4 in parallel (D-4, D-5; 2026-12-24)"

@@ -57,10 +57,20 @@ Cycloidal reducers are heavier and bulkier with more parts [5], which is accepta
 | Found | What it says |
 |---|---|
 | ENCOS, 30 of GEMs-v0's 31 joints | No version with a brake in manual V3.13, searched as text |
-| WEDALI (伟达立) RB200-G10024 | 24:1, 100 Nm rated and 360 peak, 48 V, 124 × 85 mm, 2.2 kg, CANopen or EtherCAT: the class of the knee's ENCOS module. Its order code has a version with a brake; the sheet's mass and size are the one's without [48]. No time under load is given |
+| VEICHI RB200 and Salma HRA, planetary | Both have a version with a brake in the order code [48][49][50]. Their figures are the version's without: neither gives the brake's torque, the mass and length with it, or a time under load |
+| What like brakes hold | Juxie's modules, 101:1 and 161:1, 0.42 to 3 Nm or more [51]; Liangzhi's planetary ones, up to 360 Nm at the output, 4.5 Nm, from a press release [52] |
+| What a brake adds | Modules of 50:1 and up whose makers print both: 0.19 to 0.82 kg at 110 to 120 mm, 0.02 to 0.15 kg at 52 to 70 mm [53][54]; 20 to 23 mm of length at 110 to 120 mm [54]. For the twelve, some 2 to 8 kg |
 | Power to keep them open | 40 to 50 W for twelve, by KEB's figure as quoted in [47]: about 4% of the 1 kW the body draws at 12 W/kg |
 
-**Open.** The part for each of the twelve, its mass, its size and its bus. Whether a latch at one angle would do in place of a brake, since the stop's posture is fixed. What a lock that closes by itself does to a body that loses its power while it stands or walks: it freezes the body's shape and does not stop the fall. The blow a fall gives a locked reducer.
+**Three candidates (Plone, 2026-12-24).** The declared modules stay. The candidates are in the [AVL](../bom/avl.csv) under GEM-13040; the figures are without the brake, and the torque asked of the brake is at the motor, before losses and with no margin.
+
+| Joints | Declared | Candidate | Brake asked | Against [the rule](../electrical/README.md#6f-modules-declared-at-the-joint--d-2-2026-11-23) for a declared module |
+|---|---|---|---|---|
+| Hip pitch and roll, knee, ankle pitch, trunk pitch: 9 | EC-A10020-P2-24, 100/330 Nm, 2.21 kg, 124 × 85 mm | VEICHI RB200-G10024, 24:1, 100/360 Nm, 2.20 kg, 124 × 85 mm | 5.3 Nm at the knee, 4.5 at hip pitch, 3.8 at trunk pitch | No time under load, which knee, hip pitch and trunk pitch need; the knee's squat with 12 kg, 110 Nm for 30 s, is over its rated torque |
+| Hip yaw: 2 | EC-A4315-P2-36, 25/75 Nm, 0.49 kg, 56 × 69.5 mm | Salma HRA55P-35, 35:1, 17.5/55 Nm, 0.52 kg, 56 × 68 mm | 1.4 Nm | Peak 55 Nm against 51 asked |
+| Trunk roll: 1 | SEAF70A16NG02, 16/104 Nm, 0.80 kg, 78 × 65 mm | Salma HRA60P-Pro, 57.6:1, 30/90 Nm, 0.59 kg, 60 × 70 mm | 0.5 Nm | Peak 90 Nm against 79 asked; 58 rpm rated, no speed being set for this joint |
+
+**Open.** What the candidates' brakes hold: 4.5 Nm, the most found in a like module, is short of the knee's 5.3, so a posture that loads the kneeling knee less may decide it. The part for each of the twelve, its mass, its size and its bus. Whether a latch at one angle would do in place of a brake, since the stop's posture is fixed. What a lock that closes by itself does to a body that loses its power while it stands or walks: it freezes the body's shape and does not stop the fall. The blow a fall gives a locked reducer.
 
 ## 3. Protection
 
@@ -165,3 +175,9 @@ What the laboratory can do and the market cannot — self-healing skin, variable
 | 46 | Emcel Filters, [*UL94 V-0 recognised air filters*](https://www.emcelfilters.co.uk/wp-content/uploads/2016/11/UL-Flame-Retardant-Filter.pdf), © 2011: polyurethane open-cell foam, 6 mm 20, 5 mm 30 and 5 mm 45 PPI; 65% arrestance (EU2) at 1 m/s; pressure drop against face velocity in a chart, about 12 Pa at 1 m/s for 5 mm 45 PPI; replace at a rise of 65 Pa |
 | 47 | [humanoid.guide — Joint brakes: what holds a humanoid when the power goes](https://humanoid.guide/humanoid-robot-joint-brakes/), 2026-08, as read 2026-12-24: brakes on the motor's side; ranges of Miki Pulley, Kendrion and KEB; KEB's 40 to 50 W for twelve |
 | 48 | WEDALI (伟达立), [*行星关节模组*](https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/b568703/datasheets/16_%E4%BC%9F%E8%BE%BE%E7%AB%8B_%E8%A1%8C%E6%98%9F%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.pdf), RB200 series data sheet, as copied in the open actuator dataset |
+| 49 | VEICHI, [*RB200 Series Planetary Joint Modules*](https://www.veichi.com/product/rb200-planetary-joint-modules.html) and its [catalogue](https://d.veichi.com/catalog/rb200-rotary-joint-module-catalog.pdf), 2026-10-23, as read 2026-12-24: the same figures for this module as [48]; brake field of the order code, 1 without, 2 with |
+| 50 | Salma (萨尔玛), [HRA55P](https://motor.salma-robot.com/detail?id=36) and [HRA60P](https://motor.salma-robot.com/detail?id=37) product pages, and the HRA series manual V2.4 offered there, as read 2026-12-24: brake field of the order code, A without, B with |
+| 51 | Juxie (巨蟹智能驱动), [catalogue](https://www.worldrobotconference.com/profile/robot/download/2026/07/21/20260721144628000483_20260721144628A042.pdf), 2026-07: static torque of the brake, 0.42 Nm (R68) to ≥ 3 Nm (R120) |
+| 52 | Liangzhi, [*Precision Joint Actuators for the Next Generation of Humanoid and Quadruped Robots*](https://www.financialcontent.com/article/getnews-2026-11-24-precision-joint-actuators-for-the-next-generation-of-humanoid-and-quadruped-robots), press release, 2026-11-24 |
+| 53 | EYOU (意优), [joint module selection manual](https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722104013000459_20260722104013A241.pdf), 2026-07: mass with (B) and without (N) a brake |
+| 54 | TiHu (钛虎), [*轻量化关节模组详细参数表*](https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/b568703/datasheets/2_%E9%92%9B%E8%99%8E_%E8%BD%BB%E9%87%8F%E5%8C%96%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E8%AF%A6%E7%BB%86%E5%8F%82%E6%95%B0%E8%A1%A8_20250805.pdf), 2025-08-05, as copied in the open actuator dataset: length and mass without and with a brake |

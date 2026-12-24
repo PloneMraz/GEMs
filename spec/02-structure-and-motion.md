@@ -165,10 +165,20 @@ The hardware is sized for the heaviest row. How a motion is carried out is the c
 | 2 | Walking backward and sideways, turning in place | commanded | open | short | not simulated |
 | 3 | Stairs and slopes | commanded | open | open | torque covered; not simulated |
 | 4 | Squatting, kneeling, rising from a seat and from the floor | commanded | depth open | as [Static holds](#static-holds) | a 0.30 m squat simulated; rising not |
-| 5 | Balance recovery, by a recovery step | reflex | **a sudden change of velocity of 1.0 m/s forward or backward, 0.5 m/s sideways** — a robot's training range, not a study of what people cause | momentary | **not reached**: in simulation the body takes 0.24 m/s forward, 0.36 backward and 0.30 sideways, without a step |
+| 5 | Balance recovery, by one recovery step | reflex | **a sudden change of velocity of 0.6 m/s forward or backward, 0.5 m/s sideways** (Plone, 2026-12-24), provisional until the step is simulated | momentary | **not reached**: in simulation the body takes 0.24 m/s forward, 0.36 backward and 0.30 sideways, without a step |
 | 6 | Controlled fall, when recovery fails | reflex | knees, elbows, shoulders, hips and back protected ([04.1](04-shell.md#41-impact-padding)); fall height open | momentary | simulated forward, backward and sideways; the head still strikes forward |
 
 Running and jumping are not in GEMs-v0. **Commanded and reflex are different kinds**: rows 1–4 can be capped, confined to a space and refused; rows 5 and 6 are not chosen, and the body must be able to do them during any other row.
+
+**Why 0.6 m/s in row 5.** It is what one step may catch, by estimate; no source says how hard people push. Taken as an inverted pendulum with its centre of mass 0.96 m up, as in the simulation's model, and the margin the body has without a step, a foot that lands 0.3 to 0.4 s after the push must land this far away:
+
+| Change of velocity | Forward | Backward | Sideways |
+|---|---|---|---|
+| 1.0 m/s, [GEMs-v1](../versions/v1/README.md)'s | 0.70–0.93 m | 0.64–0.83 m | — |
+| **0.6 m/s** | 0.37–0.48 m | 0.31–0.38 m | — |
+| **0.5 m/s** | — | — | 0.26–0.32 m |
+
+The leg is 0.80 m long and the longest step walked in simulation is 0.40 m. The estimate leaves out the leg's own mass, the joints' speed and torque, and the time to notice the push. The simulated step decides whether 0.6 stands.
 
 What the simulation did, and what it rests on, is in [`hardware/simulation/`](../hardware/simulation/README.md).
 

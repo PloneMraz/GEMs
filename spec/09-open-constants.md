@@ -26,7 +26,7 @@ Two kinds of blank, and they are not the same:
 | The cover's plastic, its flammability class and service temperature; the foam's thickness; a protector for the head | [04.1](04-shell.md#41-impact-padding), [04.2](04-shell.md#42-cover) | Wait for the drawing of the shell (plan M-7, M-8) |
 | How light a touch on the arms and trunk the joints can feel | [04.6](04-shell.md#46-touch) | Needs the modules' friction, which no maker publishes |
 | The charger, its connector and place | [03.5](03-energy.md#35-charging) | Not looked for yet |
-| Motion envelope: cadence and step length, walking backward and sideways, stairs, squat depth, fall height | [02.6](02-structure-and-motion.md#motion-envelope) | Wait for sources and simulation |
+| Motion envelope: cadence and step length, walking backward and sideways, stairs, squat depth, fall height; whether one step catches 0.6 m/s, and the knee speed it asks | [02.6](02-structure-and-motion.md#motion-envelope) | Wait for sources and simulation |
 | Fixed non-scaling mass (compute, sensors, hands, shell, harness) | [02.5](02-structure-and-motion.md#25-mass-envelope) | Depends on component selection |
 | Merkle batch period for log signing | [06.4](06-audit-surface.md#64-audit-log) | Trades trace granularity against signing load |
 | Durable-tier cycle life, discharge rate and pack abuse test | [03.1](03-energy.md#31-source) | Set when the cell is chosen (plan D-5). The density, `e`, is the one figure the mass loop needs, and it is established |

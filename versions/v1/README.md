@@ -11,6 +11,7 @@ An upgrade of [GEMs-v0](../../spec/README.md), made by raising its specification
 | One hand, arm level | 5 kg | 15 kg | [02.6](spec/02-structure-and-motion.md#load-cases) |
 | Two hands, against the chest | 10 kg | 20 kg | [02.6](spec/02-structure-and-motion.md#load-cases) |
 | Fastest gait | walking, 1.0 m/s | running, 2.5 m/s for 60 s | [02.6](spec/02-structure-and-motion.md#motion-envelope) |
+| Balance recovery, forward or backward | a sudden 0.6 m/s | a sudden 1.0 m/s | [02.6](spec/02-structure-and-motion.md#motion-envelope) |
 | Touch | hands, soles, and pushes felt through the joints | a bought tactile skin over the body | [04.3](spec/04-shell.md#43-outer-layer-tactile-skin-and-textile) |
 | Senses | sight, depth, hearing, touch at the hands | thermal sight, smell, taste, radio sensing, and a moving face with them | [05.3](spec/05-sensing.md#53-channels) |
 | Raw data | 6.0 Gbps | 16 Gbps and more, so at least 8 : 1 compression | [05.4](spec/05-sensing.md#54-aggregate-rate-against-the-link) |

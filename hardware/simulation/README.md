@@ -73,7 +73,7 @@ The errors of the sensors, the masses and the torques are drawn from a seed. `re
 | Standing, to the left (3 draws) | 250 N | 300 N, 2 of 3 | 325 N |
 | Walking at 0.43 m/s (2 draws) | 80 N to either side, 120 N to the right | — | 120 N to the left |
 
-- It does not step to catch itself.
+- It does not step to catch itself. These limits are 0.24 m/s forward, 0.36 backward and 0.30 sideways as sudden changes of velocity; [spec 02.6](../../spec/02-structure-and-motion.md#motion-envelope) asks for 0.6, 0.6 and 0.5, with one step.
 - **Delay.** From a reading to its torque takes 4 ms here. In one draw, standing against 200 N, walking and fast walking were all done at 10 ms, the reflex deadline of [`firmware/`](../../firmware/ARCHITECTURE.md); at 13, fast walking fell, and the other two were still done.
 - Steps of 0.50 m at 0.6 s, tried before the sensors were modelled, turn the knee past its module's speed.
 
@@ -142,7 +142,7 @@ The hands are one rigid piece each, and a load is fixed to them. The encoders re
 
 Senses, contact between limbs and falls were added on 2026-12-24.
 
-1. A step to catch itself, turning, stairs and uneven floor, rising from the floor. Falls diagonally and while walking.
+1. A step to catch itself from a sudden 0.6 m/s forward or backward and 0.5 sideways, turning, stairs and uneven floor, rising from the floor. Falls diagonally and while walking.
 2. Hands that grip, a camera that reads, a pen that writes, and a simulated room with things in it.
 3. Heat and charge: the modules' losses, and the pack running down.
 4. The outer form, from the [concept](../design/concept/README.md).

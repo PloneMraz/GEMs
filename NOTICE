@@ -7,3 +7,8 @@ This product includes software developed by Plone Mraz
 Portions of this repository are licensed separately by kind of work:
 hardware designs under CERN-OHL-S-2.0, software under Apache-2.0,
 and documentation under CC-BY-4.0. See LICENSE.md.
+
+hardware/simulation/hand/ holds the simulation model of the Linker Hand O6,
+from https://github.com/linker-bot/linker-sim-assets (commit 139eb74),
+Copyright 2026 Linkerbot (Beijing) Technology Co., Ltd., under Apache-2.0,
+changed as hardware/simulation/hand/README.md says.

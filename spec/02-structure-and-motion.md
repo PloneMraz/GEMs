@@ -131,6 +131,8 @@ Torque density is quoted on two incompatible bases, differing by a factor of fou
 
 The 5 kg and the 10 kg against the chest are declared (2026-12-24); the bag and the stairs take the same 10 kg and are proposed.
 
+**Open: the bag and trunk roll** (2026-12-24). Hanging at one side, 10 kg asks trunk roll for 33.5 Nm with the trunk upright, and its module gives 16 continuously. Leaning 9° away brings it to about 20, still 1.3 times; leaning further brings the bag against the thigh ([simulation](../hardware/simulation/README.md#how-it-holds-things)). So the bag can be carried a short way and not for long. It would take a lighter bag, one in each hand, a limit on time, or a stronger module: not decided.
+
 ### Hands and fine work
 
 GEMs-v0 has to **grasp, carry, read and write** (Plone, 2026-12-24).
@@ -148,11 +150,11 @@ GEMs-v0 has to **grasp, carry, read and write** (Plone, 2026-12-24).
 | Joints | 6 actuated, 5 that follow | at least 5 actuated |
 | Mass, one hand | 0.37 kg, without what its touch sensors add | 0.6 kg allowed in the arm's sizing, its mount included |
 | Load | 50 kg; [RobotShop](https://www.robotshop.com/products/robx-linker-hand-o6) lists 30 | 5 kg in one hand, 10 hanging |
-| Grip | 70 N; fingertips 25 N, thumb 20 N | 5 kg weighs 49 N. Held by friction alone, at an assumed coefficient of 0.5, that is 1.4 times what it takes |
+| Grip | 70 N; fingertips 25 N, thumb 20 N | 5 kg weighs 49 N. Held by friction alone, at an assumed coefficient of 0.5, that is 1.4 times what it takes. In simulation, closed round 32 mm handles at no more than those 70 N, it [holds and carries](../hardware/simulation/README.md#how-it-holds-things) the loads above, the stairs aside |
 | Gear | worm: it holds with its motors off | the bag |
 | Supply | 24–48 V | the bus reaches 50.4 V, so it needs a converter (plan E-4) |
 
-Open: which way and how finely its touch sensors measure, and their mass ([04.6](04-shell.md#46-touch)); its life and its protection against dust and water; whether it survives a fall, since the hands meet the floor first and a worm gear does not give way; and writing, of which no example with this hand was found. On its maker's model the thumb, index and middle finger do close round a 9 mm pen, which is geometry and not writing.
+Open: the friction between its fingers and what they hold, which is assumed; which way and how finely its touch sensors measure, and their mass ([04.6](04-shell.md#46-touch)); its life and its protection against dust and water; whether it survives a fall, since the hands meet the floor first and a worm gear does not give way; and writing, of which no example with this hand was found. On its maker's model the thumb, index and middle finger do close round a 9 mm pen, which is geometry and not writing. Its manual's 25 N at a fingertip and 70 for the whole hand do not agree on its maker's model, so the grip wants measuring.
 
 ### Static holds
 
@@ -193,7 +195,7 @@ Running and jumping are not in GEMs-v0. **Commanded and reflex are different kin
 
 The leg is 0.80 m long. The estimate leaves out the leg's own mass, the joints' speed and torque, and the time to notice the push.
 
-**The simulated step confirms it** (2026-12-24). In ten draws of the errors to each of the four sides, forty pushes, the body caught itself by one step every time: 0.49 to 0.54 m forward, 0.40 to 0.48 backward and 0.42 to 0.44 sideways, on the floor 0.26 to 0.42 s after the push began. There is little beyond: at 0.7 m/s forward it falls or needs more than one step. The knee turns at up to 86 rpm, so the 89.8 its module is held to stands. That needs a pack above 35 V. The [simulation's page](../hardware/simulation/README.md#how-it-catches-itself) has the rest.
+**The simulated step confirms it** (2026-12-24). In ten draws of the errors to each of the four sides, forty pushes, the body caught itself by one step every time: 0.49 to 0.55 m forward, 0.40 to 0.48 backward and 0.42 to 0.44 sideways, on the floor 0.26 to 0.42 s after the push began. There is little beyond: at 0.7 m/s forward it took two to four steps, and one run of four fell. The knee turns at up to 85 rpm, so the 89.8 its module is held to stands. That needs a pack above 35 V. The [simulation's page](../hardware/simulation/README.md#how-it-catches-itself) has the rest.
 
 What the simulation did, and what it rests on, is in [`hardware/simulation/`](../hardware/simulation/README.md).
 

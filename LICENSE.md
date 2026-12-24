@@ -12,6 +12,8 @@ This repository holds three different kinds of work, and each is licensed under 
 
 Where a file's kind is not obvious from its path, the kind decides, not the path. A schematic that happens to live next to source code is still a hardware design.
 
+**Someone else's work keeps its own licence.** [`hardware/simulation/hand/`](hardware/simulation/hand/README.md) is the maker's simulation model of the Linker Hand O6, © 2026 Linkerbot (Beijing) Technology Co., Ltd., under Apache-2.0.
+
 ---
 
 ## What each choice means in practice

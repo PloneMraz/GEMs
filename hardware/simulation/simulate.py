@@ -19,12 +19,13 @@ sole, and sends the torques; a module never gives more than its peak, less as
 it turns faster. Pushed off its feet it takes a step; when it finds itself
 falling it stops balancing and braces.
 
-Limbs, modules and held loads touch one another and the floor. A task in
-which anything but a sole has touched something is not done, falls apart.
+Limbs, modules and what the hands hold touch one another and the floor. A task
+in which anything but a sole has touched something is not done, falls apart. A
+load is held by the fingers alone (hands.py): one that has moved 20 mm in the
+hand is dropped.
 """
 import argparse
 import concurrent.futures
-import copy
 import csv
 import math
 import os
@@ -43,6 +44,7 @@ from scipy.optimize import nnls
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import body as pt  # noqa: E402
+import hands  # noqa: E402
 import senses  # noqa: E402
 
 G = 9.81
@@ -127,15 +129,45 @@ class Body:
         self.mass = float(m.body_subtreemass[1])
         self.lo, self.hi = (np.array([m.joint(n).range[k] for n in self.names]) for k in (0, 1))
 
-    def world(self, seed):
-        """The same body as the world has it: every link's mass and centre a little off."""
-        m, r = copy.deepcopy(self.m), np.random.default_rng(1000 + seed)
-        e = 1 + r.uniform(-MASS_ERR, MASS_ERR, m.nbody)
-        m.body_mass[:] *= e
-        m.body_inertia[:] *= e[:, None]
-        m.body_ipos[1:] += r.uniform(-PLACE_ERR, PLACE_ERR, (m.nbody - 1, 3)) * (m.body_mass[1:, None] > 0.1)
+    def world(self, seed, hold=None):
+        """The same body as the world has it: the hands with their fingers, every
+        link's mass and centre a little off, and what the hands are to hold.
+        `hold` takes the world's spec and the draw."""
+        r, n = np.random.default_rng(1000 + seed), self.m.nbody
+        spec = mujoco.MjSpec.from_file(str(pt.OUT))
+        for s in "lr":
+            h = spec.body(s + "_hand")
+            spec.delete(spec.geom(s + "_hand"))
+            h.add_geom(name=s + "_hand", type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.038, 0.02, hands.MOUNT / 2], pos=[0, 0, -hands.MOUNT / 2],
+                       contype=2, conaffinity=3, friction=[pt.SOLE_FRICTION, 0.005, 0.0001], rgba=[0.65, 0.33, 0.1, 1])
+            hands.attach(spec, s + "_hand", s, hands.MOUNT)
+            h.mass = kg = h.mass - hands.KG          # the mount and what else the wrist carries
+            h.ipos, h.fullinertia = [0, 0, -hands.MOUNT / 2], [*(kg / 12 * np.array([0.04**2 + 0.032**2, 0.076**2 + 0.032**2, 0.076**2 + 0.04**2])), 0, 0, 0]
+            for x in list(spec.excludes):           # the hand's own housing sits where the wrist's neighbour did
+                for one, two in ((x.bodyname1, x.bodyname2), (x.bodyname2, x.bodyname1)):
+                    if one == s + "_hand":
+                        spec.add_exclude(bodyname1="%s_%sh_hand_base_link" % (s, s), bodyname2=two)
+        e, at = 1 + r.uniform(-MASS_ERR, MASS_ERR, n), r.uniform(-PLACE_ERR, PLACE_ERR, (n - 1, 3))
+        gain = 1 + r.uniform(-TORQUE_ERR, TORQUE_ERR, self.m.nu)
+        if hold:
+            hold(spec, r)
+        m = spec.compile()
+        for i in range(1, n):
+            b = m.body(self.m.body(i).name).id
+            m.body_mass[b] *= e[i]
+            m.body_inertia[b] *= e[i]
+            m.body_ipos[b] += at[i - 1] * (m.body_mass[b] > 0.1)
         mujoco.mj_setConst(m, mujoco.MjData(m))
-        return m, 1 + r.uniform(-TORQUE_ERR, TORQUE_ERR, m.nu)
+        # where this body's coordinates are among the world's
+        self.wq, self.wv = np.zeros(self.m.nq, int), np.zeros(self.m.nv, int)
+        for j in range(self.m.njnt):
+            a, b = self.m.joint(j), m.joint(self.m.joint(j).name)
+            for mine, its, k in ((self.wq, b.qposadr[0], a.qposadr[0]), (self.wv, b.dofadr[0], a.dofadr[0])):
+                w = (7 if mine is self.wq else 6) if a.type[0] == mujoco.mjtJoint.mjJNT_FREE else 1
+                mine[k:k + w] = np.arange(its, its + w)
+        self.wdadr = self.wv[self.dadr]
+        assert [m.actuator(i).name for i in range(self.m.nu)] == self.names
+        return m, gain
 
     def limit(self, tau, w):
         """What the modules can give: peak at rest, falling in a straight line to
@@ -169,13 +201,11 @@ class Run:
     controller and the plans read; `wm`, `wd` are the world, which only the
     sensors, the push, the film and the log read."""
 
-    def __init__(self, seconds, payload=(), pose=None, drop=0.045, seed=None, delay=None, brace=True, falls=False):
+    def __init__(self, seconds, payload=(), thing=None, pose=None, drop=0.045, seed=None, delay=None, brace=True, falls=False):
         self.b = b = Body(payload)
         self.seed = SEED if seed is None else seed
         self.late = round(((DELAY if delay is None else delay) - senses.DT) / senses.DT)
         self.falls, self.can_brace = falls, brace
-        self.wm, self.gain = b.world(self.seed)
-        self.wd = mujoco.MjData(self.wm)
         self.m, self.T = b.m, seconds
         self.m.opt.disableflags |= mujoco.mjtDisableBit.mjDSBL_CONTACT     # its picture feels no floor
         self.d = mujoco.MjData(self.m)
@@ -192,21 +222,78 @@ class Run:
         self.com0 = self.d.subtree_com[1].copy()
         self.foot0 = {n: self.d.body(n).xpos.copy() for n in self.feet}
         self.ref = dict(com=self.com0.copy(), dcom=np.zeros(3), ddcom=np.zeros(3), pose=self.pose.copy(),
-                        dpose=np.zeros(len(b.names)), swing=None, lean=0.0)
+                        dpose=np.zeros(len(b.names)), swing=None, lean=0.0, side=0.0)
         self.kcom, self.dcom = np.array([16.0, 16.0, 60.0]), np.array([8.0, 8.0, 15.0])
         self.omega = math.sqrt(G / self.com0[2])
         self.zmp_ref = None
         self.fallen = self.bracing = None
         self.catch = None           # the recovery step, once one is taken
+        self.wm, self.gain = b.world(self.seed, thing and (lambda spec, r: self.put(spec, r, *thing)))
         self.floor = self.wm.geom("floor").id
         self.sole = np.isin(np.arange(self.wm.ngeom), [self.wm.geom(n).id for n in self.feet])
         self.touched, self.hits, self.touching = {}, {}, set()
-        self.wd.qpos[:] = self.d.qpos
+        self.wd = mujoco.MjData(self.wm)
+        self.wd.qpos[b.wq] = self.d.qpos
         mujoco.mj_forward(self.wm, self.wd)
+        self.hands = {s: hands.Hand(self.wm, s) for s in "lr"}
+        for h in self.hands.values():
+            self.wd.qpos[h.q] = h.s
+        self.hand_of = np.array([dict(l_lh_="l", r_rh_="r").get(self.wm.body(i).name[:5], self.wm.body(i).name[0] if self.wm.body(i).name in ("l_hand", "r_hand") else "")
+                                 for i in range(self.wm.nbody)])
+        self.holding, self.slip = "", 0.0
+        if thing:
+            self.take(thing, "lr" if thing[0] == "crate" else "l")
         self.senses = senses.Senses(self.wm, b.names, self.seed)
         z = self.senses.read(self.wd, self.wd.qpos, self.wd.qvel)
         R = self.wd.site("imu").xmat.reshape(3, 3).copy()
         self.est = senses.Estimator(self.m, b.S, z["q"], self.d.qpos[:3].copy(), self.senses.start_up(R))
+
+    def put(self, spec, r, kind, kg):
+        """The thing, its handle where the left hand's grip is, a little off the mass the body takes it to have."""
+        at = {s: self.d.body(s + "_hand").xpos + self.d.body(s + "_hand").xmat.reshape(3, 3) @ hands.grip(s) for s in "lr"}
+        hands.thing(spec, kind, kg * (1 + r.uniform(-MASS_ERR, MASS_ERR)), at["l"], self.d.body("l_hand").xmat.reshape(3, 3), at["r"])
+
+    def take(self, thing, by):
+        """The hands close on it before the run begins, the body held still; the
+        thing is kept in place until they have, and is then theirs alone."""
+        m, d, b = self.wm, self.wd, self.b
+        self.holding, self.thing = by, m.body("thing").id
+        for s in by:
+            self.hands[s].open(d)
+        q0, x0, R0 = d.qpos.copy(), d.xpos[self.thing].copy(), d.xquat[self.thing].copy()
+        dof = m.joint("thing").dofadr[0] + np.arange(6)
+        m.dof_damping[dof] = [400] * 3 + [4] * 3
+        rotor = m.dof_armature[b.wv].copy()
+        m.dof_armature[b.wv] = 1e6          # a body too heavy to move, so that its arms bear the thing's weight meanwhile
+        turn, back = np.zeros(3), np.array([1, -1, -1, -1]) * R0
+        for k in range(round(1000 * (hands.HELD + hands.LEFT))):
+            t = k * m.opt.timestep
+            for s in by:
+                self.hands[s].close(t / 2.0)
+                self.hands[s].step(d, m.opt.timestep)
+            d.xfrc_applied[:] = 0
+            if t < hands.HELD:
+                q = np.zeros(4)
+                mujoco.mju_mulQuat(q, d.xquat[self.thing], back)
+                mujoco.mju_quat2Vel(turn, q, 1.0)
+                d.xfrc_applied[self.thing] = np.append(20000 * (x0 - d.xpos[self.thing]) + [0, 0, m.body_mass[self.thing] * G], -200 * turn)
+            else:
+                m.dof_damping[dof] = 0
+            mujoco.mj_step(m, d)
+            d.qpos[b.wq], d.qvel[b.wv] = q0[b.wq], 0
+        m.dof_armature[b.wv] = rotor
+        d.time = 0
+        mujoco.mj_forward(m, d)
+        self.where0 = self.where()
+
+    def where(self):
+        """The held handles in the hands that hold them, m."""
+        d, out = self.wd, []
+        for s in self.holding:
+            g = d.geom("handle" if self.holding == "l" else "handle+1" if s == "l" else "handle-1").xpos
+            h = d.body(s + "_hand")
+            out.append(h.xmat.reshape(3, 3).T @ (g - h.xpos))
+        return np.array(out)
 
     def crouch(self, drop):
         """Bend the knees until the pelvis is `drop` lower, soles flat on the floor."""
@@ -250,12 +337,15 @@ class Run:
             acc = acc - sum(m.body_mass[i] * self.turning(d.xipos[i], i)[0] for i in range(1, m.nbody)) / b.mass
         task(Jc, acc, np.array([10.0, 10.0, 10.0]))
         # pelvis and chest upright, facing the way the walk faces
-        for link, kp, kd, w, lean in (("pelvis", 120, 22, 4.0, 0.0), ("torso", 100, 20, 3.0, r["lean"])):
+        for link, kp, kd, w, lean, side in (("pelvis", 120, 22, 4.0, 0.0, 0.0), ("torso", 100, 20, 3.0, r["lean"], r["side"])):
             mujoco.mj_jacBody(m, d, jp, jr, m.body(link).id)
             J = jr @ S
             R = d.body(link).xmat.reshape(3, 3)
             c, s = math.cos(lean), math.sin(lean)
             want = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+            if side:                # to its right, as people lean away from a load on the left
+                c, s = math.cos(side), math.sin(side)
+                want = want @ np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
             task(J, kp * log3(want @ R.T) - kd * (J @ v), w)
         gens, cols = [], []
         for name in self.feet:
@@ -372,6 +462,11 @@ class Run:
         now, geoms = set(), d.contact.geom
         for c in np.flatnonzero(~(self.sole[geoms].any(axis=1) & (geoms == self.floor).any(axis=1))):
             g = geoms[c]
+            one, two = m.geom_bodyid[g]
+            if self.hand_of[one] and self.hand_of[one] == self.hand_of[two]:
+                continue                    # a hand's own fingers
+            if self.holding and self.thing in (one, two) and self.hand_of[one + two - self.thing] in tuple(self.holding):
+                continue                    # what it holds
             one, two = sorted((m.geom(g[0]).name, m.geom(g[1]).name), key=lambda n: n != "floor")
             now.add((one, two))
             self.touched.setdefault((one, two), t)
@@ -410,11 +505,15 @@ class Run:
                 sent.append((k + self.late, tau))
             while sent and sent[0][0] <= k:
                 cmd = sent.popleft()[1]
-            w = wd.qvel[b.dadr] * b.gear
-            wd.ctrl[:] = tau = b.limit(cmd * self.gain, w)
+            w = wd.qvel[b.wdadr] * b.gear
+            wd.ctrl[:len(cmd)] = tau = b.limit(cmd * self.gain, w)
+            for h in self.hands.values():
+                h.step(wd, wm.opt.timestep)
             if k % every == 0:
                 self.log.append(np.concatenate([[t], wd.qpos[:3], wd.subtree_com[1], tau, w]))
                 self.err.append(self.error())
+                if self.holding:
+                    self.slip = max(self.slip, float(np.linalg.norm(self.where() - self.where0, axis=1).max()))
                 up = wd.body("torso").xmat.reshape(3, 3)[2, 2]
                 if self.fallen is None and (up < 0.5 or wd.qpos[2] < 0.35):
                     self.fallen = t
@@ -497,10 +596,25 @@ def move_pose(r, start, targets, t, t0, dt):
         r.ref["dpose"][i] = (q - start[i]) * ds / dt
 
 
+YAW = math.pi / 2 - 0.02
+HUG = {s + "_" + j: v for s in "lr" for j, v in (("shoulder_pitch", 0.2), ("elbow", -0.2 - math.pi / 2), ("shoulder_roll", 0.0))}
+HUG.update(l_wrist_yaw=YAW, r_wrist_yaw=-YAW)                                       # forearms level, palms up
+# A load in one hand: the trunk leans SIDE away from it, which spares trunk roll; the arms make up for it, the bag clear of the thigh
+SIDE = 0.15
+HANG = {"l_shoulder_pitch": 0.0, "l_shoulder_roll": 0.25 - SIDE, "l_elbow": 0.0, "r_shoulder_roll": -0.12 - SIDE}
+
+
+def held(kg, by):
+    """What the body takes itself to carry: the load as a lump at each handle."""
+    return [(s + "_hand", kg / len(by), hands.grip(s), [0.05, 0.05, 0.05]) for s in by]
+
+
 def lift(**k):
-    """5 kg in the left hand: raised to arm's length, level, held 2 s, lowered."""
-    r = Run(9.0, payload=[("l_hand", pt.PAYLOAD_KG, [0, 0, -pt.asz.WRIST_TO_GRIP], [0.05, 0.05, 0.05])])
-    start, out = r.pose.copy(), {"l_shoulder_pitch": -math.pi / 2, "l_shoulder_roll": 0.0, "l_elbow": 0.0}
+    """5 kg in the left hand: raised to arm's length, level, held 2 s, lowered.
+    The forearm turns the palm down on the way, so that the handle does not
+    stand upright, where friction alone would hold it."""
+    r = Run(9.0, payload=held(pt.PAYLOAD_KG, "l"), thing=("dumbbell", pt.PAYLOAD_KG))
+    start, out = r.pose.copy(), {"l_shoulder_pitch": -math.pi / 2, "l_shoulder_roll": 0.0, "l_elbow": 0.0, "l_wrist_yaw": -YAW}
     back = {j: start[r.b.names.index(j)] for j in out}
 
     def plan(r, t):
@@ -515,9 +629,7 @@ def lift(**k):
 
 def squat(**k):
     """10 kg held to the chest, 5 in each hand; down 0.30 m, 3 s there, up."""
-    hug = {"l_shoulder_pitch": -0.55, "r_shoulder_pitch": -0.55, "l_elbow": -1.75, "r_elbow": -1.75}
-    kg = pt.HUG_KG / 2
-    r = Run(11.0, payload=[(h, kg, [0, 0, -pt.asz.WRIST_TO_GRIP], [0.05, 0.05, 0.05]) for h in ("l_hand", "r_hand")], pose=hug)
+    r = Run(11.0, payload=held(pt.HUG_KG, "lr"), thing=("crate", pt.HUG_KG), pose=HUG)
     r.ref["com"][:2] = r.foot0["l_foot"][0], 0.0
     r.ref["com"][0] += 0.01
     z0 = r.com0[2]
@@ -529,6 +641,9 @@ def squat(**k):
         r.ref["dcom"][2] = -0.30 * (v1 - v2) / 2.5
         r.ref["ddcom"][2] = -0.30 * (a1 - a2) / 2.5**2
         r.ref["lean"] = 0.30 * (s1 - s2)
+        for s in "lr":              # the elbows give back what the trunk leans: the crate stays level, off the thighs
+            k = r.b.names.index(s + "_elbow")
+            r.ref["pose"][k], r.ref["dpose"][k] = r.pose[k] - r.ref["lean"], -0.30 * (v1 - v2) / 2.5
     return r.go(plan, **k)
 
 
@@ -596,7 +711,7 @@ class Walk:
             r.zmp_ref = c
             return
         ph = tau - i * self.T
-        for s in "lr":
+        for s in "lr".replace(r.holding or "-", ""):
             k = r.b.names.index(s + "_shoulder_pitch")
             lead = r.d.body(s + "_foot").xpos[0] - r.d.body("pelvis").xpos[0]
             ref["pose"][k] = r.pose[k] + self.ARMS * lead
@@ -649,7 +764,7 @@ class Catch:
     AHEAD, BACK, ASIDE = (0.33, 0.04, 0.03, 0.04), (0.33, 0.06, 0.0, 0.02), (0.20, 0.04, 0.03, 0.04)
     DRAW = (0.40, 0.04, 0.0, 0.0)
     REACH, WIDE, NARROW = 0.60, 0.62, 0.16      # m from the standing foot: lengthwise; sideways, most and least
-    ARMS, ARMS_IN = 0.55, 0.15      # rad, shoulder roll, and s to get there: hands clear of the thighs
+    ARMS, ARMS_IN = 0.60, 0.15      # rad, shoulder roll, and s to get there: hands clear of the thighs
     OVER = 0.6              # of the sole's half: the body is over the foot
     LATE, SINK = 0.08, 0.4  # s past its time a foot may still be on its way down, and m/s it then goes down at
 
@@ -749,9 +864,16 @@ class Catch:
         ref["com"][2], ref["dcom"][2], ref["ddcom"][2] = self.z1 + sink * s, sink * ds / self.T, sink * dds / self.T**2
 
 
-def walk(length=0.30, period=0.70, double=0.12, count=16, push=None, drop=0.045, **k):
-    r = Run(1.0 + period * count + 2.0, drop=drop)
-    return r.go(Walk(length, period, double, count), push=push, **k)
+def walk(length=0.30, period=0.70, double=0.12, count=16, push=None, drop=0.045, load=None, pose=None, side=0.0, **k):
+    """`load`: (thing, kg, by which hands); a hand that holds does not swing."""
+    more = dict(payload=held(load[1], load[2]), thing=load[:2], pose=pose) if load else {}
+    r = Run(1.0 + period * count + 2.0, drop=drop, **more)
+    steps = Walk(length, period, double, count)
+
+    def plan(r, t):
+        r.ref["side"] = side * smooth(t / 0.8)[0]
+        steps(r, t)
+    return r.go(plan, push=push, **k)
 
 
 TASKS = {
@@ -766,10 +888,13 @@ TASKS = {
     "walk": (walk, "Walk 16 steps of 0.30 m, 0.7 s each, stop"),
     "walk_push": (lambda **k: walk(push=(4.0, 0.1, np.array([0.0, 80.0, 0.0])), **k), "The same walk, 80 N sideways for 0.1 s"),
     "walk_fast": (lambda **k: walk(0.40, 0.50, 0.10, 16, drop=0.07, **k), "Walk 16 steps of 0.40 m, two a second, stop"),
+    "walk_bag": (lambda **k: walk(load=("bag", pt.HUG_KG, "l"), pose=HANG, side=SIDE, **k), "The slow walk, a 10 kg bag hanging from the left hand"),
+    "walk_crate": (lambda **k: walk(load=("crate", pt.HUG_KG, "lr"), pose=HUG, **k), "The slow walk, a 10 kg crate held by its two handles"),
     "fall_front": (lambda **k: fall((350, 0, 0), **k), "Pushed over forward, 350 N for 0.1 s"),
     "fall_back": (lambda **k: fall((-400, 0, 0), **k), "Pushed over backward, 400 N for 0.1 s"),
     "fall_side": (lambda **k: fall((0, 450, 0), **k), "Pushed over sideways, 450 N for 0.1 s"),
 }
+DROPPED = 0.020             # m: a handle that has moved this far in the hand is not held
 FALLS = [n for n in TASKS if n.startswith("fall")]
 TRUNK = ("pelvis", "spine_lumbar", "spine_thoracic", "torso")
 STILL = 0.5                 # rad/s (or m/s): slower than this in every joint at the end is lying still
@@ -777,8 +902,8 @@ STILL = 0.5                 # rad/s (or m/s): slower than this in every joint at
 
 def strikes(r):
     """Fastest speed at which head, trunk and hands met the floor, m/s; and whether it lies still."""
-    top = lambda *n: max(r.hits.get(x, 0.0) for x in n)
-    return top("head"), top(*TRUNK), top("l_hand", "r_hand"), float(np.abs(r.wd.qvel).max()) < STILL
+    top = lambda *n: max((r.hits.get(x, 0.0) for x in n), default=0.0)
+    return top("head"), top(*TRUNK), top(*(n for n in r.hits if n[:5] in ("l_lh_", "r_rh_", "l_han", "r_han"))), float(np.abs(r.wd.qvel).max()) < STILL
 
 
 def at_rest(r):
@@ -805,13 +930,16 @@ def report(name, r):
             out.append("  turned faster than their modules: " + ", ".join(fast))
     else:                                       # a joint turned faster than its module can is not a pass, nor is a knock
         steps = r.catch.steps if r.catch else 0
-        ok = r.fallen is None and not fast and not touched and r.bracing is None and steps == name.startswith("catch")
+        ok = r.fallen is None and not fast and not touched and r.bracing is None and steps == name.startswith("catch") and r.slip < DROPPED
         out = ["\n%s: %s" % (name, "done" if ok else "FELL at %.2f s" % r.fallen if r.fallen else "GAVE UP at %.2f s" % r.bracing[0] if r.bracing
                              else "FAILED, touched: " + ", ".join("/".join(x) for x in touched) if touched else "FAILED, faster than the module turns: " + ", ".join(fast) if fast
+                             else "FAILED, it slipped %.0f mm in the hand" % (1000 * r.slip) if r.slip >= DROPPED
                              else "FAILED, %d steps to catch itself" % steps)]
         for kind, foot, t1, far, _ in r.catch.log if r.catch else ():
             out.append("  %s: %s foot down %.2f s after the push began, %.2f m forward and %.2f m to the left of where it stood" % (
                 "caught itself" if kind == "catch" else "drew up the other", dict(l="left", r="right")[foot], t1 - 1.0, far[0], far[1]))
+    if r.holding:
+        out.append("  what it holds moved at most %.1f mm in the hand" % (1000 * r.slip))
     out.append("  the estimate was off by at most %.2f deg in tilt and %.2f m/s, and by %.0f mm in place at the end" % (
         math.degrees(r.err[:, 0].max()), r.err[:, 1].max(), 1000 * r.err[-1, 2]))
     out.append("  centre of mass moved %.2f m forward, %+.2f m sideways; joint power, peak %.0f W, mean %.0f W" % (

@@ -50,7 +50,7 @@ GEMs specifies a ~1.65 m humanoid body whose purpose is to acquire physical expe
 
 | Version | What it is for | Where |
 |---|---|---|
-| **GEMs-v0** | The root: moving, interacting, and a few basic activities — grasping, carrying, reading, writing. 82.9 kg; in [simulation](hardware/simulation/README.md) it stands, squats, lifts, walks, catches itself by a step when pushed while standing, and falls; it does not grasp, read or write yet | [`spec/`](spec/) |
+| **GEMs-v0** | The root: moving, interacting, and a few basic activities — grasping, carrying, reading, writing. 82.9 kg; in [simulation](hardware/simulation/README.md) it stands, squats, walks, holds a thing by its fingers and carries it, catches itself by a step when pushed while standing, and falls; it does not reach for things, read or write yet | [`spec/`](spec/) |
 | **GEMs-v1** | An upgrade by a raised specification: armour, heavier loads, running, touch over the whole body, more senses. ~102 kg, on paper | [`versions/v1/`](versions/v1/README.md) |
 | **Upgrades** | Ideas past GEMs-v1: skin that heals, changing stiffness and colour, rescue in fire and water, and others | [`versions/upgrades.md`](versions/upgrades.md) |
 
@@ -105,7 +105,7 @@ One directory per group, and the body's three design disciplines nest under `har
 | [`hardware/mechanical/`](hardware/mechanical/) | Material and mechanism selection, sourced; CAD begun with the skeleton of plan M-1, generated from the kinematics and audited against the URDF, and the joint modules drawn and laid out | ◐ selection done, skeleton and module layout generated |
 | [`hardware/electrical/`](hardware/electrical/) | Actuator, power, compute and bus selection, sourced, with joint-by-joint sizing | ◐ selection done |
 | [`hardware/sim-model/`](hardware/sim-model/) | URDF generated from the kinematics, audited against it | ✅ |
-| [`hardware/simulation/`](hardware/simulation/README.md) | GEMs-v0 declared, generated as a MuJoCo model and run through its tasks | ◐ eleven tasks and three falls; grasping, reading, writing and rising to come |
+| [`hardware/simulation/`](hardware/simulation/README.md) | GEMs-v0 declared, generated as a MuJoCo model and run through its tasks | ◐ thirteen tasks and three falls; reaching, reading, writing and rising to come |
 | [`hardware/design/`](hardware/design/) | Concept art, then industrial design and expressive capability (plan ID) | ◐ concept art |
 | [`hardware/bom/`](hardware/bom/) | EBOM, MBOM and SBOM from one definition, checked against each other; approved manufacturer list, blanks where not yet verified | ◐ 208 parts, two priced |
 | [`versions/`](versions/README.md) | How the versions relate; GEMs-v1, as what it raises over `spec/`, with its own bill of materials and CAD; the ideas for upgrades | ✅ |
@@ -141,7 +141,7 @@ One directory per group, and the body's three design disciplines nest under `har
 | ✅ | Conformance assessment of the simulated body — **16 of 21 unmet, and named** |
 | ✅ | Kinematic configuration — DOF, arrangement, reach |
 | ✅ | Simulation model — 31 DOF URDF with a coupled three-segment spine and two-tier joint limits, generated from the kinematics and audited against it |
-| ◐ | GEMs-v0 in simulation — eleven tasks and three falls done; grasping, reading, writing and rising to come ([`hardware/simulation/`](hardware/simulation/README.md)) |
+| ◐ | GEMs-v0 in simulation — thirteen tasks and three falls done; reaching, reading, writing and rising to come ([`hardware/simulation/`](hardware/simulation/README.md)) |
 | 🔜 | Firmware source (awaits a target board) |
 | 🔜 | Feature extraction, fusion, link management |
 | ✅ | Component selection, sourced — actuators, power, compute, bus, materials, reducers |

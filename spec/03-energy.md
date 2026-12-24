@@ -91,7 +91,7 @@ Components of quiescent power:
 | Spatial sensing, passive mode | **~18 µW** | *Sourced* |
 | Spatial sensing, full CSI, duty-cycled | **~50–200 mW** | `⟦IMPL⟧` — the expensive term |
 
-**But the always-on wake-up circuit is not the dominant term.** Cell self-discharge runs **1–3% per month** *(sourced; automotive standards require under 2%/month, and solid-state is expected to be lower but has yet to demonstrate it)*. On the 2.5 kWh pack of the 2-hour reference body ([02.7](02-structure-and-motion.md#27-peak-power-is-limited-by-the-source-not-the-actuators)):
+**But the always-on wake-up circuit is not the dominant term.** Cell self-discharge runs **1–3% per month** *(sourced; automotive standards require under 2%/month, and solid-state is expected to be lower but has yet to demonstrate it)*. On the 2.5 kWh pack of the 2-hour GEMs-1 body ([02.7](02-structure-and-motion.md#27-peak-power-is-limited-by-the-source-not-the-actuators)):
 
 | Self-discharge | Equivalent power |
 |---|---|

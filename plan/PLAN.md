@@ -12,6 +12,8 @@ What remains between this repository and a GEMs body that is **fully written dow
 
 ## 1. What "done" means here
 
+This plan is for **GEMs-1**; what GEMs-0 still needs is listed in [its own folder](../versions/gems-0/README.md#what-it-has-to-do), and the [versions](../versions/README.md) say how the two relate.
+
 GEMs is specified at the ceiling of current science and technology, not at the level of a budget. **The target is a complete design, not a built body.** A design is complete when a competent team with funding could procure, fabricate and assemble it without making a design decision of their own.
 
 Physical validation is out of reach and is not claimed. Verification is by simulation — mechanical, electrical, thermal, and the full body in a physics engine — and every simulated result says it is simulated, as [protocol §4](../protocol/conformance.md) already requires.
@@ -47,10 +49,10 @@ The specification admits laboratory technology where the physics exists but the 
 | Audit log, agency tagging | **L4** in reference form | `reference/`, 36 tests |
 | Firmware | L1 | `firmware/ARCHITECTURE.md` |
 | Kinematic simulation model | L4 for kinematics only | `hardware/sim-model/` — inertias estimated |
-| Simulation prototype, a lower-spec variant beside the reference (Plone, 2026-12-24) | Runs in simulation, on estimated structure, with a test controller fed by sensors whose errors are partly assumed | [`variants/sim-prototype/`](../variants/sim-prototype/README.md) — what is missing is listed there |
+| GEMs-0, the basic [version](../versions/README.md) (Plone, 2026-12-24) | Runs in simulation, on estimated structure, with a test controller fed by sensors whose errors are partly assumed | [`versions/gems-0/`](../versions/gems-0/README.md) — what is missing is listed there |
 | Everything else | L0 | — |
 
-No item is at L3. The engineering BOM exists — [`hardware/bom/`](../hardware/bom/), 206 part numbers in a multi-level structure, with MBOM routings and an SBOM — with one selected manufacturer part and one verified price (the AKH70-16, [`avl.csv`](../hardware/bom/avl.csv)).
+No item is at L3. The engineering BOM exists — [`hardware/bom/`](../hardware/bom/), 225 part numbers in a multi-level structure, with MBOM routings and an SBOM — with one selected manufacturer part and one verified price (the AKH70-16, [`avl.csv`](../hardware/bom/avl.csv)).
 
 ---
 
@@ -67,12 +69,12 @@ These are ordered: each one is needed before the work packages that depend on it
 | **D-5** | **Cell and pack format** at the durable tier (400–500 Wh/kg). Solid-state preferred, not required ([spec 03.1](../spec/03-energy.md#31-source), 2026-11-05); on sale today only as silicon-anode. The choice fixes the tier's `⟦IMPL⟧` figures — cycle life, discharge rate, and the abuse test the pack must pass | Pack mechanics, BMS, thermal | open — candidates sourced in `hardware/electrical/`. Read 2026-11-24: the 450 Wh/kg of the loop is in no catalogue as a certified cell; Amprius SA03 is 400, SA147, preliminary, 445 ([electrical §3](../hardware/electrical/README.md#3-power)). **Decided 2026-11-24 (Plone): the cell is Amprius SA03**, `e` = 395 ([electrical §6m](../hardware/electrical/README.md#6m-specific-power-the-cell-and-the-modules-margin--2026-11-24)); 12 in series and 5 in parallel with D-4; the pack's construction and the abuse test are open |
 | **D-6** | **Reference hand configuration.** The declaration leaves 2×5 to 2×21 DOF open (`⟦CTRL⟧`); a complete design needs one point to draw | M-4, E-3 count, F-3 count | open — anchor figure is 40 joints, i.e. 2×5 |
 | **D-7** | **Secure element and low-power beacon radio** | Attestation, beacon, C-10, C-11 | open |
-| **D-8** | **Operating point for the reference design** — endurance, height, armour | Mass, pack size, every downstream figure | **decided 2026-09-26, in part: 2 h free-running with a dock, and 1.65 m** (was 4 h, 1.75 m). The body came to ~96 kg; on 2026-11-23, with the knee and ankle sized to running and the legs and trunk declared at 133 Nm/kg, ~82 kg; with a bought module declared at each joint, ~98 kg; since the same day, with walking's RMS and the hip's frontal plane in the module check, it was ~106 kg; since 2026-11-24, with static holds in it, it was ~107 kg; the same day, with 12 W/kg and a catalogue cell, it is **~102 kg**, and the legs carry 78 kg in a stand-up, limited by the knee's module ([spec 02.6](../spec/02-structure-and-motion.md#load-cases)). Open within it: armour coverage and level — the reference keeps 65% until discussed. The dock is now load-bearing for the design: package DK |
+| **D-8** | **Operating point for GEMs-1** — endurance, height, armour | Mass, pack size, every downstream figure | **decided 2026-09-26, in part: 2 h free-running with a dock, and 1.65 m** (was 4 h, 1.75 m). The body came to ~96 kg; on 2026-11-23, with the knee and ankle sized to running and the legs and trunk declared at 133 Nm/kg, ~82 kg; with a bought module declared at each joint, ~98 kg; since the same day, with walking's RMS and the hip's frontal plane in the module check, it was ~106 kg; since 2026-11-24, with static holds in it, it was ~107 kg; the same day, with 12 W/kg and a catalogue cell, it is **~102 kg**, and the legs carry 78 kg in a stand-up, limited by the knee's module ([spec 02.6](../spec/02-structure-and-motion.md#load-cases)). Open within it: armour coverage and level — GEMs-1 keeps 65% until discussed. The dock is now load-bearing for the design: package DK |
 | **D-9** | **Trunk architecture** | M-5, E-3, F-5, the URDF | **decided 2026-09-26: a coupled multi-segment spine** — three segments, one actuator per axis for yaw, pitch and lateral bend ([kinematics §1.4](../hardware/kinematics.md#14-the-trunk-is-a-spine-not-a-waist)). Open within it: the coupling mechanism and ratios. All three trunk axes are sized from Pan et al. 2025 |
 | **D-10** | **Arm payload** | Shoulder and elbow sizing, `f_act`, the mass loop | **decided 2026-09-26: 15 kg in one hand, arm horizontal, load at the grip centre; shoulder roll 11 kg** ([electrical §6b](../hardware/electrical/README.md#6b-arm-payload-and-the-two-parts-of-f_act--2026-09-26)). Replaced a 30 kg fingertip stress test. With it `f_act` splits into a scaling part (legs, trunk) and a fixed part (arms, wrists, neck) carried in `m_ext`; the density floor stays at 80 Nm/kg as margin |
 | **D-11** | **Load cases** | Leg and trunk sizing, carry capacity, D-8 | **decided 2026-09-26: static objects only; lifting, carrying or dragging a person is out, contact stays in** ([spec 02.6](../spec/02-structure-and-motion.md#load-cases)). A held load adds to the leg and trunk per-kg rows. Open within it: the masses of the four proposed cases |
 
-D-6 and D-8 are choices of *which* point to draw, not changes to the specification: the specification keeps its ranges, and a reference design declares the one it drew.
+D-6 and D-8 are choices of *which* point to draw, not changes to the specification: the specification keeps its ranges, and GEMs-1 declares the one it drew.
 
 ---
 

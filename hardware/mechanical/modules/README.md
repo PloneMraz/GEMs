@@ -42,7 +42,7 @@ The trunk's modules were rearranged to make room: pitch on the middle segment's 
 
 ## Ankle, 2026-12-24
 
-**The ankle pitch module is in the calf, 200 mm above its axis** (Plone, 2026-12-24). On the axis, 66 mm above the floor, a drum of Φ124 left 4 mm for the sole: with the ankle rolled and pitched to the ends of its travel it stood 7 mm through the sole, and with the foot flat it met the floor once the shank leaned about 6° to the side. The check of modules against modules could not see it; the [simulation prototype](../../../variants/sim-prototype/README.md#what-it-touches), whose modules touch the floor, did.
+**The ankle pitch module is in the calf, 200 mm above its axis** (Plone, 2026-12-24). On the axis, 66 mm above the floor, a drum of Φ124 left 4 mm for the sole: with the ankle rolled and pitched to the ends of its travel it stood 7 mm through the sole, and with the foot flat it met the floor once the shank leaned about 6° to the side. The check of modules against modules could not see it; [GEMs-0](../../../versions/gems-0/README.md#what-it-touches), whose modules touch the floor, did.
 
 ![The knee, calf and ankle modules, with the ankle's linkage](media/gems-modules-leg.webp)
 
@@ -94,7 +94,7 @@ A module on its own axis brings a bearing with it. Hip roll and ankle pitch are 
 | +30° | 110° | 52° |
 | +45° | 102° | 52° |
 
-**Extension stops at 52°**, where the thigh's arm meets hip roll's outer crank. The declared target was 90 and is 50 since (Plone, 2026-12-24): with flexion 170° in all, against about 150 in a person ([kinematics](../../kinematics.md)). An arm outside the rods would reach 90, and cut 12 mm into the hanging wrist. In the prototype's tasks and falls the hip never extends past 17°.
+**Extension stops at 52°**, where the thigh's arm meets hip roll's outer crank. The declared target was 90 and is 50 since (Plone, 2026-12-24): with flexion 170° in all, against about 150 in a person ([kinematics](../../kinematics.md)). An arm outside the rods would reach 90, and cut 12 mm into the hanging wrist. In GEMs-0's tasks and falls the hip never extends past 17°.
 
 **The knee's module still carries the leg on its own bearing**, asked at its output face for the ground's force and the frontal moment of running, 0.97 Nm/kg as the runners' mean, 1.70 the highest:
 

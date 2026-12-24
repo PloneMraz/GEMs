@@ -113,7 +113,7 @@ GEM-21810,A,"Actuator module (motor, reducer, encoders, drive board), trunk roll
 GEM-21806,A,"Joint torque sensor, trunk roll",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 05.3; spec 06.6,,
 GEM-21808,A,"Adapter, module to structure, 7075-T6, trunk roll",MFG,MAKE,EA,,,TM,L0,CONCEPT,hardware/mechanical 1,,
 GEM-21809,A,"Fastener set, trunk roll",OTS,BUY,SET,,,TM,L0,CONCEPT,plan M-3,,
-GEM-10000,A,"GEMs body, reference design A (2 h with dock, 65% armour, 1.65 m)",ASSY,MAKE,EA,,,TM,L1,CONCEPT,spec 02.5; protocol/conformance-record.md,102.3 kg derived body mass,
+GEM-10000,A,"GEMs-1 body (2 h with dock, 65% armour, 1.65 m)",ASSY,MAKE,EA,,,TM,L1,CONCEPT,spec 02.5; protocol/conformance-record.md,102.3 kg derived body mass,
 GEM-11000,A,Head assembly,ASSY,MAKE,EA,,,TM,L1,CONCEPT,plan M-9,,
 GEM-11010,A,Head structure,MFG,MAKE,EA,,,TM,L2,CONCEPT,hardware/mechanical 1,"CFRP long members, 7075-T6 at joints","Section sizing IMPL; structure allowance 30.7 kg in total (gems_budget, f_str 0.30)"
 GEM-11020,A,"Camera module, 4K 30 fps 12 bit",OTS,BUY,EA,,,TM,L1,CONCEPT,spec 05.3,"stereo pair; optical zoom, multispectral",
@@ -207,7 +207,7 @@ GEM-30000,A,"Dock, seat form, with charging contacts",ASSY,MAKE,EA,,,TM,L1,CONCE
 GEM-30010,A,Dock structure,MFG,MAKE,EA,,,TM,L2,CONCEPT,hardware/mechanical 1,"CFRP long members, 7075-T6 at joints","Section sizing IMPL; structure allowance 30.7 kg in total (gems_budget, f_str 0.30)"
 GEM-30020,A,Charging contact set,OTS,BUY,SET,,,TM,L1,CONCEPT,spec 03.5,,
 GEM-30030,A,Dock charger,OTS,BUY,EA,,,TM,L0,CONCEPT,plan E-2,,bought; charges under the BMS's control
-GEM-10099,A,"Fastener set, gems body",OTS,BUY,SET,,,TM,L0,CONCEPT,plan M-5,,"Contents from the CAD (plan M-1, M-5)"
+GEM-10099,A,"Fastener set, gems-1 body (2 h with dock",OTS,BUY,SET,,,TM,L0,CONCEPT,plan M-5,,"Contents from the CAD (plan M-1, M-5)"
 GEM-11099,A,"Fastener set, head assembly",OTS,BUY,SET,,,TM,L0,CONCEPT,plan M-5,,"Contents from the CAD (plan M-1, M-5)"
 GEM-12099,A,"Fastener set, neck assembly",OTS,BUY,SET,,,TM,L0,CONCEPT,plan M-5,,"Contents from the CAD (plan M-1, M-5)"
 GEM-13099,A,"Fastener set, torso assembly",OTS,BUY,SET,,,TM,L0,CONCEPT,plan M-5,,"Contents from the CAD (plan M-1, M-5)"

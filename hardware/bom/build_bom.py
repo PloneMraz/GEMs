@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Plone Mraz
 # SPDX-License-Identifier: Apache-2.0
 """
-Generate the engineering BOM of the GEMs reference design, and check it.
+Generate the engineering BOM of GEMs-1, and check it.
 
     python3 hardware/bom/build_bom.py            # write parts.csv, ebom.csv, EBOM.md
     python3 hardware/bom/build_bom.py --check    # verify, write nothing
@@ -235,7 +235,7 @@ def build():
                              req="CFRP long members, 7075-T6 at joints",
                              notes="Section sizing IMPL; structure allowance 30.7 kg in total (gems_budget, f_str 0.30)")
 
-    top = b.part("GEM-10000", "GEMs body, reference design A (2 h with dock, 65% armour, 1.65 m)",
+    top = b.part("GEM-10000", "GEMs-1 body (2 h with dock, 65% armour, 1.65 m)",
                  "ASSY", "MAKE", level="L1", ref="spec 02.5; protocol/conformance-record.md",
                  req="%.1f kg derived body mass" % BODY_MASS_BUDGET)
 

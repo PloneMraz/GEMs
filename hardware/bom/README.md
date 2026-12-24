@@ -1,6 +1,6 @@
 # Bills of materials
 
-The three bills of materials of the GEMs reference design, in the form hardware teams use:
+The three bills of materials of GEMs-1, in the form hardware teams use:
 
 - **EBOM** — engineering BOM: the product as designed, a multi-level structure.
 - **MBOM** — manufacturing BOM: the same parts regrouped into routings — build operations at work centres — plus the consumables the design never shows.

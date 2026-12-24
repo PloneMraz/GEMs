@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Plone Mraz
 # SPDX-License-Identifier: Apache-2.0
 """
-What the simulation prototype can know of itself: the readings of its sensors,
+What GEMs-0 can know of itself: the readings of its sensors,
 with their errors, and the estimate of its state made from them alone.
 
 Senses  turns the simulated world into readings, every millisecond.

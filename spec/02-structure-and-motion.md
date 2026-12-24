@@ -88,7 +88,7 @@ The group 5 standard is one material level covering handgun rounds, knives and e
 | Stab, NIJ 0115.00 spike level 1 | **1.42 kg/m²** standalone | a bought soft aramid panel; ~3.2 kg/m² until 2026-11-22, from no traceable source ([mechanical §3](../hardware/mechanical/README.md#3-protection)) |
 | **Integrated multi-threat package** | **~6–9 kg/m²** | cheaper than adding two layers, dearer than one |
 
-The reference design moulds the armour as the shell itself ([04.2](04-shell.md#42-armour-shell)): UHMWPE plies for the handgun level, 5.80 kg/m², with aramid spike plies, 1.42 kg/m², co-moulded — 7.22 kg/m² before finish and curvature, against the 7.5 kg/m² the loop holds.
+GEMs-1 moulds the armour as the shell itself ([04.2](04-shell.md#42-armour-shell)): UHMWPE plies for the handgun level, 5.80 kg/m², with aramid spike plies, 1.42 kg/m², co-moulded — 7.22 kg/m² before finish and curvature, against the 7.5 kg/m² the loop holds.
 
 *Sourced.* Against a skin area of ~1.6 m² for a 1.65 m body (1.8 m² at the 1.75 m declared until 2026-09-26, scaled by the square of height):
 
@@ -98,7 +98,7 @@ The reference design moulds the armour as the shell itself ([04.2](04-shell.md#4
 | 65% — plus outer limbs | 1.04 m² | 6.2 kg | 9.4 kg |
 | 80% — near full body | 1.28 m² | 7.7 kg | 11.5 kg |
 
-> Armour is non-scaling mass, so it enters `m_ext` and is multiplied by `γ`. At γ=2.5, the reference point, choosing 80% coverage over 50% adds ~3 kg of armour — and **~7 kg of body**. Coverage and level are under discussion (D-8): the reference design keeps 65% until that is settled. This is where the trade bites hardest, and it is `⟦CTRL⟧`.
+> Armour is non-scaling mass, so it enters `m_ext` and is multiplied by `γ`. At γ=2.5, the reference point, choosing 80% coverage over 50% adds ~3 kg of armour — and **~7 kg of body**. Coverage and level are under discussion (D-8): GEMs-1 keeps 65% until that is settled. This is where the trade bites hardest, and it is `⟦CTRL⟧`.
 >
 > Rifle-rated protection (NIJ III/IV, rifle levels RF in NIJ 0123.00) is achievable but adds substantially more mass. The anchor level proposed here is handgun plus blade plus everyday impact; anything above is `⟦CTRL⟧`.
 
@@ -108,12 +108,12 @@ The reference design moulds the armour as the shell itself ([04.2](04-shell.md#4
 
 | Operating point | γ | Body mass |
 |---|---|---|
-| **2 h, durable pack — the reference design, with a dock (D-8)** | 2.5 | **83–128 kg** |
+| **2 h, durable pack — GEMs-1, with a dock (D-8)** | 2.5 | **83–128 kg** |
 | 4 h, durable pack | 3.0 | **98–151 kg** |
 | 8 h, ceiling pack | 2.8 | **93–145 kg** |
 | 6 h, durable pack | 3.6 | 119–184 kg — *outside the sensible region* |
 
-**Independent cross-check.** A real 1.2 m, 35 kg, 25-DOF humanoid scaled by mass ratio `(1.65/1.2)³ = 2.60` gives **~91 kg** for a 1.65 m body of the same architecture, before armour. That figure lands inside the 83–128 kg band at the 2-hour mark, below the reference design's 102 kg. Two independent derivations — one from the coupled loop, one from geometric scaling of a machine that exists — agree to an order of magnitude.
+**Independent cross-check.** A real 1.2 m, 35 kg, 25-DOF humanoid scaled by mass ratio `(1.65/1.2)³ = 2.60` gives **~91 kg** for a 1.65 m body of the same architecture, before armour. That figure lands inside the 83–128 kg band at the 2-hour mark, below GEMs-1's 102 kg. Two independent derivations — one from the coupled loop, one from geometric scaling of a machine that exists — agree to an order of magnitude.
 
 ## 2.6 Actuation and manipulation
 
@@ -201,7 +201,7 @@ Each case is a mass, how many hands hold it, the horizontal lever from the shoul
 
 Two things the table says. The arm cases are cheap: the horizontal arm sets the shoulder and nothing else comes near it. The leg cases are where the mass goes: 20 kg held close costs the hip 35 Nm, whatever the hands do. The bag hanging straight down costs the shoulder nothing and is a bearing case — the shoulder's EC-A10020-P1-12 is rated 2.63 kN axial and radial, 13 times that bag.
 
-**Carry capacity** follows: a stand-up or a step asks hip pitch and knee for 1.77 Nm/kg of body and load — running's 2.79 sizes the knee, not what it lifts — so a module's torque is reached at `(body + load) = torque / 1.77`. Against the bought modules — the lower of the two is the knee's EC-A13715-P1-12.67, 320 Nm peak — the 2-hour body at 102 kg carries **78 kg** in one stand-up or step, and a 4-hour body at 121 kg carries **60 kg** on the same modules; the hands take what the arms are sized for, 15 kg in one. The 4-hour figure is a first approximation: run on bought modules at 4 hours, the loop takes heavier ones at the hip, knee, ankle pitch and trunk, and the body is 120.1 kg ([electrical §6k](../hardware/electrical/README.md#6k-static-holds--d-2-2026-11-24)). Earlier on 2026-11-23 the figure was against the RMD-X12-P20-320's 320 Nm, 98 kg at 82 kg; before that against the AKH70-48's 222 Nm, and the 4-hour body carried nothing. Every kilogram off the body is a kilogram onto the hands, which is why D-8 and the load cases are one decision, and why the reference design moved to 2 hours. At the hip module's 100 Nm continuous torque no body in 2.5 climbs stairs with a load for long; how long its peak may be held is the open question of [electrical §6b](../hardware/electrical/README.md#6b-arm-payload-and-the-two-parts-of-f_act--2026-09-26). `scripts/gems_budget.py` prints both figures for any point.
+**Carry capacity** follows: a stand-up or a step asks hip pitch and knee for 1.77 Nm/kg of body and load — running's 2.79 sizes the knee, not what it lifts — so a module's torque is reached at `(body + load) = torque / 1.77`. Against the bought modules — the lower of the two is the knee's EC-A13715-P1-12.67, 320 Nm peak — the 2-hour body at 102 kg carries **78 kg** in one stand-up or step, and a 4-hour body at 121 kg carries **60 kg** on the same modules; the hands take what the arms are sized for, 15 kg in one. The 4-hour figure is a first approximation: run on bought modules at 4 hours, the loop takes heavier ones at the hip, knee, ankle pitch and trunk, and the body is 120.1 kg ([electrical §6k](../hardware/electrical/README.md#6k-static-holds--d-2-2026-11-24)). Earlier on 2026-11-23 the figure was against the RMD-X12-P20-320's 320 Nm, 98 kg at 82 kg; before that against the AKH70-48's 222 Nm, and the 4-hour body carried nothing. Every kilogram off the body is a kilogram onto the hands, which is why D-8 and the load cases are one decision, and why GEMs-1 moved to 2 hours. At the hip module's 100 Nm continuous torque no body in 2.5 climbs stairs with a load for long; how long its peak may be held is the open question of [electrical §6b](../hardware/electrical/README.md#6b-arm-payload-and-the-two-parts-of-f_act--2026-09-26). `scripts/gems_budget.py` prints both figures for any point.
 
 **A single joint is not the binding constraint, but the arms are the lever on `f_act`.** The legs and trunk carry 2299 Nm of the 3057 and scale with the body, so they set the absolute torque each module must deliver and the peak power of 2.7, not the fraction. The arms, wrists and neck are the fixed 758 Nm, and the fixed part is what moves `f_act` when the body gets lighter — halving the payload from the 30 kg this table once declared took `f_act` at 80 Nm/kg from 0.34 to 0.30 at the old 130 kg point, and the move to the 96 kg reference point took it to 0.32: a lighter body, and a larger share of it in the arms. Declaring the legs and trunk at 133 Nm/kg, with the knee and ankle sized to running, took it to 0.27 at 82 kg; the bought modules, the same day, to 0.33 at 98.2 kg, and walking's RMS with the hip's frontal plane to 0.35 at 105.6 kg (2026-11-23); it was 0.351 at 107.0 kg with the static holds and is 0.368 at 102.3 kg, with a smaller pack on the same modules (2026-11-24).
 

@@ -1,6 +1,6 @@
 # Hardware
 
-The body itself. What [spec chapters 02–06](../spec/) specify as envelopes, this directory fixes as a design.
+The body itself. What [spec chapters 02–06](../spec/) specify as envelopes, this directory fixes as a design: that of **GEMs-1**. GEMs-0 takes its skeleton, module catalogue and hip from here ([versions](../versions/README.md)).
 
 | Document | Contents | Status |
 |---|---|---|
@@ -9,7 +9,7 @@ The body itself. What [spec chapters 02–06](../spec/) specify as envelopes, th
 | [`electrical/`](electrical/) | Actuator, power, compute and bus selection, sourced, with joint-by-joint actuator sizing | ◐ selection done |
 | [`sim-model/`](sim-model/) | URDF generated from the kinematics, with an audit that holds it to the declaration | ✅ |
 | [`design/`](design/) | How the body looks and what it can express: concept art now; industrial design and expression to follow (plan ID) | ◐ concept art |
-| [`bom/`](bom/) | EBOM, MBOM and SBOM generated from the kinematics and checked against each other; approved manufacturer list with source and price where verified | ◐ 281 parts, none priced |
+| [`bom/`](bom/) | EBOM, MBOM and SBOM generated from the kinematics and checked against each other; approved manufacturer list with source and price where verified | ◐ 225 parts, one priced |
 
 ## Specification and design
 

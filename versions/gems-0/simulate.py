@@ -2,12 +2,12 @@
 # SPDX-FileCopyrightText: 2026 Plone Mraz
 # SPDX-License-Identifier: Apache-2.0
 """
-Run the simulation prototype through its tasks and record what the joints were asked.
+Run GEMs-0 through its tasks and record what the joints were asked.
 
     pip install "mujoco>=4" numpy scipy
-    python3 variants/sim-prototype/simulate.py                 # every task; writes results.csv, falls.csv
-    python3 variants/sim-prototype/simulate.py walk            # one task, writes nothing
-    MUJOCO_GL=egl python3 variants/sim-prototype/simulate.py --video media/x.webm   # films it; needs ffmpeg and Pillow
+    python3 versions/gems-0/simulate.py                 # every task; writes results.csv, falls.csv
+    python3 versions/gems-0/simulate.py walk            # one task, writes nothing
+    MUJOCO_GL=egl python3 versions/gems-0/simulate.py --video media/x.webm   # films it; needs ffmpeg and Pillow
 
 The controller is a test driver, not GEMs' controller and not its firmware. It
 knows the world only through senses.py: encoders, one inertial unit and the
@@ -688,7 +688,7 @@ def one(name, video=None):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Run the simulation prototype")
+    ap = argparse.ArgumentParser(description="Run GEMs-0")
     ap.add_argument("task", nargs="?", choices=list(TASKS), help="one task; without it, all of them, and results.csv and falls.csv are written")
     ap.add_argument("--video", help="film to this .webm")
     a = ap.parse_args(argv)

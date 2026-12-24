@@ -4,6 +4,8 @@ This is the body's side of GEMs: what it consists of, what it can do, and what e
 
 The specification declares **envelopes and trade-offs**, never a chosen operating point. Structure, actuation and energy sit on one coupled loop, so fixing any single figure fixes the rest; the point on that curve is chosen by whoever runs the body, not here.
 
+These chapters are written for **GEMs-1**. GEMs-0, the basic version, is declared as what differs from it, in [`versions/`](../versions/README.md).
+
 ## Chapters
 
 | # | Chapter | Site group | Contents |

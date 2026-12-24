@@ -46,14 +46,26 @@ GEMs specifies a ~1.65 m humanoid body whose purpose is to acquire physical expe
 
 ---
 
+## Versions
+
+| Version | What it is for | Where |
+|---|---|---|
+| **GEMs-0** | The basic body: it moves, and does a few everyday things, such as grasping, carrying, reading and writing. 82.9 kg; it stands, lifts, walks and falls in simulation, and does not grasp, read or write yet | [`versions/gems-0/`](versions/gems-0/README.md) |
+| **GEMs-1** | The higher body: it meets more requirements — armour, heavier loads, running, touch over the whole body. ~102 kg, on paper | [`spec/`](spec/), [`hardware/`](hardware/) |
+| **Upgrades** | Ideas past GEMs-1: skin that heals, changing stiffness and colour, rescue in fire and water, and others | [`versions/`](versions/README.md#upgrades-past-gems-1) |
+
+---
+
 ## Design envelopes
 
-GEMs does not publish one configuration. Structure, actuation and energy sit on a single coupled loop — armour raises mass, mass raises actuator demand, demand raises battery mass, battery mass raises mass again — so fixing any one figure fixes the rest. What the specification publishes is the **envelope and the trade-off**, not a chosen point on it.
+These are the envelopes of GEMs-1; GEMs-0 is a [version](#versions) of its own.
+
+The specification does not publish one configuration. Structure, actuation and energy sit on a single coupled loop — armour raises mass, mass raises actuator demand, demand raises battery mass, battery mass raises mass again — so fixing any one figure fixes the rest. What the specification publishes is the **envelope and the trade-off**, not a chosen point on it.
 
 | Property | Declared envelope |
 |---|---|
 | Height | ~1.65 m — 1.75 m until 2026-09-26 |
-| Mass | **83–151 kg**, depending on endurance and armour coverage; the reference design sits at ~102 kg, 2 h with a dock |
+| Mass | **83–151 kg**, depending on endurance and armour coverage; GEMs-1 sits at ~102 kg, 2 h with a dock |
 | Free-running endurance | Hours, under a **hard ceiling** — past it no convergent design exists at any price |
 | Deep-sleep endurance | **~years**, bounded by battery self-discharge rather than by standby electronics |
 | Protection | Handgun-calibre ballistic + stab + everyday impact, as one multi-layer package |
@@ -95,8 +107,8 @@ One directory per group, and the body's three design disciplines nest under `har
 | [`hardware/electrical/`](hardware/electrical/) | Actuator, power, compute and bus selection, sourced, with joint-by-joint sizing | ◐ selection done |
 | [`hardware/sim-model/`](hardware/sim-model/) | URDF generated from the kinematics, audited against it | ✅ |
 | [`hardware/design/`](hardware/design/) | Concept art, then industrial design and expressive capability (plan ID) | ◐ concept art |
-| [`hardware/bom/`](hardware/bom/) | EBOM, MBOM and SBOM from one definition, checked against each other; approved manufacturer list, blanks where not yet verified | ◐ 210 parts, one priced |
-| [`variants/`](variants/sim-prototype/) | Bodies other than the reference. One so far: the simulation prototype, 82.9 kg, without armour or heavy lifting, which stands, squats, lifts, takes a push, walks and falls in MuJoCo on simulated sensors | ◐ eight tasks and three falls done in simulation; catching itself, rising and hands to come |
+| [`hardware/bom/`](hardware/bom/) | EBOM, MBOM and SBOM from one definition, checked against each other; approved manufacturer list, blanks where not yet verified | ◐ 225 parts, one priced |
+| [`versions/`](versions/README.md) | The versions of the body and what separates them, and the ideas for upgrades. Holds GEMs-0; GEMs-1 is `spec/` and `hardware/` | ◐ GEMs-0 does eight tasks and three falls in simulation; grasping, reading, writing, catching itself and rising to come |
 | [`firmware/`](firmware/) | Code that runs directly on the microcontrollers, bare metal or RTOS: joint control, battery management, secure boot and attestation, low-power beacon — and the Real-time Control Layer's balance, reflex and supervisor modules if D-3 makes its computer a microcontroller | ◐ architecture; source awaits a target |
 | [`software/`](software/) | Code that runs under Linux on the embedded computers: capture drivers, feature extraction and compression, sensor fusion, log synchronisation, link management | 🔜 no source yet |
 | [`reference/`](reference/) | Executable specifications the on-body code is checked against: audit log, agency tagging. They run on no target | ✅ with tests |
@@ -134,7 +146,7 @@ Directories marked 🔜 do not exist yet. They are named in advance so that the 
 | ✅ | Component selection, sourced — actuators, power, compute, bus, materials, reducers |
 | ✅ | Actuator torque density reconciled with `f_act` — peak over module mass, a bought module declared at each joint since 2026-11-23, the basis declared, the trunk sized from measured human strength, the arms from a declared 15 kg payload; `f_act` split into its scaling and fixed parts |
 | ✅ | Work plan to a complete design — decisions, packages, firmware and software task lists ([`plan/`](plan/PLAN.md)) |
-| ◐ | EBOM, MBOM and SBOM — 210 part numbers, 58 routings, CycloneDX SBOM; sources and prices filled only where verified ([`hardware/bom/`](hardware/bom/)) |
+| ◐ | EBOM, MBOM and SBOM — 225 part numbers, 59 routings, CycloneDX SBOM; sources and prices filled only where verified ([`hardware/bom/`](hardware/bom/)) |
 | 🔜 | Mechanical CAD |
 | 🔜 | Electrical schematics |
 

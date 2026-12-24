@@ -2,16 +2,16 @@
 # SPDX-FileCopyrightText: 2026 Plone Mraz
 # SPDX-License-Identifier: Apache-2.0
 """
-The simulation prototype: a lower-spec variant of the GEMs body, declared here
-and generated as a MuJoCo model.
+GEMs-0, the basic version of the GEMs body, declared here and generated as a
+MuJoCo model.
 
-The skeleton is the reference body's (hardware/kinematics.md, through
+The skeleton is GEMs-1's (hardware/kinematics.md, through
 hardware/sim-model/generate_urdf.py) and so are the modules' figures
 (hardware/electrical/actuator_sizing.py) and places
 (hardware/mechanical/modules/layout.csv). What differs is declared below.
 
-    python3 variants/sim-prototype/prototype.py          # write gems-sim.xml
-    python3 variants/sim-prototype/prototype.py --check  # audit, write nothing
+    python3 versions/gems-0/prototype.py          # write gems-0.xml
+    python3 versions/gems-0/prototype.py --check  # audit, write nothing
 
 Python 3, standard library only. Running the model needs MuJoCo: simulate.py.
 """
@@ -26,7 +26,7 @@ from xml.dom import minidom
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OUT = HERE / "gems-sim.xml"
+OUT = HERE / "gems-0.xml"
 
 
 def _load(name, rel):
@@ -44,10 +44,10 @@ def _load(name, rel):
 gu = _load("proto_urdf", "hardware/sim-model/generate_urdf.py")
 asz = _load("proto_sizing", "hardware/electrical/actuator_sizing.py")
 
-# -- what the variant asks for (Plone, 2026-12-24) --------------------------
+# -- what GEMs-0 asks for (Plone, 2026-12-24) --------------------------
 # No heavy lifting, no fire, no stab or ballistic armour; the body lives in a
 # simulated world. Every figure here is a choice, not a source.
-PAYLOAD_KG, PAYLOAD_ROLL_KG = 5.0, 3.7      # one hand at full reach; abducted, in the reference's 15:11 ratio
+PAYLOAD_KG, PAYLOAD_ROLL_KG = 5.0, 3.7      # one hand at full reach; abducted, in GEMs-1's 15:11 ratio
 HUG_KG = 10.0                               # two hands, against the chest
 SHOULDER_YAW_NM = 30.0                      # the forearm level and turned out with 5 kg asks 21
 # Walking only. The per-kilogram peaks are those actuator_sizing.py records as
@@ -55,13 +55,13 @@ SHOULDER_YAW_NM = 30.0                      # the forearm level and turned out w
 WALK_ONLY = {"hip_roll": 1.23, "knee": 1.77, "ankle_pitch": 1.40}
 MIN_RPM = {"knee": 89.8, "ankle_pitch": 35.0}   # balance recovery; walking
 
-# Modules: the reference set, but for three joints that carry less. All are in
-# the reference's catalogue, so nothing new has to be read or drawn.
+# Modules: GEMs-1's set, but for three joints that carry less. All are in
+# GEMs-1's catalogue, so nothing new has to be read or drawn.
 CHANGED = {"knee": "EC-A10020-P2-24", "ankle_pitch": "EC-A10020-P2-24", "trunk_yaw": "EC-A4315-P2-36"}
 
 F_STR = 0.30                                # structure over body, spec 02.2, unchanged
 COVER_KG = 1.60 * 0.65 * 2.1                # a 2 mm plastic cover (1.05 g/cm3) over the area the armour held
-CELLS_S, CELLS_P, CELL_KG, CELL_WH = 12, 4, 0.102, 40.26    # Amprius SA03, as the reference; four in parallel, not five
+CELLS_S, CELLS_P, CELL_KG, CELL_WH = 12, 4, 0.102, 40.26    # Amprius SA03, as GEMs-1; four in parallel, not five
 P_W_PER_KG = 12.0
 
 # The fixed mass, 15 kg: the bottom of spec 02.5's band. The first rows are
@@ -91,13 +91,13 @@ IMU_AT = (0.0, 0.0, 0.10)   # in the chest, as the BOM's GEM-13030; the place is
 
 # The skeleton draws the trunk as one box 320 mm wide, which the hanging upper
 # arms (inner face at 137.5 mm) would stand inside. Where the arms hang, the
-# variant's trunk is narrower; its mass and inertia keep the skeleton's box.
+# trunk of GEMs-0 is narrower; its mass and inertia keep the skeleton's box.
 WAIST_W = 0.25
 NARROW = ("spine_lumbar", "spine_thoracic")
 
 
 def configure():
-    """Put the variant's demands into the private copy of the sizing."""
+    """Put GEMs-0's demands into the private copy of the sizing."""
     asz.PAYLOAD_KG, asz.PAYLOAD_ROLL_KG, asz.HUG_KG = PAYLOAD_KG, PAYLOAD_ROLL_KG, HUG_KG
     asz.SQUATS = [(0.0, 30.0, 300.0), (HUG_KG, 10.0, 30.0)]
     rows = []
@@ -195,7 +195,7 @@ def parts():
         out.append((p + "hand", "hand", by_rule["hands"] / 2, (0.0, 0.0, gu.seg_centre_z("hand")), *seg_shape("hand")))
     out.append(("torso", "compute, power boards, fans", by_rule["torso"], (0.03, 0.0, 0.08), "box", (0.08, 0.20, 0.14)))
 
-    # the pack where the reference holds it: two thirds in the upper back
+    # the pack where GEMs-1 holds it: two thirds in the upper back
     boxes = {}
     with open(ROOT / "hardware/mechanical/modules/pack.csv", newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -250,8 +250,8 @@ def generate():
     for j in robot.findall("joint"):
         kids.setdefault(j.find("parent").get("link"), []).append(j.find("child").get("link"))
 
-    mj = ET.Element("mujoco", model="gems-sim-prototype")
-    mj.append(ET.Comment(" Generated by variants/sim-prototype/prototype.py. Do not hand-edit. "
+    mj = ET.Element("mujoco", model="gems-0")
+    mj.append(ET.Comment(" Generated by versions/gems-0/prototype.py. Do not hand-edit. "
                          "A paper design: masses are parts' figures and allowances, structure is an estimate. "))
     ET.SubElement(mj, "compiler", angle="radian", autolimits="true")
     ET.SubElement(mj, "option", timestep="0.001", integrator="implicitfast", cone="elliptic", impratio="10")
@@ -381,16 +381,16 @@ def audit(mj, items):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="GEMs simulation prototype")
-    ap.add_argument("--check", action="store_true", help="audit, and hold gems-sim.xml to the declaration; write nothing")
+    ap = argparse.ArgumentParser(description="GEMs-0")
+    ap.add_argument("--check", action="store_true", help="audit, and hold gems-0.xml to the declaration; write nothing")
     a = ap.parse_args(argv)
     mj, items = generate()
     text = "\n".join(l for l in minidom.parseString(ET.tostring(mj)).toprettyxml(indent="  ").split("\n") if l.strip()) + "\n"
     checks, limit = audit(mj, items)
     if a.check:
         same = OUT.exists() and OUT.read_text(encoding="utf-8") == text
-        checks.append(("gems-sim.xml current", same, True, same))
-    print("Simulation prototype")
+        checks.append(("gems-0.xml current", same, True, same))
+    print("GEMs-0")
     print("=" * 60)
     for name, kg in (("structure", F_STR * BODY_KG), ("modules", module_kg()), ("fixed", FIXED_KG), ("pack", PACK_KG), ("cover", COVER_KG), ("body", BODY_KG)):
         print("  %-10s %6.1f kg" % (name, kg))

@@ -118,6 +118,8 @@ This was a decision for the author, not something to be silently patched. The op
 
 ### GEMs-v0's power (2026-12-24, plan D-14)
 
+*Completed on 2026-12-25 with the current sensor, the coils' driver, the pre-charge resistor and the charger's 12 V supply (plan D-19).*
+
 The pack is 12 cells in series and 4 in parallel, 30.0 to 50.4 V, 46 A continuously and 139 A for 30 s. In [simulation](../simulation/README.md) the joints' mechanical power, which `simulate.py` prints for each task, peaks at 0.23 kW in walking, 1.0 in the fast walk, 1.3 in a side step and 3.0 in a fall, 73 A at 40.8 V; the heat in the windings comes on top and is not counted there.
 
 ```
@@ -132,6 +134,9 @@ pack ─ fuse ─┬─ BMS, always-on 3.3 V
 |---|---|---|
 | Battery management | Orion Jr 2 with CAN | 1–16 cells; 1.1 W at work, about 0.1 shut down; its maker publishes the charger's configuration [44][45] |
 | Contactor | Altran ALEV100-CN | 100 A, 200 A for 3 minutes, current both ways, 0.19 kg. Its 24 V coil: the 48 V one closes from 38.4 V, and the pack falls to 30 [46] |
+| Current sensor | Orion BMS, 200 A, for the Jr 2 | The BMS counts charge only with its maker's Hall sensor. Its maker asks for 10% over the peak: 153 A against 139 [59] |
+| Coils' driver | TI TPS274160B, and 2 × Omron G5NB-1A-E DC24 | The BMS's outputs carry 0.175 A and the contactor's coil takes 0.25. Four channels, 5–36 V, inputs from 2 V, the current of each coil read back, a clamp for the coil when it is let go [60]; how they are joined is below |
+| Pre-charge resistor | Arcol HS50, 50 W, 3.3 Ω | 15 A at the first moment, under the relay's 20; the value is held, not final |
 | Pre-charge and charging relays | 2 × Littelfuse DCNHF20NH24-Q | 20 A both ways; the maker's page read only as a search excerpt |
 | Fuse | Littelfuse JLLN125, Class T | Breaks 20 kA of direct current. Bolt-down 70 V fuses break 2.5 kA, and the pack's short circuit is at least 0.84 kA — 50.4 V over 60 mΩ, the most the cells' maker allows [4] — with no upper bound known |
 | 12 V and 24 V | XP Power QSB30048S12 and QSB30048S24 | 18–75 V in, 300 W, 89 and 91%, isolated, so that a failed switch does not put the pack on the computers' rail; 114 g each [47] |
@@ -139,10 +144,17 @@ pack ─ fuse ─┬─ BMS, always-on 3.3 V
 | Always-on 3.3 V | TI TPSM365R3 | 3–65 V in, 4 µA with no load at 24 V [48] |
 | Charger | Delta-Q IC650, 48 V, CAN | Up to 72 V and 13.5 A, starts from any voltage the pack can have, IP66, 2.4 kg [49]. Mean Well's NPB-750-48 charges only from 42 V and comes set to 57.6 |
 | Inlet and cable | Rosenberger RoPD C003-B1 and C003-03 | 25 A, 60 V, magnetic, four signal contacts: CAN and the 12 V that tells the BMS it is charging [50] |
+| That 12 V | Mean Well NGE12E12-P1J | A plug-in supply, 12 V 1 A, insulated class II, beside the charger; the SGA12 before it is discontinued [61] |
+
+**How the coils are driven.** The BMS's discharge output pulls one Omron relay, whose coil takes 8.3 mA; that relay feeds the driver, and the real-time computer switches the driver's channels for the contactor and the pre-charge relay. Either of the two letting go opens the contactor. The BMS's charge safety output pulls the second Omron relay, which feeds the charging relay without the real-time computer: an empty pack, from which the BMS allows no discharge, must still charge. The current in the contactor's coil shows that it is ordered closed, not that its contact is.
+
+**Pre-charging.** No maker of the modules states their input capacitance. At 1000 µF each, an assumption, the 31 hold 31 mF: through 3.3 Ω they fill in about 0.5 s, and 39 J goes into the resistor. For scale, a user of another motor drive, the ODrive S1, is told 328 µF [63]. The modules' own current while idle is not stated either: the lightest rows of ENCOS's tables [35] add up to at most about 1.7 A, which would leave some 6 V across the resistor when the contactor closes. A shorted bus would put 0.77 kW into it, so the real-time computer gives up after a set time. The resistor's data sheet, with the overload it bears, could not be read.
+
+**Standby.** A converter switched on with nothing connected takes 80 to 100 mA at 48 V, 4 to 5 W [47]. Its control pin turns it off when held low and on when left open; the beacon holds it ([spec 03.4](../../spec/03-energy.md#34-power-states)). What it takes when off is not in its data sheet.
 
 **Looked at and left.** Enepaq's Tiny BMS switches 50 A continuously and 150 A for under 10 s, and its maker's pages could not be read. RoboteQ's BMS1060 does the BMS's, contactor's and charging relay's work in 0.25 kg, but a seller marks its current version as not for new designs.
 
-**Open.** What drives the coils: the BMS's outputs carry 0.175 A and the contactor's coil takes 0.25. The pre-charge resistor. How the contactor is measured open, which the last step but one of [the stop command](../../spec/07-firmware-and-software.md#78-the-stop-command) needs: its maker sells it with an auxiliary contact too, rated from 100 mA at 8 V [46]; the version chosen has none. Where braking energy goes when the pack is full. Whether the fuse carries 139 A, 1.11 times its rating, for 30 s. The converters' heat, about 28 W at 230 W of 12 V, is in the flow of the compute branch since 2026-12-25 (§6p).
+**Open.** The pre-charge resistor's value, by measurement. What reads the driver's current, an analog signal, and whether its clamp bears the energy of the contactor's coil, whose inductance is not published. What keeps the 24 V rail on for the charging relay while a resting or empty body charges. How the contactor is measured open, which the last step but one of [the stop command](../../spec/07-firmware-and-software.md#78-the-stop-command) needs: its maker sells it with an auxiliary contact too, rated from 100 mA at 8 V [46]; the version chosen has none. Where braking energy goes when the pack is full. Whether the fuse carries 139 A, 1.11 times its rating, for 30 s. The converters' heat, about 28 W at 230 W of 12 V, is in the flow of the compute branch since 2026-12-25 (§6p).
 
 ## 4. Compute
 
@@ -962,3 +974,8 @@ Joint torque requirements used by the sizing script: ankle peak 1.4 Nm/kg at pus
 | 56 | Shi et al., [Minimalist Compliance Control](https://www.roboticsproceedings.org/rss22/p123.pdf), RSS 2026 |
 | 57 | Sanyo Denki, [San Ace 80, 9GA0824P4G001](https://products.sanyodenki.com/en/sanace/dc/dc-fan/9GA0824P4G001/), as read 2026-12-25: 21.6–26.4 V, 5.04 W, 1.91 m³/min = 67.4 CFM free, 150 Pa at no flow, 45 dB(A) at 1 m, 110 g, 60,000 h at 60 °C, −20 to +70 °C, speed by PWM |
 | 58 | Sanyo Denki, *DC fan, 80 × 80 × 25 mm, San Ace 80 9GA type*, catalogue pages, [as kept by CERN](https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20%28converters%29/9GA0824P4J001-24VDC%20Axial%20Fan%2080x25-Sanyo%20Denki.pdf): pressure against flow, a graph for each model |
+| 59 | Orion BMS, [*Selecting the right current sensor*](https://www.orionbms.com/manuals/pdf/selecting_current_sensor.pdf); the 200 A sensor for the Jr 2 [at a dealer](https://evolveelectrics.com/products/orion-02-bms-current-sensor), read as a search excerpt on 2026-12-25 |
+| 60 | Texas Instruments, [TPS274160 datasheet](https://www.ti.com/lit/ds/symlink/tps274160.pdf); Omron G5NB-1A-E DC24, 8.3 mA at 24 V and 5 A at 30 V DC, by [a distributor's table](https://www.datasheets.com/omron/g5nb-1a-e-dc24), read as a search excerpt on 2026-12-25 |
+| 61 | Mean Well, [NGE12 datasheet](https://www.meanwell.com/Upload/PDF/NGE12/NGE12-SPEC.PDF) |
+| 62 | Fraunhofer IIS, [RFicient FH101RF factsheet](https://iis.fraunhofer.de/content/dam/iis/de/doc/sse/factsheets/factsheet-rficient-fh101rf.pdf): 433, 868/915 MHz and 2.4 GHz, under 3.5 µA, typically −75 dBm. Nordic states −96 dBm and 3.4 mA in reception for the beacon's nRF54L15 [54] |
+| 63 | ODrive Community, [DC bus capacitance of the ODrive S1](https://discourse.odriverobotics.com/t/dc-bus-dc-link-capacitance-value-for-odrive-s1-needed-for-external-precharge-design/14449): a forum answer, not a data sheet, read as a search excerpt on 2026-12-25 |

@@ -62,7 +62,7 @@ Figures are derived from the specification and the budget model, never measured.
 | Free-running endurance | 1.94 h on 48 cells, charged by cable |
 | Endurance ceiling | 13.9 h |
 | Power states supported | none implemented |
-| Protection level and coverage | its own falls and everyday knocks: certified impact protectors under a 2 mm plastic cover over 65% of the skin — candidates, not built |
+| Protection level and coverage | its own falls and everyday knocks: certified impact protectors under a 1.8 mm plastic cover over 65% of the skin — candidates, not built |
 | Actuator specific torque | a bought module declared at each joint (spec 02.6): 65 Nm/kg legs and trunk, 37 Nm/kg arms, wrists and neck, peak over module mass — not procured |
 | Summed joint torque | 1974 Nm across 31 joints |
 | Peak power at the source | 5.8 kW at 3C |

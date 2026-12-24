@@ -122,9 +122,9 @@ The drive board is inside each bought actuator module, and the firmware on it is
 | Task | To | Waits for |
 |---|---|---|
 | The four state levels of spec 03.4, and every transition with its wake latency | L4 | — |
-| Tiered sleep with the always-on wake-up circuit on the always-on rail | L4 | E-4 |
+| Tiered sleep with the always-on wake-up circuit, in GEMs-v0 the beacon's radio, on the always-on rail | L4 | E-4 |
 | Battery management: configure the bought BMS — cell limits, balancing, protection thresholds — and read its state of charge, health and faults | L4 | D-5 |
-| Pre-charge and contactor sequencing: the real-time computer's work, since GEMs-v0's BMS has no pre-charge function (D-14); the contactor closes only while the BMS allows discharge | L4 | E-2 |
+| Pre-charge and contactor sequencing: the real-time computer's work, since GEMs-v0's BMS has no pre-charge function (D-14); the contactor closes only while the BMS allows discharge, and after the modules' bus voltage, as they report it, has settled near the pack's; pre-charge is given up after a time limit, to spare the resistor if the bus is shorted (D-19) | L4 | E-2 |
 | Dock detection, and charge control through the BMS, which runs the bought charger | L4 | E-2 |
 | State-dependent gating (spec 03.2 measure 1) — which actuators and channels run | L4 | — |
 
@@ -154,7 +154,8 @@ The drive board is inside each bought actuator module, and the firmware on it is
 | Signed summary format at quiescent power: `loop_state`, `loop_state_age`, `body_state`, `log_root`, `alive` (spec 06.5) | L4 | — |
 | Hold the loop's latest `loop_state` in always-on memory so it survives into sleep, carried byte for byte | L4 | E-4 |
 | The beacon's own key, made in its chip and signed at commissioning by the body's (spec 06.2) | L4 | E-8 |
-| Duty cycle against the quiescent-power budget of spec 03.6 | L4 | E-8 |
+| The order to wake, taken on the beacon's radio (D-19): the connection, the Main Controller's signature, a count or nonce against replay, the record of what was refused; the converters' on/off lines held in standby | L4 | E-4, E-8 |
+| Duty cycle against the quiescent-power budget of spec 03.6, the listening included | L4 | E-8 |
 | Radio driver | L4 | E-8 |
 
 ## F-13 — Shell controllers

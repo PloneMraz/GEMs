@@ -194,7 +194,7 @@ UPG_PARENTS = {"GEM-18080", "GEM-18090"}
 
 # Parts only one version has, among those listed in tables below.
 ONLY_V1 = {"GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13310", "GEM-13320", "GEM-13340", "GEM-13350", "GEM-40050", "GEM-50040"}
-ONLY_V0 = {"GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155",
+ONLY_V0 = {"GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155", "GEM-13156",
            "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13171", "GEM-13180", "GEM-13190", "GEM-13311"}
 
 
@@ -399,7 +399,7 @@ def build(version="v0"):
         ("GEM-13120", "Battery management system", "OTS", "plan E-2", "monitoring, balancing, protection",
          "bought, configured (plan F-9); 12 cells in series (D-4)"),
         ("GEM-13121", "Current sensor of the BMS", "OTS", "plan E-2", "Hall effect, 200 A either way",
-         "sold with the BMS by its maker; without it no state of charge; part number and mass not read"),
+         "sold with the BMS by its maker, which asks for 10% over the peak; without it no state of charge; mass not read"),
         ("GEM-13130", "Pack enclosure", "MFG", "plan M-2", "", ""),
         ("GEM-13140", "Supercapacitor bank", "OTS", "spec 03.2 measure 3", "burst power", ""),
         ("GEM-13150", "Pre-charge, contactor and fuse set", "OTS", "plan E-2", "30.0-50.4 V; %.0f A continuous, %.0f A for 30 s (D-4)" % (CELL_AH * at["parallel"], 3 * CELL_AH * at["parallel"]), ""),
@@ -407,24 +407,26 @@ def build(version="v0"):
          "the motors are behind it, the computers and sensors before it"),
         ("GEM-13152", "Relay, pre-charge and charging", "OTS", "plan D-14, E-2", "60 V; 14 A; current both ways; 24 V coil",
          "one closes first, through the resistor; one joins the charging inlet to the pack"),
-        ("GEM-13153", "Pre-charge resistor", "OTS", "plan D-14, E-2", "",
-         "OPEN: its value waits for the input capacitance of the 31 joint modules, which no maker states"),
+        ("GEM-13153", "Pre-charge resistor", "OTS", "plan D-19, E-2", "3.3 ohm, 50 W: 15 A at the first moment, under the relay's 20",
+         "OPEN: its value is held until the input capacitance and idle current of the 31 joint modules are measured; no maker states them"),
         ("GEM-13154", "Fuse, pack", "OTS", "plan D-14, E-2", "50.4 V DC; carries %.0f A for 30 s; breaks the pack's short circuit" % (3 * CELL_AH * at["parallel"]),
          "with its holder. The cells' maker gives at most 20 mOhm a cell: at least 0.84 kA, no upper bound known"),
-        ("GEM-13155", "Coil driver", "OTS", "plan D-14, E-2; plan F-9", "24 V, 0.25 A to the contactor; both relays",
-         "OPEN: no part chosen. The BMS's outputs carry 0.175 A at most; closes only when both the BMS and the real-time computer allow"),
+        ("GEM-13155", "Coil driver", "OTS", "plan D-19, E-2; plan F-9", "24 V, 0.25 A to the contactor; the pre-charge relay",
+         "switched by the real-time computer, fed through GEM-13156, so that both it and the BMS must allow; on the power connection board"),
+        ("GEM-13156", "Relay, held by the BMS", "OTS", "plan D-19, E-2; plan F-9", "24 V coil, under the 0.175 A of the BMS's outputs; 0.25 A at 24 V",
+         "one feeds the coil driver, one the charging relay, which an empty pack needs closed; on the power connection board"),
         ("GEM-13160", "DC-DC converter set, HV to logic rails", "OTS", "plan E-4", "HV to logic rails",
          "bought modules, one per rail: rails and count IMPL (plan E-4)"),
         ("GEM-13161", "DC-DC converter, 12 V", "OTS", "plan D-14, E-4", "30.0-50.4 V in; about 230 W at most",
          "the three computers, the depth camera, the microphone board, the 5 V converter; cooled through its base plate"),
-        ("GEM-13162", "DC-DC converter, 24 V", "OTS", "plan D-14, E-4", "30.0-50.4 V in; about 8 A at most",
-         "two hands, 3 A each; two boards of the sole sensors, 0.25 A each; the coils; the router, 20.2 W; cooled through its base plate"),
+        ("GEM-13162", "DC-DC converter, 24 V", "OTS", "plan D-14, E-4", "30.0-50.4 V in; about 9.5 A at most",
+         "two hands, 3 A each; two boards of the sole sensors, 0.25 A each; the coils; the router, 20.2 W; the seven fans, 35 W; cooled through its base plate"),
         ("GEM-13163", "DC-DC converter, 5 V", "OTS", "plan D-14, E-4", "12 V in; 1.75 A",
          "five CAN bridges, 0.35 A each"),
         ("GEM-13170", "Always-on rail regulator", "OTS", "spec 03.6", "tens of microwatts",
          "no bought part checked against the quiescent budget yet (2026-11-05)"),
         ("GEM-13171", "Always-on rail regulator, 3.3 V", "OTS", "spec 03.4; spec 06.5", "30.0-50.4 V in; about 0.1 mW with no load",
-         "the beacon and the wake-up receiver; on the power connection board"),
+         "the beacon, which also takes the order to wake (plan D-19); on the power connection board"),
         ("GEM-13180", "Power connection board", "PCBA", "plan D-14, E-4", "carries the converters, the regulator, the capacitors their makers ask for and a fuse to each branch",
          "does nothing but connect (CLAUDE.md 2); not drawn"),
         ("GEM-13190", "Charging inlet", "OTS", "spec 03.5", "about %.0f A at 0.3C" % (0.3 * CELL_AH * at["parallel"]),
@@ -435,7 +437,7 @@ def build(version="v0"):
         m, mb_ = SOURCED_MASS.get(pn, ("", ""))
         b.use(power, b.part(pn, d, cat, "MAKE" if cat != "OTS" else "BUY",
                             uom="SET" if pn in ("GEM-13150", "GEM-13160") else "EA", level="L1",
-                            mass=m, basis=mb_, ref=ref, req=req, notes=n), "2" if pn == "GEM-13152" else "1")
+                            mass=m, basis=mb_, ref=ref, req=req, notes=n), "2" if pn in ("GEM-13152", "GEM-13156") else "1")
 
     compute = b.part("GEM-13200", "Compute assembly", "ASSY", "MAKE", level="L1", ref="plan E-5")
     b.use(torso, compute)
@@ -581,11 +583,11 @@ def build(version="v0"):
                             notes="mass not stated by the vendor; candidates in avl.csv"),
               "%.2f" % (ORDINARY_CM2 / 1e4), "ordinary region of spec 05.2")
     else:
-        b.use(shell, b.part("GEM-18015", "Plastic cover, 2 mm, per segment", "MFG", "BUY", uom="M2", mass="%.1f" % at["areal"],
-                            basis="per m2: 2 mm at 1.05 g/cm3, an unfilled ABS's density; no plastic chosen",
+        b.use(shell, b.part("GEM-18015", "Plastic cover, 1.8 mm, per segment", "MFG", "BUY", uom="M2", mass="%.1f" % at["areal"],
+                            basis="per m2: 1.8 mm at 1.18 g/cm3, Bayblend FR3010 data sheet",
                             level="L0", ref="spec 04.2",
-                            req="keeps fingers out of the joints; flammability class and service temperature over a 100 C module: IMPL",
-                            notes="moulded or printed by a bought service to the GEMs drawing (plan M-7)"),
+                            req="keeps fingers out of the joints; UL 94 V-0 from 1.5 mm; kept off modules at up to 100 C, for it bends under load at 90 to 100",
+                            notes="injection-moulded by a bought service to the GEMs drawing (plan D-19, M-8); not drawn; the material in avl.csv"),
               "%.2f" % armour_mass(at["coverage"], 1.0), "65% of 1.6 m2")
     b.use(shell, b.part("GEM-18130", "Outer textile cover set, aramid fabric", "MFG", "MAKE",
                         uom="SET", mass="%.2f" % (0.200 * SKIN_M2),
@@ -672,8 +674,8 @@ def build(version="v0"):
                              notes="charges under the BMS's control"))
         b.use(ground, b.part("GEM-31020", "Charging cable and plug", "OTS", "BUY", uom="SET", level="L1", ref="spec 03.5; plan D-14",
                              notes="with the inlet, GEM-13190"))
-        b.use(ground, b.part("GEM-31030", "Supply, 12 V, for the BMS's charging input", "OTS", "BUY", level="L0", ref="spec 03.5; plan D-14",
-                             req="12 V, 2 W; from the mains", notes="tells the BMS that it is charging, through a signal contact of the inlet; no part chosen"))
+        b.use(ground, b.part("GEM-31030", "Supply, 12 V, for the BMS's charging input", "OTS", "BUY", level="L1", ref="spec 03.5; plan D-19",
+                             req="12 V, 2 W; from the mains", notes="tells the BMS that it is charging, through a signal contact of the inlet"))
 
     for pn, _, parents, _, _ in SOFTWARE:
         if parents.startswith("GEM-") and parents not in UPG_PARENTS:

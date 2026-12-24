@@ -83,7 +83,7 @@ Components of quiescent power:
 
 | Component | Power | Note |
 |---|---|---|
-| Sub-GHz wake-up receiver | **3–30 µW** | *Sourced* — published designs from 305 nW to ~6 µW; Wi-Fi-based variants ~30 mW |
+| Sub-GHz wake-up receiver | **3–30 µW** | *Sourced* — published designs from 305 nW to ~6 µW; Wi-Fi-based variants ~30 mW. On sale: Fraunhofer's FH101RF, under 3.5 µA at −75 dBm ([electrical ref 62](../../../hardware/electrical/README.md#7-references)); GEMs-v0 uses its beacon's radio instead |
 | RAM retention and the root-of-trust monotonic clock | ~10–50 µW | `⟦IMPL⟧` |
 | Low-power beacon ([06.5](../../../spec/06-audit-surface.md#65-low-power-beacon)) | **< 1 mW** | |
 | Spatial sensing, passive mode | **~18 µW** | *Sourced* |

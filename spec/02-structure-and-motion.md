@@ -63,7 +63,7 @@ With `f_act` its scaling part, `f_str` 0.30 and the cell of 2.2, no free-running
 
 ## 2.4 Protection
 
-GEMs-v0 is protected against **its own falls and everyday knocks**, and nothing else: certified impact protectors where a fall lands, foam at pinch points, and a 2 mm plastic cover ([04](04-shell.md)). It is not protected against blades, bullets or fire; armour is what [GEMs-v1](../versions/v1/README.md) raises.
+GEMs-v0 is protected against **its own falls and everyday knocks**, and nothing else: certified impact protectors where a fall lands, foam at pinch points, and a 1.8 mm plastic cover ([04](04-shell.md)). It is not protected against blades, bullets or fire; armour is what [GEMs-v1](../versions/v1/README.md) raises.
 
 ## 2.5 Mass envelope
 

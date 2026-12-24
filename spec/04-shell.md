@@ -24,7 +24,11 @@ EN 1621-1 drops 5 kg onto the protector at no more than 50 J and passes Level 2 
 
 ## 4.2 Cover
 
-A **2 mm plastic cover** gives the body its form and keeps fingers out of the joints. In the mass loop it is 2.2 kg: 1.05 g/cm³ over 1.04 m², 65% of a skin area of ~1.6 m². The plastic, its flammability class, its service temperature over a 100 °C module and its drawing are open; making it is a bought moulding or printing service.
+A **1.8 mm plastic cover** gives the body its form and keeps fingers out of the joints. In the mass loop it is 2.2 kg: 1.18 g/cm³ over 1.04 m², 65% of a skin area of ~1.6 m².
+
+**The plastic is Covestro's Bayblend FR3010** (Plone, 2026-12-25, [plan D-19](../plan/PLAN.md#3-decisions-that-block-everything-else)), a flame-retardant blend of polycarbonate and ABS, injection-moulded segment by segment by a bought service. Its maker states UL 94 V-0 from 1.5 mm up, so the cover's 1.8 mm is inside it; this version asks for no fire rating, and has one here ([mechanical ref 55](../hardware/mechanical/README.md#6-references)).
+
+**It must not lie on a hot module.** It bends under load at 90 to 100 °C and softens at 108 to 110, and a module's housing may reach 100, so a gap or foam stands between them. How wide, the temperature it bears for years, whether it cracks in a fall, the drawing and the moulds, one for each shape, are open.
 
 ## 4.3 Textile
 

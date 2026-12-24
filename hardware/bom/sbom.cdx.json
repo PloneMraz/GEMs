@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T23:14:38Z",
+    "timestamp": "2026-12-24T23:47:21Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -241,7 +241,7 @@
       "type": "application",
       "bom-ref": "scripts/gems_budget.py",
       "name": "scripts/gems_budget.py",
-      "version": "sha256:87892ecbeb8c",
+      "version": "sha256:14ec6e3ad73e",
       "description": "Mass-energy-power budget model and spec check",
       "supplier": {
         "name": "Plone Mraz"
@@ -256,7 +256,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "87892ecbeb8c4921876a0418b0cecb39603dc6808ba43de631da3e7966cd47bf"
+          "content": "14ec6e3ad73e8f0f8209a8b95e95e4ce6cd7cb722cf12311f6bd992fdd289d7d"
         }
       ],
       "scope": "excluded",
@@ -271,7 +271,7 @@
       "type": "application",
       "bom-ref": "protocol/assess.py",
       "name": "protocol/assess.py",
-      "version": "sha256:b9a560cc1926",
+      "version": "sha256:eaf97a866e77",
       "description": "Conformance assessment of the simulated body",
       "supplier": {
         "name": "Plone Mraz"
@@ -286,7 +286,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b9a560cc1926d597965946e832033a5fa747d368a5bfc977447a7e75566b0cc7"
+          "content": "eaf97a866e772f26dc8736869e3ccbbdda6e4609cb60ceaa0c41d73ec7ce735e"
         }
       ],
       "scope": "excluded",
@@ -361,7 +361,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:fc9fb4b97b55",
+      "version": "sha256:541ad23f69a9",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -376,7 +376,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "fc9fb4b97b5554ef746e2f3663da4d2b824d564ff3396eabff8e069faf981998"
+          "content": "541ad23f69a986c41cfd57e05f33e31df3a457468286bb8da305c0514a020565"
         }
       ],
       "scope": "excluded",

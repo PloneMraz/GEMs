@@ -9,7 +9,7 @@ Python 3, standard library only. No installation.
 ## Pricing an operating point
 
 ```bash
-python3 scripts/gems_budget.py                 # GEMs-v0, the root version: 48 cells, 2 mm plastic cover, 1.65 m
+python3 scripts/gems_budget.py                 # GEMs-v0, the root version: 48 cells, 1.8 mm plastic cover, 1.65 m
 python3 scripts/gems_budget.py --version v1    # GEMs-v1: 2 h with a dock, 65% armour
 python3 scripts/gems_budget.py --endurance 6   # ask what six hours costs
 python3 scripts/gems_budget.py --json          # machine-readable

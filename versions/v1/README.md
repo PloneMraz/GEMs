@@ -6,7 +6,7 @@ An upgrade of [GEMs-v0](../../spec/README.md), made by raising its specification
 
 | | GEMs-v0 | GEMs-v1 | Chapter |
 |---|---|---|---|
-| Protection | impact protectors under a 2 mm plastic cover | impact protectors under an armour shell: stab, spike and handgun rounds, everyday impact | [02.4](spec/02-structure-and-motion.md#24-protection), [04.2](spec/04-shell.md#42-armour-shell) |
+| Protection | impact protectors under a 1.8 mm plastic cover | impact protectors under an armour shell: stab, spike and handgun rounds, everyday impact | [02.4](spec/02-structure-and-motion.md#24-protection), [04.2](spec/04-shell.md#42-armour-shell) |
 | Fire | no requirement | a flame-resistant textile and a declared limit at the shell | [04.4](spec/04-shell.md#44-fire-resistance) |
 | One hand, arm level | 6 kg | 15 kg | [02.6](spec/02-structure-and-motion.md#load-cases) |
 | Two hands, against the chest | 12 kg | 20 kg | [02.6](spec/02-structure-and-motion.md#load-cases) |

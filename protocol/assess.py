@@ -299,7 +299,7 @@ def declaration():
         ("Free-running endurance", "%.2f h on %d cells, charged by cable" % (at["endurance"], at["cells"])),
         ("Endurance ceiling", "%.1f h" % b["endurance_ceiling_h"]),
         ("Power states supported", "none implemented"),
-        ("Protection level and coverage", "its own falls and everyday knocks: certified impact protectors under a 2 mm plastic cover over 65% of the skin — candidates, not built"),
+        ("Protection level and coverage", "its own falls and everyday knocks: certified impact protectors under a 1.8 mm plastic cover over 65% of the skin — candidates, not built"),
         ("Actuator specific torque", "a bought module declared at each joint (spec 02.6): %.0f Nm/kg legs and trunk, %.0f Nm/kg arms, wrists and neck, peak over module mass — not procured" % (at["leg_density"], at["arm_density"])),
         ("Summed joint torque", "%.0f Nm across 31 joints" % total_nm),
         ("Peak power at the source", "%.1f kW at %.0fC" % (b["source_peak_kW"], at["c_rate"])),

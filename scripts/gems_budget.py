@@ -44,7 +44,7 @@ import actuator_sizing  # noqa: E402  (the torque table and the modules have one
 V0_POINT = {
     "parallel": 4,         # 48 cells
     "coverage": 0.65,      # the plastic cover, share of the skin area
-    "areal": 2.1,          # kg/m2: 2 mm at 1.05 g/cm3
+    "areal": 2.1,          # kg/m2: 1.8 mm at 1.18 g/cm3
     "fixed": 15.0,         # kg, listed in hardware/simulation/body.py
     "c_rate": 3.0,         # SA03's burst, 30 s
 }

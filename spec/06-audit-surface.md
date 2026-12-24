@@ -75,7 +75,7 @@ The beacon is the channel by which this body meets RSIL C5 (spec 08.1). It must 
 
 > **This is effectively free in power terms.** Against hundreds to thousands of watts in motion, sub-milliwatt is rounding noise. **The low-power beacon is not an energy problem; it is a specification omission**, and this chapter closes it without touching the mass budget.
 >
-> Note the direction: this is a **transmit** path, distinct from the receive-side spatial sensing that stays awake in standby. Shared radio hardware is acceptable; conflated roles are not.
+> Note the direction: this is a **transmit** path, distinct from the receive-side spatial sensing that stays awake in standby. Shared radio hardware is acceptable; conflated roles are not. In GEMs-v0 the beacon's radio also listens for the order to wake ([03.4](03-energy.md#34-power-states)): a second role, with its own message and its own check, that changes nothing in the summary it sends.
 
 ## 6.6 Contact amplitude
 

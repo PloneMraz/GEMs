@@ -141,7 +141,7 @@ GEM-13100,A,Power assembly,ASSY,MAKE,EA,,,TM,L1,CONCEPT,plan E-2,,
 GEM-13110,A,Cell stack,ASSY,MAKE,EA,6.1,"cells only: 60 x 102 g, 2.42 kWh (Amprius SA03)",TM,L2,CONCEPT,spec 03.1; hardware/electrical 3,400-500 Wh/kg,
 GEM-13111,A,"Cell, durable tier",OTS,BUY,EA,,,TM,L2,CONCEPT,spec 03.1; hardware/electrical 3,400-500 Wh/kg,"SA03, 12 in series and 5 in parallel (D-4, D-5, 2026-11-24)"
 GEM-13120,A,Battery management system,OTS,BUY,EA,0.21,"Orion Jr 2 specification: 7.6 oz, BMS only",TM,L1,CONCEPT,plan E-2,"monitoring, balancing, protection","bought, configured (plan F-9); 12 cells in series (D-4)"
-GEM-13121,A,Current sensor of the BMS,OTS,BUY,EA,,,TM,L1,CONCEPT,plan E-2,"Hall effect, 200 A either way",sold with the BMS by its maker; without it no state of charge; part number and mass not read
+GEM-13121,A,Current sensor of the BMS,OTS,BUY,EA,,,TM,L1,CONCEPT,plan E-2,"Hall effect, 200 A either way","sold with the BMS by its maker, which asks for 10% over the peak; without it no state of charge; mass not read"
 GEM-13130,A,Pack enclosure,MFG,MAKE,EA,,,TM,L1,CONCEPT,plan M-2,,
 GEM-13140,A,Supercapacitor bank,OTS,BUY,EA,,,TM,L1,CONCEPT,spec 03.2 measure 3,burst power,
 GEM-13150,A,"Pre-charge, contactor and fuse set",OTS,BUY,SET,,,TM,L1,CONCEPT,plan E-2,"30.0-50.4 V; 58 A continuous, 174 A for 30 s (D-4)",

@@ -6,7 +6,7 @@ GEMs-v0 senses what moving, interacting and doing basic work need: it sees, hear
 
 | Experience | Channels |
 |---|---|
-| **Moving** | Joint angles and speeds, the inertial unit, joint torque, the force under each sole |
+| **Moving** | Joint angles and speeds, the inertial unit, joint torque from the motors' current, the force under each sole |
 | **Interacting** — with people and things | Sight, hearing, speech, touch at the hands, pushes felt through the joints |
 | **Basic work** — grasping, carrying, reading, writing | Sight fine enough for print, touch at the fingertips, wrist torque |
 
@@ -45,6 +45,13 @@ Joint encoders, inertial unit and torque sensing, dense enough to distinguish **
 
 - **Experience.** A touch from another person must be cleanly separable from the body's own motion, or the experience being acquired is corrupted at source.
 - **The platform contract.** Every change must be classified as self-caused or not *before* it is interpreted ([08](08-platform-contract.md)).
+
+**GEMs-v0 has no torque sensor at its joints** (Plone, 2026-12-24, [plan D-17](../plan/PLAN.md#3-decisions-that-block-everything-else)): it takes the torque from the current each module reports. That asks for two things, and they are requirements:
+
+- **Each module is calibrated on a bench before it is fitted**, its torque against its current, both ways and at rest. ENCOS says two of the same kind differ by up to 5%.
+- **The controller makes up for what the reducer keeps**, estimated at 1 to 11 Nm by joint ([electrical §6o](../hardware/electrical/README.md#6o-torque-from-the-motors-current--d-17-2026-12-24)).
+
+The controller must not give back more than a joint loses, or it trembles at rest. In [simulation](../hardware/simulation/README.md#what-it-senses), with losses known only to within half, the body does its tasks, but stepping backward to catch itself takes more than one step in 7 draws of 20. What is given up besides is the light touch ([04.6](04-shell.md#46-touch)). The choice is to be looked at again if the bench shows a loss that changes much with heat, wear or load, if the body does not stay up without better torque, or if a use needs a lighter touch than this. The sensors are [GEMs-v1](../versions/v1/README.md#what-is-raised)'s.
 
 The same hardware serves a third purpose in [06.3](06-audit-surface.md#63-three-tiers-of-attestation).
 

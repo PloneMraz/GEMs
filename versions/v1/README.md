@@ -17,6 +17,7 @@ An upgrade of [GEMs-v0](../../spec/README.md), made by raising its specification
 | Uplink | Wi-Fi 6, about 1 Gbps at best | 60 GHz, up to ~8 Gbps and ~1 ms PHY latency at ideal short range; a few kilometres with directional antennas and beam tracking | [01](../../spec/01-architecture.md#link) |
 | Fallback link | 5G | 5G/6G and LEO satellite; VLF underwater belongs with the [water upgrade](../upgrades.md#civil-rescue-in-fires-and-water) | [01](../../spec/01-architecture.md#link) |
 | Root of trust | the TPM of the real-time computer | a secure element per node or per bus segment, `⟦IMPL⟧` | [06.2](../../spec/06-audit-surface.md#62-root-of-trust-and-its-limit) |
+| Joint torque | from the motors' current, each module calibrated | a bought sensor at each of the 31 joints | [05.5](../../spec/05-sensing.md#55-proprioception-is-mandatory) |
 | Raw data | 4.2 Gbps | 16 Gbps and more, against the 60 GHz link, so 8 : 1 compression in the moderate configuration | [05.4](spec/05-sensing.md#54-aggregate-rate-against-the-link) |
 | Pack | 48 cells, 1.93 kWh | 60 cells, 2.42 kWh | [03.1](spec/03-energy.md#31-source) |
 | Charging | by cable | by dock | [03.5](spec/03-energy.md#35-dock) |
@@ -80,6 +81,7 @@ Those only this version needs; the rest are in [09](../../spec/09-open-constants
 
 | Value | Where | Bounded by, or why not filled |
 |---|---|---|
+| The joint torque sensors: which part, and room for it at each joint | [05.5](../../spec/05-sensing.md#55-proprioception-is-mandatory) | The joints are drawn without them. AIDIN's ATSB, 50 to 400 Nm, is 84 to 120 mm across, 14 to 20 thick and 120 to 310 g, and works to 50 °C ([manual](https://emanual.oopy.io/atsb_eng)); the modules run hotter |
 | The 60 GHz radio: no module found gives 8 Gbps; the figure published for one on a humanoid is about 500 Mbps up | [01](../../spec/01-architecture.md#link) | The market, as read on 2026-12-24 |
 | Protection level and coverage | [02.4](spec/02-structure-and-motion.md#24-protection) | The mass loop; each kilogram costs `γ` kg |
 | Supercapacitor fitted or not | [03.1](spec/03-energy.md#31-source) | Determines whether peak power is actuator-limited or source-limited |

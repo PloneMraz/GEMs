@@ -13,7 +13,8 @@ The controller is a test driver, not GEMs' controller and not its firmware. It
 knows the world only through senses.py: encoders, one inertial unit and the
 force under each sole, with their errors, late. Its picture of the body is the
 declared one, while the body in the world weighs up to 5% more or less in every
-part. Every 2 ms it finds the joint accelerations and the sole forces that best
+part, gives up to 10% more or less torque than it was asked, and loses some of
+it in every joint, half as much or half again as declared. Every 2 ms it finds the joint accelerations and the sole forces that best
 meet the task, forces that can only push and stay inside the friction of the
 sole, and sends the torques; a module never gives more than its peak, less as
 it turns faster. Pushed off its feet it takes a step; when it finds itself
@@ -53,7 +54,12 @@ MU = 0.6                    # friction the controller lets itself use; the floor
 DELAY = 0.004               # s from a reading to the torque it leads to: 1 ms to acquire (firmware/ARCHITECTURE.md),
                             # 2 for the balance loop, 1 for the drive to answer (assumed)
 MASS_ERR, PLACE_ERR = 0.05, 0.005   # how far a link's mass and centre (m) may be from the declared (assumed)
-TORQUE_ERR = 0.02           # how far a module's torque may be from the one asked (assumed)
+# No joint has a torque sensor (spec 05.5): a module gives the torque its current
+# stands for, off by as much as this, and its reducer keeps some of it (body.LOSS).
+TORQUE_ERR = 0.10           # ENCOS's tables: 2 to 6% of peak off a smooth curve, and 5% between units
+LOSS_ERR = 0.5              # how far a joint's own loss may be from the declared (assumed)
+MADE_UP, SLOW = 0.5, 0.1    # the share of the loss the controller adds back, and rad/s below which it adds less.
+                            # More than a joint really loses sets it trembling at rest, so no more than the least it may lose
 SEED = 1                    # draws the errors; the same seed gives the same run
 BUS = pt.asz.BUS_V[1]       # nominal pack voltage; the modules' speeds are the sheets' at 48 V
 
@@ -124,6 +130,7 @@ class Body:
         rows = [pt.asz.module(pt.base(n)) for n in self.names]
         self.module = [r[1] for r in rows]
         self.peak = np.array([r[2] for r in rows])
+        self.loss = np.array([pt.LOSS[r[1]] for r in rows])
         self.cont = np.array([r[3] for r in rows])
         self.wmax = np.array([r[4] for r in rows]) * BUS / pt.asz.SHEET_V * 2 * math.pi / 60
         self.mass = float(m.body_subtreemass[1])
@@ -149,6 +156,7 @@ class Body:
                         spec.add_exclude(bodyname1="%s_%sh_hand_base_link" % (s, s), bodyname2=two)
         e, at = 1 + r.uniform(-MASS_ERR, MASS_ERR, n), r.uniform(-PLACE_ERR, PLACE_ERR, (n - 1, 3))
         gain = 1 + r.uniform(-TORQUE_ERR, TORQUE_ERR, self.m.nu)
+        loss = 1 + r.uniform(-LOSS_ERR, LOSS_ERR, self.m.nu)
         if hold:
             hold(spec, r)
         m = spec.compile()
@@ -166,6 +174,7 @@ class Body:
                 w = (7 if mine is self.wq else 6) if a.type[0] == mujoco.mjtJoint.mjJNT_FREE else 1
                 mine[k:k + w] = np.arange(its, its + w)
         self.wdadr = self.wv[self.dadr]
+        m.dof_frictionloss[self.wdadr] *= loss
         assert [m.actuator(i).name for i in range(self.m.nu)] == self.names
         return m, gain
 
@@ -396,8 +405,8 @@ class Run:
         a = np.linalg.solve(Rq, Q.T @ (rhs - full[:, n:] @ f_))
         tau = (M @ a + h - B @ f_)[6:] / b.gear       # at the module's output
         w = v[6:] * b.gear
-        tau = b.limit(tau, w)
-        return tau
+        tau = tau + MADE_UP * b.loss * np.tanh(w / SLOW)      # what the reducer will keep, given back the way the joint turns
+        return b.limit(tau, w)
 
     def turning(self, point, body):
         """Acceleration a point of the body has by turning alone, no joint speeding
@@ -601,7 +610,7 @@ HUG = {s + "_" + j: v for s in "lr" for j, v in (("shoulder_pitch", 0.2), ("elbo
 HUG.update(l_wrist_yaw=YAW, r_wrist_yaw=-YAW)                                       # forearms level, palms up
 # A load in one hand: the trunk leans SIDE away from it, which spares trunk roll; the arms make up for it, the bag clear of the thigh
 SIDE = 0.15
-HANG = {"l_shoulder_pitch": 0.0, "l_shoulder_roll": 0.25 - SIDE, "l_elbow": 0.0, "r_shoulder_roll": -0.12 - SIDE}
+HANG = {"l_shoulder_pitch": 0.0, "l_shoulder_roll": 0.30 - SIDE, "l_elbow": 0.0, "r_shoulder_roll": -0.12 - SIDE}
 
 
 def held(kg, by):
@@ -613,7 +622,7 @@ def lift(**k):
     """6 kg in the left hand: raised to arm's length, level, held 2 s, lowered.
     The forearm turns the palm down on the way, so that the handle does not
     stand upright, where friction alone would hold it."""
-    r = Run(9.0, payload=held(pt.PAYLOAD_KG, "l"), thing=("dumbbell", pt.PAYLOAD_KG))
+    r = Run(9.0, payload=held(pt.PAYLOAD_KG, "l"), thing=("dumbbell", pt.PAYLOAD_KG), pose={"l_shoulder_roll": 0.17})     # clear of the thigh
     start, out = r.pose.copy(), {"l_shoulder_pitch": -math.pi / 2, "l_shoulder_roll": 0.0, "l_elbow": 0.0, "l_wrist_yaw": -YAW}
     back = {j: start[r.b.names.index(j)] for j in out}
 
@@ -761,10 +770,10 @@ class Catch:
     # body sinks to reach. Backward the foot rises more and the body sinks less:
     # with the knee bent the ankle's travel leaves the toes hanging, and they
     # strike first. Sinking less still, the knee turns faster.
-    AHEAD, BACK, ASIDE = (0.33, 0.04, 0.03, 0.04), (0.33, 0.06, 0.0, 0.02), (0.20, 0.04, 0.03, 0.04)
+    AHEAD, BACK, ASIDE = (0.33, 0.04, 0.03, 0.04), (0.33, 0.06, 0.03, 0.02), (0.20, 0.04, 0.03, 0.04)
     DRAW = (0.40, 0.04, 0.0, 0.0)
     REACH, WIDE, NARROW = 0.60, 0.62, 0.16      # m from the standing foot: lengthwise; sideways, most and least
-    ARMS, ARMS_IN = 0.60, 0.15      # rad, shoulder roll, and s to get there: hands clear of the thighs
+    ARMS, ARMS_IN = 0.70, 0.15      # rad, shoulder roll, and s to get there: hands clear of the thighs
     OVER = 0.6              # of the sole's half: the body is over the foot
     LATE, SINK = 0.08, 0.4  # s past its time a foot may still be on its way down, and m/s it then goes down at
 

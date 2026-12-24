@@ -252,6 +252,8 @@ def build(version="v0"):
         b.part(pn, "Joint assembly, %s" % name.replace("_", " "), "ASSY", "MAKE",
                level="L1", ref="hardware/kinematics.md 1")
         for off, desc, cat, mb, ref in MODULE_CHILDREN:
+            if off == 6 and not v1:     # GEMs-v0 takes torque from the modules' current (plan D-17)
+                continue
             cpn = "GEM-2%02d%02d" % (idx, RAISED_OFFSET if off == 10 and name in raises else off)
             kw = {}
             if off == 10:
@@ -346,7 +348,7 @@ def build(version="v0"):
           *(("", "count IMPL; at least 1") if v1 else ("1",)))
 
     b.use(torso, b.part("GEM-13040", "Joint lock", "OTS", "BUY", level="L0", ref="spec 03.2; spec 07.8; hardware/mechanical 2",
-                        req="closed without power" + ("" if v1 else "; at the joint up to 127 Nm (knee), 108 (hip pitch), 90 (trunk pitch), 75 elsewhere"),
+                        req="closed without power" + ("" if v1 else "; at the joint up to 124 Nm (knee), 109 (hip pitch), 94 (trunk pitch), 75 elsewhere"),
                         notes="OPEN: no part chosen; it belongs inside the joint module, and the modules declared are not sold with one; three modules that are, as candidates in avl.csv"),
           *(("", "which joints: IMPL") if v1 else ("12", "trunk pitch and roll; hip pitch, roll and yaw, knee and ankle pitch of each leg")))
 
@@ -707,7 +709,7 @@ def build_mbom(b, roots):
                      ("Rod with", "Fit rods between the cranks; set both to one length", None),
                      ("Fastener set", "Fasten and torque to drawing", "GEM-50010")]
             have = [b.parts[l["child"]]["description"] for l in children[asm]]
-            steps = [x for x in steps if x[0] not in ("Bearing, joint axis", "Holding plate", "Coupling", "Crank set", "Rod with") or any(d.startswith(x[0]) for d in have)]
+            steps = [x for x in steps if x[0] not in ("Bearing, joint axis", "Holding plate", "Coupling", "Crank set", "Rod with", "Joint torque sensor") or any(d.startswith(x[0]) for d in have)]
             for key, text, cons in steps:
                 l = line(asm, key)
                 op(asm, "WC-JNT", text, l["child"], l["qty"], l["qty_basis"])
@@ -715,7 +717,8 @@ def build_mbom(b, roots):
                     op(asm, "WC-JNT", "(consumable) %s" % b.parts[cons]["description"],
                        cons, "", AS_CONSUMED)
             op(asm, "WC-CAL", "Encoder zero offset and bus address, %s" % name)
-            op(asm, "WC-CAL", "Joint torque sensor calibration")
+            op(asm, "WC-CAL", "Joint torque sensor calibration" if any(d.startswith("Joint torque sensor") for d in have) else
+               "Module's torque against its current, both ways and at rest, on a bench with a torque sensor; record its curve and its loss")
             op(asm, "WC-CAL", "End-of-line test: peak torque, backdrive, thermal")
             continue
         if p["category"] == "PCBA" and p["make_buy"] == "MAKE":

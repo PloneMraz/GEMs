@@ -30,7 +30,7 @@ Module by module, from [`../firmware/ARCHITECTURE.md`](../firmware/ARCHITECTURE.
 | Timestamp at source for every channel | L4 | F-2 |
 | IMU driver, per IMU fitted | L4 | E-6 |
 | Joint encoder readout, absolute and incremental | L4 | E-3 |
-| Joint torque sensing | L4 | E-3 |
+| Joint torque: in GEMs-v0 from each module's current by its own calibration curve (D-17); in GEMs-v1 from a sensor | L4 | E-3 |
 | Tactile: configure and read the bought skin and hand modules over their buses; scan scheduling and event thresholds for a readout of the spec 05.2 density are `UPG` | L4 | E-7 |
 | Per-channel health: dropout, saturation, stuck value | L4 | — |
 
@@ -63,6 +63,7 @@ The drive board is inside each bought actuator module, and the firmware on it is
 |---|---|---|
 | Floating-base state estimation from IMU, joint kinematics and contact, at 1 kHz | L4 | — |
 | Contact detection per foot and per hand | L4 | — |
+| Pushes on the arms, trunk and legs told from joint torque, motion and the soles, with the error of an estimate stated (spec 04.6, 06.6) | L4 | F-3 |
 | Covariance reporting, so that a degraded estimate says it is degraded (spec 07.3 guarantee 9) | L4 | — |
 | Verified against the physics model's ground truth | L5 | V-5 |
 
@@ -71,6 +72,7 @@ The drive board is inside each bought actuator module, and the firmware on it is
 | Task | To | Waits for |
 |---|---|---|
 | Balance at ≥ 500 Hz: centre-of-mass and ZMP regulation, whole-body torque distribution within joint limits | L4 | — |
+| Making up for what each joint's reducer keeps, from its measured curve and the way it turns, without setting the joint trembling at rest (D-17) | L4 | F-3 |
 | Step recovery — no command asks for the step, so it is declared: a faculty by a fixed law, or a reflex the Main Controller loads (RSIL §7.5; binding §2.4). Which, to be decided here | L4 | — |
 | Motion intent interface from the edge software — intent, not commands (architecture §4) | L4 | — |
 | Priority over the reflex path where they contend (architecture §3) | L4 | — |

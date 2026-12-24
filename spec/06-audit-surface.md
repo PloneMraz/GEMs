@@ -83,7 +83,7 @@ The division that applies here is the one from [00](00-scope-and-criteria.md): *
 
 | Measured | Where | Why |
 |---|---|---|
-| Contact force and torque | At the hands, by taxels; elsewhere, estimated from the torque on the joints, since GEMs-v0 has no skin ([04.6](04-shell.md#46-touch)) | The mechanical amplitude actually transmitted to a person |
+| Contact force and torque | At the hands, by taxels; elsewhere, estimated from the torque on the joints, itself read from the motors' current, since GEMs-v0 has neither skin nor joint torque sensors ([04.6](04-shell.md#46-touch), [05.5](05-sensing.md#55-proprioception-is-mandatory)). At the wrist end of the forearm the elbow's reading alone is off by about 7 N, 15 at worst; each record says that it is an estimate | The mechanical amplitude actually transmitted to a person |
 | Surface temperature | Contact regions | The modules beneath run hot — up to 100 °C in the thermal test of [electrical §6e](../hardware/electrical/README.md) — and the shell does not regulate its own temperature; what a person touches is measured, not assumed, against the limits of [04.8](04-shell.md#48-ventilation-and-surface-temperature): 48 °C where touched for more than a minute, 36 °C as the comfort target at the palms and the front of the trunk |
 | Contact duration and frequency | Whole body | A brief intervention is not a sustained one |
 

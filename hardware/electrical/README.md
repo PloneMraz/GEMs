@@ -22,7 +22,7 @@ The joints, their torques and their modules are in [spec 02.6](../../spec/02-str
 | Shoulders, elbow | The reducer class, 6:1 to 15:1 (18:1 at the elbow and shoulder yaw), and the holds: SEmotor gives no time for any |
 | Hip yaw, ankle roll, trunk yaw, wrists, neck | They already have the lightest that fits their reducer class or torque |
 
-The set holds up to 101.4 kg of body. **The nearest limit is the squat with 12 kg**: the knee holds its 110 Nm for about 144 s on the maker's bench, against 30 s asked. The knee is held to 89.8 rpm, the speed a simulated robot used against a 1.0 m/s push (§6e); GEMs-v0's own [recovery step](../simulation/README.md#how-it-catches-itself) against 0.6 m/s takes up to 85. It needs at least 35.0 V, so in the last part of the discharge, down to 30 V, it is not reached. The level does not choose the leg modules: walking's RMS does, as the table says.
+The set holds up to 101.4 kg of body. **The nearest limit is the squat with 12 kg**: the knee holds its 110 Nm for about 144 s on the maker's bench, against 30 s asked. The knee is held to 89.8 rpm, the speed a simulated robot used against a 1.0 m/s push (§6e); GEMs-v0's own [recovery step](../simulation/README.md#how-it-catches-itself) against 0.6 m/s takes up to 88 forward and sideways; backward, in the draws where one step is not enough, up to 118, more than the module's 104.6. It needs at least 35.0 V, so in the last part of the discharge, down to 30 V, it is not reached. The level does not choose the leg modules: walking's RMS does, as the table says.
 
 **Not computed for GEMs-v0:** the heat and the airflow of §6h to §6j, whose bodies weigh 98 to 107 kg, and any lighter arm module from makers not read yet.
 
@@ -833,6 +833,27 @@ The knee's 12 rad/s with margin, 115 rpm, is met only at the nominal voltage and
 
 **The parts that follow.** Battery management: Orion Jr 2, 1 to 16 cells, 10–60 V supply, 181 × 102 × 38 mm and 0.21 kg, 150 mA of passive balancing, CAN 2.0B as an option [44], in place of the Orion BMS 2, which starts at 24 cells. The DC-DC candidates are for 48 V: Vicor's DCM3717 takes 40–60 V and so does not cover 30–50.4; the half-brick's range was not read. A converter for 30–50.4 V in was open until 2026-12-24, when GEMs-v0's were chosen ([§3](#gems-v0s-power-2026-12-24-plan-d-14)); GEMs-v1's loads on them are not reckoned. Pre-charge, contactor and fuse are sized to 58 A continuous and 174 A for 30 s, and the cable between the two boxes carries it across the trunk's coupled joint.
 
+## 6o. Torque from the motors' current — D-17, 2026-12-24
+
+GEMs-v0 has no torque sensor at its joints (Plone, [plan D-17](../../plan/PLAN.md#3-decisions-that-block-everything-else)). What it knows of a joint's torque is the phase current its module reports. ENCOS's manual prints, for each module, the torque measured at the output against that current, some 36 points at rest and as many turning [35]. From them, by our own reckoning:
+
+| Module | Joints | Kept by the reducer | Torque off a smooth curve, RMS and most | The most measured |
+|---|---|---|---|---|
+| EC-A10020-P2-24 | hip pitch and roll, knee, ankle pitch, trunk pitch | **10.7 Nm** | 2.3 and 8.1 Nm | 242 Nm |
+| EC-A10020-P1-12 | shoulder pitch and roll | 3.3 Nm | 1.2 and 2.2 | 146 Nm |
+| EC-A8116-P1-18 | shoulder yaw, elbow | 1.5 Nm | 1.7 and 3.8 | 124 Nm |
+| EC-A4315-P2-36 | hip yaw, ankle roll, trunk yaw | 1.1 Nm | 0.9 and 3.2 | 67 Nm |
+| EC-A3814-H14-107 | wrists, neck | 4.4 Nm turning, 1 to 3 at rest | 1.1 and 2.9 | 46 Nm |
+| SEAF70A16NG02 | trunk roll | not known; 4.7 assumed | — | — |
+
+**How the loss was found.** Between about 3 and 35% of the most measured, torque grows in a straight line with current, but the line does not start from zero: the current it starts at, times its slope, is what never reaches the output. The table taken while turning gives nearly the same for the planetary modules at light load, 9.4 to 9.9 Nm for the EC-A10020-P2-24. It is an estimate from one module's figures, not something the maker states; the manual says others of the same kind differ by up to 5%. The makers' one torque constant is not enough: at the top of the range it is wrong by up to 40 Nm, presumably as the iron saturates.
+
+**What it does to the body.** In [simulation](../simulation/README.md#what-it-senses) every joint has this loss, half as much or half again by chance, torque is off by up to 10%, and the controller gives back half of the declared loss. The body stands, squats, walks and carries in every draw. What it loses is margin: pushed backward at 0.6 m/s it catches itself by one step in 13 draws of 20 and by a second or third in the others, without falling, where before it took one in ten of ten. Giving back 80% set a joint trembling whose loss was smaller than declared. So the measured loss of each module matters, and not only its torque constant.
+
+**What it does to touch.** A push shows in the current only once it has overcome the friction of a joint it reaches: about 1.5 Nm over 0.36 m at the elbow, so 4 N at the hand; 6 N at the wrist end of the forearm; 22 N at the middle of the upper arm, by the shoulder's 3.3 Nm over 0.15 m; 31 N on the chest 0.35 m above trunk pitch. The errors of the declared masses come on top. A push on the trunk or a leg also shows under the soles, whose sensors resolve 1 N.
+
+**Others do so too.** AthenaZero, a two-armed robot with low reduction, has no torque or force sensor and reckons torque from current [55]. A study of compliance at Stanford says the Unitree G1 has no force or joint torque sensors either; on an arm of about 10:1 it found the contact force from current with a mean error of 1.05 N [56]. GEMs-v0's reducers, 12:1 to 107:1, keep more than that arm's.
+
 ## 7. References
 
 | # | Source |
@@ -876,7 +897,7 @@ Joint torque requirements used by the sizing script: ankle peak 1.4 Nm/kg at pus
 | 32 | [Dynamic Robot Joint Actuator Comparison](https://zj-motor.github.io/dynamic-robot-joint-actuators/), open dataset, [repository](https://github.com/zj-motor/dynamic-robot-joint-actuators) at commit b568703 (2026-08-04) — 565 variants with copies of manufacturers' datasheets; secondary, used to find candidates, not as their figures' source |
 | 33 | CubeMars product datasheet, AKE90-8 page — the copy in [32], `datasheets/25_酷德Cubemars.pdf` |
 | 34 | MyActuator, XV4 planetary module datasheet, 2026-04-16, RMD-X12-P20-320 table — the copy in [32], `datasheets/12_脉塔_XV4行星模组_260416.pdf` |
-| 35 | ENCOS (Nanjing), motor data manual V3.13, §7 EC-A10020-P2-24, §8 EC-A10020-P1-12 and p. 123, the EtherCAT to CAN module — the copy in [32], `datasheets/20_因克斯_ENCOS电机数据手册_V3.13.pdf` |
+| 35 | ENCOS (Nanjing), motor data manual V3.13, §7 EC-A10020-P2-24, §8 EC-A10020-P1-12, the tables of measured data of every module (§6o) and p. 123, the EtherCAT to CAN module — the copy in [32], `datasheets/20_因克斯_ENCOS电机数据手册_V3.13.pdf` |
 | 36 | PHYBOT, PhyArc series parameter sheet — the copy in [32], `datasheets/5_动易_PhyArc模组.png` |
 | 37 | MyActuator, CEM cycloidal module datasheet, 2025-09-28 — the copy in [32], `datasheets/12_脉塔_CEM摆线模组_250928.pdf` |
 | 38 | LimX Dynamics, Oli (HU_D04): [humanoid-description](https://github.com/limxdynamics/humanoid-description) at 4c0a3c7, [humanoid-rl-deploy-python](https://github.com/limxdynamics/humanoid-rl-deploy-python) at 592e6f0, [humanoid-rl-isaaclab](https://github.com/limxdynamics/humanoid-rl-isaaclab) at b5e8323 — Apache-2.0; model, published walking policy, training configuration; simulated here, not vendored |
@@ -896,3 +917,5 @@ Joint torque requirements used by the sizing script: ankle peak 1.4 Nm/kg at pus
 | 52 | AAEON, [UP Squared Pro 7000 datasheet](https://up-board.org/images/UP-Squared-Pro-7000/UP-Squared-Pro-7000-datasheet.pdf), 2024-12-31 |
 | 53 | Raytac, [AN54LQ and AN54LV series](https://www.raytac.com/product/ins.php?index_id=160), read on 2026-12-24; the module's size as excerpted by search |
 | 54 | Nordic Semiconductor, [nRF54L15](https://www.nordicsemi.com/products/nrf54l15) and [KMU keys](https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/app_dev/device_guides/kmu_guides/kmu_psa_crypto_api_prog_model.html), read as search excerpts on 2026-12-24: the pages refuse automated reading |
+| 55 | Morgan et al., [AthenaZero: a low-inertia, bimanual robot for dynamic manipulation](https://arxiv.org/abs/2609.19194), 2026 |
+| 56 | Shi et al., [Minimalist Compliance Control](https://www.roboticsproceedings.org/rss22/p123.pdf), RSS 2026 |

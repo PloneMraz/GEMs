@@ -77,9 +77,9 @@ Routings are generated for every assembly and every part that carries software. 
 | `WC-PROG` | Programming every firmware image GEMs writes and installing the edge module's images; verifying and configuring the manufacturer's image in a bought part |
 | `WC-CELL` | Cell stack assembly at an external specialist |
 | `WC-HARN` | Harness manufacture, external |
-| `WC-JNT` | Joint assembly — the bought actuator module on its adapter, the torque sensor at its output, fasteners |
+| `WC-JNT` | Joint assembly — the bought actuator module on its adapter, in GEMs-v1 the torque sensor at its output, fasteners |
 | `WC-SUB`, `WC-INT` | Sub-assembly and final integration |
-| `WC-CAL` | Calibration and end-of-line test: encoder zero offsets and bus addresses, torque sensors, whole-body kinematics, power states, stand and balance, supported failure state |
+| `WC-CAL` | Calibration and end-of-line test: encoder zero offsets and bus addresses, torque against current for each module (GEMs-v0) or torque sensors (GEMs-v1), whole-body kinematics, power states, stand and balance, supported failure state |
 | `WC-COM` | Commissioning the audit surface: root-of-trust keys and measured-boot baseline (spec 06.2), physical-fingerprint baselines for attestation tier 2 (spec 06.3) |
 | `WC-PACK` | Packaging |
 
@@ -99,10 +99,10 @@ The summary at the top of each `EBOM.md` is the current count. At the time of wr
 
 | | GEMs-v0 | GEMs-v1 |
 |---|---|---|
-| Part numbers | 220 | 235 |
+| Part numbers | 202 | 235 |
 | of them software images, consumables | 7, 5 | 10, 5 |
 | Left open; on the upgrade path | 0; 0 | 2; 9 |
-| Operations, routings | 380, 58 | 387, 59 |
+| Operations, routings | 362, 58 | 387, 59 |
 | Parts with candidates only | 34 | 40 |
 | Mass from known figures | 50.9 of 82.9 kg | 57.4 of 102.3 kg |
 
@@ -114,7 +114,7 @@ Prices were looked for on 2026-09-26. Most supplier pages were unreachable from 
 
 ## The fixed mass, bottom-up (2026-11-23)
 
-**GEMs-v0** holds 15 kg of fixed mass and **GEMs-v1** 20. The count below was made for GEMs-v1. Its parts with a figure that GEMs-v0 also has — with GEMs-v0's own sensors (0.61 kg: depth camera 0.164, reading camera 0.007, loudspeaker 0.045, inertial unit 0.009, two force sensors in the feet 0.38) and computers (0.42 kg: carrier 0.136, real-time computer 0.20, five bridges 0.075, log storage 0.009), its router (0.45 kg, without antennas) in place of the cameras and the LiDAR, its own hands at 0.74 kg the pair and its own power parts (0.44 kg: contactor 0.19, two converters 0.228, 5 V regulator 0.002, charging inlet 0.015) in place of the converter — take 8.9–11.7 kg, which leaves 3.3–6.1 kg of the 15 for everything without a figure: the harness, the foam, the slot filters, the ducts, the boards, the enclosure, the relays, the fuse and its holder, the converters' heat sinks, the microphones' board, the boards of the force sensors, the router's antennas and their cables, the OBC, the edge module's heat sink, the hands' mounts and touch sensors, and the fasteners. Whether 15 kg is enough is not shown either. GEMs-v0's module set keeps its 5% margin up to about 23.7 kg of fixed mass at the same endurance, a body of 96.5 kg, so a shortfall there costs mass and not a new set.
+**GEMs-v0** holds 15 kg of fixed mass and **GEMs-v1** 20. The count below was made for GEMs-v1. Its parts with a figure that GEMs-v0 also has — with GEMs-v0's own sensors (0.61 kg: depth camera 0.164, reading camera 0.007, loudspeaker 0.045, inertial unit 0.009, two force sensors in the feet 0.38) and computers (0.42 kg: carrier 0.136, real-time computer 0.20, five bridges 0.075, log storage 0.009), its router (0.45 kg, without antennas) in place of the cameras and the LiDAR, its own hands at 0.74 kg the pair and its own power parts (0.44 kg: contactor 0.19, two converters 0.228, 5 V regulator 0.002, charging inlet 0.015) in place of the converter — take about 5.5 kg, GEMs-v0 having no joint torque sensors since 2026-12-24 (plan D-17), which leaves about 9.5 kg of the 15 for everything without a figure: the twelve joint locks, estimated at 2 to 8 kg, the harness, the foam, the slot filters, the ducts, the boards, the enclosure, the relays, the fuse and its holder, the converters' heat sinks, the microphones' board, the boards of the force sensors, the router's antennas and their cables, the OBC, the edge module's heat sink, the hands' mounts and touch sensors, and the fasteners. Whether 15 kg is enough is not shown either. GEMs-v0's module set keeps its 5% margin up to about 23.7 kg of fixed mass at the same endurance, a body of 96.5 kg, so a shortfall there costs mass and not a new set.
 
 GEMs-v1's mass loop holds **20 kg** of fixed mass — compute, sensors, hands, the shell's padding, tactile skin and textile, the harness ([spec 02.5](../../versions/v1/spec/02-structure-and-motion.md#25-mass-envelope): 15–25 kg, `⟦IMPL⟧`). It is an allowance, not a sum. Built up here from the EBOM, part by part, each with one of three bases: a figure the maker or a seller states for the part's rank-1 candidate, which the EBOM carries; a figure for a comparable bought part, where the part has no candidate, kept here and not in the EBOM; or none.
 

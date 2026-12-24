@@ -94,6 +94,7 @@ Revised 2026-11-19. A unit casts no expectation of the region or of other entiti
 | Task | To | Waits for |
 |---|---|---|
 | Fingerprint baselining for attestation tier 2, the baseline held in the Main Controller's log and by the assessor, never on the unit; the drift comparison against it (spec 06.3) | L4 | F-11 |
+| Bench tool: a module's torque against its current, both ways and at rest, cold and hot, against a bought reference torque sensor; writes the curve and the loss the unit loads (D-17) | L4 | F-3 |
 | Assessor tooling: extend `protocol/assess.py` as simulated evidence arrives | L5 | V-9 |
 
 ## S-9 — Capture on the application processor

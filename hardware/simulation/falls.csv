@@ -1,7 +1,7 @@
 task,how,head_m_s,trunk_m_s,hands_m_s,still_at_the_end
-fall_front,braced,1.59,0.99,2.11,yes
-fall_front,limp,2.64,0.00,1.18,yes
-fall_back,braced,0.00,0.56,3.27,yes
-fall_back,limp,1.97,2.20,1.42,yes
-fall_side,braced,0.29,0.00,3.44,yes
-fall_side,limp,0.30,0.28,2.78,yes
+fall_front,braced,0.62,0.00,2.77,yes
+fall_front,limp,0.00,0.00,0.00,yes
+fall_back,braced,0.00,0.89,2.99,yes
+fall_back,limp,4.77,2.19,2.20,yes
+fall_side,braced,0.00,0.00,3.05,yes
+fall_side,limp,1.97,0.00,2.44,yes

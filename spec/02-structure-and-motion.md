@@ -76,7 +76,7 @@ GEMs-v0 is protected against **its own falls and everyday knocks**, and nothing 
 | Plastic cover | 2.2 kg |
 | **Body** | **82.9 kg** |
 
-**The fixed mass is an allowance.** It is listed part by part in [`body.py`](../hardware/simulation/body.py); at least 5.9 kg of it rests on no part's figure — the harness, the foam, the boards, the ducts — so whether 15 kg is enough is not shown ([BOM](../hardware/bom/README.md#the-fixed-mass-bottom-up-2026-11-23)).
+**The fixed mass is an allowance.** It is listed part by part in [`body.py`](../hardware/simulation/body.py); about 9.5 kg of it rests on no part's figure — the joint locks, the harness, the foam, the boards, the ducts — so whether 15 kg is enough is not shown ([BOM](../hardware/bom/README.md#the-fixed-mass-bottom-up-2026-11-23)).
 
 **Cross-check.** A real 1.2 m, 35 kg, 25-DOF humanoid scaled by the cube of height, `(1.65/1.2)³ = 2.60`, gives **~91 kg** at 1.65 m: the same order, by another road.
 
@@ -133,7 +133,7 @@ Torque density is quoted on two incompatible bases, differing by a factor of fou
 
 All are declared but the stairs, which are proposed: climbing them with a load is not simulated.
 
-**Why 6 kg in one hand.** A load hanging at one side bends the trunk sideways, and trunk roll's module gives 16 Nm continuously. 6 kg asks 21 Nm with the trunk upright, and about 10 with the trunk leaning 9° away, which is how it is to be carried; 10 kg would ask about 20 even so ([simulation](../hardware/simulation/README.md#how-it-holds-things)). Held in front in two hands, a load asks trunk roll for almost nothing.
+**Why 6 kg in one hand.** A load hanging at one side bends the trunk sideways, and trunk roll's module gives 16 Nm continuously. 6 kg asks 21 Nm with the trunk upright, and 12 to 15 with the trunk leaning 9° away, which is how it is to be carried, a friction assumed for that joint included; 10 kg asked about 20 even so, before that friction was counted ([simulation](../hardware/simulation/README.md#how-it-holds-things)). Held in front in two hands, a load asks trunk roll for almost nothing.
 
 ### Hands and fine work
 
@@ -178,11 +178,11 @@ The hardware is sized for the heaviest row. How a motion is carried out is the c
 
 | # | Motion | Kind | Declared | Duration | Status |
 |---|---|---|---|---|---|
-| 1 | Walking | commanded | **0.5 m/s sustained, up to 1.0 m/s**; cadence and step length open | 0.5 m/s for the operating endurance; 1.0 m/s for up to 10 min at a time | in simulation, 0.43 and 0.75 m/s |
+| 1 | Walking | commanded | **0.5 m/s sustained, up to 1.0 m/s**; cadence and step length open | 0.5 m/s for the operating endurance; 1.0 m/s for up to 10 min at a time | in simulation, 0.40 and 0.72 m/s |
 | 2 | Walking backward and sideways, turning in place | commanded | open | short | not simulated |
 | 3 | Stairs and slopes | commanded | open | open | torque covered; not simulated |
 | 4 | Squatting, kneeling, rising from a seat and from the floor | commanded | depth open | as [Static holds](#static-holds) | a 0.30 m squat simulated; rising not |
-| 5 | Balance recovery, by one recovery step | reflex | **a sudden change of velocity of 0.6 m/s forward or backward, 0.5 m/s sideways** (Plone, 2026-12-24) | momentary | **held in simulation**, standing with empty hands, by one step each time; while walking or carrying, not simulated |
+| 5 | Balance recovery, by one recovery step | reflex | **a sudden change of velocity of 0.6 m/s forward or backward, 0.5 m/s sideways** (Plone, 2026-12-24) | momentary | in simulation, standing with empty hands: **held forward and sideways** by one step each time; **backward by one step in 13 draws of 20**, by more in the others, never falling. While walking or carrying, not simulated |
 | 6 | Controlled fall, when recovery fails | reflex | knees, elbows, shoulders, hips and back protected ([04.1](04-shell.md#41-impact-padding)); fall height open | momentary | simulated forward, backward and sideways; the head still strikes forward |
 
 Running and jumping are not in GEMs-v0. **Commanded and reflex are different kinds**: rows 1–4 can be capped, confined to a space and refused; rows 5 and 6 are not chosen, and the body must be able to do them during any other row.
@@ -197,7 +197,7 @@ Running and jumping are not in GEMs-v0. **Commanded and reflex are different kin
 
 The leg is 0.80 m long. The estimate leaves out the leg's own mass, the joints' speed and torque, and the time to notice the push.
 
-**The simulated step confirms it** (2026-12-24). In ten draws of the errors to each of the four sides, forty pushes, the body caught itself by one step every time: 0.49 to 0.55 m forward, 0.40 to 0.48 backward and 0.42 to 0.44 sideways, on the floor 0.26 to 0.42 s after the push began. There is little beyond: at 0.7 m/s forward it took two to four steps, and one run of four fell. The knee turns at up to 85 rpm, so the 89.8 its module is held to stands. That needs a pack above 35 V. The [simulation's page](../hardware/simulation/README.md#how-it-catches-itself) has the rest.
+**The simulated step confirms it but for backward** (2026-12-24, with friction in the joints and no torque sensors). In ten draws of the errors forward and to either side, thirty pushes, the body caught itself by one step every time: 0.48 to 0.54 m forward and 0.41 to 0.47 sideways, on the floor 0.26 to 0.42 s after the push began. Backward one step of 0.38 to 0.57 m did it in 13 draws of 20; the other seven took a second or a third, and none fell. There is little beyond: at 0.7 m/s forward it took two or three steps, and one run of four fell. In a single step the knee turns at up to 88 rpm forward and sideways, so the 89.8 its module is held to stands there; in the backward runs that took more steps it reached 118, past the module's 104.6. The 89.8 needs a pack above 35 V. The [simulation's page](../hardware/simulation/README.md#how-it-catches-itself) has the rest.
 
 What the simulation did, and what it rests on, is in [`hardware/simulation/`](../hardware/simulation/README.md).
 

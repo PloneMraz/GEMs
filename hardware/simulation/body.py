@@ -48,11 +48,12 @@ FIXED = [
     # (what, kg, where: link or rule)
     ("cameras, depth sensor, interface; (a) the rest of the head", 1.20, "head"),
     ("hands, two Linker Hand O6 without what their touch sensors add", 0.74, "hands"),
-    ("joint torque sensors, 31 x 110 g", 3.41, "modules"),
+    ("force sensors of the feet, 2 x 190 g", 0.38, "feet"),
+    ("(a) joint locks, 12", 2.40, "locks"),
     ("impact protectors", 1.10, "segments"),
     ("textile", 0.32, "segments"),
     ("fans 0.90, (a) ducts and heat sinks", 1.50, "torso"),
-    ("compute 0.31, BMS 0.21, two DC-DC 0.22, (a) boards, radios, IMU, storage", 2.61, "torso"),
+    ("computers 0.73, power 0.65, router 0.45, IMU 0.01, (a) OBC, boards, relays, fuse, heat sinks", 3.24, "torso"),
     ("(a) harness, foam, hand mounts, fasteners", 4.12, "segments"),
 ]
 
@@ -61,6 +62,15 @@ FIXED = [
 ROTOR = {"EC-A4315-P2-36": 25.0, "EC-A8116-P1-18": 189.0, "EC-A10020-P1-12": 485.0,
          "EC-A10020-P2-24": 477.0, "EC-A3814-H14-107": 3.0, "SEAF70A16NG02": 62.0}
 DAMPING = 0.5           # Nm s/rad at the output; no maker publishes one (assumed)
+# What a module's reducer and bearings keep of its torque, Nm at the output. No
+# maker publishes it: read from the tables of measured torque against phase
+# current in ENCOS's manual V3.13, as the torque the current's straight part
+# promises less the torque measured. SEmotor's sheet has no such table, so trunk
+# roll holds the largest share of peak found among the others, 4.5% (assumed).
+LOSS = {"EC-A4315-P2-36": 1.1, "EC-A8116-P1-18": 1.5, "EC-A10020-P1-12": 3.3,
+        "EC-A10020-P2-24": 10.7, "EC-A3814-H14-107": 4.4, "SEAF70A16NG02": 4.7}
+# The joints that a lock holds with the motors off (spec 03.2, locks.py)
+LOCKED = ("trunk_pitch", "trunk_roll", "hip_pitch", "hip_roll", "hip_yaw", "knee", "ankle_pitch")
 SOLE_FRICTION = 0.8     # dry rubber on a floor (assumed)
 TRUNK_SEGMENTS = 3
 IMU_AT = (0.0, 0.0, 0.10)   # in the chest, as the BOM's GEM-13030; the place is a choice
@@ -159,8 +169,10 @@ def parts():
         c = [sum(x[k] for x in boxes[box]) / len(boxes[box]) for k in range(3)]
         out.append((link, "pack", PACK_KG * len(boxes[box]) / cells, tuple(a - b for a, b in zip(c, off[link])), "box", size))
 
-    # the modules, each with its torque sensor, on the link that holds its housing
-    sensor = by_rule["modules"] / 31
+    for p in ("l_", "r_"):      # between ankle and sole; its place is not drawn
+        out.append((p + "foot", "force sensor", by_rule["feet"] / 2, (0.0, 0.0, gu.seg_centre_z("foot")), *seg_shape("foot")))
+
+    # the modules, twelve with an allowance for a lock, on the link that holds the housing
     dims = {}
     with open(ROOT / "hardware/mechanical/modules/layout.csv", newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -168,7 +180,8 @@ def parts():
             d, h = (float(v) / 1000 for v in row[6].split("x"))
             axis = [abs(int(float(r["output_" + a]))) for a in "xyz"].index(1)
             c = tuple(float(r[k]) / 1000 - o for k, o in zip(("x_mm", "y_mm", "z_mm"), off[r["housing_link"]]))
-            out.append((r["housing_link"], r["joint"], row[5] + sensor, c, "cyl", (d / 2, h, axis)))
+            lock = by_rule["locks"] / 12 if base(r["joint"]) in LOCKED else 0.0
+            out.append((r["housing_link"], r["joint"], row[5] + lock, c, "cyl", (d / 2, h, axis)))
             dims[r["joint"]] = row
     return robot, out, dims
 
@@ -238,6 +251,7 @@ def generate():
                                range=f(float(lim.get("lower")), float(lim.get("upper"))), damping=f(DAMPING * k * k))
             if row:                      # rotor seen at the joint; a coupled trunk axis turns three segments
                 je.set("armature", f(ROTOR[row[1]] * 1e-6 * row[8] ** 2 * k * k))
+                je.set("frictionloss", f(LOSS[row[1]] * k))
         if link in by_link:
             m, c, t = lump(by_link[link])
         else:

@@ -9,7 +9,7 @@ Which joints of GEMs-v0 need a lock for the body to stay kneeling on one knee wi
 The body is set down on its right knee, its left foot flat, every joint held
 by its motor, and left to settle. Then the motors are off: a joint with a lock keeps its
 angle, a joint without one turns freely. The modules' own friction would help
-and is not counted, since no maker states it. A posture is kept if the pelvis
+and is not counted: what is known of it is an estimate (body.LOSS). A posture is kept if the pelvis
 and the head end within 20 mm of where they were 6 s before.
 
 The descent to the posture is not here, nor a lock's play, its give or the
@@ -58,6 +58,7 @@ def kneel(free=(), friction=None, push=None, change=None):
         e.data[:5] = [pose.get(n, 0.0), 0, 0, 0, 0]
         e.solref = [GIVE, 1]
     m = spec.compile()
+    m.dof_frictionloss[:] = 0
     if friction:
         m.geom_friction[:, 0] = friction
     d = mujoco.MjData(m)

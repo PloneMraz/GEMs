@@ -32,4 +32,4 @@ Chapters 00 and 01 set the terms; read them first. Chapters 02, 03 and 05 are mu
 
 All ten chapters are written; 02 to 05 were written anew for GEMs-v0 on 2026-12-24. Section numbers that a chapter skips belong to subjects only a later version raises. What is still open is in [09](09-open-constants.md).
 
-The conformance protocol that turns chapter 08 from a map into a test lives in [`../protocol/`](../protocol/), in draft at v0.1, together with an assessment of this repository's simulated body against it.
+The conformance protocol that turns chapter 08 from a map into a test lives in [`../protocol/`](../protocol/), in draft at v0.2, together with an assessment of this repository's simulated body against it.

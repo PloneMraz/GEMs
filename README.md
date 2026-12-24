@@ -50,7 +50,7 @@ GEMs specifies a ~1.65 m humanoid body whose purpose is to acquire physical expe
 
 | Version | What it is for | Where |
 |---|---|---|
-| **GEMs-v0** | The root: moving, interacting, and a few basic activities — grasping, carrying, reading, writing. 82.9 kg; it stands, lifts, walks and falls in [simulation](hardware/simulation/README.md), and does not grasp, read or write yet | [`spec/`](spec/) |
+| **GEMs-v0** | The root: moving, interacting, and a few basic activities — grasping, carrying, reading, writing. 82.9 kg; in [simulation](hardware/simulation/README.md) it stands, squats, lifts, walks, catches itself by a step when pushed while standing, and falls; it does not grasp, read or write yet | [`spec/`](spec/) |
 | **GEMs-v1** | An upgrade by a raised specification: armour, heavier loads, running, touch over the whole body, more senses. ~102 kg, on paper | [`versions/v1/`](versions/v1/README.md) |
 | **Upgrades** | Ideas past GEMs-v1: skin that heals, changing stiffness and colour, rescue in fire and water, and others | [`versions/upgrades.md`](versions/upgrades.md) |
 
@@ -100,7 +100,7 @@ One directory per group, and the body's three design disciplines nest under `har
 |---|---|---|
 | [`spec/`](spec/) | Platform specification of GEMs-v0, the root version: what the body must do, what each capability costs, and the derivations | ✅ ten chapters |
 | [`plan/`](plan/PLAN.md) | What remains between the specification and a complete design: definition of done, open decisions, work packages, and the firmware and software work down to the task | ✅ v1 |
-| [`protocol/`](protocol/) | Platform conformance protocol, and an assessment of this repository's simulated body against it | ✅ v0.1 draft + record |
+| [`protocol/`](protocol/) | Platform conformance protocol, and an assessment of this repository's simulated body against it | ✅ v0.2 draft + record |
 | [`hardware/`](hardware/) | The body itself | ◐ kinematics, sizing and BOM declared; modules and pack laid out in CAD |
 | [`hardware/mechanical/`](hardware/mechanical/) | Material and mechanism selection, sourced; CAD begun with the skeleton of plan M-1, generated from the kinematics and audited against the URDF, and the joint modules drawn and laid out | ◐ selection done, skeleton and module layout generated |
 | [`hardware/electrical/`](hardware/electrical/) | Actuator, power, compute and bus selection, sourced, with joint-by-joint sizing | ◐ selection done |
@@ -110,12 +110,12 @@ One directory per group, and the body's three design disciplines nest under `har
 | [`hardware/bom/`](hardware/bom/) | EBOM, MBOM and SBOM from one definition, checked against each other; approved manufacturer list, blanks where not yet verified | ◐ 210 parts, one priced |
 | [`versions/`](versions/README.md) | How the versions relate; GEMs-v1, as what it raises over `spec/`, with its own bill of materials and CAD; the ideas for upgrades | ✅ |
 | [`firmware/`](firmware/) | Code that runs directly on the microcontrollers, bare metal or RTOS: joint control, battery management, secure boot and attestation, low-power beacon — and the Real-time Control Layer's balance, reflex and supervisor modules if D-3 makes its computer a microcontroller | ◐ architecture; source awaits a target |
-| [`software/`](software/) | Code that runs under Linux on the embedded computers: capture drivers, feature extraction and compression, sensor fusion, log synchronisation, link management | 🔜 no source yet |
+| [`software/`](software/) | Code that runs under Linux on the embedded computers: capture drivers, feature extraction and compression, sensor fusion, log synchronisation, link management | 🔜 described, no source yet |
 | [`reference/`](reference/) | Executable specifications the on-body code is checked against: audit log, agency tagging. They run on no target | ✅ with tests |
 | [`realtime_config/`](realtime_config/) | Timing policy, apart from code: each task's deadline class (the requirement) and its platform, scheduling policy and latency bound (how it is met), checked against `spec/` and the firmware architecture | ◐ requirement set; scheduling waits for D-2, D-3 |
 | [`scripts/`](scripts/) | The coupled mass–energy–power loop, executable; checks the figures in `spec/` and `versions/v1/` | ✅ |
 
-Directories marked 🔜 do not exist yet. They are named in advance so that the place a file belongs is never in question at the moment it is added.
+`software/`, marked 🔜, holds documents only so far. It is laid out in advance so that the place a file belongs is never in question at the moment it is added.
 
 **Firmware and software sit at the root rather than under one heading**, because they are different disciplines under one specification chapter: firmware runs directly on a microcontroller, software runs under an operating system, and the line between them is load-bearing enough to show in the layout. How late each task may be is a separate axis, held in `realtime_config/` and never inferred from the folder a file is in. Terms follow standard usage — see the [glossary](spec/glossary.md), which also says where the vocabulary of the RSIL contract belongs.
 
@@ -141,13 +141,14 @@ Directories marked 🔜 do not exist yet. They are named in advance so that the 
 | ✅ | Conformance assessment of the simulated body — **16 of 21 unmet, and named** |
 | ✅ | Kinematic configuration — DOF, arrangement, reach |
 | ✅ | Simulation model — 31 DOF URDF with a coupled three-segment spine and two-tier joint limits, generated from the kinematics and audited against it |
+| ◐ | GEMs-v0 in simulation — eleven tasks and three falls done; grasping, reading, writing and rising to come ([`hardware/simulation/`](hardware/simulation/README.md)) |
 | 🔜 | Firmware source (awaits a target board) |
 | 🔜 | Feature extraction, fusion, link management |
 | ✅ | Component selection, sourced — actuators, power, compute, bus, materials, reducers |
 | ✅ | Actuator torque density reconciled with `f_act` — peak over module mass, a bought module declared at each joint since 2026-11-23, the basis declared, the trunk sized from measured human strength, the arms from a declared 15 kg payload; `f_act` split into its scaling and fixed parts |
 | ✅ | Work plan to a complete design — decisions, packages, firmware and software task lists ([`plan/`](plan/PLAN.md)) |
 | ◐ | EBOM, MBOM and SBOM — 210 part numbers for GEMs-v0 and 228 for GEMs-v1, 59 routings each, CycloneDX SBOM; sources and prices filled only where verified ([`hardware/bom/`](hardware/bom/)) |
-| 🔜 | Mechanical CAD |
+| ◐ | Mechanical CAD — the skeleton, the joint modules and the pack laid out, the leg's linkages, bearings and joinings as illustration; no structure, no part drawings ([`hardware/mechanical/`](hardware/mechanical/)) |
 | 🔜 | Electrical schematics |
 
 ---
@@ -201,6 +202,6 @@ Hardware is reciprocal so that derivative designs stay open; software and docume
 
 ## Status
 
-The [platform specification](spec/) is published here in ten chapters, the [conformance protocol](protocol/) in draft, and the parts of the stack that do not need a target board — the [budget model](scripts/), the [audit log](software/) and the [simulation model](hardware/sim-model/) — are implemented and tested. Component selection is sourced and recorded; mechanical CAD and electrical schematics are not drawn.
+The [platform specification](spec/) is published here in ten chapters, the [conformance protocol](protocol/) in draft, and the parts of the stack that do not need a target board — the [budget model](scripts/), the [audit log](reference/) and the [simulation model](hardware/sim-model/) — are implemented and tested. Component selection is sourced and recorded; mechanical CAD has begun, with the skeleton and the layout of the modules and the pack; the structure and the electrical schematics are not drawn.
 
 **No part of this has been built or physically validated**, and the reason is the one at the top of this file: there is no money to buy the parts with. The work is complete as a paper design and untested as a body.

@@ -65,7 +65,7 @@ All eleven tasks are done, and all three falls end lying still (MuJoCo 4.0.1, 20
 | The same walk, 80 N sideways for 0.1 s | hip yaw 70% | knee 62% | knee 38% |
 | Walk 16 steps at 0.75 m/s, stop | hip yaw 100% | knee 80% | knee 84% |
 
-The errors of the sensors, the masses and the torques are drawn from a seed. `results.csv` is one draw; the seven tasks beyond standing still were also done with two others.
+The errors of the sensors, the masses and the torques are drawn from a seed. `results.csv` is one draw. The three that ask for a recovery step were also done with nine others, and the seven besides them and standing still with two.
 
 **Where it stops without a step**, from sweeps on the same day, not in `results.csv`. Each push lasts 0.1 s, on the chest:
 

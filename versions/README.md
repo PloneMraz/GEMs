@@ -4,7 +4,7 @@
 
 | Version | What it is for | Where it is declared | State |
 |---|---|---|---|
-| **GEMs-v0** | Moving, interacting, and a few basic activities: grasping, carrying, reading, writing | [`spec/`](../spec/README.md) | On paper. In [simulation](../hardware/simulation/README.md) it stands, squats, lifts, walks and falls; grasping, reading and writing are not modelled |
+| **GEMs-v0** | Moving, interacting, and a few basic activities: grasping, carrying, reading, writing | [`spec/`](../spec/README.md) | On paper. In [simulation](../hardware/simulation/README.md) it stands, squats, lifts, walks, catches itself by a step when pushed while standing, and falls; grasping, reading and writing are not modelled |
 | **GEMs-v1** | The same body asked for more: armour, heavier loads, running, touch over the whole body, more senses, a dock and long sleep | [`v1/`](v1/README.md): what it raises | On paper: parts partly selected, CAD begun |
 | **Upgrades** | Ideas past GEMs-v1. One gets a version number only when it is taken in | [`upgrades.md`](upgrades.md) | Recorded; no place is reserved for them |
 

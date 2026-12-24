@@ -10,7 +10,7 @@ On each unit, four tiers execute and none decides:
 
 | Tier | What it does |
 |---|---|
-| **Real-time Control Layer** | The whole-body loops the link is too slow to close: state estimation, balance at ≥ 500 Hz, reflex within 10 ms, the safe-state supervisor. It executes the setpoints it is given. Runs on the real-time computer, whose processor decision D-3 chooses |
+| **Real-time Control Layer** | The whole-body loops the link is too slow to close: state estimation, balance at ≥ 500 Hz, reflex within 10 ms, the safe-state supervisor. It executes the setpoints it is given. Runs on the real-time computer, under Linux with a real-time kernel (D-3) |
 | **MCU** | The per-device loops: each joint's current and position, battery management, the secure element, the beacon |
 | **DAQ** | Data acquisition: sensor front-ends, capture and timestamping at source, feature extraction and compression |
 | **OBC** | The on-board computer: the kernel for a link to the IPC that lags or is lost. It holds the reflexes and field the Main Controller loads into it, and chooses only among them ([07.5](07-firmware-and-software.md#75-link-loss-and-the-obc)) |

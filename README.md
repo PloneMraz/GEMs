@@ -107,12 +107,12 @@ One directory per group, and the body's three design disciplines nest under `har
 | [`hardware/sim-model/`](hardware/sim-model/) | URDF generated from the kinematics, audited against it | ✅ |
 | [`hardware/simulation/`](hardware/simulation/README.md) | GEMs-v0 declared, generated as a MuJoCo model and run through its tasks | ◐ thirteen tasks and three falls; reaching, reading, writing and rising to come |
 | [`hardware/design/`](hardware/design/) | Concept art, then industrial design and expressive capability (plan ID) | ◐ concept art |
-| [`hardware/bom/`](hardware/bom/) | EBOM, MBOM and SBOM from one definition, checked against each other; approved manufacturer list, blanks where not yet verified | ◐ 208 parts, two priced |
+| [`hardware/bom/`](hardware/bom/) | EBOM, MBOM and SBOM from one definition, checked against each other; approved manufacturer list, blanks where not yet verified | ◐ 212 parts, 13 with a verified price |
 | [`versions/`](versions/README.md) | How the versions relate; GEMs-v1, as what it raises over `spec/`, with its own bill of materials and CAD; the ideas for upgrades | ✅ |
-| [`firmware/`](firmware/) | Code that runs directly on the microcontrollers, bare metal or RTOS: joint control, battery management, secure boot and attestation, low-power beacon — and the Real-time Control Layer's balance, reflex and supervisor modules if D-3 makes its computer a microcontroller | ◐ architecture; source awaits a target |
+| [`firmware/`](firmware/) | Code that runs directly on the microcontrollers, bare metal or RTOS: joint control, battery management, secure boot and attestation, low-power beacon. Also the architecture of all real-time code, the balance, reflex and supervisor modules included, which run under Linux with a real-time kernel (D-3) | ◐ architecture; source awaits a target |
 | [`software/`](software/) | Code that runs under Linux on the embedded computers: capture drivers, feature extraction and compression, sensor fusion, log synchronisation, link management | 🔜 described, no source yet |
 | [`reference/`](reference/) | Executable specifications the on-body code is checked against: audit log, agency tagging. They run on no target | ✅ with tests |
-| [`realtime_config/`](realtime_config/) | Timing policy, apart from code: each task's deadline class (the requirement) and its platform, scheduling policy and latency bound (how it is met), checked against `spec/` and the firmware architecture | ◐ requirement set; scheduling waits for D-2, D-3 |
+| [`realtime_config/`](realtime_config/) | Timing policy, apart from code: each task's deadline class (the requirement) and its platform, scheduling policy and latency bound (how it is met), checked against `spec/` and the firmware architecture | ◐ requirement set, real-time computer chosen; scheduling waits for its latency to be measured, and for D-2 |
 | [`scripts/`](scripts/) | The coupled mass–energy–power loop, executable; checks the figures in `spec/` and `versions/v1/` | ✅ |
 
 `software/`, marked 🔜, holds documents only so far. It is laid out in advance so that the place a file belongs is never in question at the moment it is added.
@@ -142,12 +142,12 @@ One directory per group, and the body's three design disciplines nest under `har
 | ✅ | Kinematic configuration — DOF, arrangement, reach |
 | ✅ | Simulation model — 31 DOF URDF with a coupled three-segment spine and two-tier joint limits, generated from the kinematics and audited against it |
 | ◐ | GEMs-v0 in simulation — thirteen tasks and three falls done; reaching, reading, writing and rising to come ([`hardware/simulation/`](hardware/simulation/README.md)) |
-| 🔜 | Firmware source (awaits a target board) |
+| 🔜 | Firmware source, and the real-time control code (the board is chosen, not bought) |
 | 🔜 | Feature extraction, fusion, link management |
-| ✅ | Component selection, sourced — actuators, power, compute, bus, materials, reducers, GEMs-v0's hand and sensors |
+| ✅ | Component selection, sourced — actuators, power, compute, bus, materials, reducers, GEMs-v0's hand, sensors and computers |
 | ✅ | Actuator torque density reconciled with `f_act` — peak over module mass, a bought module declared at each joint since 2026-11-23, the basis declared, the trunk sized from measured human strength, the arms from a declared 15 kg payload; `f_act` split into its scaling and fixed parts |
 | ✅ | Work plan to a complete design — decisions, packages, firmware and software task lists ([`plan/`](plan/PLAN.md)) |
-| ◐ | EBOM, MBOM and SBOM — 210 part numbers for GEMs-v0 and 230 for GEMs-v1, 59 routings each, CycloneDX SBOM; sources and prices filled only where verified ([`hardware/bom/`](hardware/bom/)) |
+| ◐ | EBOM, MBOM and SBOM — 212 part numbers for GEMs-v0 and 232 for GEMs-v1, 59 routings each, CycloneDX SBOM; sources and prices filled only where verified ([`hardware/bom/`](hardware/bom/)) |
 | ◐ | Mechanical CAD — the skeleton, the joint modules and the pack laid out, the leg's linkages, bearings and joinings as illustration; no structure, no part drawings ([`hardware/mechanical/`](hardware/mechanical/)) |
 | 🔜 | Electrical schematics |
 

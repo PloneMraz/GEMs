@@ -91,7 +91,7 @@ Consumable quantities are "as consumed" and set by work instructions, which do n
 
 `sbom.cdx.json` lists the software that exists in this repository: each module with its SHA-256, licence, supplier and the modules it imports, and the Python interpreter they all run on. There are no third-party packages. Its version field is a content hash, so a changed file is a changed version, and the check fails until the SBOM is regenerated. The timestamp is set at generation and is the one field the check ignores.
 
-The firmware images and the edge module's OS image are in the EBOM as virtual parts but **not** in the SBOM, because none of them has been built. They join it when they exist — with the RTOS, the EtherCAT master stack and the operating system distribution as the third-party components they will bring, each with its licence to be checked against this repository's.
+The firmware images and the edge module's OS image are in the EBOM as virtual parts but **not** in the SBOM, because none of them has been built. They join it when they exist — with the real-time Linux kernel, the EtherCAT master stack and the operating system distribution as the third-party components they will bring, each with its licence to be checked against this repository's.
 
 ## Where it stands
 
@@ -99,14 +99,14 @@ The summary at the top of each `EBOM.md` is the current count. At the time of wr
 
 | | GEMs-v0 | GEMs-v1 |
 |---|---|---|
-| Part numbers | 210 | 230 |
+| Part numbers | 212 | 232 |
 | of them software images, consumables | 8, 5 | 10, 5 |
 | Left open; on the upgrade path | 0; 0 | 2; 9 |
-| Operations, routings | 371, 59 | 382, 59 |
-| Parts with candidates only | 37 | 41 |
-| Mass from known figures | 49.6 of 82.9 kg | 57.1 of 102.3 kg |
+| Operations, routings | 373, 59 | 384, 59 |
+| Parts with candidates only | 35 | 39 |
+| Mass from known figures | 50.0 of 82.9 kg | 57.4 of 102.3 kg |
 
-In both, the Jetson T5000 module is selected and the price of the AKH70-16, on eight candidate lines, is verified. GEMs-v0 adds its hand, the Linker Hand O6, selected and priced on 2026-12-24, and its sensors, selected the same day: two of the seven kinds priced, the two cameras (plan D-12). The rest is blank rather than guessed.
+In both, the Jetson T5000 module is selected and the price of the AKH70-16, on eight candidate lines, is verified. GEMs-v0 adds its hand, the Linker Hand O6, selected and priced on 2026-12-24, and its sensors, selected the same day: two of the seven kinds priced, the two cameras (plan D-12). Its computers followed the same day (plan D-3, D-13), of which the OBC's module has a verified price. The rest is blank rather than guessed.
 
 The notes in `avl.csv` on what a joint needs were mostly written for GEMs-v1; where a row is GEMs-v0's own, its note says so.
 
@@ -114,7 +114,7 @@ Prices were looked for on 2026-09-26. Most supplier pages were unreachable from 
 
 ## The fixed mass, bottom-up (2026-11-23)
 
-**GEMs-v0** holds 15 kg of fixed mass and **GEMs-v1** 20. The count below was made for GEMs-v1. Its parts with a figure that GEMs-v0 also has — with GEMs-v0's own sensors (0.61 kg: depth camera 0.164, reading camera 0.007, loudspeaker 0.045, inertial unit 0.009, two force sensors in the feet 0.38) in place of the cameras and the LiDAR, its own hands at 0.74 kg the pair and a second converter to feed them — take 7.8–10.7 kg, which leaves 4.3–7.2 kg of the 15 for everything without a figure: the harness, the foam, the slot filters, the ducts, the boards, the enclosure, the microphones' board, the boards of the force sensors, the hands' mounts and touch sensors, and the fasteners. Whether 15 kg is enough is not shown either. GEMs-v0's module set keeps its 5% margin up to about 23.7 kg of fixed mass at the same endurance, a body of 96.5 kg, so a shortfall there costs mass and not a new set.
+**GEMs-v0** holds 15 kg of fixed mass and **GEMs-v1** 20. The count below was made for GEMs-v1. Its parts with a figure that GEMs-v0 also has — with GEMs-v0's own sensors (0.61 kg: depth camera 0.164, reading camera 0.007, loudspeaker 0.045, inertial unit 0.009, two force sensors in the feet 0.38) and computers (0.42 kg: carrier 0.136, real-time computer 0.20, five bridges 0.075, log storage 0.009) in place of the cameras and the LiDAR, its own hands at 0.74 kg the pair and a second converter to feed them — take 8.2–11.1 kg, which leaves 3.9–6.8 kg of the 15 for everything without a figure: the harness, the foam, the slot filters, the ducts, the boards, the enclosure, the microphones' board, the boards of the force sensors, the OBC, the edge module's heat sink, the hands' mounts and touch sensors, and the fasteners. Whether 15 kg is enough is not shown either. GEMs-v0's module set keeps its 5% margin up to about 23.7 kg of fixed mass at the same endurance, a body of 96.5 kg, so a shortfall there costs mass and not a new set.
 
 GEMs-v1's mass loop holds **20 kg** of fixed mass — compute, sensors, hands, the shell's padding, tactile skin and textile, the harness ([spec 02.5](../../versions/v1/spec/02-structure-and-motion.md#25-mass-envelope): 15–25 kg, `⟦IMPL⟧`). It is an allowance, not a sum. Built up here from the EBOM, part by part, each with one of three bases: a figure the maker or a seller states for the part's rank-1 candidate, which the EBOM carries; a figure for a comparable bought part, where the part has no candidate, kept here and not in the EBOM; or none.
 
@@ -138,7 +138,7 @@ GEMs-v1's mass loop holds **20 kg** of fixed mass — compute, sensors, hands, t
 - Foam padding at pinch points and over hot modules (`GEM-18110`): Rogers PORON XRD is 0.14–0.40 kg/m² per millimetre. Thickness and the area padded are `⟦IMPL⟧` (plan M-8); the protectors above now cover where falls land, so this is no longer the whole 1.60 m².
 - Tactile skin (`GEM-18140`, 1.55 m²): HexSkin's vendor states no mass. For scale only: a 1.75 mm sheet over 1.55 m² weighs 2.7 kg at a density of 1 g/cm³; its density is not stated either.
 - Harness (`GEM-19010`–`19040`): no figure, and no published mass for a humanoid's harness was found.
-- Compute: the carrier board (the AGX301 manual has a weight section that could not be fetched), the real-time computer, the CAN-to-EtherCAT bridge, storage, the SDR and the on-board computer. The edge module's cooling, for up to 130 W, is in the ventilation sub-assembly since 2026-11-24 (`GEM-18500`, spec 04.8): one fan of the compute branch is counted there; its heat sink is not.
+- Compute: the SDR and the on-board computer; the carrier board, the real-time computer, the bridges and the storage have GEMs-v0's figures since 2026-12-24, about 0.42 kg, not in the table above. The edge module's cooling, for up to 130 W, is in the ventilation sub-assembly since 2026-11-24 (`GEM-18500`, spec 04.8): one fan of the compute branch is counted there; its heat sink is not.
 - Power: the pack enclosure, the supercapacitor bank (optional, spec 03.2), the pre-charge and fuse set, the always-on regulator, the DC-DC converters beyond one.
 - Head: the microphone array (16), electronic nose, taste analyser, speaker, facial actuator set. Torso: the five communications parts, the cardiac module. Feet: the boards of the force sensors. Twelve fastener sets.
 

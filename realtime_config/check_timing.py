@@ -39,7 +39,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 CLASSES = {"DEADLINE_HARD", "DEADLINE_FIRM", "DEADLINE_SOFT", "DEADLINE_NONE"}
-LAYERS = {"FIRMWARE", "SOFTWARE", "IMPL"}          # IMPL: decided by D-3
+LAYERS = {"FIRMWARE", "SOFTWARE", "IMPL"}          # IMPL: a layer not yet decided
 PLATFORMS = {"MCU_BARE_METAL", "MCU_RTOS", "LINUX_RT", "LINUX", "IMPL"}
 POLICIES = {"ISR", "RTOS_FIXED_PRIORITY", "SCHED_FIFO", "SCHED_DEADLINE",
             "SCHED_OTHER", "IMPL"}
@@ -129,15 +129,17 @@ def main():
         if t["deadline_class"] == "DEADLINE_HARD":
             if plat == "LINUX":
                 errs.append("%s: DEADLINE_HARD on Linux without a real-time kernel (spec 07.1)" % w)
-            elif plat == "LINUX_RT" and (pol not in ("SCHED_FIFO", "SCHED_DEADLINE")
-                                         or basis != "MEASUREMENT" or not r["evidence"]):
+            elif plat == "LINUX_RT" and (pol not in ("SCHED_FIFO", "SCHED_DEADLINE", "IMPL")
+                                         or basis != "MEASUREMENT"):
                 errs.append("%s: DEADLINE_HARD on LINUX_RT needs SCHED_FIFO or SCHED_DEADLINE, "
-                            "bound_basis MEASUREMENT and evidence (spec 07.1)" % w)
+                            "and bound_basis MEASUREMENT (spec 07.1)" % w)
             elif plat.startswith("MCU") and basis != "CONSTRUCTION":
                 errs.append("%s: DEADLINE_HARD on a microcontroller is bounded by CONSTRUCTION" % w)
             elif basis == "NONE":
                 errs.append("%s: DEADLINE_HARD with no latency bound" % w)
-            if plat == "IMPL" or basis == "IMPL":
+            # Under Linux the bound is a measurement: without a policy and a named
+            # report there is none yet, and the task is listed as pending.
+            if "IMPL" in (plat, basis) or (plat == "LINUX_RT" and (pol == "IMPL" or not r["evidence"])):
                 pending.append(tid)
 
     # spec 07.2
@@ -180,7 +182,7 @@ def main():
     print("OK  %d tasks and stages; %d top-level DEADLINE_HARD tasks, none on an unbounded "
           "platform; stage budgets and spec 07.2 agree." % (len(tasks), hard))
     if pending:
-        print("    Bound not yet established — platform or basis IMPL: %s" % ", ".join(sorted(pending)))
+        print("    Bound not yet established — platform not chosen, or latency not measured: %s" % ", ".join(sorted(pending)))
     return 0
 
 

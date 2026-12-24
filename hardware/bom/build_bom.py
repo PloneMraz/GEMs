@@ -87,6 +87,10 @@ SOURCED_MASS = {
     "GEM-16040": ("0.19", "Sunrise Instruments M3564F, maker's catalogue: 0.19 kg, without its board"),
     "GEM-17040": ("0.19", "Sunrise Instruments M3564F, maker's catalogue: 0.19 kg, without its board"),
     "GEM-14940": ("0.37", "Linker Hand O6 manual V1.2: 370 g; what its touch sensors add is not stated"),
+    "GEM-13220": ("0.136", "Connect Tech AGX302, maker's page: 136 g, board only"),
+    "GEM-13230": ("0.20", "AAEON UP Squared Pro 7000 datasheet, 2024-12-31: 0.20 kg net"),
+    "GEM-13240": ("0.009", "Transcend MTE712P datasheet: 9 g"),
+    "GEM-13270": ("0.0149", "ENCOS manual V3.13, EtherCAT to CAN module: 14.9 g"),
     "GEM-13120": ("0.21", "Orion Jr 2 specification: 7.6 oz, BMS only"),
     "GEM-13210": ("0.31", "NVIDIA Jetson T5000: a retailer's listed item weight; NVIDIA's datasheet DS-11945 states none"),
 }
@@ -149,7 +153,7 @@ LINK_CHILDREN = [
 SOFTWARE = [
     # pn, description, parent boards, spec_ref, make/buy
     ("GEM-40010", "Firmware image, actuator module (the manufacturer's)", "actuator modules", "plan F-3", "BUY"),
-    ("GEM-40020", "Firmware image, real-time computer", "GEM-13230", "plan F-0 to F-11", "MAKE"),
+    ("GEM-40020", "Software image, real-time computer: Linux with a real-time kernel, Real-time Control Layer", "GEM-13230", "plan D-3, F-0 to F-11", "MAKE"),
     ("GEM-40030", "Firmware image, battery management (the manufacturer's)", "GEM-13120", "plan F-9", "BUY"),
     ("GEM-40040", "Firmware image, beacon radio", "GEM-13330", "plan F-12", "MAKE"),
     ("GEM-40050", "Firmware image, secure element", "GEM-13350", "plan F-11", "MAKE"),
@@ -350,7 +354,7 @@ def build(version="v0"):
         ("GEM-13140", "Supercapacitor bank", "OTS", "spec 03.2 measure 3", "burst power", ""),
         ("GEM-13150", "Pre-charge, contactor and fuse set", "OTS", "plan E-2", "30.0-50.4 V; %.0f A continuous, %.0f A for 30 s (D-4)" % (CELL_AH * at["parallel"], 3 * CELL_AH * at["parallel"]), ""),
         ("GEM-13160", "DC-DC converter set, HV to logic rails", "OTS", "plan E-4",
-         "HV to logic rails" + ("" if v1 else "; a rail of 24 to 48 V for the two hands, 3 A each at 24 V; 24 V for the boards of the two sole sensors, 0.25 A each; and 12 V for the depth camera, 0.7 A, and the microphone board; from the bus's 30.0-50.4 V"),
+         "HV to logic rails" + ("" if v1 else "; a rail of 24 to 48 V for the two hands, 3 A each at 24 V; 24 V for the boards of the two sole sensors, 0.25 A each; 12 V, about 230 W at most, for the three computers, the depth camera and the microphone board; 5 V, 0.35 A each, for the five CAN bridges; from the bus's 30.0-50.4 V"),
          "bought modules, one per rail: rails and count IMPL (plan E-4)"),
         ("GEM-13170", "Always-on rail regulator", "OTS", "spec 03.6" if v1 else "spec 03.4; spec 06.5", "tens of microwatts",
          "no bought part checked against the quiescent budget yet (2026-11-05)"),
@@ -368,24 +372,28 @@ def build(version="v0"):
     b.use(torso, compute)
     for pn, d, cat, lvl, ref, req, n in [
         ("GEM-13210", "Edge AI module", "OTS", "L2", "hardware/electrical 4", "40-130 W, 128 GB", ""),
-        ("GEM-13220", "Edge module carrier board", "OTS", "L1", "plan E-5", "",
-         "bought; fit in the torso (mass, envelope, cooling) not checked"),
+        ("GEM-13220", "Edge module carrier board", "OTS", "L1", "plan D-13, E-5", "12 V; the head's interface board, two USB 3, three network ports",
+         "92 x 108 mm; its place and cooling in the torso not drawn"),
+        ("GEM-13221", "USB breakout board of the carrier", "OTS", "L1", "plan D-13, E-5", "the carrier's second USB 3 port on a standard plug", ""),
         ("GEM-13230", "Real-time computer, EtherCAT master", "OTS", "L0", "spec 07.2; firmware/README",
-         "balance 500 Hz, reflex 10 ms", "D-3 open: which bought board; not the edge module"),
-        ("GEM-13270", "CAN to EtherCAT bridge", "OTS", "L0", "plan E-3; hardware/electrical 5", "",
-         "only while D-2's module speaks CAN; its latency counts in the 4.0 ms command stage"),
-        ("GEM-13240", "Audit log storage, 2 TB", "OTS", "L1", "spec 07.6", "~1600 h full tier", ""),
+         "balance 500 Hz, reflex 10 ms", "D-3, 2026-12-24: Linux with a real-time kernel. OPEN: its latency, measured under load on this board"),
+        ("GEM-13270", "CAN to EtherCAT bridge", "OTS", "L0", "plan D-13, E-3; hardware/electrical 5", "six modules at 1 kHz, three to a CAN channel",
+         "its latency counts in the 4.0 ms command stage" + ("" if v1 else ". OPEN: trunk roll's SEmotor module, whose bus is not known")),
+        ("GEM-13240", "Audit log storage, 2 TB", "OTS", "L1", "spec 07.6", "~1600 h full tier; keeps what it was given when power fails", "in the real-time computer's M.2 slot; that it fits under the board not checked"),
         ("GEM-13250", "SDR front-end, 2 ch x 56 MHz", "OTS", "L1", "spec 05.3", "16 bit I/Q", ""),
-        ("GEM-13260", "On-board computer (OBC), link-loss kernel", "OTS", "L0", "spec 07.5", "",
-         "a small computer of its own, bought; stands by while the IPC is online"),
+        ("GEM-13260", "On-board computer (OBC), link-loss kernel", "OTS", "L0", "spec 07.5; plan D-13", "",
+         "a small computer of its own, bought; stands by while the IPC is online; mass not found"),
+        ("GEM-13261", "Carrier board of the OBC", "OTS", "L0", "spec 07.5; plan D-13", "two network ports; 12 V",
+         "mass not found"),
     ]:
         if pn in ONLY_V1 and not v1:
             continue
         m, mb_ = SOURCED_MASS.get(pn, ("", ""))
         b.use(compute, b.part(pn, d, cat, "BUY" if cat == "OTS" else "MAKE", level=lvl,
                               mass=m, basis=mb_, ref=ref, req=req, notes=n),
-              *(("", "per CAN bus segment, IMPL (bus load at the balance rate)")
-                if pn == "GEM-13270" else ()))
+              *(() if pn != "GEM-13270" else
+                ("", "per CAN bus segment, IMPL (bus load at the balance rate)") if v1 else
+                ("5", "30 ENCOS joints, six to a bridge (hardware/electrical 5)")))
 
     comms = b.part("GEM-13300", "Communications assembly", "ASSY", "MAKE", level="L1", ref="spec 01 Link")
     b.use(torso, comms)

@@ -14,10 +14,10 @@ Two classifications apply to every piece of code on the body, and they are indep
 |---|---|---|
 | **Firmware** | The MCU tier: joint drive boards, the battery management board, the secure element, the beacon radio | Current and position loops, battery management, secure boot and attestation, low-power beacon |
 | **Software** | The edge AI module, under Linux — the DAQ's computer | Camera, depth and audio drivers and capture, feature extraction and compression, sensor fusion, log assembly and synchronisation, link management. Prediction of other entities is not here: it is an expectation, and expectations are the Main Controller's (RSIL §6) |
-| **Either, by decision D-3** | The real-time computer, which carries the Real-time Control Layer: a microcontroller under an RTOS, or an embedded computer under Linux with a real-time kernel | State estimation, balance loop, reflex path including agency tagging, safety supervisor, power-state machine, full-tier log writing at loop rate |
-| **Either, by its processor** | The OBC, a small computer of its own | The kernel for a lagging or lost link: the loaded reflexes and field, and the four duties of [7.5](#75-link-loss-and-the-obc) |
+| **Software, by decision D-3** | The real-time computer, which carries the Real-time Control Layer: an embedded computer under Linux with a real-time kernel | State estimation, balance loop, reflex path including agency tagging, safety supervisor, power-state machine, full-tier log writing at loop rate |
+| **Software** | The OBC, a small computer of its own, under Linux | The kernel for a lagging or lost link: the loaded reflexes and field, and the four duties of [7.5](#75-link-loss-and-the-obc) |
 
-The Real-time Control Layer's code is firmware or software according to which processor D-3 selects ([plan](../plan/PLAN.md#3-decisions-that-block-everything-else)). Its deadlines do not change with the choice; only the evidence that they are met does.
+The Real-time Control Layer's code is software since 2026-12-24, when D-3 chose its computer (Plone, [plan](../plan/PLAN.md#3-decisions-that-block-everything-else)). A microcontroller would have bounded the latency by construction; the whole-body solve, 0.8 ms at 500 Hz, is why a larger processor was taken instead. The deadlines do not change with the choice; the evidence that they are met does: it has to be measured on that computer, and has not been.
 
 **How late it may be — the real-time class.** A task's class is set by the consequence of missing its deadline, as the real-time systems literature defines it:
 
@@ -54,7 +54,7 @@ Every task's layer, rate, deadline, stage budget and deadline class is held in [
 
 ## 7.3 What the real-time code must guarantee
 
-These bind the firmware and the Real-time Control Layer together — whichever layer decision D-3 places that layer in.
+These bind the firmware and the Real-time Control Layer together, although the layer is software (D-3).
 
 | # | Guarantee | Note |
 |---|---|---|
@@ -126,6 +126,7 @@ In command, the OBC MUST:
 
 | Value | Why not filled |
 |---|---|
+| Worst-case latency of the real-time computer under load | Measured on the board, which is chosen and not bought ([7.1](#71-the-division)) |
 | Joint current loop rate | Depends on actuator and driver selection |
 | Permitted inter-channel timestamp skew | Bounded above by the reflex budget; the working figure depends on the transport |
 | Thermal envelope for edge compute | Depends on packaging |

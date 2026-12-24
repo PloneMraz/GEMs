@@ -146,6 +146,23 @@ The compression duty is **≥2:1 and realistically 8:1** of 15.8 Gbps raw ([spec
 >
 > **This also bears on the timestamp requirement.** EtherCAT distributed clocks give the shared time base [spec 07.2](../../spec/07-firmware-and-software.md#72-real-time-requirements) demands, rather than leaving skew to be inferred later.
 
+### GEMs-v0's chain (2026-12-24, plan D-3 and D-13)
+
+The joint modules of ENCOS speak CAN at 1 Mbps, so ENCOS's own bridge joins them to EtherCAT: one module drives six motors on two CAN channels at up to 1000 Hz ([35], p. 123). Thirty of the 31 joints are ENCOS's, and five bridges take exactly thirty, with none to spare.
+
+| EtherCAT subdevice | Joints |
+|---|---|
+| Bridge 1, bridge 2 | a leg each: six |
+| Bridge 3, bridge 4 | an arm each: six of its seven |
+| Bridge 5 | the seventh joint of each arm, trunk pitch and yaw, neck yaw and pitch |
+| Two signal boards M8123B2 | the force sensor of each foot |
+
+**Three joints to a channel is what 1 kHz allows.** A command and a reply, each a CAN frame of eight bytes, 135 bits with the most stuffing, take 0.27 ms: three joints 0.81 ms, and a whole arm on one channel 1.9 ms.
+
+**Open.** Trunk roll's module is SEmotor's, and the pages read name no bus for it: that joint is not reached yet. The inertial unit can go to a serial port of the real-time computer; that it carries 1 kHz there is not checked. The hands take CAN or RS-485, and the carrier has four CAN ports; which computer commands them is not decided.
+
+**Power.** The real-time computer draws 26–35 W typically and the OBC about 5: together up to about 0.5 W per kilogram of body, which the estimate of `p` ([§6m](#6m-specific-power-the-cell-and-the-modules-margin--2026-11-24)) did not count.
+
 ## 6. The decision
 
 The finding of §1 had no technical answer — three options, trading against each other. They are kept here because a design that does not record what it turned down cannot explain itself later.
@@ -813,7 +830,7 @@ Joint torque requirements used by the sizing script: ankle peak 1.4 Nm/kg at pus
 | 32 | [Dynamic Robot Joint Actuator Comparison](https://zj-motor.github.io/dynamic-robot-joint-actuators/), open dataset, [repository](https://github.com/zj-motor/dynamic-robot-joint-actuators) at commit b568703 (2026-08-04) — 565 variants with copies of manufacturers' datasheets; secondary, used to find candidates, not as their figures' source |
 | 33 | CubeMars product datasheet, AKE90-8 page — the copy in [32], `datasheets/25_酷德Cubemars.pdf` |
 | 34 | MyActuator, XV4 planetary module datasheet, 2026-04-16, RMD-X12-P20-320 table — the copy in [32], `datasheets/12_脉塔_XV4行星模组_260416.pdf` |
-| 35 | ENCOS (Nanjing), motor data manual V3.13, §7 EC-A10020-P2-24 and §8 EC-A10020-P1-12 — the copy in [32], `datasheets/20_因克斯_ENCOS电机数据手册_V3.13.pdf` |
+| 35 | ENCOS (Nanjing), motor data manual V3.13, §7 EC-A10020-P2-24, §8 EC-A10020-P1-12 and p. 123, the EtherCAT to CAN module — the copy in [32], `datasheets/20_因克斯_ENCOS电机数据手册_V3.13.pdf` |
 | 36 | PHYBOT, PhyArc series parameter sheet — the copy in [32], `datasheets/5_动易_PhyArc模组.png` |
 | 37 | MyActuator, CEM cycloidal module datasheet, 2025-09-28 — the copy in [32], `datasheets/12_脉塔_CEM摆线模组_250928.pdf` |
 | 38 | LimX Dynamics, Oli (HU_D04): [humanoid-description](https://github.com/limxdynamics/humanoid-description) at 4c0a3c7, [humanoid-rl-deploy-python](https://github.com/limxdynamics/humanoid-rl-deploy-python) at 592e6f0, [humanoid-rl-isaaclab](https://github.com/limxdynamics/humanoid-rl-isaaclab) at b5e8323 — Apache-2.0; model, published walking policy, training configuration; simulated here, not vendored |

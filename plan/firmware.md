@@ -2,9 +2,9 @@
 
 Module by module, from [`../firmware/ARCHITECTURE.md`](../firmware/ARCHITECTURE.md) down to the task. Levels L0–L5 are defined in [`README.md`](PLAN.md#levels-of-detail).
 
-**What can start now.** Algorithms, state machines, protocol logic and their tests do not depend on a processor. They are written against a thin hardware abstraction and run on the host in software-in-the-loop (V-5). Only drivers, board support and timing measurements wait for D-3.
+**What can start now.** Algorithms, state machines, protocol logic and their tests do not depend on a processor. They are written against a thin hardware abstraction and run on the host in software-in-the-loop (V-5). Drivers, board support and timing measurements need the board that D-3 chose on 2026-12-24, which is not bought.
 
-**Scope.** Firmware as [spec 07.1](../spec/07-firmware-and-software.md#71-the-division) defines it — code running directly on a microcontroller — together with the Real-time Control Layer's modules (F-4 to F-10), which are firmware if decision D-3 selects a microcontroller and software under a real-time Linux kernel if it does not. They are planned here either way, because their deadlines, not their layer, decide how they are built. Capture drivers on the edge module are software and are listed in [`software.md`](software.md#s-9--capture-on-the-application-processor).
+**Scope.** Firmware as [spec 07.1](../spec/07-firmware-and-software.md#71-the-division) defines it — code running directly on a microcontroller — together with the Real-time Control Layer's modules (F-4 to F-10), which are software under a real-time Linux kernel since D-3 (2026-12-24). They are planned here all the same, because their deadlines, not their layer, decide how they are built. Capture drivers on the edge module are software and are listed in [`software.md`](software.md#s-9--capture-on-the-application-processor).
 
 **One rule carried from the architecture.** Every module that carries a deadline reports its misses. Each task below that implements a timed loop includes the deadline monitor for it; it is not a separate task that can be skipped.
 
@@ -15,10 +15,11 @@ Module by module, from [`../firmware/ARCHITECTURE.md`](../firmware/ARCHITECTURE.
 | Task | To | Waits for |
 |---|---|---|
 | Hardware abstraction layer: the interface every module is written against, with a host implementation for simulation | L4 | — |
-| Board support package for the real-time processor | L4 | D-3 |
-| RTOS configuration: task set, priorities, stack budgets, the scheduling analysis that shows every deadline is met on paper | L4 | D-3 |
+| Real-time computer's system: Linux with a real-time kernel, isolated cores, a network port kept for EtherCAT | L4 | — |
+| Scheduling: task set, cores, `SCHED_FIFO` or `SCHED_DEADLINE`, the utilisation budget | L4 | — |
+| Worst-case latency under load, measured on the board and named as evidence in [`scheduler.csv`](../realtime_config/scheduler.csv) | L5 | The board |
 | Deadline monitor and miss reporting, shared by every timed module | L4 | — |
-| Watchdogs: per task and per board | L4 | D-3 |
+| Watchdogs: per task and per board | L4 | — |
 | Build system, host and target, reproducible | L4 | — |
 | Bootloader and signed update, with rollback | L4 | D-7 |
 

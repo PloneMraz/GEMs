@@ -2,7 +2,7 @@
 
 How the operating mechanism of [RSIL](../ref/RSIL.md) is realised by the algorithms a GEMs unit runs: which algorithm carries which construct, where it runs, which plan task owns it, and what rule RSIL lays on it. RSIL §10.1 asks every platform for such a document; this is GEMs’s.
 
-**How to read it.** This document is not normative. RSIL is the law, and the specification chapters are what GEMs requires of itself; where this binding differs from either, they govern and the difference is a defect here. Nothing in it has been built: every algorithm named is a candidate or a planned module, and where a choice waits for a decision (D-2 actuator modules, D-3 the real-time computer, D-7 the secure element), it is left waiting. The rule of [`CLAUDE.md`](../CLAUDE.md) §2 holds for software as for hardware: what the market offers — a fieldbus master, a driver, a middleware, a filter — is chosen, not written; what GEMs writes is the integration.
+**How to read it.** This document is not normative. RSIL is the law, and the specification chapters are what GEMs requires of itself; where this binding differs from either, they govern and the difference is a defect here. Nothing in it has been built: every algorithm named is a candidate or a planned module, and where a choice waits for a decision (D-2 actuator modules, D-7 the secure element), it is left waiting. The rule of [`CLAUDE.md`](../CLAUDE.md) §2 holds for software as for hardware: what the market offers — a fieldbus master, a driver, a middleware, a filter — is chosen, not written; what GEMs writes is the integration.
 
 ---
 
@@ -19,7 +19,7 @@ On a unit, RSIL’s parts fall on the processors of [spec 07.1](../spec/07-firmw
 |---|---|
 | Joint drive boards, inside the bought actuator modules | Execution at its lowest: current, velocity and position loops (manufacturer’s firmware, configured by F-3); the module’s own protections, as declared faculties |
 | Sensor nodes | Intake (R1, R3): acquisition and timestamp at source |
-| Real-time computer — the Real-time Control Layer, D-3 | The fieldbus master; estimation; body differentiation (R2); balance and whole-body execution; the reflex path from the cache; the safe-state supervisor; the log writer |
+| Real-time computer (Linux with a real-time kernel, D-3) — the Real-time Control Layer | The fieldbus master; estimation; body differentiation (R2); balance and whole-body execution; the reflex path from the cache; the safe-state supervisor; the log writer |
 | Edge AI module (Linux) — the DAQ | Intake of the heavy channels (R3): cameras, LiDAR, audio, SDR; compression; fusion; log assembly; link management |
 | OBC | The hold while cut off (RSIL §9): the cached reflexes and field, under the term the Main Controller set |
 | Secure element | The unit’s identity key; signing of the record buffer (RSIL §8.3) |
@@ -33,7 +33,7 @@ On a unit, RSIL’s parts fall on the processors of [spec 07.1](../spec/07-firmw
 
 | Algorithm | Candidates | Runs on | Plan | Rule from RSIL |
 |---|---|---|---|---|
-| **EtherCAT master** | SOEM (Simple Open EtherCAT Master) or the IgH EtherCAT Master (EtherLab). IgH runs as a Linux kernel module, so it fits only if D-3 selects Linux with a real-time kernel; SOEM is a library with an OS abstraction layer and can also serve an RTOS target where a port exists. Chosen with D-3 | Real-time computer | F-2, F-3, E-5 | Each cycle carries, for every joint, the command sent (RxPDO) and the execution measured (TxPDO), so that R2 compares the two within one cycle ([07.3](../spec/07-firmware-and-software.md#73-what-the-real-time-code-must-guarantee) guarantee 7). Its distributed clocks are the one time base every channel is stamped on (F-2, protocol C-15). Drive state and error reports that it carries are reports of reactions (§2.5), not sensor data |
+| **EtherCAT master** | SOEM (Simple Open EtherCAT Master) or the IgH EtherCAT Master (EtherLab). IgH runs as a Linux kernel module, and SOEM is a library; both fit the real-time computer that D-3 chose, and the bought CAN bridges come with examples for both. Not chosen yet | Real-time computer | F-2, F-3, E-5 | Each cycle carries, for every joint, the command sent (RxPDO) and the execution measured (TxPDO), so that R2 compares the two within one cycle ([07.3](../spec/07-firmware-and-software.md#73-what-the-real-time-code-must-guarantee) guarantee 7). Its distributed clocks are the one time base every channel is stamped on (F-2, protocol C-15). Drive state and error reports that it carries are reports of reactions (§2.5), not sensor data |
 | **CAN / CAN FD, CANopen** | CAN FD for distributed sensing ([electrical §5](../hardware/electrical/README.md#5-bus)); the actuator modules’ CAN messages through the bought CAN → EtherCAT bridge where D-2’s module does not speak EtherCAT (F-3); CANopen where a bought part speaks it — the dock charger candidate does, CiA 419 ([AVL](../hardware/bom/avl.csv), `GEM-30030`), and a drive profile such as CiA 402 if D-2’s module offers one | Sensor nodes, bridge, real-time computer | F-1, F-3, F-9 | Timestamp at source on the shared base. A CANopen emergency message, or a drive’s fault state, is a faculty reporting what it did (§2.5) |
 | **Modbus, UART, SPI** | Device-level links a bought part may require — an IMU on SPI or UART, a sensor or a power part on Modbus RTU over RS-485. No part in the AVL is fixed to Modbus today; the row is the class, not a choice | Sensor nodes | F-1 | As above. Per-channel health — dropout, saturation, stuck value (F-1) — is returned as a datum. What a link carries under attack that is no faculty’s is damage, and stays `ENV_PUSHED` (RSIL §7.3) |
 | **ROS 2 sensor drivers** | ROS 2 drivers for the cameras, LiDAR, microphones and SDR, on the edge module (S-9) | Edge AI module | S-9, S-0 | Linux without a real-time kernel carries firm, soft and non-real-time tasks only ([07.1](../spec/07-firmware-and-software.md#71-the-division)): no hard task runs in a ROS 2 graph there. Each message carries the record type of S-0, its body tag included, and nothing downstream accepts an untagged one ([07.4](../spec/07-firmware-and-software.md#74-what-software-must-guarantee) guarantee 2). If a ROS 2 graph reaches the IPC, it ends at a channel the unit has declared to `dil-core` (§3), and its data enters the mind through the tagging-gate; no subscriber feeds the Main Controller around it (RSIL §10.1). Records never travel by a ROS 2 topic whose QoS may drop them: they go by the signed buffer path of §2.7 |
@@ -154,7 +154,7 @@ A unit’s cycle-0 — its first command matched against what it then senses —
 
 | Item | Waits for |
 |---|---|
-| EtherCAT master: SOEM or IgH | D-3 |
+| EtherCAT master: SOEM or IgH | F-2, F-3, on the board |
 | Bus profile of the actuator modules (EtherCAT directly, or CAN through the bridge; CiA 402 or the vendor’s own) | D-2 |
 | KF, EKF or UKF for the state estimator | V-5, against the 0.6 ms stage |
 | Step recovery: a declared faculty or a loaded reflex | F-5 |
@@ -162,7 +162,7 @@ A unit’s cycle-0 — its first command matched against what it then senses —
 | The body-datum (§2.11): its representation, the stability threshold of the agency gate it rests on, and how often it is returned | RSIL `DECIDE@IMPL`-R1, R2, R8; S-10 |
 | Sealing of the cache and how the term is carried and renewed | D-7; RSIL `DECIDE@IMPL`-R5, R7 |
 | The windows of the working state, and what of it is returned to the Main Controller | RSIL `DECIDE@IMPL`-R10; S-1, S-9 |
-| The local reconstruction of space that execution reads: S-3 plans it on the edge AI module; no path yet carries it to the real-time computer for balance and stepping (F-5) | D-3; firmware §4 |
+| The local reconstruction of space that execution reads: S-3 plans it on the edge AI module; no path yet carries it to the real-time computer for balance and stepping (F-5) | How the computers are joined (E-5); firmware §4 |
 | The contact constraints a command carries — what may be touched, with what force, what is to be kept clear — and the default the Main Controller loads where a command gives none | S-0, firmware §4 |
 | Trajectory generation for reaching on a body that balances: no plan task yet, and the candidates are made for fixed-base arms | a plan task; F-5 |
 | Whether visual-inertial odometry is a measurement of the state estimator (F-4) or runs beside it | V-5 |

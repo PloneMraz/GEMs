@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T11:15:14Z",
+    "timestamp": "2026-12-24T11:26:48Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -301,7 +301,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:25751724967d",
+      "version": "sha256:2c38dbe72543",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -316,7 +316,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "25751724967d913879657bf0bca313cc1211462d1fbb43ab6e351fe2b7374bf0"
+          "content": "2c38dbe7254357ce3e4d479b74ad8eeba81864a8920613f9e7f3bba900e145c2"
         }
       ],
       "scope": "excluded",
@@ -331,7 +331,7 @@
       "type": "application",
       "bom-ref": "realtime_config/check_timing.py",
       "name": "realtime_config/check_timing.py",
-      "version": "sha256:75ad7d292973",
+      "version": "sha256:18ef5692ea19",
       "description": "Timing table check against the specification and the firmware architecture",
       "supplier": {
         "name": "Plone Mraz"
@@ -346,7 +346,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "75ad7d292973d40beafa831319f66845fbdd77f85a3dd1ef826478d3df8ffb0e"
+          "content": "18ef5692ea1910355d6108ae0b8a863042f1ba0fd01c781af254f62c00ad470c"
         }
       ],
       "scope": "excluded",

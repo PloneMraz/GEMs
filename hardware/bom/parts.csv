@@ -134,11 +134,19 @@ GEM-13100,A,Power assembly,ASSY,MAKE,EA,,,TM,L1,CONCEPT,plan E-2,,
 GEM-13110,A,Cell stack,ASSY,MAKE,EA,4.9,"cells only: 48 x 102 g, 1.93 kWh (Amprius SA03)",TM,L2,CONCEPT,spec 03.1; hardware/electrical 3,400-500 Wh/kg,
 GEM-13111,A,"Cell, durable tier",OTS,BUY,EA,,,TM,L2,CONCEPT,spec 03.1; hardware/electrical 3,400-500 Wh/kg,"SA03, 12 in series and 4 in parallel (D-4, D-5; 2026-12-24)"
 GEM-13120,A,Battery management system,OTS,BUY,EA,0.21,"Orion Jr 2 specification: 7.6 oz, BMS only",TM,L1,CONCEPT,plan E-2,"monitoring, balancing, protection","bought, configured (plan F-9); 12 cells in series (D-4)"
+GEM-13121,A,Current sensor of the BMS,OTS,BUY,EA,,,TM,L1,CONCEPT,plan E-2,"Hall effect, 200 A either way",sold with the BMS by its maker; without it no state of charge; part number and mass not read
 GEM-13130,A,Pack enclosure,MFG,MAKE,EA,,,TM,L1,CONCEPT,plan M-2,,
-GEM-13150,A,"Pre-charge, contactor and fuse set",OTS,BUY,SET,,,TM,L1,CONCEPT,plan E-2,"30.0-50.4 V; 46 A continuous, 139 A for 30 s (D-4)",
-GEM-13160,A,"DC-DC converter set, HV to logic rails",OTS,BUY,SET,,,TM,L1,CONCEPT,plan E-4,"HV to logic rails; a rail of 24 to 48 V for the two hands, 3 A each at 24 V; 24 V for the boards of the two sole sensors, 0.25 A each; 12 V, about 230 W at most, for the three computers, the depth camera and the microphone board; 5 V, 0.35 A each, for the five CAN bridges; from the bus's 30.0-50.4 V","bought modules, one per rail: rails and count IMPL (plan E-4)"
-GEM-13170,A,Always-on rail regulator,OTS,BUY,EA,,,TM,L1,CONCEPT,spec 03.4; spec 06.5,tens of microwatts,no bought part checked against the quiescent budget yet (2026-11-05)
-GEM-13190,A,Charging inlet,OTS,BUY,EA,,,TM,L1,CONCEPT,spec 03.5,about 14 A at 0.3C,"which connector, and where on the body: IMPL"
+GEM-13151,A,"Contactor, motor bus",OTS,BUY,EA,0.19,"Altran ALEV100 datasheet, rev. K: 0.19 kg",TM,L1,CONCEPT,"plan D-14, E-2","30.0-50.4 V; 46 A continuous, 139 A for 30 s; current both ways; 24 V coil","the motors are behind it, the computers and sensors before it"
+GEM-13152,A,"Relay, pre-charge and charging",OTS,BUY,EA,,,TM,L1,CONCEPT,"plan D-14, E-2",60 V; 14 A; current both ways; 24 V coil,"one closes first, through the resistor; one joins the charging inlet to the pack"
+GEM-13153,A,Pre-charge resistor,OTS,BUY,EA,,,TM,L1,CONCEPT,"plan D-14, E-2",,"OPEN: its value waits for the input capacitance of the 31 joint modules, which no maker states"
+GEM-13154,A,"Fuse, pack",OTS,BUY,EA,,,TM,L1,CONCEPT,"plan D-14, E-2",50.4 V DC; carries 139 A for 30 s; breaks the pack's short circuit,"with its holder. The cells' maker gives at most 20 mOhm a cell: at least 0.84 kA, no upper bound known"
+GEM-13155,A,Coil driver,OTS,BUY,EA,,,TM,L1,CONCEPT,"plan D-14, E-2; plan F-9","24 V, 0.25 A to the contactor; both relays",OPEN: no part chosen. The BMS's outputs carry 0.175 A at most; closes only when both the BMS and the real-time computer allow
+GEM-13161,A,"DC-DC converter, 12 V",OTS,BUY,EA,0.114,"XP Power QSB300 datasheet: 114 g, without its heat sink",TM,L1,CONCEPT,"plan D-14, E-4",30.0-50.4 V in; about 230 W at most,"the three computers, the depth camera, the microphone board, the 5 V converter; cooled through its base plate"
+GEM-13162,A,"DC-DC converter, 24 V",OTS,BUY,EA,0.114,"XP Power QSB300 datasheet: 114 g, without its heat sink",TM,L1,CONCEPT,"plan D-14, E-4",30.0-50.4 V in; about 7 A at most,"two hands, 3 A each; two boards of the sole sensors, 0.25 A each; the coils; cooled through its base plate"
+GEM-13163,A,"DC-DC converter, 5 V",OTS,BUY,EA,0.0023,"Pololu D24V22F5, maker's page as excerpted by search: 2.3 g",TM,L1,CONCEPT,"plan D-14, E-4",12 V in; 1.75 A,"five CAN bridges, 0.35 A each"
+GEM-13171,A,"Always-on rail regulator, 3.3 V",OTS,BUY,EA,,,TM,L1,CONCEPT,spec 03.4; spec 06.5,30.0-50.4 V in; about 0.1 mW with no load,the beacon and the wake-up receiver; on the power connection board
+GEM-13180,A,Power connection board,PCBA,MAKE,EA,,,TM,L1,CONCEPT,"plan D-14, E-4","carries the converters, the regulator, the capacitors their makers ask for and a fuse to each branch",does nothing but connect (CLAUDE.md 2); not drawn
+GEM-13190,A,Charging inlet,OTS,BUY,EA,0.015,"Rosenberger C003-B1 datasheet: 15 g, connector only, without its wires",TM,L1,CONCEPT,spec 03.5,about 14 A at 0.3C,"magnetic, two power and four signal contacts; its contacts are dead until the charging relay closes; where on the body: IMPL"
 GEM-13200,A,Compute assembly,ASSY,MAKE,EA,,,TM,L1,CONCEPT,plan E-5,,
 GEM-13210,A,Edge AI module,OTS,BUY,EA,0.31,NVIDIA Jetson T5000: a retailer's listed item weight; NVIDIA's datasheet DS-11945 states none,TM,L2,CONCEPT,hardware/electrical 4,"40-130 W, 128 GB",
 GEM-13220,A,Edge module carrier board,OTS,BUY,EA,0.136,"Connect Tech AGX302, maker's page: 136 g, board only",TM,L1,CONCEPT,"plan D-13, E-5","12 V; the head's interface board, two USB 3, three network ports",92 x 108 mm; its place and cooling in the torso not drawn
@@ -192,8 +200,9 @@ GEM-19020,A,CAN FD sensing bus cable set,CABLE,MAKE,SET,,,TM,L0,CONCEPT,hardware
 GEM-19030,A,HV power distribution cable set,CABLE,MAKE,SET,,,TM,L0,CONCEPT,hardware/electrical 5,,
 GEM-19040,A,"Sensor link cable set (camera, LiDAR, audio)",CABLE,MAKE,SET,,,TM,L0,CONCEPT,hardware/electrical 5,,
 GEM-31000,A,"Charging set, by cable",ASSY,MAKE,EA,,,TM,L1,CONCEPT,spec 03.5,,Ground equipment; not part of the body
-GEM-31010,A,"Charger, cable",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 03.5,"12 cells in series, to 50.4 V; about 0.6 kW, the 0.3C the cell's life is stated for",charges under the BMS's control
-GEM-31020,A,Charging cable and plug,OTS,BUY,SET,,,TM,L0,CONCEPT,spec 03.5,,"with the inlet, GEM-13190"
+GEM-31010,A,"Charger, cable",OTS,BUY,EA,2.4,Delta-Q IC650 specification sheet 720-0011: 2.4 kg,TM,L1,CONCEPT,spec 03.5; plan D-14,"12 cells in series, to 50.4 V; about 0.6 kW, the 0.3C the cell's life is stated for",charges under the BMS's control
+GEM-31020,A,Charging cable and plug,OTS,BUY,SET,,,TM,L1,CONCEPT,spec 03.5; plan D-14,,"with the inlet, GEM-13190"
+GEM-31030,A,"Supply, 12 V, for the BMS's charging input",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 03.5; plan D-14,"12 V, 2 W; from the mains","tells the BMS that it is charging, through a signal contact of the inlet; no part chosen"
 GEM-10099,A,"Fastener set, body",OTS,BUY,SET,,,TM,L0,CONCEPT,plan M-5,,"Contents from the CAD (plan M-1, M-5)"
 GEM-11099,A,"Fastener set, head assembly",OTS,BUY,SET,,,TM,L0,CONCEPT,plan M-5,,"Contents from the CAD (plan M-1, M-5)"
 GEM-12099,A,"Fastener set, neck assembly",OTS,BUY,SET,,,TM,L0,CONCEPT,plan M-5,,"Contents from the CAD (plan M-1, M-5)"

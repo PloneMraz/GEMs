@@ -119,7 +119,7 @@ The drive board is inside each bought actuator module, and the firmware on it is
 | The four state levels of spec 03.4, and every transition with its wake latency | L4 | — |
 | Tiered sleep with the always-on wake-up circuit on the always-on rail | L4 | E-4 |
 | Battery management: configure the bought BMS — cell limits, balancing, protection thresholds — and read its state of charge, health and faults | L4 | D-5 |
-| Pre-charge and contactor sequencing | L4 | E-2 |
+| Pre-charge and contactor sequencing: the real-time computer's work, since GEMs-v0's BMS has no pre-charge function (D-14); the contactor closes only while the BMS allows discharge | L4 | E-2 |
 | Dock detection, and charge control through the BMS, which runs the bought charger | L4 | E-2 |
 | State-dependent gating (spec 03.2 measure 1) — which actuators and channels run | L4 | — |
 

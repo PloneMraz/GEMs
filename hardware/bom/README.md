@@ -40,7 +40,7 @@ A flat list of what the specification names is a requirements list, not a BOM. I
 | **Procurement type, lifecycle, unit of measure** [1] | `make_buy`, `lifecycle`, `uom` | |
 | **Manufactured, off-the-shelf and electrical kept apart** [7] | `category`: ASSY, MFG, OTS, PCBA, CABLE, MATL | They are sourced, costed and reviewed differently |
 | **Mass per line** [8] | `unit_mass_kg` with its basis, rolled up in `EBOM.md` | On this body, mass is the governing variable: every kilogram costs γ kilograms (spec 02.1) |
-| **PCBA BOMs with reference designators, footprint, value, DNP** [9][10] | A board the design makes is a part here; its own BOM comes from its schematic and joins this structure then. By [`CLAUDE.md`](../../CLAUDE.md) §2 the only such board is one that does nothing but connect; none is in the structure today: every board that performs a function is bought | "Down to each capacitor" lives in those PCBA BOMs, and they cannot exist before the schematics |
+| **PCBA BOMs with reference designators, footprint, value, DNP** [9][10] | A board the design makes is a part here; its own BOM comes from its schematic and joins this structure then. By [`CLAUDE.md`](../../CLAUDE.md) §2 the only such board is one that does nothing but connect; one is in the structure today, GEMs-v0's power connection board (`GEM-13180`), not drawn: every board that performs a function is bought | "Down to each capacitor" lives in those PCBA BOMs, and they cannot exist before the schematics |
 | **MBOM derived from the EBOM and validated back against it** [11][12] | Every EBOM line is consumed by exactly one operation of its parent's routing, with the same quantity; the check fails otherwise | An MBOM that drifts from the EBOM builds a different product from the one designed |
 | **Consumables, tooling and packaging in the MBOM only** [11][12] | Category `CONS`: threadlocker, thermal interface material, adhesive, cable ties, packaging | They are needed to build the body and are not part of its design |
 | **Software as virtual part numbers** | Category `SW`: each firmware image is a child of the board it is programmed into; the edge module's OS and software stack are children of the compute assembly | A body leaves the line with a recorded software configuration, and an update is a revision |
@@ -99,14 +99,14 @@ The summary at the top of each `EBOM.md` is the current count. At the time of wr
 
 | | GEMs-v0 | GEMs-v1 |
 |---|---|---|
-| Part numbers | 212 | 232 |
+| Part numbers | 221 | 233 |
 | of them software images, consumables | 8, 5 | 10, 5 |
 | Left open; on the upgrade path | 0; 0 | 2; 9 |
-| Operations, routings | 373, 59 | 384, 59 |
-| Parts with candidates only | 35 | 39 |
-| Mass from known figures | 50.0 of 82.9 kg | 57.4 of 102.3 kg |
+| Operations, routings | 382, 59 | 385, 59 |
+| Parts with candidates only | 32 | 38 |
+| Mass from known figures | 50.4 of 82.9 kg | 57.4 of 102.3 kg |
 
-In both, the Jetson T5000 module is selected and the price of the AKH70-16, on eight candidate lines, is verified. GEMs-v0 adds its hand, the Linker Hand O6, selected and priced on 2026-12-24, and its sensors, selected the same day: two of the seven kinds priced, the two cameras (plan D-12). Its computers followed the same day (plan D-3, D-13), of which the OBC's module has a verified price. The rest is blank rather than guessed.
+In both, the Jetson T5000 module is selected and the price of the AKH70-16, on eight candidate lines, is verified. GEMs-v0 adds its hand, the Linker Hand O6, selected and priced on 2026-12-24, and its sensors, selected the same day: two of the seven kinds priced, the two cameras (plan D-12). Its computers followed the same day (plan D-3, D-13), of which the OBC's module has a verified price, and its power parts (plan D-14), of which the contactor, the 12 V converter and the 5 V regulator have one. The rest is blank rather than guessed.
 
 The notes in `avl.csv` on what a joint needs were mostly written for GEMs-v1; where a row is GEMs-v0's own, its note says so.
 
@@ -114,7 +114,7 @@ Prices were looked for on 2026-09-26. Most supplier pages were unreachable from 
 
 ## The fixed mass, bottom-up (2026-11-23)
 
-**GEMs-v0** holds 15 kg of fixed mass and **GEMs-v1** 20. The count below was made for GEMs-v1. Its parts with a figure that GEMs-v0 also has — with GEMs-v0's own sensors (0.61 kg: depth camera 0.164, reading camera 0.007, loudspeaker 0.045, inertial unit 0.009, two force sensors in the feet 0.38) and computers (0.42 kg: carrier 0.136, real-time computer 0.20, five bridges 0.075, log storage 0.009) in place of the cameras and the LiDAR, its own hands at 0.74 kg the pair and a second converter to feed them — take 8.2–11.1 kg, which leaves 3.9–6.8 kg of the 15 for everything without a figure: the harness, the foam, the slot filters, the ducts, the boards, the enclosure, the microphones' board, the boards of the force sensors, the OBC, the edge module's heat sink, the hands' mounts and touch sensors, and the fasteners. Whether 15 kg is enough is not shown either. GEMs-v0's module set keeps its 5% margin up to about 23.7 kg of fixed mass at the same endurance, a body of 96.5 kg, so a shortfall there costs mass and not a new set.
+**GEMs-v0** holds 15 kg of fixed mass and **GEMs-v1** 20. The count below was made for GEMs-v1. Its parts with a figure that GEMs-v0 also has — with GEMs-v0's own sensors (0.61 kg: depth camera 0.164, reading camera 0.007, loudspeaker 0.045, inertial unit 0.009, two force sensors in the feet 0.38) and computers (0.42 kg: carrier 0.136, real-time computer 0.20, five bridges 0.075, log storage 0.009) in place of the cameras and the LiDAR, its own hands at 0.74 kg the pair and its own power parts (0.44 kg: contactor 0.19, two converters 0.228, 5 V regulator 0.002, charging inlet 0.015) in place of the converter — take 8.5–11.3 kg, which leaves 3.7–6.5 kg of the 15 for everything without a figure: the harness, the foam, the slot filters, the ducts, the boards, the enclosure, the relays, the fuse and its holder, the converters' heat sinks, the microphones' board, the boards of the force sensors, the OBC, the edge module's heat sink, the hands' mounts and touch sensors, and the fasteners. Whether 15 kg is enough is not shown either. GEMs-v0's module set keeps its 5% margin up to about 23.7 kg of fixed mass at the same endurance, a body of 96.5 kg, so a shortfall there costs mass and not a new set.
 
 GEMs-v1's mass loop holds **20 kg** of fixed mass — compute, sensors, hands, the shell's padding, tactile skin and textile, the harness ([spec 02.5](../../versions/v1/spec/02-structure-and-motion.md#25-mass-envelope): 15–25 kg, `⟦IMPL⟧`). It is an allowance, not a sum. Built up here from the EBOM, part by part, each with one of three bases: a figure the maker or a seller states for the part's rank-1 candidate, which the EBOM carries; a figure for a comparable bought part, where the part has no candidate, kept here and not in the EBOM; or none.
 

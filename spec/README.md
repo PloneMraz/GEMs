@@ -13,7 +13,7 @@ Structure, actuation and energy sit on one coupled loop, so fixing any single fi
 | 00 | [Scope and acceptance criteria](00-scope-and-criteria.md) | overview | What must be true of anything in this specification, and the notation |
 | 01 | [Architecture](01-architecture.md) | overview | The invariant pillar, and the application frame it serves |
 | 02 | [Structure and motion](02-structure-and-motion.md) | hardware | Mass loop, convergence condition, protection, the module at each joint, loads, hands and fine work, static holds, motion envelope |
-| 03 | [Energy](03-energy.md) | hardware | Cell and pack, energy measures, power states, charging by cable |
+| 03 | [Energy](03-energy.md) | hardware | Cell and pack, energy measures, power states, charging by cable, power rails |
 | 04 | [Shell](04-shell.md) | hardware | Impact padding, plastic cover, textile, touch at the hands, and ventilation with the limits on surface temperature |
 | 05 | [Sensing](05-sensing.md) | hardware | The channels and what each is for, aggregate rate, and the on-body/off-body compute split |
 | 06 | [Audit surface](06-audit-surface.md) | hardware | Attestation, audit log, low-power beacon, contact amplitude |

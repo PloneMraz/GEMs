@@ -27,14 +27,28 @@ GEMs-v0 carries one battery pack, charges by cable, and rests with its motors of
 | **Active** | Battery | Running | Full, under gating |
 | **Resting** | Battery | Off, the body on a support that carries it | On, as the controller asks |
 | **Charging** | Cable | Off, the body on a support | On, as the controller asks: nothing draws from the pack |
-| **Standby** | Battery | Off, the body on a support | Off, but for the wake-up receiver and the [beacon](06-audit-surface.md#65-low-power-beacon) |
+| **Standby** | Battery | Off, the body on a support | Off, but for the wake-up receiver and the [beacon](06-audit-surface.md#65-low-power-beacon), on a rail that is always on and takes about 0.1 mW itself |
 
 Motors go off only where a passive structure carries the body: resting is not available while standing unaided. Sleep for months or years, and what bounds it, belongs to [GEMs-v1](../versions/v1/spec/03-energy.md#33-tiered-sleep).
 
 ## 3.5 Charging
 
-By **cable**, the body seated or lying. At the 0.3C its cell's cycle life is stated for, a full charge draws about 0.6 kW and takes a little over three hours. The charger, the connector and where it sits on the body are not chosen: open. A dock is a later version's ([GEMs-v1](../versions/v1/spec/03-energy.md#35-dock)).
+By **cable**, the body seated or lying. At the 0.3C its cell's cycle life is stated for, a full charge draws about 0.6 kW and takes a little over three hours. The charger is a Delta-Q IC650 for 48 V, run by the battery management over CAN: at most 13.5 A, under the 15 A the cells take, so about 3.5 hours or more. The cable holds to the body by magnets and pulls away at about 20 N, so a tug does not drag the body; its connector is not made to be joined live, and its contacts stay dead until the battery management closes the charging relay (Plone, 2026-12-24, plan D-14). Where it sits on the body is open. A dock is a later version's ([GEMs-v1](../versions/v1/spec/03-energy.md#35-dock)).
 
 ## 3.8 Hard constraints
 
 **No configuration yields unlimited energy in free-running mode.** It is a finite budget, stretched by the measures above and refilled by the cable. How the time is spent is `⟦CTRL⟧`, within the ceiling of [02.3](02-structure-and-motion.md#23-the-endurance-ceiling).
+
+## 3.9 Distribution
+
+**The computers and sensors take their power before the main contactor, the motors behind it** (Plone, 2026-12-24, plan D-14). Opening the contactor stops every motor while the body still senses, records and reports. A standing body whose motors lose power falls, so opening it is not by itself a safe stop: what an emergency stop must do is `⟦IMPL⟧`.
+
+| Rail | Feeds | At most |
+|---|---|---|
+| Pack, 30.0–50.4 V, behind the contactor | The 31 joint modules | 46 A continuously, 139 A for 30 s |
+| 12 V | The three computers, the depth camera, the microphones' board, the 5 V rail | about 230 W |
+| 24 V | The two hands, the boards of the feet's force sensors, the coils of the contactor and relays | about 7 A |
+| 5 V | The five CAN bridges | 1.75 A |
+| 3.3 V, always on | The beacon and the wake-up receiver | about 0.1 mW with no load |
+
+The parts and what decided them are in [electrical §3](../hardware/electrical/README.md#gems-v0s-power-2026-12-24-plan-d-14).

@@ -116,6 +116,34 @@ This was a decision for the author, not something to be silently patched. The op
 >
 > **The rate trade the specification asserts is confirmed.** The literature frames it as a straight choice between high C-rate and high energy density [7], which is the mechanism behind [spec 02.7](../../versions/v1/spec/02-structure-and-motion.md#27-peak-power-is-limited-by-the-source-not-the-actuators): choosing the ceiling pack widens the peak-power shortfall rather than closing it.
 
+### GEMs-v0's power (2026-12-24, plan D-14)
+
+The pack is 12 cells in series and 4 in parallel, 30.0 to 50.4 V, 46 A continuously and 139 A for 30 s. In [simulation](../simulation/README.md) the joints' mechanical power, which `simulate.py` prints for each task, peaks at 0.23 kW in walking, 1.0 in the fast walk, 1.3 in a side step and 3.0 in a fall, 73 A at 40.8 V; the heat in the windings comes on top and is not counted there.
+
+```
+pack ─ fuse ─┬─ BMS, always-on 3.3 V
+             ├─ 12 V ─ computers, cameras, microphones ─ 5 V ─ CAN bridges
+             ├─ 24 V ─ hands, foot sensors, coils
+             ├─ contactor (pre-charge relay and resistor beside it) ─ 31 joint modules
+             └─ charging relay ─ inlet ┄ cable ┄ charger
+```
+
+| Part | Chosen | What decided it |
+|---|---|---|
+| Battery management | Orion Jr 2 with CAN | 1–16 cells; 1.1 W at work, about 0.1 shut down; its maker publishes the charger's configuration [44][45] |
+| Contactor | Altran ALEV100-CN | 100 A, 200 A for 3 minutes, current both ways, 0.19 kg. Its 24 V coil: the 48 V one closes from 38.4 V, and the pack falls to 30 [46] |
+| Pre-charge and charging relays | 2 × Littelfuse DCNHF20NH24-Q | 20 A both ways; the maker's page read only as a search excerpt |
+| Fuse | Littelfuse JLLN125, Class T | Breaks 20 kA of direct current. Bolt-down 70 V fuses break 2.5 kA, and the pack's short circuit is at least 0.84 kA — 50.4 V over 60 mΩ, the most the cells' maker allows [4] — with no upper bound known |
+| 12 V and 24 V | XP Power QSB30048S12 and QSB30048S24 | 18–75 V in, 300 W, 89 and 91%, isolated, so that a failed switch does not put the pack on the computers' rail; 114 g each [47] |
+| 5 V | Pololu D24V22F5 | From the 12 V rail; 2.5 A against 1.75 |
+| Always-on 3.3 V | TI TPSM365R3 | 3–65 V in, 4 µA with no load at 24 V [48] |
+| Charger | Delta-Q IC650, 48 V, CAN | Up to 72 V and 13.5 A, starts from any voltage the pack can have, IP66, 2.4 kg [49]. Mean Well's NPB-750-48 charges only from 42 V and comes set to 57.6 |
+| Inlet and cable | Rosenberger RoPD C003-B1 and C003-03 | 25 A, 60 V, magnetic, four signal contacts: CAN and the 12 V that tells the BMS it is charging [50] |
+
+**Looked at and left.** Enepaq's Tiny BMS switches 50 A continuously and 150 A for under 10 s, and its maker's pages could not be read. RoboteQ's BMS1060 does the BMS's, contactor's and charging relay's work in 0.25 kg, but a seller marks its current version as not for new designs.
+
+**Open.** What drives the coils: the BMS's outputs carry 0.175 A and the contactor's coil takes 0.25. The pre-charge resistor. An emergency stop, which no chapter defines. Where braking energy goes when the pack is full. Whether the fuse carries 139 A, 1.11 times its rating, for 30 s. The converters' heat, about 28 W at 230 W of 12 V, is not in the flow of the compute branch.
+
 ## 4. Compute
 
 | Property | Figure | Source |
@@ -785,7 +813,7 @@ Each pair is the mechanical work counted net, as if braking came back to the bus
 
 The knee's 12 rad/s with margin, 115 rpm, is met only at the nominal voltage and above. So **running ends at about 37 V and the pack is to be treated as empty at about 32 V**, where the knee can no longer make a recovery step at the speed §6e asks, and not at the cell's 30; what share of the energy lies under either depends on the discharge curve at the load, which was not read into the model. Walking holds to the end.
 
-**The parts that follow.** Battery management: Orion Jr 2, 1 to 16 cells, 10–60 V supply, 181 × 102 × 38 mm and 0.21 kg, 150 mA of passive balancing, CAN 2.0B as an option [44], in place of the Orion BMS 2, which starts at 24 cells. The DC-DC candidates are for 48 V: Vicor's DCM3717 takes 40–60 V and so does not cover 30–50.4; the half-brick's range was not read. A converter for 30–50.4 V in is open (plan E-4), and since 2026-12-24 one of its rails feeds the two hands: 24 to 48 V, at most 3 A each at 24 V by a seller's table. Pre-charge, contactor and fuse are sized to 58 A continuous and 174 A for 30 s, and the cable between the two boxes carries it across the trunk's coupled joint.
+**The parts that follow.** Battery management: Orion Jr 2, 1 to 16 cells, 10–60 V supply, 181 × 102 × 38 mm and 0.21 kg, 150 mA of passive balancing, CAN 2.0B as an option [44], in place of the Orion BMS 2, which starts at 24 cells. The DC-DC candidates are for 48 V: Vicor's DCM3717 takes 40–60 V and so does not cover 30–50.4; the half-brick's range was not read. A converter for 30–50.4 V in was open until 2026-12-24, when GEMs-v0's were chosen ([§3](#gems-v0s-power-2026-12-24-plan-d-14)); GEMs-v1's loads on them are not reckoned. Pre-charge, contactor and fuse are sized to 58 A continuous and 174 A for 30 s, and the cable between the two boxes carries it across the trunk's coupled joint.
 
 ## 7. References
 
@@ -839,4 +867,10 @@ Joint torque requirements used by the sizing script: ankle peak 1.4 Nm/kg at pus
 | 41 | Fukuchi R.K., Fukuchi C.A., Duarte M., [A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics](https://doi.org/10.7717/peerj.3298), *PeerJ* 5:e3298, 2017; data [10.6084/m9.figshare.4543435](https://doi.org/10.6084/m9.figshare.4543435), version 5, CC BY 4.0 — processed and force files, checked against their MD5; not vendored |
 | 42 | Fukuchi C.A., Fukuchi R.K., Duarte M., [A public dataset of overground and treadmill walking kinematics and kinetics in healthy individuals](https://doi.org/10.7717/peerj.4640), *PeerJ* 6:e4640, 2018 (read in full through Europe PMC, PMC5922232); data [10.6084/m9.figshare.5722711](https://doi.org/10.6084/m9.figshare.5722711) v6, CC BY 4.0: treadmill T01–T08 at 40–145% of self-selected speed; processed knt files, moments in Nm/kg, Cardan Z–X–Y (the authors' Visual3D pipeline `wbdsOvergroundDA.v3s` and script `wbdsExploratoryDA.m`) |
 | 43 | Unitree Robotics, product pages: [H2](https://www.unitree.com/H2) — about 70 kg with battery, 15 Ah (0.972 kWh), maximum 75.6 V, battery life "About 3h"; [G1](https://www.unitree.com/g1) — about 35 kg, 13 string lithium battery, 9000 mAh, battery life "About 2h" — read on 2026-11-24; neither states the conditions. The 3.6 V a cell in §6m is an assumption |
-| 44 | Ewert Energy Systems, [Orion Jr 2 specifications](https://www.orionbms.com/downloads/documents/orionjr2_specifications.pdf), read on 2026-11-24 |
+| 44 | Ewert Energy Systems, [Orion Jr 2 specifications](https://www.orionbms.com/downloads/documents/orionjr2_specifications.pdf), read on 2026-11-24; [wiring manual](https://www.orionbms.com/manuals/pdf/jr2_wiring_manual.pdf), read on 2026-12-24 |
+| 45 | Ewert Energy Systems, [Interfacing with Delta-Q IC Series Chargers](https://www.orionbms.com/?p=2825), read on 2026-12-24 |
+| 46 | Altran Magnetics, [ALEV100 datasheet](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7158/ALEV100_DataSheet_05-Feb-2025.pdf), rev. K, 2025-02-05 |
+| 47 | XP Power, [QSB300 datasheet](https://www.xppower.com/storage/portals/0/pdfs/SF_QSB300.pdf), read on 2026-12-24 |
+| 48 | Texas Instruments, [TPSM365R3 datasheet](https://www.ti.com/lit/ds/symlink/tpsm365r3.pdf), read on 2026-12-24 |
+| 49 | Delta-Q Technologies, [IC650 specification sheet](https://fullriverbattery.b-cdn.net/wp-content/uploads/deltaq-ic650-english.pdf), document 720-0011, 2015-11-24, a seller's copy |
+| 50 | Rosenberger, [C003-B1](https://products.rosenberger.com/_ocassets/db/C003-B1-XXX-Y_DB.pdf) and [C003-03](https://products.rosenberger.com/_ocassets/db/C003-03-XXX-Y_DB.pdf) datasheets, read on 2026-12-24 |

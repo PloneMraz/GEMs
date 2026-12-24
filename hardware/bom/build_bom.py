@@ -92,6 +92,12 @@ SOURCED_MASS = {
     "GEM-13240": ("0.009", "Transcend MTE712P datasheet: 9 g"),
     "GEM-13270": ("0.0149", "ENCOS manual V3.13, EtherCAT to CAN module: 14.9 g"),
     "GEM-13120": ("0.21", "Orion Jr 2 specification: 7.6 oz, BMS only"),
+    "GEM-13151": ("0.19", "Altran ALEV100 datasheet, rev. K: 0.19 kg"),
+    "GEM-13161": ("0.114", "XP Power QSB300 datasheet: 114 g, without its heat sink"),
+    "GEM-13162": ("0.114", "XP Power QSB300 datasheet: 114 g, without its heat sink"),
+    "GEM-13163": ("0.0023", "Pololu D24V22F5, maker's page as excerpted by search: 2.3 g"),
+    "GEM-13190": ("0.015", "Rosenberger C003-B1 datasheet: 15 g, connector only, without its wires"),
+    "GEM-31010": ("2.4", "Delta-Q IC650 specification sheet 720-0011: 2.4 kg"),
     "GEM-13210": ("0.31", "NVIDIA Jetson T5000: a retailer's listed item weight; NVIDIA's datasheet DS-11945 states none"),
 }
 
@@ -179,8 +185,9 @@ UPG_PARENTS = {"GEM-18080", "GEM-18090"}
 
 
 # Parts only one version has, among those listed in tables below.
-ONLY_V1 = {"GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13250", "GEM-13340"}
-ONLY_V0 = {"GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13190"}
+ONLY_V1 = {"GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13340"}
+ONLY_V0 = {"GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155",
+           "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13171", "GEM-13180", "GEM-13190"}
 
 
 def bearing_loads(sz):
@@ -350,23 +357,44 @@ def build(version="v0"):
     for pn, d, cat, ref, req, n in [
         ("GEM-13120", "Battery management system", "OTS", "plan E-2", "monitoring, balancing, protection",
          "bought, configured (plan F-9); 12 cells in series (D-4)"),
+        ("GEM-13121", "Current sensor of the BMS", "OTS", "plan E-2", "Hall effect, 200 A either way",
+         "sold with the BMS by its maker; without it no state of charge; part number and mass not read"),
         ("GEM-13130", "Pack enclosure", "MFG", "plan M-2", "", ""),
         ("GEM-13140", "Supercapacitor bank", "OTS", "spec 03.2 measure 3", "burst power", ""),
         ("GEM-13150", "Pre-charge, contactor and fuse set", "OTS", "plan E-2", "30.0-50.4 V; %.0f A continuous, %.0f A for 30 s (D-4)" % (CELL_AH * at["parallel"], 3 * CELL_AH * at["parallel"]), ""),
-        ("GEM-13160", "DC-DC converter set, HV to logic rails", "OTS", "plan E-4",
-         "HV to logic rails" + ("" if v1 else "; a rail of 24 to 48 V for the two hands, 3 A each at 24 V; 24 V for the boards of the two sole sensors, 0.25 A each; 12 V, about 230 W at most, for the three computers, the depth camera and the microphone board; 5 V, 0.35 A each, for the five CAN bridges; from the bus's 30.0-50.4 V"),
+        ("GEM-13151", "Contactor, motor bus", "OTS", "plan D-14, E-2", "30.0-50.4 V; %.0f A continuous, %.0f A for 30 s; current both ways; 24 V coil" % (CELL_AH * at["parallel"], 3 * CELL_AH * at["parallel"]),
+         "the motors are behind it, the computers and sensors before it"),
+        ("GEM-13152", "Relay, pre-charge and charging", "OTS", "plan D-14, E-2", "60 V; 14 A; current both ways; 24 V coil",
+         "one closes first, through the resistor; one joins the charging inlet to the pack"),
+        ("GEM-13153", "Pre-charge resistor", "OTS", "plan D-14, E-2", "",
+         "OPEN: its value waits for the input capacitance of the 31 joint modules, which no maker states"),
+        ("GEM-13154", "Fuse, pack", "OTS", "plan D-14, E-2", "50.4 V DC; carries %.0f A for 30 s; breaks the pack's short circuit" % (3 * CELL_AH * at["parallel"]),
+         "with its holder. The cells' maker gives at most 20 mOhm a cell: at least 0.84 kA, no upper bound known"),
+        ("GEM-13155", "Coil driver", "OTS", "plan D-14, E-2; plan F-9", "24 V, 0.25 A to the contactor; both relays",
+         "OPEN: no part chosen. The BMS's outputs carry 0.175 A at most; closes only when both the BMS and the real-time computer allow"),
+        ("GEM-13160", "DC-DC converter set, HV to logic rails", "OTS", "plan E-4", "HV to logic rails",
          "bought modules, one per rail: rails and count IMPL (plan E-4)"),
-        ("GEM-13170", "Always-on rail regulator", "OTS", "spec 03.6" if v1 else "spec 03.4; spec 06.5", "tens of microwatts",
+        ("GEM-13161", "DC-DC converter, 12 V", "OTS", "plan D-14, E-4", "30.0-50.4 V in; about 230 W at most",
+         "the three computers, the depth camera, the microphone board, the 5 V converter; cooled through its base plate"),
+        ("GEM-13162", "DC-DC converter, 24 V", "OTS", "plan D-14, E-4", "30.0-50.4 V in; about 7 A at most",
+         "two hands, 3 A each; two boards of the sole sensors, 0.25 A each; the coils; cooled through its base plate"),
+        ("GEM-13163", "DC-DC converter, 5 V", "OTS", "plan D-14, E-4", "12 V in; 1.75 A",
+         "five CAN bridges, 0.35 A each"),
+        ("GEM-13170", "Always-on rail regulator", "OTS", "spec 03.6", "tens of microwatts",
          "no bought part checked against the quiescent budget yet (2026-11-05)"),
+        ("GEM-13171", "Always-on rail regulator, 3.3 V", "OTS", "spec 03.4; spec 06.5", "30.0-50.4 V in; about 0.1 mW with no load",
+         "the beacon and the wake-up receiver; on the power connection board"),
+        ("GEM-13180", "Power connection board", "PCBA", "plan D-14, E-4", "carries the converters, the regulator, the capacitors their makers ask for and a fuse to each branch",
+         "does nothing but connect (CLAUDE.md 2); not drawn"),
         ("GEM-13190", "Charging inlet", "OTS", "spec 03.5", "about %.0f A at 0.3C" % (0.3 * CELL_AH * at["parallel"]),
-         "which connector, and where on the body: IMPL"),
+         "magnetic, two power and four signal contacts; its contacts are dead until the charging relay closes; where on the body: IMPL"),
     ]:
         if pn in (ONLY_V0 if v1 else ONLY_V1):
             continue
         m, mb_ = SOURCED_MASS.get(pn, ("", ""))
         b.use(power, b.part(pn, d, cat, "MAKE" if cat != "OTS" else "BUY",
                             uom="SET" if pn in ("GEM-13150", "GEM-13160") else "EA", level="L1",
-                            mass=m, basis=mb_, ref=ref, req=req, notes=n))
+                            mass=m, basis=mb_, ref=ref, req=req, notes=n), "2" if pn == "GEM-13152" else "1")
 
     compute = b.part("GEM-13200", "Compute assembly", "ASSY", "MAKE", level="L1", ref="plan E-5")
     b.use(torso, compute)
@@ -584,11 +612,14 @@ def build(version="v0"):
     else:
         ground = b.part("GEM-31000", "Charging set, by cable", "ASSY", "MAKE",
                         level="L1", ref="spec 03.5", notes="Ground equipment; not part of the body")
-        b.use(ground, b.part("GEM-31010", "Charger, cable", "OTS", "BUY", level="L0", ref="spec 03.5",
+        b.use(ground, b.part("GEM-31010", "Charger, cable", "OTS", "BUY", level="L1", ref="spec 03.5; plan D-14",
+                             mass=SOURCED_MASS["GEM-31010"][0], basis=SOURCED_MASS["GEM-31010"][1],
                              req="12 cells in series, to 50.4 V; about %.1f kW, the 0.3C the cell's life is stated for" % (0.3 * at["pack_kwh"]),
                              notes="charges under the BMS's control"))
-        b.use(ground, b.part("GEM-31020", "Charging cable and plug", "OTS", "BUY", uom="SET", level="L0", ref="spec 03.5",
+        b.use(ground, b.part("GEM-31020", "Charging cable and plug", "OTS", "BUY", uom="SET", level="L1", ref="spec 03.5; plan D-14",
                              notes="with the inlet, GEM-13190"))
+        b.use(ground, b.part("GEM-31030", "Supply, 12 V, for the BMS's charging input", "OTS", "BUY", level="L0", ref="spec 03.5; plan D-14",
+                             req="12 V, 2 W; from the mains", notes="tells the BMS that it is charging, through a signal contact of the inlet; no part chosen"))
 
     for pn, _, parents, _, _ in SOFTWARE:
         if parents.startswith("GEM-") and parents not in UPG_PARENTS:

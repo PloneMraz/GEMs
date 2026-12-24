@@ -98,7 +98,7 @@ A module on its own axis brings a bearing with it. Hip roll and ankle pitch are 
 | +30° | 110° | 52° |
 | +45° | 102° | 52° |
 
-**Extension stops at 52°**, where the thigh's arm meets hip roll's outer crank. The declared target was 90 and is 50 since (Plone, 2026-12-24): with flexion 170° in all, against about 150 in a person ([kinematics](../../kinematics.md)). An arm outside the rods would reach 90, and cut 12 mm into the hanging wrist. In the simulation's tasks and falls the hip never extends past 17°.
+**Extension stops at 52°**, where the thigh's arm meets hip roll's outer crank. The declared target was 90 and is 50 since (Plone, 2026-12-24): with flexion 170° in all, against about 150 in a person ([kinematics](../../kinematics.md)). An arm outside the rods would reach 90, and cut 12 mm into the hanging wrist. In the simulation's tasks and falls the hip never extends past 18°.
 
 **The knee's module still carries the leg on its own bearing**, asked at its output face for the ground's force and the frontal moment of running, 0.97 Nm/kg as the runners' mean, 1.70 the highest:
 

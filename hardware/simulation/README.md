@@ -27,7 +27,7 @@ No figure is set yet for reading and writing: size of print, distance, size of l
 
 82.9 kg: structure 24.9, joint modules 35.9, fixed mass 15.0, pack 4.9, cover 2.2, as [spec 02.5](../../spec/02-structure-and-motion.md#25-mass-envelope) states them. The modules are those of [spec 02.6](../../spec/02-structure-and-motion.md#26-actuation-and-manipulation). They hold every check of [`actuator_sizing.py`](../electrical/actuator_sizing.py) with this version's demands, and still hold at 5% over the body's mass. How it differs from GEMs-v1 is in [that version's page](../../versions/v1/README.md).
 
-The hip and its [bearings](../mechanical/modules/README.md#bearings-2026-12-24), with what is open there, are the same in both versions. The hip's limits in the model are the declared ones, 120° of flexion and 50 of extension; no task or fall goes past 97 and 30.
+The hip and its [bearings](../mechanical/modules/README.md#bearings-2026-12-24), with what is open there, are the same in both versions. The hip's limits in the model are the declared ones, 120° of flexion and 50 of extension; no task or fall goes past 97 and 18.
 
 ## Files
 

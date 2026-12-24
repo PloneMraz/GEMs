@@ -1,10 +1,10 @@
 joint,module,x_mm,y_mm,z_mm,output_x,output_y,output_z,housing_link,place,outside_segments_mm,travel_lower_deg,travel_upper_deg,clear_lower_deg,clear_upper_deg,stopped_by
 l_hip_pitch,EC-A10020-P2-24,0.00,90.00,-150.00,0,1,0,l_hip_roll_link,centred on the hip,14.1,-120,90,-120,90,
 r_hip_pitch,EC-A10020-P2-24,0.00,-90.00,-150.00,0,-1,0,r_hip_roll_link,centred on the hip,14.1,-120,90,-120,90,
-l_hip_roll,EC-A10020-P2-24,0.00,74.00,-14.00,1,0,0,pelvis,"above the hip pitch module, in the pelvis, by a parallelogram",0.0,-30,45,-6,22,l_ankle_pitch / r_ankle_pitch; l_hip_pitch / l_wrist_pitch
-r_hip_roll,EC-A10020-P2-24,0.00,-74.00,-14.00,1,0,0,pelvis,"above the hip pitch module, in the pelvis, by a parallelogram",0.0,-45,30,-22,6,l_ankle_pitch / r_ankle_pitch; r_hip_pitch / r_wrist_pitch
-l_hip_yaw,EC-A4315-P2-36,0.00,90.00,-249.75,0,0,-1,l_hip_pitch_link,"below it, in the thigh",0.0,-45,45,-45,45,
-r_hip_yaw,EC-A4315-P2-36,0.00,-90.00,-249.75,0,0,-1,r_hip_pitch_link,"below it, in the thigh",0.0,-45,45,-45,45,
+l_hip_roll,EC-A10020-P2-24,-22.50,74.00,-14.00,-1,0,0,pelvis,"above the hip pitch module, in the pelvis, by a parallelogram behind the hip",0.0,-30,45,-6,22,l_ankle_pitch / r_ankle_pitch; l_hip_pitch / l_wrist_pitch
+r_hip_roll,EC-A10020-P2-24,-22.50,-74.00,-14.00,-1,0,0,pelvis,"above the hip pitch module, in the pelvis, by a parallelogram behind the hip",0.0,-45,30,-22,6,l_ankle_pitch / r_ankle_pitch; r_hip_pitch / r_wrist_pitch
+l_hip_yaw,EC-A4315-P2-36,0.00,90.00,-283.75,0,0,-1,l_hip_pitch_link,"in the thigh, below the sweep past hip roll's bearings",0.0,-45,45,-45,45,
+r_hip_yaw,EC-A4315-P2-36,0.00,-90.00,-283.75,0,0,-1,r_hip_pitch_link,"in the thigh, below the sweep past hip roll's bearings",0.0,-45,45,-45,45,
 l_knee,EC-A13715-P1-12.67,0.00,90.00,-550.00,0,1,0,l_thigh,centred on the knee,40.8,-60,140,-60,140,
 r_knee,EC-A13715-P1-12.67,0.00,-90.00,-550.00,0,-1,0,r_thigh,centred on the knee,40.8,-60,140,-60,140,
 l_ankle_pitch,RMD-X12-P20-320,0.00,82.00,-750.00,0,1,0,l_shank,"in the calf, 200 mm above the ankle, by a parallelogram",33.0,-30,50,-30,50,

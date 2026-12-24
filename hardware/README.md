@@ -2,9 +2,9 @@
 
 The body itself, as a design. The skeleton, the catalogue of joint modules and the hip are those of every [version](../versions/README.md).
 
-**GEMs-v0's here:** the kinematics, the module sizing, the bills of materials, the URDF and the simulation. The tools take `--version v1`, or write both, for [GEMs-v1](../versions/v1/README.md).
+**GEMs-v0's here:** the kinematics, the module sizing, the bills of materials, the URDF, the CAD and the simulation. The tools take `--version v1`, or write both, for [GEMs-v1](../versions/v1/README.md).
 
-**Still GEMs-v1's:** the CAD in `mechanical/` — its knee, ankle pitch and trunk yaw modules are the larger ones, its pack 60 cells — which is to be redrawn next; and the reasoning in the documents of `mechanical/` and `electrical/`, where "the reference", "the reference design" and "spec 02" to "spec 05" mean GEMs-v1 and its chapters.
+**Still GEMs-v1's:** the reasoning in the documents of `mechanical/` and `electrical/`, where "the reference", "the reference design" and "spec 02" to "spec 05" mean GEMs-v1 and its chapters.
 
 | Document | Contents | Status |
 |---|---|---|

@@ -5,8 +5,10 @@
 Room for the battery pack: how many catalogue pouch cells fit in each part of
 the trunk, around the joint modules of layout.csv (plan M-2, D-5).
 
-    python3 hardware/mechanical/modules/pack_fit.py            # needs numpy; a few minutes
-    python3 hardware/mechanical/modules/pack_fit.py --layout   # write pack.csv: the reference pack, cell by cell
+    python3 hardware/mechanical/modules/pack_fit.py            # needs numpy
+    python3 hardware/mechanical/modules/pack_fit.py --layout   # write pack.csv: the pack, cell by cell
+    python3 hardware/mechanical/modules/pack_fit.py --turn     # the joints turned, the pack against the modules
+    ... --version v1                                           # GEMs-v1's modules and pack, in versions/v1/cad/
 
 Cells are boxes at their largest printed tolerance with 0.5 mm between faces, laid
 by a greedy lattice in free space 2 mm fine. Nothing is kept for walls, terminals,
@@ -16,13 +18,23 @@ from every module, 10 from hip pitch, which turns, 18 from the trunk's own,
 which turn against the segment, and the circle the neck pitch module sweeps.
 """
 
+import argparse
 import itertools
+import math
+import os
 import pathlib
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+ap = argparse.ArgumentParser(description="room for the battery pack")
+ap.add_argument("--version", choices=("v0", "v1"), default="v0")
+ap.add_argument("--layout", action="store_true", help="write pack.csv")
+ap.add_argument("--turn", action="store_true", help="the joints turned, the pack against the modules")
+ARGS = ap.parse_args()
+os.environ["GEMS_MODULES_VERSION"] = ARGS.version      # before generate_modules is read
 import generate_modules as g  # noqa: E402
 
 S = 2.0
@@ -60,10 +72,12 @@ def free(x0, x1, yh, z0, z1, rows):
     return ok
 
 
-# The reference pack (spec 03.1, plan M-2, 2026-11-24): SA03 cells in two boxes, 3 mm of
-# wall on every side, the back at -150 mm, the left half mirrored; how many of
-# each, a choice, so that each box is filled about alike: name, zone, cells
-PACK = [("upper", (-150, -20, 124, 240, 424), 40), ("lower", (-150, 40, 155, 122, 208), 20)]
+# The pack (spec 03.1, plan M-2): SA03 cells in two boxes, eight of the twelve
+# groups in the upper back and four below, 3 mm of wall on every side, the left
+# half mirrored: name, zone, cells. The back is a choice: GEMs-v1's at -150 mm
+# (2026-11-24); GEMs-v0's, a fifth fewer cells, at -130, where the boxes are filled no tighter.
+BACK, CELLS_P = {"v0": -130, "v1": -150}[ARGS.version], g.AT["parallel"]
+PACK = [("upper", (BACK, -20, 124, 240, 424), 8 * CELLS_P), ("lower", (BACK, 40, 155, 122, 208), 4 * CELLS_P)]
 WALL = 3.0
 
 
@@ -110,21 +124,70 @@ def layout(rows):
     return out
 
 
+def turned(joint):
+    """The least distance, mm, from a cell to a module of another link, `joint`
+    turned alone through its mechanical travel in steps of 2 degrees, and
+    where: the pack's boxes turn with the segments that hold them."""
+    robot, joints, rows = g.place()
+    lim = next([float(j.find("limit").get(k)) for k in ("lower", "upper")] for j in robot.findall("joint") if j.get("name") == joint)
+    share = sum(1 for k in joints.values() if k["mimic"] == joint) + 1
+    pts, link = [], []
+    for box, c, d in g.pack_cells():
+        n = [max(2, int(v / 6) + 2) for v in d]
+        q = np.stack(np.meshgrid(*[np.linspace(a - b / 2, a + b / 2, k) for a, b, k in zip(c, d, n)], indexing="ij"), -1).reshape(-1, 3)
+        q = q[((np.abs(q - np.array(c)) * 2 - np.array(d)) > -1e-6).any(1)]
+        pts.append(q)
+        link += [{"upper": "torso", "lower": "spine_thoracic"}[box]] * len(q)
+    pts, link = np.concatenate(pts), np.array(link)
+    best = (1e9, "", 0.0)
+    for a in np.linspace(lim[0], lim[1], max(3, int(math.degrees(lim[1] - lim[0]) * share / 2) + 1)):
+        pose = g.fk(joints, {joint: float(a)})
+        p = np.empty_like(pts)
+        for l in ("torso", "spine_thoracic"):
+            r, t = pose[l]
+            p[link == l] = pts[link == l] @ np.array(r).T + np.array(t)
+        for m in rows:
+            c, d, r, h = g.posed(m, pose)
+            w = p - np.array(c)
+            t = w @ np.array(d)
+            rad = np.sqrt(np.maximum(0, (w * w).sum(1) - t * t)) - r
+            z = np.abs(t) - h / 2
+            v = float((np.hypot(np.maximum(rad, 0), np.maximum(z, 0)) + np.minimum(np.maximum(rad, z), 0)).min())
+            best = min(best, (v, m["name"], math.degrees(a) * share))
+    return joint, best
+
+
+def zone_row(z):
+    name, x0, x1, yh, z0, z1 = z
+    ok = free(x0, x1, yh, z0, z1, g.place()[2])
+    cells = []
+    for c, (a, b, t, wh, gm) in CELLS.items():
+        n = fill(ok, (a, b, t))
+        cells.append("%s: %d cells, %.2f kWh" % (c, n, n * wh / 1000))
+    return "%-30s free %.1f L   %s" % (name, ok.sum() * S ** 3 / 1e6, "; ".join(cells))
+
+
 def main():
     rows = g.place()[2]
-    if "--layout" in sys.argv:
+    if ARGS.turn:
+        names = ["trunk_yaw", "trunk_pitch", "trunk_roll", "neck_yaw", "neck_pitch"] + ["l_" + j for j in ("shoulder_pitch", "shoulder_roll", "shoulder_yaw", "elbow", "hip_pitch", "hip_roll", "hip_yaw")]
+        with ProcessPoolExecutor() as ex:
+            res = list(ex.map(turned, names))
+        for j, (v, m, a) in res:
+            print("%-16s least %5.1f mm, to %s at %.0f deg" % (j, v, m, a))
+        short = [j for j, b in res if b[0] < WALL]
+        print("a cell comes within %.0f mm of a module: %s" % (WALL, ", ".join(short) or "never"))
+        return 0        # a report: a pose past where two modules already meet counts here too
+    if ARGS.layout:
         text = "box,x_mm,y_mm,z_mm,dx_mm,dy_mm,dz_mm\n" + "".join(
             "%s,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f\n" % ((n,) + c + d) for n, c, d in layout(rows))
-        (pathlib.Path(__file__).resolve().parent / "pack.csv").write_text(text, encoding="utf-8")
-        return
-    for name, x0, x1, yh, z0, z1 in ZONES:
-        ok = free(x0, x1, yh, z0, z1, rows)
-        cells = []
-        for c, (a, b, t, wh, gm) in CELLS.items():
-            n = fill(ok, (a, b, t))
-            cells.append("%s: %d cells, %.2f kWh" % (c, n, n * wh / 1000))
-        print("%-30s free %.1f L   %s" % (name, ok.sum() * S ** 3 / 1e6, "; ".join(cells)), flush=True)
+        (g.DATA / "pack.csv").write_text(text, encoding="utf-8")
+        return 0
+    with ProcessPoolExecutor() as ex:
+        for line in ex.map(zone_row, ZONES):
+            print(line, flush=True)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

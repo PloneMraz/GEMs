@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T07:00:51Z",
+    "timestamp": "2026-12-24T07:23:24Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -151,7 +151,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/modules/bearings.py",
       "name": "hardware/mechanical/modules/bearings.py",
-      "version": "sha256:8083d2186470",
+      "version": "sha256:f7149b755fcd",
       "description": "Joint bearings: places, loads and clearances",
       "supplier": {
         "name": "Plone Mraz"
@@ -166,7 +166,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8083d218647010b2ce0b412dcdd13040a5239dfe3dc2bfec8b3cf4ff8dd2b782"
+          "content": "f7149b755fcded6ddaaad3069bd8598ab0fad6aaf94e733b5adf5c60bbf213f2"
         }
       ],
       "scope": "excluded",
@@ -271,7 +271,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/skeleton/generate_skeleton.py",
       "name": "hardware/mechanical/skeleton/generate_skeleton.py",
-      "version": "sha256:d550a57b194f",
+      "version": "sha256:8d44451ce388",
       "description": "CAD skeleton generator (FreeCAD) and audit against the URDF",
       "supplier": {
         "name": "Plone Mraz"
@@ -286,7 +286,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "d550a57b194fc80c99c2ab308d250dc9f5fd37ca7face5d1b996603228fa1dcd"
+          "content": "8d44451ce3889bd704925d322d1bdd80c8ffffe35923e23387f801ff645e8a89"
         }
       ],
       "scope": "excluded",

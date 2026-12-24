@@ -87,8 +87,7 @@ sys.path.insert(0, str(REPO / "hardware" / "sim-model"))
 
 import generate_urdf as gu  # noqa: E402  (the declaration, encoded once)
 sys.path.insert(0, str(REPO / "hardware" / "electrical"))
-from actuator_sizing import load as sizing  # noqa: E402  (the modules spec 02.6 declares)
-asz = sizing("v1")  # the drawings still hold GEMs-v1's modules and loads
+import actuator_sizing as asz  # noqa: E402  (the modules spec 02.6 declares, GEMs-v0's)
 
 # Author of the released file (workspace rule, 2026-11-03), in the STEP
 # header's encoding: ISO 10303-21 strings are ASCII, wider characters \X2\.
@@ -103,12 +102,11 @@ ENV_MODE, ENV_OUT, ENV_FCSTD = "GEMS_SKELETON_MODE", "GEMS_SKELETON_OUT", "GEMS_
 
 # The module spec 02.6 declares at the joint, and its envelope: (module, outer
 # diameter mm, thickness mm), from the maker's sheet (hardware/electrical/
-# README.md §6f, §6g, §6k): ENCOS motor data manual V3.13, "电机尺寸(外径×厚度)" 170×73
-# and 124×85. Not yet procured:
+# README.md §6f, §6g, §6k): ENCOS motor data manual V3.13, "电机尺寸(外径×厚度)" 124×85. Not yet procured:
 # rank 1 in hardware/bom/avl.csv. The same rows as JOINT_MODULE of
 # hardware/electrical/actuator_sizing.py; the audit checks they agree.
 HIP_PITCH = ("ENCOS EC-A10020-P2-24", 124.0, 85.0)
-KNEE = ("ENCOS EC-A13715-P1-12.67", 170.0, 73.0)
+KNEE = ("ENCOS EC-A10020-P2-24", 124.0, 85.0)      # GEMs-v1's is the EC-A13715-P1-12.67, 170 x 73
 TRUNK_PITCH = ("ENCOS EC-A10020-P2-24", 124.0, 85.0)
 JOINT_MODULES = {
     "l_hip_pitch": HIP_PITCH, "r_hip_pitch": HIP_PITCH,

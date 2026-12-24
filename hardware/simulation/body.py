@@ -149,14 +149,15 @@ def parts():
         out.append((p + "hand", "hand", by_rule["hands"] / 2, (0.0, 0.0, gu.seg_centre_z("hand")), *seg_shape("hand")))
     out.append(("torso", "compute, power boards, fans", by_rule["torso"], (0.03, 0.0, 0.08), "box", (0.08, 0.20, 0.14)))
 
-    # the pack where GEMs-v1 holds it: two thirds in the upper back
+    # the pack where the drawings hold it: two thirds in the upper back
     boxes = {}
     with open(ROOT / "hardware/mechanical/modules/pack.csv", newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             boxes.setdefault(r["box"], []).append([float(r[k]) / 1000 for k in ("x_mm", "y_mm", "z_mm")])
-    for box, link, share, size in (("upper", "torso", 2 / 3, (0.06, 0.22, 0.14)), ("lower", "spine_thoracic", 1 / 3, (0.06, 0.16, 0.10))):
+    cells = sum(len(b) for b in boxes.values())
+    for box, link, size in (("upper", "torso", (0.06, 0.22, 0.14)), ("lower", "spine_thoracic", (0.06, 0.16, 0.10))):
         c = [sum(x[k] for x in boxes[box]) / len(boxes[box]) for k in range(3)]
-        out.append((link, "pack", PACK_KG * share, tuple(a - b for a, b in zip(c, off[link])), "box", size))
+        out.append((link, "pack", PACK_KG * len(boxes[box]) / cells, tuple(a - b for a, b in zip(c, off[link])), "box", size))
 
     # the modules, each with its torque sensor, on the link that holds its housing
     sensor = by_rule["modules"] / 31

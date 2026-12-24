@@ -6,6 +6,7 @@ The leg's bearings: where they sit, what they carry, and how far the hip still
 turns round them.
 
     python3 hardware/mechanical/modules/bearings.py     # the loads and the hip's clear travel; exits 1 if short; needs numpy
+    python3 hardware/mechanical/modules/bearings.py --version v1
 
 A module on its own axis brings a bearing with it; a module that stands off its
 axis, as hip roll's and ankle pitch's do, does not, and each of these two axes
@@ -22,6 +23,7 @@ and the loads; the travel, which needs numpy, is checked only here.
 
 from __future__ import annotations
 
+import argparse
 import math
 
 # Deep groove ball bearings, SKF: bore, outside diameter, width, mm; basic static
@@ -36,7 +38,7 @@ MARGIN, RING_MARGIN = 1.5, 2.0      # least rating over load: ball bearings unde
 # What ENCOS rates the bearing inside a module for, where the leg still hangs on
 # it: radial or axial load, kN, and bending, Nm (manual V3.13); and the output
 # face from the module's middle, mm.
-OWN = {"EC-A13715-P1-12.67": (6.76, 300.0, 36.5)}
+OWN = {"EC-A10020-P2-24": (6.76, 300.0, 42.5), "EC-A13715-P1-12.67": (6.76, 300.0, 36.5)}
 # Peak moment about the fore-and-aft axis running at 2.5 m/s, Nm per kg of body,
 # the mean of the 31 runners' own cycle-averaged peaks, and the highest runner's:
 # the same dataset as GRF_BW, the right leg, the larger of the two.
@@ -356,7 +358,11 @@ def main():
     import sys
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "electrical"))
     from actuator_sizing import load as sizing
-    asz = sizing("v1")  # the drawings still hold GEMs-v1's modules and loads
+    ap = argparse.ArgumentParser(description="the leg's bearings")
+    ap.add_argument("--version", choices=("v0", "v1"), default="v0")
+    version = ap.parse_args().version
+    asz = sizing(version)
+    print("Bearings, GEMs-%s, %.1f kg" % (version, asz.REF_MASS))
     kg, bad = asz.REF_MASS, False
     peak = lambda n: asz.MODULE_CATALOGUE[asz.JOINT_MODULE[n]][2]
     for what, name, rated, kn, least in loads(asz):

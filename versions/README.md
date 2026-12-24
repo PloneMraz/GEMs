@@ -22,4 +22,4 @@ A version states what it raises, from what to what, and what follows. What it do
 
 ## Where the move stands
 
-Until 2026-12-24 the repository was written for GEMs-v1 alone, which its documents call "the reference design", "the reference" or "the baseline". `spec/` now speaks for GEMs-v0, and so do the tools: sizing, mass budget, bill of materials, URDF, simulation. For GEMs-v1 the same tools take the figures of [`v1/raised.py`](v1/raised.py) in their place. **Still GEMs-v1's: the CAD in [`hardware/mechanical/`](../hardware/mechanical/README.md), the reasoning in the documents of `hardware/`, and the [`plan/`](../plan/PLAN.md).**
+Until 2026-12-24 the repository was written for GEMs-v1 alone, which its documents call "the reference design", "the reference" or "the baseline". `spec/` now speaks for GEMs-v0, and so do the tools: sizing, mass budget, bill of materials, URDF, CAD, simulation. For GEMs-v1 the same tools take the figures of [`v1/raised.py`](v1/raised.py) in their place. **Still GEMs-v1's: the reasoning in the documents of `hardware/`, and the [`plan/`](../plan/PLAN.md).**

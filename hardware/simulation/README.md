@@ -53,13 +53,13 @@ All eight tasks are done, and all three falls end lying still (MuJoCo 4.0.1, 202
 
 | Task | Peak torque | RMS over continuous torque | Speed |
 |---|---|---|---|
-| Stand still | knee 21% | knee 43% | — |
+| Stand still | knee 21% | knee 42% | — |
 | 5 kg in one hand, raised to arm's length, held, lowered | shoulder pitch 38% | shoulder pitch 68% | shoulder pitch 12% |
 | Squat 0.30 m with 10 kg at the chest, and up | knee 36% | knee 74% | knee 9% |
 | Standing, 200 N forward on the chest for 0.1 s | ankle roll 27% | knee 40% | neck pitch 37% |
 | Standing, 250 N sideways for 0.1 s | ankle roll 44% | knee 49% | ankle roll 27% |
-| Walk 16 steps at 0.43 m/s, stop | hip yaw 69% | knee 63% | knee 38% |
-| The same walk, 80 N sideways for 0.1 s | hip yaw 69% | knee 63% | knee 38% |
+| Walk 16 steps at 0.43 m/s, stop | hip yaw 70% | knee 62% | knee 38% |
+| The same walk, 80 N sideways for 0.1 s | hip yaw 70% | knee 62% | knee 38% |
 | Walk 16 steps at 0.75 m/s, stop | hip yaw 100% | knee 80% | knee 84% |
 
 The errors of the sensors, the masses and the torques are drawn from a seed. `results.csv` is one draw; the seven tasks beyond standing still were also done with two others.
@@ -92,7 +92,7 @@ The controller reads the sensors and nothing else of the simulated world. The bo
 | Force under each sole | up to 5% in scale; noise 5 N | Assumed; no comparable part looked up |
 | Delay | 4 ms: 1 to acquire, 2 for the balance loop, 1 for the drive | The first two from [`firmware/`](../../firmware/ARCHITECTURE.md); the drive's is assumed |
 
-A Kalman filter carries the chest's motion on the inertial unit and corrects it by the feet that stand, after [Bloesch et al., RSS 2012](https://www.roboticsproceedings.org/rss08/p03.pdf). Tilt stays within 0.7° of the truth in every task that is not a fall, and the speed of the pelvis within 0.16 m/s. Where the body is on the floor drifts, as it must without eyes: 43 mm after 4.5 m, 118 mm after 5.7 m. With the gyro, the accelerometer or the sole sensors dead, or every encoder 3° off, the same walk falls.
+A Kalman filter carries the chest's motion on the inertial unit and corrects it by the feet that stand, after [Bloesch et al., RSS 2012](https://www.roboticsproceedings.org/rss08/p03.pdf). Tilt stays within 0.7° of the truth in every task that is not a fall, and the speed of the pelvis within 0.16 m/s. Where the body is on the floor drifts, as it must without eyes: 42 mm after 4.5 m, 118 mm after 5.7 m. With the gyro, the accelerometer or the sole sensors dead, or every encoder 3° off, the same walk falls.
 
 ## What it touches
 
@@ -108,17 +108,17 @@ How fast each part met the floor, m/s, against the same push with the motors dea
 
 | Pushed over | Head | Trunk | Hands |
 |---|---|---|---|
-| Forward, 350 N | **0.62** against 3.03 | 0.00 against 0.00 | 2.63 against 1.49 |
-| Backward, 400 N | **0.00** against 1.47 | 0.57 against 2.08 | 3.23 against 1.86 |
-| Sideways, 450 N | **0.00** against 1.15 | 0.00 against 0.65 | 2.89 against 2.24 |
+| Forward, 350 N | **1.57** against 2.94 | 0.77 against 0.00 | 2.66 against 1.63 |
+| Backward, 400 N | **0.00** against 1.54 | 0.59 against 1.91 | 3.16 against 1.86 |
+| Sideways, 450 N | **0.15** against 0.73 | 0.00 against 0.23 | 2.31 against 2.25 |
 
-Four further draws, with pushes from 0.9 to 1.15 of these, held up when pushed straight forward, backward or to either side: the head struck at 0.71–2.60 against 2.69–3.21 forward, 0 against 1.70–2.52 backward, and 0–0.15 against 0.12–1.04 to either side, where the braced trunk never struck. The postures were searched on the first layout of 2026-12-24, before the ankle and hip modules moved, and not again. The rest is not solved:
+Four further draws, with pushes from 0.9 to 1.15 of these, held up when pushed straight forward, backward or to either side: the head struck at 0.85–1.67 against 2.42–3.21 forward, 0 against 1.86–2.14 backward, and 0.10–0.43 against 0.22–1.24 to either side, where the braced trunk never struck. In one of the sixteen, to the left, a joint still turned at 0.58 rad/s at the end. The postures were searched on the first layout of 2026-12-24, before the ankle and hip modules, the trunk roll module and the pack moved, and not again. The rest is not solved:
 
-- **Forward, the head still strikes**, and how hard depends on small things: at a fifth of the limp fall's speed in the table, at 2.60 against 2.73 in the worst draw. Moving the hip's modules by 12 mm took the tabled run from 1.62 to 0.62, so neither figure stands for the design.
-- **Forward, the body can come to rest on its arms and slip off them later.** In the tabled run it lies nearly still, without torque, from the fourth second; just after the sixth the right arm slips and the pelvis shifts by 3 cm, and then it lies still. Nothing strikes faster than before. The falls were watched to 6.5 s until this showed.
-- **Diagonally forward** bracing does not protect it: 1.1–3.1 over eight falls, against 0–3.6 limp.
-- **Pushed over while walking**, sideways or forward, bracing did no better than going limp.
-- **The hands take the blow**, at 2.6 to 3.2 m/s in these three falls and up to 3.8 in the others. Nothing here says that an RH56 class hand survives it.
+- **Forward, the head still strikes**, and how hard depends on small things: at about half of the limp fall's speed in the table. Moving the hip's modules by 12 mm took the tabled run from 1.62 to 0.62, and moving trunk roll's by 16 and the pack by 11 to 17 took it to 1.57; before that last move the worst draw was 2.60. No one of these figures stands for the design.
+- **Forward, the body can come to rest on its arms and slip off them later.** Before the pack moved, the tabled run lay nearly still from the fourth second, and just after the sixth the right arm slipped and the pelvis shifted by 3 cm. The falls were watched to 6.5 s until this showed.
+- **Diagonally forward** bracing does not protect it: 1.0–2.9 over eight falls, against 0.9–3.6 limp.
+- **Pushed over while walking**, sideways, bracing did no better than going limp. Forward it did, the head at 0–1.6 against 0–5.3 over four falls.
+- **The hands take the blow**, at 2.3 to 3.2 m/s in these three falls and up to 5.0 in the others. Nothing here says that an RH56 class hand survives it.
 
 These are speeds and not forces: the simulated bodies are rigid, without the impact protectors, so its forces would mean nothing. The floor also spins the wrists and the neck past their modules' speed.
 

@@ -7,9 +7,10 @@ The joint modules in CAD, and where they sit: plan M-1 and M-2, first pass.
     python3 hardware/mechanical/modules/generate_modules.py            # build, audit, write the STEP files and layout.csv
     python3 hardware/mechanical/modules/generate_modules.py --check    # build and audit, write nothing
     python3 hardware/mechanical/modules/generate_modules.py --mesh DIR # also write one STL per module part and layout.json
+    python3 hardware/mechanical/modules/generate_modules.py --version v1   # GEMs-v1's, written to versions/v1/cad/
 
-MODULES are the nine modules spec 02.6 declares, drawn from their makers'
-installation drawings. A figure marked M is read off the drawing, where it is
+MODULES are the modules that spec 02.6 declares, GEMs-v0's six and the three
+that GEMs-v1 raises, drawn from their makers' installation drawings. A figure marked M is read off the drawing, where it is
 printed; one marked S is scaled from the drawing, where it is not, and is
 illustration. SEmotor's sheet prints the envelope only.
 
@@ -50,7 +51,11 @@ import gems_budget as gb  # noqa: E402
 import generate_skeleton as gs  # noqa: E402
 import generate_urdf as gu  # noqa: E402
 
-asz, AT = gb.sizing("v1"), gb.point("v1")  # the drawings still hold GEMs-v1's modules and loads
+# The version drawn. It passes through the environment, as the mode does.
+ENV_VERSION = "GEMS_MODULES_VERSION"
+VERSION = os.environ.get(ENV_VERSION, "v0")
+asz, AT = gb.sizing(VERSION), gb.point(VERSION)
+DATA = HERE if VERSION == "v0" else REPO / "versions" / VERSION / "cad"      # what is generated, and pack.csv
 
 GAP = 3.0                 # mm between neighbouring modules, a choice
 ENV_MODE, ENV_OUT, ENV_MESH = "GEMS_MODULES_MODE", "GEMS_MODULES_OUT", "GEMS_MODULES_MESH"
@@ -126,6 +131,9 @@ MODULES = {
 # the right is its mirror. "why" is the reason for the place.
 L = lambda n: MODULES[asz.JOINT_MODULE[n]]["length"] / 2.0
 R = lambda n: MODULES[asz.JOINT_MODULE[n]]["od"] / 2.0
+
+
+USED = sorted(set(asz.JOINT_MODULE.values()))
 
 
 def layout_rules():
@@ -205,7 +213,8 @@ def leg_clearances(robot, joints, rows):
     """What the module check does not see, for the left leg, mm: the lowest point
     of the shank's and the ankle's modules above the sole's plane, over the
     ankle's travel; the calf module off the thigh's envelope, the knee fully bent;
-    the ankle's rods off the modules beside them; and how high above the sole the
+    the ankle's rods off the ankle roll module beside them and off the knee's drum,
+    which is round about the axis they turn on; and how high above the sole the
     foot's edges may stand under the rods and the ankle's bearings, the foot rolled
     to its limit."""
     lim = {j.get("name"): tuple(float(j.find("limit").get(k)) for k in ("lower", "upper")) for j in robot.findall("joint")}
@@ -224,7 +233,9 @@ def leg_clearances(robot, joints, rows):
     hip, knee = joints["l_hip_pitch"]["origin"], joints["l_knee"]["origin"]
     thigh = min((math.hypot(q[0] - hip[0], q[1] - hip[1]) for q in _points(*posed(pos["l_ankle_pitch"], pose)) if q[2] > knee[2]), default=1e9) - gu.SEG["thigh"]["r"] * 1000
     y, a, ends = ankle_linkage(joints, rows, "l_")
-    beside = y - EYE_W / 2 - max(pos[n]["centre"][1] + (MODULES[pos[n]["module"]]["length"] / 2 if pos[n]["out"][1] else MODULES[pos[n]["module"]]["od"] / 2) for n in ("l_knee", "l_ankle_roll"))
+    od = lambda n: MODULES[pos[n]["module"]]["od"] / 2
+    beside = min(y - EYE_W / 2 - pos["l_ankle_roll"]["centre"][1] - od("l_ankle_roll"),
+                 math.dist(pos["l_ankle_pitch"]["centre"][::2], knee[::2]) - ARM - EYE_D / 2 - od("l_knee"))
     eye = min(min(e[1][2] for e in ends) - joints["l_ankle_pitch"]["origin"][2] - EYE_D / 2, -br.ANKLE_R) - GAP
     roll = lim["l_ankle_roll"][1]
     edge = (eye - foot["w"] * 500 * math.sin(roll)) / math.cos(roll) + foot["h"] * 1000
@@ -432,7 +443,7 @@ def layout_csv(robot, joints, rows, rep, pro):
 
 def pack_cells():
     """The reference pack's cells, from pack.csv (pack_fit.py --layout): box, centre, size."""
-    with open(HERE / CSV_PACK, encoding="utf-8") as f:
+    with open(DATA / CSV_PACK, encoding="utf-8") as f:
         return [(r["box"], tuple(float(r[k]) for k in ("x_mm", "y_mm", "z_mm")), tuple(float(r[k]) for k in ("dx_mm", "dy_mm", "dz_mm")))
                 for r in csv.DictReader(f)]
 
@@ -683,8 +694,8 @@ def build(mode, out, mesh):
 
     # 1. the data: modules are spec 02.6's, at their sheets' envelope
     used = {m["module"] for m in rows}
-    ok("modules in use", len(used), len(MODULES), used == set(MODULES))
-    size_ok = all(tuple(float(v) for v in asz.MODULE_CATALOGUE[n][6].split(" x ")) == (d["od"], d["length"]) for n, d in MODULES.items())
+    ok("modules in use", len(used), len(USED), used == set(USED))
+    size_ok = all(tuple(float(v) for v in asz.MODULE_CATALOGUE[n][6].split(" x ")) == (d["od"], d["length"]) for n, d in MODULES.items() if n in USED)
     ok("envelopes = spec 02.6", size_ok, True, size_ok)
     ok("modules placed", len(rows), 31, len(rows) == 31)
     off = max(math.sqrt(max(0.0, sum((c - o) ** 2 for c, o in zip(m["centre"], m["origin"])) - sum((c - o) * a for c, o, a in zip(m["centre"], m["origin"], m["axis"])) ** 2)) for m in rows if not m["remote"])
@@ -714,7 +725,7 @@ def build(mode, out, mesh):
     ok("yaw, foot modules = its", (m["od"] / 2, m["length"]), (br.YAW_R, br.YAW_L), (m["od"] / 2, m["length"]) == (br.YAW_R, br.YAW_L) and asz.JOINT_MODULE["hip_yaw"] == asz.JOINT_MODULE["ankle_roll"])
 
     # 2. the solids, against the data
-    parts = {n: solids(n) for n in sorted(MODULES)}
+    parts = {n: solids(n) for n in USED}
     vol_ok = bb_ok = valid = True
     for n, ps in parts.items():
         d = MODULES[n]
@@ -773,7 +784,7 @@ def build(mode, out, mesh):
     if not all(c[3] for c in checks):
         return 1
     if mode == "check":
-        have = (HERE / CSV_LAYOUT)
+        have = (DATA / CSV_LAYOUT)
         if not have.exists() or have.read_text(encoding="utf-8") != text:
             print("MISMATCH layout.csv is out of date — run generate_modules.py")
             return 1
@@ -784,7 +795,7 @@ def build(mode, out, mesh):
     out = pathlib.Path(out)
     turn = App.Placement(V(0, 0, 0), App.Rotation(V(0, 0, 1), gs.CAD_TURN_DEG))
     objs, x = [], 0.0
-    for n in sorted(MODULES):
+    for n in USED:
         x += MODULES[n]["od"] / 2 + 15
         for part, s in parts[n].items():
             o = doc.addObject("Part::Feature", (n + "_" + part).replace("-", "_").replace(".", "_"))
@@ -851,15 +862,18 @@ def build(mode, out, mesh):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--check", action="store_true", help="build and audit, write nothing")
+    ap.add_argument("--version", choices=asz.VERSIONS, default="v0", help="GEMs-v0, or GEMs-v1 with its raised modules")
     ap.add_argument("--mesh", default="", help="also write STL meshes and layout.json to this directory")
     ap.add_argument("--freecadcmd", default=os.environ.get("FREECADCMD", ""))
     a = ap.parse_args()
     exe = a.freecadcmd or shutil.which("freecadcmd") or shutil.which("freecad.cmd")
     if not exe:
         sys.exit("FreeCAD's console executable not found; pass --freecadcmd")
-    env = dict(os.environ, **{ENV_MODE: "check" if a.check else "write", ENV_OUT: str(HERE), ENV_MESH: str(pathlib.Path(a.mesh).resolve()) if a.mesh else ""})
+    env = dict(os.environ, **{ENV_MODE: "check" if a.check else "write", ENV_VERSION: a.version,
+                               ENV_OUT: str(HERE if a.version == "v0" else REPO / "versions" / a.version / "cad"), ENV_MESH: str(pathlib.Path(a.mesh).resolve()) if a.mesh else ""})
     r = subprocess.run([exe, str(pathlib.Path(__file__).resolve())], env=env, capture_output=True, text=True)
     lines = [l for l in r.stdout.splitlines() if l.startswith(("  ", "Wrote", "Checked", "MISMATCH", "GEMS_", "Traceback"))]
+    print("Joint modules, GEMs-%s" % a.version)
     print("\n".join(l for l in lines if not l.startswith("GEMS_")))
     rc = next((int(l.split("=")[1]) for l in lines if l.startswith("GEMS_MODULES_RC=")), 1)
     if rc:

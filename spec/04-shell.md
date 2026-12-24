@@ -16,7 +16,7 @@ Sources are numbered as in [`hardware/mechanical`](../hardware/mechanical/README
 | Back (1) | D3O BP4 L1, size M, 496 × 259 mm [37] | EN 1621-2 Level 1 | 16 mm | 336 g |
 | **The set** | | | | **1.10 kg** |
 
-EN 1621-1 drops 5 kg onto the protector at no more than 50 J and passes Level 2 at a mean transmitted force under 20 kN [38][39] — read from a test house's summary, not from the standard. **Whether that stands for a fall of an 82.9 kg body is not shown.** In simulation the hands meet the floor at up to 3.8 m/s and the head, falling forward, at up to 2.6 ([falls](../hardware/simulation/README.md#how-it-falls)); no force has been computed. **The head has no protector declared**, and falling forward it still strikes: open.
+EN 1621-1 drops 5 kg onto the protector at no more than 50 J and passes Level 2 at a mean transmitted force under 20 kN [38][39] — read from a test house's summary, not from the standard. **Whether that stands for a fall of an 82.9 kg body is not shown.** In simulation the hands meet the floor at up to 5.0 m/s and the head, falling forward, at up to 1.7, 2.6 with an earlier layout ([falls](../hardware/simulation/README.md#how-it-falls)); no force has been computed. **The head has no protector declared**, and falling forward it still strikes: open.
 
 **Kneeling.** The body works on one knee by preference ([02.6](02-structure-and-motion.md#static-holds)), so a knee's pad also carries a static load: up to the whole body's 0.81 kN, 0.91 with 10 kg. What carries it — the protector, a pad of its own or a cap on the structure — is `⟦IMPL⟧`, plan M-8.
 

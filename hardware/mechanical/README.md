@@ -4,7 +4,7 @@ Material and mechanism selection against the specification. Every figure is sour
 
 What is fixed here is what the CAD will be made of and what the joints will be made from — the decisions that have to precede geometry. The CAD itself begins with the skeleton of plan M-1 in [`skeleton/`](skeleton/): joint frames and segment envelopes generated from the kinematics, in FreeCAD, audited against the URDF. The bought joint modules are drawn from their makers' drawings and laid out in [`modules/`](modules/), since 2026-11-24. No part of GEMs' own is drawn yet.
 
-**This page and the CAD are GEMs-v1's**, the [raised version](../../versions/v1/README.md), until they are redrawn for GEMs-v0: "the reference" and "spec 02" to "spec 05" here and in the pages below mean GEMs-v1 and its chapters. GEMs-v0 has smaller modules at the knee, ankle pitch and trunk yaw, and a pack of 48 cells instead of 60; the skeleton is the same.
+**The CAD is GEMs-v0's** since 2026-12-24, and [GEMs-v1's](../../versions/v1/cad/README.md) is drawn by the same scripts. **The reasoning on this page is still GEMs-v1's**: "the reference" and "spec 02" to "spec 05" below mean GEMs-v1 and [its chapters](../../versions/v1/README.md).
 
 ---
 

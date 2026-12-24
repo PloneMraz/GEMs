@@ -39,6 +39,9 @@ for m in L["modules"]:
     e = bpy.data.objects.new(m["name"], None); cm.objects.link(e); e.parent = em; e.matrix_world = W; e["module"] = m["module"]; e["housing_link"] = m["link"]
     for part, me in meshes[m["module"]].items():
         o = bpy.data.objects.new(m["name"] + " " + part, me); cm.objects.link(o); o.parent = e
+M["rod"] = mat("linkage, illustration", (.62, .30, .08), .2, .5); el = bpy.data.objects.new("ankle linkages, illustration", None); sc.collection.objects.link(el); el.parent = root
+for p in sorted(MD.glob("linkage-*.stl")):
+    me = stl(p, p.stem); me.materials.clear(); me.materials.append(M["rod"]); o = bpy.data.objects.new(p.stem, me); cm.objects.link(o); o.parent = el; o.matrix_world = turn
 def wire(name, polys, r=.0011):
     cu = bpy.data.curves.new(name, "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = r; cu.bevel_resolution = 1; cu.resolution_u = 1
     for pts, cyc in polys:

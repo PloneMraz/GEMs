@@ -617,10 +617,6 @@ TASKS = {
 }
 FALLS = [n for n in TASKS if n.startswith("fall")]
 TRUNK = ("pelvis", "spine_lumbar", "spine_thoracic", "torso")
-# The ankle pitch drum, 62 mm in radius, turns 66 mm above the floor: it touches
-# as soon as the shank leans about 6 deg to the side. A finding on the layout,
-# printed every time and not counted against the task.
-LOW = ("module_l_ankle_pitch", "module_r_ankle_pitch")
 STILL = 0.5                 # rad/s (or m/s): slower than this in every joint at the end is lying still
 
 
@@ -637,7 +633,7 @@ def report(name, r):
     use = np.abs(tau) / b.peak
     power = np.clip(tau * w, 0, None).sum(axis=1)
     fast = [x for i, x in enumerate(b.names) if np.abs(w[:, i]).max() > b.wmax[i]]
-    touched = [x for x in r.touched if x[1] not in LOW]
+    touched = list(r.touched)
     if name in FALLS:                           # the floor may spin a joint faster than its motor could
         ok = r.bracing is not None and strikes(r)[3]
         out = ["\n%s: %s" % (name, "down and still, no torque" if ok else "FAILED, not down and still")]
@@ -648,8 +644,6 @@ def report(name, r):
         ok = r.fallen is None and not fast and not touched and r.bracing is None
         out = ["\n%s: %s" % (name, "done" if ok else "FELL at %.2f s" % r.fallen if r.fallen else "GAVE UP at %.2f s" % r.bracing[0] if r.bracing
                              else "FAILED, touched: " + ", ".join("/".join(x) for x in touched) if touched else "FAILED, faster than the module turns: " + ", ".join(fast))]
-    if any(x[1] in LOW for x in r.touched) and name not in FALLS:
-        out.append("  the ankle pitch drum brushed the floor")
     out.append("  the estimate was off by at most %.2f deg in tilt and %.2f m/s, and by %.0f mm in place at the end" % (
         math.degrees(r.err[:, 0].max()), r.err[:, 1].max(), 1000 * r.err[-1, 2]))
     out.append("  centre of mass moved %.2f m forward, %+.2f m sideways; joint power, peak %.0f W, mean %.0f W" % (

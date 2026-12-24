@@ -15,9 +15,11 @@ illustration. SEmotor's sheet prints the envelope only.
 
 LAYOUT is a first layout, not a design: each module lies on its joint's own
 axis line and slides along it until it clears its neighbours, with 3 mm between
-them. No linkage, no belt, no structure. What it is for is the clash report:
-which modules fit the segment envelopes, and how far each joint turns alone
-before two modules touch.
+them; hip roll and ankle pitch stand off their axis and drive it by a 1:1
+linkage, of which only the ankle's is drawn, as illustration. No structure. What
+it is for is the clash report: which modules fit the segment envelopes, how far
+each joint turns alone before two modules touch, and whether the leg's modules
+keep off the sole and the thigh.
 
 The geometry is built by FreeCAD (1.1); run under python3, the script runs
 itself again under FreeCAD's console executable, as ../skeleton does.
@@ -128,8 +130,8 @@ def layout_rules():
         "hip_roll": (0.0, 1, "pelvis", "above the hip pitch module, in the pelvis, by a parallelogram"),
         "hip_yaw": (-(R("hip_pitch") + GAP + L("hip_yaw")), -1, "hip_pitch_link", "below it, in the thigh"),
         "knee": (0.0, "out", "thigh", "centred on the knee"),
-        "ankle_pitch": (0.0, "out", "shank", "centred on the ankle"),
-        "ankle_roll": (-(R("ankle_pitch") + GAP + L("ankle_roll")), 1, "ankle_pitch_link", "behind the ankle pitch module"),
+        "ankle_pitch": (0.0, "out", "shank", "in the calf, 200 mm above the ankle, by a parallelogram"),
+        "ankle_roll": (0.0, 1, "ankle_pitch_link", "centred on the ankle"),
         "shoulder_roll": (0.0, 1, "shoulder_pitch_link", "centred on the shoulder"),
         "shoulder_pitch": (-(R("shoulder_roll") + GAP + L("shoulder_pitch")), "out", "torso", "inboard, in the torso"),
         "shoulder_yaw": (-(R("shoulder_roll") + GAP + L("shoulder_yaw")), -1, "shoulder_roll_link", "below it, in the upper arm"),
@@ -147,9 +149,78 @@ def layout_rules():
 
 DRIVES = {"trunk_pitch": "trunk_pitch_2", "trunk_yaw": "trunk_yaw_3", "trunk_roll": "trunk_roll_3"}      # the coupled segment joint the module sits on
 # Off their joint's axis, parallel to it: the module's centre in the URDF frame,
-# mm, left side. The hip's roll module drives its axis through a parallelogram of
-# rods, whose travel is hip roll's own and whose ratio is 1.
-REMOTE = {"hip_roll": (0.0, 74.0, -14.0)}
+# mm, left side. Each drives its axis through a parallelogram of rods, whose
+# travel is the joint's own and whose ratio is 1.
+#
+# Ankle pitch (Plone, 2026-12-24): on the axis, 66 mm above the floor, a drum of
+# 124 mm leaves 4 mm for the sole. Its height in the calf is bounded from below
+# by the foot, turned to the end of its travel, and from above by the thigh, the
+# knee fully bent. It stands 8 mm inboard, so that drum and rods lie evenly
+# about the ankle.
+REMOTE = {"hip_roll": (0.0, 74.0, -14.0), "ankle_pitch": (0.0, 82.0, -750.0)}
+
+# The ankle's linkage: two rods at the ends of a crank on the module's output and
+# one on the ankle. A crank arm of ARM mm (a choice); the arms square to the rods
+# at the middle of the travel; a rod end's eye as SKF's SA 8 C, 8 mm wide and 25
+# across; a crank plate as thick as the eye is wide (illustration).
+ARM, EYE_W, EYE_D, PLATE = 45.0, 8.0, 25.0, 8.0
+ROD_D = 10.0              # illustration
+SOLE_MIN = 15.0           # mm kept under the lowest module for the sole and its sensing, a choice
+
+
+def ankle_travel():
+    """Ankle pitch's mechanical travel, rad, as the URDF's <limit> has it."""
+    return gu.MECH.get("ankle_pitch", gu.LIM["ankle_pitch"])
+
+
+def ankle_linkage(joints, rows, side):
+    """The rods' plane (y), the crank arms' angle at the zero pose (rad) and the
+    ends of the two rods: ((top, bottom), (top, bottom)), mm."""
+    s = 1.0 if side == "l_" else -1.0
+    m = next(r for r in rows if r["name"] == side + "ankle_pitch")
+    j = joints[side + "ankle_pitch"]
+    y = m["centre"][1] + s * (MODULES[m["module"]]["length"] / 2 + PLATE + EYE_W / 2)
+    lo, hi = ankle_travel()
+    a = -(lo + hi) / 2
+    ends = []
+    for k in (1, -1):
+        dx, dz = k * ARM * math.cos(a), -k * ARM * math.sin(a)
+        ends.append(tuple((c[0] + dx, y, c[2] + dz) for c in (m["centre"], j["origin"])))
+    return y, a, ends
+
+
+def rod_force(nm, deg):
+    """kN in each of the two rods, one pushing and one pulling, `deg` from square."""
+    return nm / (2 * ARM * math.cos(math.radians(deg)))
+
+
+def leg_clearances(robot, joints, rows):
+    """What the module check does not see, for the left leg, mm: the lowest point
+    of the shank's and the ankle's modules above the sole's plane, over the
+    ankle's travel; the calf module off the thigh's envelope, the knee fully bent;
+    the ankle's rods off the modules beside them; and how high above the sole the
+    foot's outer edge may stand under the rods, the foot rolled to its limit."""
+    lim = {j.get("name"): tuple(float(j.find("limit").get(k)) for k in ("lower", "upper")) for j in robot.findall("joint")}
+    pos = {m["name"]: m for m in rows}
+    foot = gu.SEG["foot"]
+    low = 1e9
+    for p in (*lim["l_ankle_pitch"], 0.0):
+        for r in (*lim["l_ankle_roll"], 0.0):
+            pose = fk(joints, {"l_ankle_pitch": p, "l_ankle_roll": r})
+            f, t = pose["l_foot"]
+            for n in ("l_ankle_pitch", "l_ankle_roll"):
+                for q in _points(*posed(pos[n], pose)):
+                    z = sum(f[i][2] * (q[i] - t[i]) for i in range(3))      # height in the foot's own frame
+                    low = min(low, z - joints["l_ankle_roll"]["origin"][2] + foot["h"] * 1000)
+    pose = fk(joints, {"l_knee": lim["l_knee"][1]})
+    hip, knee = joints["l_hip_pitch"]["origin"], joints["l_knee"]["origin"]
+    thigh = min((math.hypot(q[0] - hip[0], q[1] - hip[1]) for q in _points(*posed(pos["l_ankle_pitch"], pose)) if q[2] > knee[2]), default=1e9) - gu.SEG["thigh"]["r"] * 1000
+    y, a, ends = ankle_linkage(joints, rows, "l_")
+    beside = y - EYE_W / 2 - max(pos[n]["centre"][1] + (MODULES[pos[n]["module"]]["length"] / 2 if pos[n]["out"][1] else MODULES[pos[n]["module"]]["od"] / 2) for n in ("l_knee", "l_ankle_roll"))
+    eye = min(e[1][2] for e in ends) - joints["l_ankle_pitch"]["origin"][2] - EYE_D / 2 - GAP
+    roll = lim["l_ankle_roll"][1]
+    edge = (eye - foot["w"] * 500 * math.sin(roll)) / math.cos(roll) + foot["h"] * 1000
+    return low, thigh, beside, edge
 
 
 def place():
@@ -458,6 +529,33 @@ def placement(m):
     return App.Placement(V(*m["centre"]), App.Rotation(V(0, 0, 1), V(*m["out"])))
 
 
+def linkage_solids(joints, rows):
+    """The ankle's two rods and two cranks each side, illustration: (name, shape)."""
+    import FreeCAD as App
+    import Part
+    V = App.Vector
+    out = []
+    for side in ("l_", "r_"):
+        y, a, ends = ankle_linkage(joints, rows, side)
+        s = 1.0 if side == "l_" else -1.0
+        ax = V(0, 1, 0)
+        for k, (top, bot) in enumerate(ends):
+            rod = Part.makeCylinder(ROD_D / 2, (V(*top) - V(*bot)).Length, V(*bot), V(*top) - V(*bot))
+            for e in (top, bot):
+                rod = rod.fuse(Part.makeCylinder(EYE_D / 2, EYE_W, V(e[0], y - EYE_W / 2, e[2]), ax))
+            out.append(("%sankle_rod_%s" % (side, "front" if k == 0 else "rear"), rod))
+        for what, i in (("module", 0), ("ankle", 1)):
+            p, q = V(*ends[0][i]), V(*ends[1][i])
+            y0 = min(y - s * EYE_W / 2, y - s * (EYE_W / 2 + PLATE))
+            c = (p + q) * 0.5
+            bar = Part.makeBox((p - q).Length, PLATE, EYE_D, V(-(p - q).Length / 2, 0, -EYE_D / 2))
+            for x in (-1, 1):
+                bar = bar.fuse(Part.makeCylinder(EYE_D / 2, PLATE, V(x * (p - q).Length / 2, 0, 0), ax))
+            bar.Placement = App.Placement(V(c.x, y0, c.z), App.Rotation(ax, math.degrees(a)))
+            out.append(("%sankle_crank_%s" % (side, what), bar))
+    return out
+
+
 def set_header(path, title):
     p = pathlib.Path(path)
     t = p.read_text(encoding="ascii")
@@ -488,6 +586,10 @@ def build(mode, out, mesh):
     ok("on their joint's axis mm", round(off, 6), 0.0, off < 1e-6)
     z = zero_clashes(rows)
     ok("overlaps, zero pose", len(z), 0, not z)
+    low, thigh, beside, edge = leg_clearances(robot, joints, rows)
+    ok("leg modules off the sole", "%.1f" % low, ">= %.0f mm" % SOLE_MIN, low >= SOLE_MIN)
+    ok("calf module off the thigh", "%.1f" % thigh, ">= %.0f mm" % GAP, thigh >= GAP)
+    ok("ankle rods off modules", "%.1f" % beside, ">= %.0f mm" % GAP, beside >= GAP)
 
     # 2. the solids, against the data
     parts = {n: solids(n) for n in sorted(MODULES)}
@@ -536,6 +638,12 @@ def build(mode, out, mesh):
         if n.startswith("r_"):
             continue
         print("    %-16s travel %4.0f..%4.0f deg, clear %4.0f..%4.0f   %s" % (n, lo, hi, a[0], b[0], "; ".join(x for x in {a[1], b[1]} if x)))
+    half = math.degrees(ankle_travel()[1] - ankle_travel()[0]) / 2
+    need = next(t for n, _, t, _ in asz.torque_table(asz.REF_MASS) if n == "ankle_pitch")
+    peak = asz.MODULE_CATALOGUE[asz.JOINT_MODULE["ankle_pitch"]][2]
+    print("  ankle rods: %.2f kN each at %.0f Nm, %.2f at the ends of the travel (%.0f deg off square); %.2f and %.2f at the module's %.0f Nm"
+          % (rod_force(need, 0), need, rod_force(need, half), half, rod_force(peak, 0), rod_force(peak, half), peak))
+    print("  the foot's outer edge under them may stand %.0f mm above the floor" % edge)
     print("  furthest outside the segment envelopes, mm:")
     for n, (v, p) in sorted(pro.items(), key=lambda x: -x[1][0]):
         if v > 0.5 and not n.startswith("r_"):
@@ -574,6 +682,12 @@ def build(mode, out, mesh):
         o.Shape = s
         o.Label = "%s %s" % (m["name"], m["module"])
         objs.append(o)
+    for n, s in linkage_solids(joints, rows):
+        o = doc.addObject("Part::Feature", n)
+        s.Placement = turn.multiply(s.Placement)
+        o.Shape = s
+        o.Label = n.replace("_", " ") + ", illustration"
+        objs.append(o)
     Import.export(objs, str(out / STEP_LAYOUT))
     set_header(out / STEP_LAYOUT, "gems-module-layout")
     objs = []
@@ -601,6 +715,8 @@ def build(mode, out, mesh):
         for n, ps in parts.items():
             for part, s in ps.items():
                 MeshPart.meshFromShape(Shape=s, LinearDeflection=0.12, AngularDeflection=0.35).write(str(md / ("%s__%s.stl" % (n, part))))
+        for n, s in linkage_solids(joints, rows):
+            MeshPart.meshFromShape(Shape=s, LinearDeflection=0.12, AngularDeflection=0.35).write(str(md / ("linkage-%s.stl" % n)))
         segs = [dict(e, centre=list(e["centre"])) for e in gs.skeleton(robot)[1]]
         (md / "layout.json").write_text(json.dumps(dict(
             modules=[dict(name=m["name"], module=m["module"], centre=m["centre"], out=m["out"], link=m["link"]) for m in rows], segments=segs, cells=[dict(box=b, centre=c, size=d) for b, c, d in cells], walls=[dict(box=b, centre=c, size=d) for b, c, d in walls],

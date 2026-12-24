@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-24T12:14:37Z",
+    "timestamp": "2026-12-24T04:55:38Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -241,7 +241,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:1ba8d6443ad9",
+      "version": "sha256:f4d4ccc3e111",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -256,7 +256,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1ba8d6443ad94b0a7189493ee86354d5cc28ca8a3390f475522334210a8390d0"
+          "content": "f4d4ccc3e11132016bc6eab56bab5ddfcab969d0e5cf8d8eeae43c3bf1ba01e4"
         }
       ],
       "scope": "excluded",

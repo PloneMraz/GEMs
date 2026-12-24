@@ -7,10 +7,10 @@ l_hip_yaw,EC-A4315-P2-36,0.00,90.00,-249.75,0,0,-1,l_hip_pitch_link,"below it, i
 r_hip_yaw,EC-A4315-P2-36,0.00,-90.00,-249.75,0,0,-1,r_hip_pitch_link,"below it, in the thigh",0.0,-45,45,-45,45,
 l_knee,EC-A13715-P1-12.67,0.00,90.00,-550.00,0,1,0,l_thigh,centred on the knee,40.8,-60,140,-60,140,
 r_knee,EC-A13715-P1-12.67,0.00,-90.00,-550.00,0,-1,0,r_thigh,centred on the knee,40.8,-60,140,-60,140,
-l_ankle_pitch,RMD-X12-P20-320,0.00,90.00,-950.00,0,1,0,l_shank,centred on the ankle,21.5,-30,50,-30,50,
-r_ankle_pitch,RMD-X12-P20-320,0.00,-90.00,-950.00,0,-1,0,r_shank,centred on the ankle,21.5,-30,50,-30,50,
-l_ankle_roll,EC-A4315-P2-36,-99.75,90.00,-950.00,1,0,0,l_ankle_pitch_link,behind the ankle pitch module,29.6,-20,20,-20,20,
-r_ankle_roll,EC-A4315-P2-36,-99.75,-90.00,-950.00,1,0,0,r_ankle_pitch_link,behind the ankle pitch module,29.6,-20,20,-20,20,
+l_ankle_pitch,RMD-X12-P20-320,0.00,82.00,-750.00,0,1,0,l_shank,"in the calf, 200 mm above the ankle, by a parallelogram",33.0,-30,50,-30,50,
+r_ankle_pitch,RMD-X12-P20-320,0.00,-82.00,-750.00,0,-1,0,r_shank,"in the calf, 200 mm above the ankle, by a parallelogram",33.0,-30,50,-30,50,
+l_ankle_roll,EC-A4315-P2-36,0.00,90.00,-950.00,1,0,0,l_ankle_pitch_link,centred on the ankle,0.0,-20,20,-20,20,
+r_ankle_roll,EC-A4315-P2-36,0.00,-90.00,-950.00,1,0,0,r_ankle_pitch_link,centred on the ankle,0.0,-20,20,-20,20,
 l_shoulder_roll,EC-A10020-P1-12,0.00,190.00,335.00,1,0,0,l_shoulder_pitch_link,centred on the shoulder,53.7,-40,180,-2,180,l_hip_pitch / l_wrist_pitch
 r_shoulder_roll,EC-A10020-P1-12,0.00,-190.00,335.00,1,0,0,r_shoulder_pitch_link,centred on the shoulder,53.7,-180,40,-180,2,r_hip_pitch / r_wrist_pitch
 l_shoulder_pitch,EC-A10020-P1-12,0.00,95.00,335.00,0,1,0,torso,"inboard, in the torso",0.0,-180,70,-180,70,

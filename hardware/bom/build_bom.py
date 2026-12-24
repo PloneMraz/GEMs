@@ -104,6 +104,14 @@ MODULE_CHILDREN = [
     (8, "Adapter, module to structure, 7075-T6", "MFG", "MAKE", "hardware/mechanical 1"),
     (9, "Fastener set", "OTS", "BUY", "plan M-3"),
 ]
+# Joints whose module stands off its axis and drives it by a 1:1 parallelogram
+# (hardware/mechanical/modules): what the linkage adds, and the load it carries.
+LINKED = {"hip_roll": "2.1 kN each at 185 Nm on 45 mm cranks, 2.9 at 45 deg",
+          "ankle_pitch": "2.35 kN each at 212 Nm on 45 mm cranks, 3.06 at the ends of the travel, 4.63 at the module's 320 Nm"}
+LINK_CHILDREN = [
+    (11, "Crank set, 1:1 linkage", "MFG", "MAKE", "1"),
+    (12, "Rod with two rod ends, 1:1 linkage", "OTS", "BUY", "2"),
+]
 
 # Software carried as virtual part numbers: each image is a child of the board
 # it is programmed into, so a shipped body records which image it carries.
@@ -204,6 +212,10 @@ def build():
             b.use(pn, cpn)
             if off == 10:
                 b.use(cpn, "GEM-40010")
+        for off, desc, cat, mb, q in LINK_CHILDREN if name in LINKED else ():
+            b.use(pn, b.part("GEM-2%02d%02d" % (idx, off), "%s, %s" % (desc, name.replace("_", " ")), cat, mb,
+                             uom="SET" if off == 11 else "EA", ref="hardware/mechanical/modules",
+                             req="rods: " + LINKED[name] if off == 12 else "arm 45 mm, a choice; the bearing of the joint's own axis is open"), q)
 
     # -- structure and sub-assemblies --------------------------------------
     S = lambda pn, d: b.part(pn, d, "MFG", "MAKE", level="L2",
@@ -530,7 +542,11 @@ def build_mbom(b, roots):
             steps = [("Adapter", "Prepare adapter", None),
                      ("Actuator module", "Mount actuator module to adapter; thermal interface", "GEM-50030"),
                      ("Joint torque sensor", "Install joint torque sensor at the output", None),
+                     ("Crank set", "Fit cranks to the output and to the joint", None),
+                     ("Rod with", "Fit rods between the cranks; set both to one length", None),
                      ("Fastener set", "Fasten and torque to drawing", "GEM-50010")]
+            if not any(b.parts[l["child"]]["description"].startswith("Crank set") for l in children[asm]):
+                steps = [x for x in steps if x[0] not in ("Crank set", "Rod with")]
             for key, text, cons in steps:
                 l = line(asm, key)
                 op(asm, "WC-JNT", text, l["child"], l["qty"], l["qty_basis"])

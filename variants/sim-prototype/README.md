@@ -45,18 +45,18 @@ python3 variants/sim-prototype/simulate.py walk          # run one
 
 ## What it does
 
-All eight tasks are done, and all three falls end lying still (MuJoCo 4.0.1, 2026-12-24). The three right-hand columns are the joint that came nearest its module's limit. A task fails if the body falls, if any joint turns faster than its module can at 40.8 V, or if anything but a sole touches something, the ankle drum below excepted.
+All eight tasks are done, and all three falls end lying still (MuJoCo 4.0.1, 2026-12-24). The three right-hand columns are the joint that came nearest its module's limit. A task fails if the body falls, if any joint turns faster than its module can at 40.8 V, or if anything but a sole touches something.
 
 | Task | Peak torque | RMS over continuous torque | Speed |
 |---|---|---|---|
 | Stand still | knee 21% | knee 42% | — |
 | 5 kg in one hand, raised to arm's length, held, lowered | shoulder pitch 38% | shoulder pitch 68% | shoulder pitch 12% |
-| Squat 0.30 m with 10 kg at the chest, and up | knee 36% | knee 73% | knee 9% |
+| Squat 0.30 m with 10 kg at the chest, and up | knee 36% | knee 74% | knee 9% |
 | Standing, 200 N forward on the chest for 0.1 s | ankle roll 27% | knee 40% | neck pitch 37% |
-| Standing, 250 N sideways for 0.1 s | ankle roll 45% | knee 49% | ankle roll 24% |
-| Walk 16 steps at 0.43 m/s, stop | hip yaw 77% | knee 63% | knee 39% |
-| The same walk, 80 N sideways for 0.1 s | hip yaw 77% | knee 63% | knee 39% |
-| Walk 16 steps at 0.75 m/s, stop | hip yaw 100% | knee 82% | knee 86% |
+| Standing, 250 N sideways for 0.1 s | ankle roll 44% | knee 49% | ankle roll 27% |
+| Walk 16 steps at 0.43 m/s, stop | hip yaw 69% | knee 62% | knee 38% |
+| The same walk, 80 N sideways for 0.1 s | hip yaw 69% | knee 62% | knee 38% |
+| Walk 16 steps at 0.75 m/s, stop | hip yaw 100% | knee 79% | knee 84% |
 
 The errors of the sensors, the masses and the torques are drawn from a seed. `results.csv` is one draw; the seven tasks beyond standing still were also done with two others.
 
@@ -64,13 +64,13 @@ The errors of the sensors, the masses and the torques are drawn from a seed. `re
 
 | | Held in every draw | Held in some | Never held |
 |---|---|---|---|
-| Standing, forward (3 draws) | 200 N | 225 N, 2 of 3 | 250 N |
-| Standing, backward (3 draws) | 250 N | 300 N, 1 of 3 | 325 N |
-| Standing, to the left (3 draws) | 250 N | 300 N, 2 of 3; 325 N, 1 of 3 | not reached |
+| Standing, forward (3 draws) | 200 N | — | 225 N |
+| Standing, backward (3 draws) | 300 N | — | 325 N |
+| Standing, to the left (3 draws) | 250 N | 300 N, 2 of 3 | 325 N |
 | Walking at 0.43 m/s (2 draws) | 80 N to either side, 120 N to the right | — | 120 N to the left |
 
 - It does not step to catch itself.
-- **Delay.** From a reading to its torque takes 4 ms here. In one draw, standing against 200 N, walking and fast walking were all done at 8 ms; at 10, the reflex deadline of [`firmware/`](../../firmware/ARCHITECTURE.md), fast walking turned a knee past its module's speed; at 13 fast walking fell, and the other two were still done.
+- **Delay.** From a reading to its torque takes 4 ms here. In one draw, standing against 200 N, walking and fast walking were all done at 10 ms, the reflex deadline of [`firmware/`](../../firmware/ARCHITECTURE.md); at 13, fast walking turned both knees past their modules' speed, and the other two were still done.
 - Steps of 0.50 m at 0.6 s, tried before the sensors were modelled, turn the knee past its module's speed.
 
 **Hip yaw is what fast walking runs short of.** Without arm swing, steps of 0.40 m at 0.6 s take the whole 75 Nm of its module, and longer ones fall; swinging the arms against the legs brings them back. With the sensors, steps of 0.40 m at 0.5 s reach the whole 75 Nm for a moment even with the arms swinging. This is this controller's gait, with flat feet and the pelvis held square, so it is a reason to look again and not a finding against the module.
@@ -88,13 +88,13 @@ The controller reads the sensors and nothing else of the simulated world. The bo
 | Force under each sole | up to 5% in scale; noise 5 N | Assumed; no comparable part looked up |
 | Delay | 4 ms: 1 to acquire, 2 for the balance loop, 1 for the drive | The first two from [`firmware/`](../../firmware/ARCHITECTURE.md); the drive's is assumed |
 
-A Kalman filter carries the chest's motion on the inertial unit and corrects it by the feet that stand, after [Bloesch et al., RSS 2012](https://www.roboticsproceedings.org/rss08/p03.pdf). Tilt stays within 0.7° of the truth in every task that is not a fall, and the speed of the pelvis within 0.17 m/s. Where the body is on the floor drifts, as it must without eyes: 41 mm after 4.5 m, 98 mm after 5.7 m. With the gyro dead, the sole sensors dead or every encoder 3° off, the same walk falls.
+A Kalman filter carries the chest's motion on the inertial unit and corrects it by the feet that stand, after [Bloesch et al., RSS 2012](https://www.roboticsproceedings.org/rss08/p03.pdf). Tilt stays within 0.7° of the truth in every task that is not a fall, and the speed of the pelvis within 0.16 m/s. Where the body is on the floor drifts, as it must without eyes: 42 mm after 4.5 m, 119 mm after 5.7 m. With the gyro, the accelerometer or the sole sensors dead, or every encoder 3° off, the same walk falls.
 
 ## What it touches
 
 Segments, module drums and held loads collide with one another and with the floor, but for parts that share a joint. The skeleton draws the trunk as one box 320 mm wide, inside which the hanging upper arms would stand; the variant's two lower trunk segments are 250 mm wide.
 
-**The ankle pitch drum has 4 mm of air under it.** It is 124 mm across and 85 long, centred on the ankle, 66 mm above the floor. That leaves 4 mm for the sole beneath it, and it meets the floor when the shank leans about 6° to the side, where ankle roll is declared to travel 20°. It brushed the floor in four of the eight tasks. The reference's RMD-X12-P20-320 has the same envelope and the same place, so the question is the reference's too, and is open.
+**What the contact found.** The first run with it, on 2026-12-24, showed the ankle pitch drum brushing the floor in four of the eight tasks: it stood on the ankle's axis with 4 mm under it. The same day the module moved into the calf, here and in the reference, and drives the ankle by a [1:1 parallelogram](../../hardware/mechanical/modules/README.md#ankle-2026-12-24); in the eight tasks nothing but the soles now touches anything. The linkage is ideal in the model: no rod, no play, no friction of its own.
 
 ## How it falls
 
@@ -104,16 +104,16 @@ How fast each part met the floor, m/s, against the same push with the motors dea
 
 | Pushed over | Head | Trunk | Hands |
 |---|---|---|---|
-| Forward, 350 N | **1.03** against 2.94 | 0.00 against 0.00 | 2.47 against 1.94 |
-| Backward, 400 N | **0.00** against 1.61 | 0.52 against 1.87 | 2.99 against 1.91 |
-| Sideways, 450 N | **0.18** against 1.33 | 0.00 against 0.78 | 3.70 against 2.85 |
+| Forward, 350 N | **1.63** against 3.02 | 0.60 against 0.00 | 2.66 against 1.67 |
+| Backward, 400 N | **0.00** against 1.73 | 0.55 against 1.91 | 3.19 against 1.82 |
+| Sideways, 450 N | **0.14** against 1.49 | 0.00 against 0.75 | 3.38 against 2.22 |
 
-Four further draws, with pushes from 0.9 to 1.15 of these, held up forward (head 0.24–0.98 against 2.62–3.29) and backward (0 against 1.84–3.02). The rest is not solved:
+Four further draws, with pushes from 0.9 to 1.15 of these, held up when pushed straight forward, backward or to either side: the head struck at 0.91–1.62 against 2.47–3.43 forward, 0 against 1.89–2.24 backward, and 0–0.27 against 0.35–2.65 to either side, where the trunk struck harder than limp in one fall of eight. The postures were searched on the layout before the ankle module moved, and not again. The rest is not solved:
 
-- **To the side** the head struck at 0–0.56 against 0.36–2.58, in two of eight falls a little harder than limp, and the trunk struck harder in three of the four falls to the left, up to 2.46.
-- **Diagonally forward** no posture tried protects the head: it struck at 1.0–3.1, and going limp was as often gentler.
-- **Pushed sideways while walking**, bracing did no better than going limp.
-- **The hands take the blow**, at 2.5 to 3.7 m/s. Nothing here says that an RH56 class hand survives it.
+- **Forward, the head still strikes**, at about half the speed of a limp fall.
+- **Diagonally forward** bracing does not protect it: 0.4–2.9 over eight falls, against 0.1–3.7 limp.
+- **Pushed over while walking**, sideways or forward, bracing did no better than going limp.
+- **The hands take the blow**, at 2.7 to 3.4 m/s in these three falls and up to 4.2 in the others. Nothing here says that an RH56 class hand survives it.
 
 These are speeds and not forces: the simulated bodies are rigid, without the impact protectors, so its forces would mean nothing. The floor also spins the wrists and the neck past their modules' speed.
 
@@ -127,7 +127,7 @@ These are speeds and not forces: the simulated bodies are rigid, without the imp
 | Structure | 30% of the body, spread by human segment fractions, as solids | An estimate: no structure is designed |
 | Fixed mass | 15 kg, part figures and allowances, listed in `prototype.py` | Not shown to be enough: the [bottom-up count](../../hardware/bom/README.md#the-fixed-mass-bottom-up-2026-11-23) has blanks |
 | Friction in the joints, friction of the sole | Assumed | Reducer losses and heat are not modelled |
-| Hip roll's parallelogram, the coupling of the trunk | Taken as ideal | Neither is designed |
+| The parallelograms of hip roll and ankle pitch, the coupling of the trunk | Taken as ideal | None is designed; the ankle's is laid out |
 
 The hands are one rigid piece each, and a load is fixed to them. The encoders read the joint itself: the backlash of the reducers, 10 to 20 arcmin in the ENCOS manual, is not modelled.
 

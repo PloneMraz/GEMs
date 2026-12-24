@@ -133,5 +133,31 @@ In command, the OBC MUST:
 | Split of processing between body and external system | `⟦CTRL⟧` within the two hard ends of [05.6](05-sensing.md#56-the-on-body--off-body-compute-split) |
 | Heartbeat threshold that triggers the OBC | Depends on the link and on how long the Real-time Control Layer can hold without new setpoints ([7.5](#75-link-loss-and-the-obc)) |
 | Term of a hold | The Main Controller's, set with the reflexes it loads (`⟦CTRL⟧`); how it is carried and renewed is RSIL `DECIDE@IMPL`-R5 ([7.5](#75-link-loss-and-the-obc)) |
+| The stop's posture, one the body holds with no power; the time allowed for a refusal and for each step; what the hands do with a thing they hold | The descent is not simulated yet, and one knee may not carry the body without power ([7.8](#78-the-stop-command)) |
 
 **Operating point: `⟦CTRL⟧`.**
+
+## 7.8 The stop command
+
+**A stop is a command to the whole body, not a cut in its supply** (Plone, 2026-12-24, plan D-15). The body goes to one fixed, safe posture; then the motors alone lose their power. The senses, the computers and the link keep theirs, and the unit ends in the resting state of [03.4](03-energy.md#34-power-states).
+
+**Who orders it.** The Main Controller, for its own body. A person near the unit asks it by voice, or, where the unit cannot take the words in, by the **stop request button** on the body. The button cuts nothing: it sends a request, by a path that does not pass through the microphones.
+
+| When the button is pressed | What follows |
+|---|---|
+| The Main Controller controls the body | It carries the request out or refuses it. A refusal lets a touch by accident, or by someone who means to take the body out of its control, pass without effect |
+| No refusal arrives within the time allowed, the link is lost, or the OBC holds command | The safe-state supervisor carries the request out. The OBC does not refuse: it does not decide ([7.5](#75-link-loss-and-the-obc)) |
+
+Carrying out a request nobody answered is a declared faculty of the unit (7.3 guarantee 8), and what it reacts to is the button. Every press is recorded, and so is every refusal, with its reason. The button is not an emergency stop device in the sense of ISO 13850, and GEMs claims nothing under that standard for it.
+
+**The sequence.** Each step starts only when the one before it is met, and is recorded with its time.
+
+| # | Step | Met when |
+|---|---|---|
+| 1 | The order is taken, with who gave it; the task in hand ends | It is recorded |
+| 2 | The whole body goes to the safe posture | Joints and contacts are those of the posture |
+| 3 | The joints' torque is let down to zero, the motors still powered | The body stays still: the ground carries it, not the motors |
+| 4 | The motors lose their power | The main contactor is measured open, and the hands' motors are off |
+| 5 | **The unit reports that the stop is complete**, naming each step and what was measured at it | The Main Controller has acknowledged the report |
+
+**A stop without its last step is not a stop completed; it is a fault, and is handled as one.** The unit names the step it did not pass. If step 2 or 3 is not met, the motors keep their power and the body is held or brought down again, since cutting them there would drop it; a body already falling is the controlled fall's ([02.6](02-structure-and-motion.md#motion-envelope)). If step 4 is not met, the modules are held at zero torque and the fault is reported. If step 5 is not acknowledged, the report stays in the record buffer and is sent again, and the [beacon](06-audit-surface.md#65-low-power-beacon) carries the fault in `body_state`. On its side, a Main Controller that ordered a stop and has no report MUST take the stop as not completed. Letting go of the button starts nothing: the body moves again only on a command from the Main Controller.

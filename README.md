@@ -107,7 +107,7 @@ One directory per group, and the body's three design disciplines nest under `har
 | [`hardware/sim-model/`](hardware/sim-model/) | URDF generated from the kinematics, audited against it | ✅ |
 | [`hardware/simulation/`](hardware/simulation/README.md) | GEMs-v0 declared, generated as a MuJoCo model and run through its tasks | ◐ thirteen tasks and three falls; reaching, reading, writing and rising to come |
 | [`hardware/design/`](hardware/design/) | Concept art, then industrial design and expressive capability (plan ID) | ◐ concept art |
-| [`hardware/bom/`](hardware/bom/) | EBOM, MBOM and SBOM from one definition, checked against each other; approved manufacturer list, blanks where not yet verified | ◐ 221 parts, 16 with a verified price |
+| [`hardware/bom/`](hardware/bom/) | EBOM, MBOM and SBOM from one definition, checked against each other; approved manufacturer list, blanks where not yet verified | ◐ 222 parts, 16 with a verified price |
 | [`versions/`](versions/README.md) | How the versions relate; GEMs-v1, as what it raises over `spec/`, with its own bill of materials and CAD; the ideas for upgrades | ✅ |
 | [`firmware/`](firmware/) | Code that runs directly on the microcontrollers, bare metal or RTOS: joint control, battery management, secure boot and attestation, low-power beacon. Also the architecture of all real-time code, the balance, reflex and supervisor modules included, which run under Linux with a real-time kernel (D-3) | ◐ architecture; source awaits a target |
 | [`software/`](software/) | Code that runs under Linux on the embedded computers: capture drivers, feature extraction and compression, sensor fusion, log synchronisation, link management | 🔜 described, no source yet |
@@ -147,7 +147,7 @@ One directory per group, and the body's three design disciplines nest under `har
 | ✅ | Component selection, sourced — actuators, power, compute, bus, materials, reducers, GEMs-v0's hand, sensors and computers |
 | ✅ | Actuator torque density reconciled with `f_act` — peak over module mass, a bought module declared at each joint since 2026-11-23, the basis declared, the trunk sized from measured human strength, the arms from a declared 15 kg payload; `f_act` split into its scaling and fixed parts |
 | ✅ | Work plan to a complete design — decisions, packages, firmware and software task lists ([`plan/`](plan/PLAN.md)) |
-| ◐ | EBOM, MBOM and SBOM — 221 part numbers for GEMs-v0 and 233 for GEMs-v1, 59 routings each, CycloneDX SBOM; sources and prices filled only where verified ([`hardware/bom/`](hardware/bom/)) |
+| ◐ | EBOM, MBOM and SBOM — 222 part numbers for GEMs-v0 and 234 for GEMs-v1, 59 routings each, CycloneDX SBOM; sources and prices filled only where verified ([`hardware/bom/`](hardware/bom/)) |
 | ◐ | Mechanical CAD — the skeleton, the joint modules and the pack laid out, the leg's linkages, bearings and joinings as illustration; no structure, no part drawings ([`hardware/mechanical/`](hardware/mechanical/)) |
 | 🔜 | Electrical schematics |
 

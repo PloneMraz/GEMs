@@ -41,7 +41,7 @@ By **cable**, the body seated or lying. At the 0.3C its cell's cycle life is sta
 
 ## 3.9 Distribution
 
-**The computers and sensors take their power before the main contactor, the motors behind it** (Plone, 2026-12-24, plan D-14). Opening the contactor stops every motor while the body still senses, records and reports. A standing body whose motors lose power falls, so opening it is not by itself a safe stop: what an emergency stop must do is `⟦IMPL⟧`.
+**The computers and sensors take their power before the main contactor, the motors behind it** (Plone, 2026-12-24, plan D-14). Opening the contactor takes the power from every joint module while the body still senses, records and reports. The hands are fed before it, on the 24 V rail, and are switched off by command. A standing body whose motors lose power falls, so the contactor opens only at the fourth of the five steps of [the stop command](07-firmware-and-software.md#78-the-stop-command), when the ground carries the body.
 
 | Rail | Feeds | At most |
 |---|---|---|

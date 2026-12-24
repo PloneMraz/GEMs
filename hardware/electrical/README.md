@@ -142,7 +142,7 @@ pack ─ fuse ─┬─ BMS, always-on 3.3 V
 
 **Looked at and left.** Enepaq's Tiny BMS switches 50 A continuously and 150 A for under 10 s, and its maker's pages could not be read. RoboteQ's BMS1060 does the BMS's, contactor's and charging relay's work in 0.25 kg, but a seller marks its current version as not for new designs.
 
-**Open.** What drives the coils: the BMS's outputs carry 0.175 A and the contactor's coil takes 0.25. The pre-charge resistor. An emergency stop, which no chapter defines. Where braking energy goes when the pack is full. Whether the fuse carries 139 A, 1.11 times its rating, for 30 s. The converters' heat, about 28 W at 230 W of 12 V, is not in the flow of the compute branch.
+**Open.** What drives the coils: the BMS's outputs carry 0.175 A and the contactor's coil takes 0.25. The pre-charge resistor. How the contactor is measured open, which the last step but one of [the stop command](../../spec/07-firmware-and-software.md#78-the-stop-command) needs: its maker sells it with an auxiliary contact too, rated from 100 mA at 8 V [46]; the version chosen has none. Where braking energy goes when the pack is full. Whether the fuse carries 139 A, 1.11 times its rating, for 30 s. The converters' heat, about 28 W at 230 W of 12 V, is not in the flow of the compute branch.
 
 ## 4. Compute
 

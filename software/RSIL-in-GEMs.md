@@ -78,6 +78,7 @@ Each is declared to the Main Controller as a `ReactionFaculty` of the unit (§3)
 | Safe torque off | An STO input, where D-2’s module or its drive chain offers one; none is fixed in the BOM today | F-8, D-2 |
 | Battery protection — cell limits, disconnect | The bought BMS | F-9 |
 | Safe-state supervisor — controlled descent to a supported posture | Real-time computer, a fixed law | F-8 |
+| Stop on request — the stop command carried out when the stop request button is pressed and no refusal comes ([07.8](../spec/07-firmware-and-software.md#78-the-stop-command)). Ordered by the Main Controller, the same stop is execution (§2.4) | Real-time computer, a fixed law | F-8 |
 | Step recovery, if declared as a faculty | Real-time computer | F-5 |
 
 **Gap.** No faculty is yet specified for an electrical stimulus from outside — a stun gun’s voltage at the skin, the harness or the pack. RSIL §7.4 walks through what one must do; GEMs has not stated which part does it. **Open**, for spec 06 and E-2.

@@ -26,6 +26,8 @@ Technical terms in this repository follow standard usage in robotics, embedded s
 | **PREEMPT_RT** | The real-time preemption patch set for the Linux kernel, which bounds scheduling latency closely enough for many real-time control loops; the bound is established by measurement | Reghenzani et al., "The Real-Time Linux Kernel: A Survey on PREEMPT_RT", ACM Computing Surveys |
 | **`SCHED_FIFO`** | Linux fixed-priority real-time scheduling policy | Linux kernel documentation |
 | **`SCHED_DEADLINE`** | Linux earliest-deadline-first scheduling with a constant bandwidth server; each task declares runtime, deadline and period, and deadlines hold only while total utilisation stays within the cores available | [Linux kernel documentation](https://docs.kernel.org/scheduler/sched-deadline.html) |
+| **Stop command** | The command that takes the whole body to a fixed safe posture, takes the power from the motors alone, and ends with a report that every step was met ([07.8](07-firmware-and-software.md#78-the-stop-command)) | This repository's term |
+| **Stop request button** | The button on the body that asks for the stop command. It cuts no power, and the Main Controller may refuse it; it is not an emergency stop device in the sense of ISO 13850, and is not called one | This repository's term |
 | **Reference model** | An executable specification that a port is checked against; it runs on no target. Here: [`reference/`](../reference/) | General usage ("golden model") |
 | **EBOM**, **MBOM**, **SBOM** | Engineering, manufacturing and software bills of materials | see [`hardware/bom/`](../hardware/bom/README.md) |
 | **TM**, **LAB** | Commercially available; demonstrated in the laboratory but not scaled | [00](00-scope-and-criteria.md) |

@@ -411,6 +411,8 @@ def build(version="v0"):
         ("GEM-13250", "SDR front-end, 2 ch x 56 MHz", "OTS", "L1", "spec 05.3", "16 bit I/Q", ""),
         ("GEM-13260", "On-board computer (OBC), link-loss kernel", "OTS", "L0", "spec 07.5; plan D-13", "",
          "a small computer of its own, bought; stands by while the IPC is online; mass not found"),
+        ("GEM-13280", "Stop request button", "OTS", "L0", "spec 07.8; plan D-15", "two contacts, wired to the real-time computer apart from the microphones; cuts no power",
+         "its place on the body: IMPL; not an emergency stop device in the sense of ISO 13850"),
         ("GEM-13261", "Carrier board of the OBC", "OTS", "L0", "spec 07.5; plan D-13", "two network ports; 12 V",
          "mass not found"),
     ]:

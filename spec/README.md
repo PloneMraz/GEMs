@@ -17,7 +17,7 @@ Structure, actuation and energy sit on one coupled loop, so fixing any single fi
 | 04 | [Shell](04-shell.md) | hardware | Impact padding, plastic cover, textile, touch at the hands, and ventilation with the limits on surface temperature |
 | 05 | [Sensing](05-sensing.md) | hardware | The channels and what each is for, aggregate rate, and the on-body/off-body compute split |
 | 06 | [Audit surface](06-audit-surface.md) | hardware | Attestation, audit log, low-power beacon, contact amplitude |
-| 07 | [Firmware and software](07-firmware-and-software.md) | software | What runs on the body: responsibilities, rates, guarantees, and link-loss behaviour |
+| 07 | [Firmware and software](07-firmware-and-software.md) | software | What runs on the body: responsibilities, rates, guarantees, link-loss behaviour, and the stop command |
 | 08 | [Platform contract](08-platform-contract.md) | protocols | What an external processing loop requires of a body, and where this body supplies it |
 | 09 | [Open constants](09-open-constants.md) | resources | Values deliberately left unfilled, and why |
 | — | [Glossary](glossary.md) | resources | Technical terms, their standard sources, and repository terms still to review |

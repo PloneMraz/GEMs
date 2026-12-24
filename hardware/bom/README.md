@@ -99,11 +99,11 @@ The summary at the top of each `EBOM.md` is the current count. At the time of wr
 
 | | GEMs-v0 | GEMs-v1 |
 |---|---|---|
-| Part numbers | 221 | 233 |
+| Part numbers | 222 | 234 |
 | of them software images, consumables | 8, 5 | 10, 5 |
 | Left open; on the upgrade path | 0; 0 | 2; 9 |
-| Operations, routings | 382, 59 | 385, 59 |
-| Parts with candidates only | 32 | 38 |
+| Operations, routings | 383, 59 | 386, 59 |
+| Parts with candidates only | 33 | 39 |
 | Mass from known figures | 50.4 of 82.9 kg | 57.4 of 102.3 kg |
 
 In both, the Jetson T5000 module is selected and the price of the AKH70-16, on eight candidate lines, is verified. GEMs-v0 adds its hand, the Linker Hand O6, selected and priced on 2026-12-24, and its sensors, selected the same day: two of the seven kinds priced, the two cameras (plan D-12). Its computers followed the same day (plan D-3, D-13), of which the OBC's module has a verified price, and its power parts (plan D-14), of which the contactor, the 12 V converter and the 5 V regulator have one. The rest is blank rather than guessed.

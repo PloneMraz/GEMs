@@ -133,7 +133,7 @@ In command, the OBC MUST:
 | Split of processing between body and external system | `⟦CTRL⟧` within the two hard ends of [05.6](05-sensing.md#56-the-on-body--off-body-compute-split) |
 | Heartbeat threshold that triggers the OBC | Depends on the link and on how long the Real-time Control Layer can hold without new setpoints ([7.5](#75-link-loss-and-the-obc)) |
 | Term of a hold | The Main Controller's, set with the reflexes it loads (`⟦CTRL⟧`); how it is carried and renewed is RSIL `DECIDE@IMPL`-R5 ([7.5](#75-link-loss-and-the-obc)) |
-| The stop's posture, one the body holds with no power; the time allowed for a refusal and for each step; what the hands do with a thing they hold | The descent is not simulated yet, and one knee may not carry the body without power ([7.8](#78-the-stop-command)) |
+| The stop's posture; the time allowed for a refusal and for each step; what the hands do with a thing they hold | On one knee with 12 joints locked the body stays in [simulation](../hardware/simulation/README.md#how-it-stays-down-with-its-motors-off), but a light push sideways topples it; the descent is not simulated ([7.8](#78-the-stop-command)) |
 
 **Operating point: `⟦CTRL⟧`.**
 
@@ -156,8 +156,10 @@ Carrying out a request nobody answered is a declared faculty of the unit (7.3 gu
 |---|---|---|
 | 1 | The order is taken, with who gave it; the task in hand ends | It is recorded |
 | 2 | The whole body goes to the safe posture | Joints and contacts are those of the posture |
-| 3 | The joints' torque is let down to zero, the motors still powered | The body stays still: the ground carries it, not the motors |
-| 4 | The motors lose their power | The main contactor is measured open, and the hands' motors are off |
+| 3 | **The joints that hold the posture are locked** ([03.2](03-energy.md#32-energy-measures) measure 4); then the motors' torque is let down to zero, the motors still powered | The body stays still: the locks hold it, not the motors |
+| 4 | The motors lose their power; the locks stay closed without any | The main contactor is measured open, and the hands' motors are off |
 | 5 | **The unit reports that the stop is complete**, naming each step and what was measured at it | The Main Controller has acknowledged the report |
+
+**The locks come after the descent, never in its place.** A body locked while it stands is as easy to topple as a statue on two feet, and falls from its full height. Letting the torque down before the power is cut is the trial of the locks: one that does not hold is found while the motors can still take the body back.
 
 **A stop without its last step is not a stop completed; it is a fault, and is handled as one.** The unit names the step it did not pass. If step 2 or 3 is not met, the motors keep their power and the body is held or brought down again, since cutting them there would drop it; a body already falling is the controlled fall's ([02.6](02-structure-and-motion.md#motion-envelope)). If step 4 is not met, the modules are held at zero torque and the fault is reported. If step 5 is not acknowledged, the report stays in the record buffer and is sent again, and the [beacon](06-audit-surface.md#65-low-power-beacon) carries the fault in `body_state`. On its side, a Main Controller that ordered a stop and has no report MUST take the stop as not completed. Letting go of the button starts nothing: the body moves again only on a command from the Main Controller.

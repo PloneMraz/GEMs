@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Plone Mraz
+# SPDX-License-Identifier: Apache-2.0
+"""
+Which joints of GEMs-v0 need a lock for the body to stay kneeling on one knee with its motors off?
+
+    python3 hardware/simulation/locks.py            # needs mujoco and numpy, as simulate.py does
+
+The body is set down on its right knee, its left foot flat, every joint held
+by its motor, and left to settle. Then the motors are off: a joint with a lock keeps its
+angle, a joint without one turns freely. The modules' own friction would help
+and is not counted, since no maker states it. A posture is kept if the pelvis
+and the head end within 20 mm of where they were 6 s before.
+
+The descent to the posture is not here, nor a lock's play, its give or the
+blow when it closes. The rear leg's share of the load follows from the floor
+and the locks all being equally stiff, which real ones are not.
+"""
+import argparse
+import concurrent.futures
+import os
+import pathlib
+
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+
+import mujoco
+import numpy as np
+
+MODEL = pathlib.Path(__file__).resolve().parent / "gems-v0.xml"
+SETTLE, HOLD, KEPT = 2.0, 6.0, 0.020     # s, s, m
+GIVE, SHUT = 0.015, 0.004                # s, time constants of a joint held by its motor, which gives a little, and by its lock (assumed)
+# radians; what is not named is 0. Hip and knee at right angles, the rear foot on its toes.
+KNEEL = {"l_hip_pitch": -1.58, "l_knee": 1.58, "l_ankle_pitch": 0.0,
+         "r_hip_pitch": 0.0, "r_knee": 1.75, "r_ankle_pitch": -0.35,
+         "l_hip_roll": 0.1, "r_hip_roll": -0.1, "l_ankle_roll": -0.1,
+         "l_shoulder_roll": 0.12, "r_shoulder_roll": -0.12, "l_elbow": -0.35, "r_elbow": -0.35}
+GROUPS = {
+    "neck": ["neck_yaw", "neck_pitch"],
+    "arms": [s + j for s in ("l_", "r_") for j in ("shoulder_pitch", "shoulder_roll", "shoulder_yaw", "elbow", "wrist_yaw", "wrist_pitch", "wrist_roll")],
+    "trunk pitch": ["trunk_pitch"], "trunk roll": ["trunk_roll"], "trunk yaw": ["trunk_yaw"],
+    **{"%s %s" % (side, j.replace("_", " ")): [p + j] for p, side in (("l_", "front"), ("r_", "rear"))
+       for j in ("hip_pitch", "hip_roll", "hip_yaw", "knee", "ankle_pitch", "ankle_roll")},
+}
+
+
+def kneel(free=(), friction=None, push=None, change=None):
+    """Come to rest with every joint held at its angle by its motor, which gives a
+    little, until the floor carries the body where it will. Then lock every joint
+    but those in `free` where it stands, the motors off, and wait. `push` is a
+    steady force (N) at the torso from then on, world axes. Returns whether the
+    posture is kept, how far pelvis and head moved, the largest torque on each lock, the floor's forces, the
+    centre of mass and how far inside the support it is."""
+    pose = {**KNEEL, **(change or {})}
+    spec = mujoco.MjSpec.from_file(str(MODEL))
+    names = [a.name for a in spec.actuators]
+    for n in names:
+        e = spec.add_equality(name="lock_" + n, type=mujoco.mjtEq.mjEQ_JOINT, name1=n)
+        e.data[:5] = [pose.get(n, 0.0), 0, 0, 0, 0]
+        e.solref = [GIVE, 1]
+    m = spec.compile()
+    if friction:
+        m.geom_friction[:, 0] = friction
+    d = mujoco.MjData(m)
+    for j in range(1, m.njnt):
+        n = m.joint(j).name
+        d.qpos[m.jnt_qposadr[j]] = pose.get(n[:-2] if n[-2:] in ("_2", "_3") else n, 0.0)
+    mujoco.mj_forward(m, d)
+    d.qpos[2] -= min(lowest(m, d, g) for g in range(m.ngeom) if m.geom_contype[g] and m.geom_bodyid[g]) - 0.001
+    lock = np.array([m.equality("lock_" + n).id for n in names])
+    q = np.array([m.joint(n).qposadr[0] for n in names])
+
+    def torques():
+        eq = d.efc_type[:d.nefc] == mujoco.mjtConstraint.mjCNSTR_EQUALITY
+        force = dict(zip(d.efc_id[:d.nefc][eq], d.efc_force[:d.nefc][eq]))
+        return np.array([abs(force.get(e, 0.0)) for e in lock])
+
+    for _ in range(int(SETTLE / m.opt.timestep)):
+        mujoco.mj_step(m, d)
+    mark = [m.body(b).id for b in ("pelvis", "head")]
+    at, com, margin, floor = d.xpos[mark].copy(), d.subtree_com[1].copy(), support(m, d), {}
+    for i in range(d.ncon):
+        c, f = d.contact[i], np.zeros(6)
+        mujoco.mj_contactForce(m, d, i, f)
+        if 0 in (c.geom1, c.geom2):
+            g = m.geom(max(c.geom1, c.geom2)).name
+            floor[g] = floor.get(g, 0.0) + float(f[0])
+    m.eq_data[lock, 0], m.eq_solref[lock, 0] = d.qpos[q], SHUT
+    d.eq_active[lock] = [n not in free for n in names]
+    if push is not None:
+        d.xfrc_applied[m.body("torso").id, :3] = push
+    top = np.zeros(len(names))
+    for k in range(int(HOLD / m.opt.timestep)):
+        mujoco.mj_step(m, d)
+        if k % 10 == 0:
+            top = np.maximum(top, torques())
+    moved = float(np.linalg.norm(d.xpos[mark] - at, axis=1).max())
+    return moved <= KEPT, moved, dict(zip(names, map(float, top))), floor, com, margin
+
+
+def lowest(m, d, g):
+    size, up = m.geom_size[g], np.abs(d.geom_xmat[g].reshape(3, 3)[2])
+    kind = m.geom_type[g]
+    if kind == mujoco.mjtGeom.mjGEOM_BOX:
+        r = up @ size
+    elif kind == mujoco.mjtGeom.mjGEOM_CAPSULE:
+        r = size[0] + up[2] * size[1]
+    else:
+        r = size[0] * np.hypot(up[0], up[1]) + up[2] * size[1]
+    return d.geom_xpos[g][2] - r
+
+
+def cross(a, b):
+    return a[0] * b[1] - a[1] * b[0]
+
+
+def support(m, d):
+    """How far inside the outline of what touches the floor the centre of mass falls, m."""
+    p = np.array(sorted({(round(c.pos[0], 4), round(c.pos[1], 4)) for c in d.contact if 0 in (c.geom1, c.geom2)}))
+    def half(q):
+        h = []
+        for x in q:
+            while len(h) > 1 and cross(h[-1] - h[-2], x - h[-1]) <= 0:
+                h.pop()
+            h.append(x)
+        return h[:-1]
+    if len(p) < 3:
+        return 0.0
+    hull = np.array(half(p) + half(p[::-1]))
+    c = d.subtree_com[1][:2]
+    return min(float(cross(b - a, c - a) / np.linalg.norm(b - a)) for a, b in zip(hull, np.roll(hull, -1, 0)))
+
+
+LEGS = [g for g in GROUPS if g.startswith(("front", "rear"))]
+SETS = {
+    "5: trunk pitch and roll, hip pitches, rear knee": ["trunk pitch", "trunk roll", "front hip pitch", "rear hip pitch", "rear knee"],
+    "10: trunk pitch and roll, hips, knees": ["trunk pitch", "trunk roll"] + [g for g in LEGS if "ankle" not in g],
+    "12: those and the ankles' pitch": ["trunk pitch", "trunk roll"] + [g for g in LEGS if not g.endswith("ankle roll")],
+    "14: trunk pitch and roll, every leg joint": ["trunk pitch", "trunk roll"] + LEGS,
+    "31: every joint": list(GROUPS),
+}
+WAYS = {"forward": (1, 0), "backward": (-1, 0), "left": (0, 1), "right": (0, -1)}
+
+
+def without(locked):
+    return [n for g in GROUPS if g not in locked for n in GROUPS[g]]
+
+
+def one(job):
+    return kneel(**job)
+
+
+def tip(job):
+    """The steady push at the torso, N, to the nearest 10 below, that the locked body takes."""
+    (x, y), more = job
+    lo, hi = 0, 25
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        lo, hi = (mid, hi) if kneel(push=[10.0 * mid * x, 10.0 * mid * y, 0], **more)[0] else (lo, mid)
+    return 10 * lo
+
+
+def main():
+    argparse.ArgumentParser(description=__doc__.split("\n\n")[0]).parse_args()
+    with concurrent.futures.ProcessPoolExecutor(max_workers=max(1, min(8, (os.cpu_count() or 2) // 2))) as ex:
+        jobs = {"every joint locked": {}, "no joint locked": {"free": without([])}}
+        jobs.update({"all but " + g: {"free": n} for g, n in GROUPS.items()})
+        runs = {(k, f): {"free": without(g), "friction": f} for k, g in SETS.items() for f in (0.8, 0.5, 0.3)}
+        stand = {"change": dict.fromkeys(KNEEL, 0.0)}
+        pushes = {(k, w): (x, {"free": without(g)}) for k, g in list(SETS.items())[2:3] + list(SETS.items())[4:] for w, x in WAYS.items()}
+        pushes.update({("standing, every joint locked", w): (x, stand) for w, x in WAYS.items()})
+        a, b, c = ex.map(one, jobs.values()), ex.map(one, runs.values()), ex.map(tip, pushes.values())
+        got, tried, tipped = dict(zip(jobs, a)), dict(zip(runs, b)), dict(zip(pushes, c))
+    kept, moved, top, floor, com, margin = got["every joint locked"]
+    print("kneeling: centre of mass %.2f m up, %.0f mm inside what touches the floor" % (com[2], margin * 1000))
+    print("the floor carries, N:", {g: round(f) for g, f in floor.items()})
+    say = lambda r: "%s %5.0f mm" % ("kept" if r[0] else "LOST", r[1] * 1000)
+    for k, r in got.items():
+        print("  %-28s %s" % (k, say(r)))
+    print("sets of locks, at floor friction 0.8, 0.5 and 0.3:")
+    for k in SETS:
+        print("  %-50s %s" % (k, " | ".join(say(tried[k, f]) for f in (0.8, 0.5, 0.3))))
+    print("largest torque on each lock at 0.8 and 0.5, Nm, 12 locks:")
+    k = list(SETS)[2]
+    load = {n: max(tried[k, f][2][n] for f in (0.8, 0.5)) for g in SETS[k] for n in GROUPS[g]}
+    print("  " + ", ".join("%s %.0f" % x for x in sorted(load.items(), key=lambda x: -x[1])))
+    print("steady push at the torso it takes, N:")
+    for k in dict.fromkeys(k for k, _ in pushes):
+        print("  %-50s %s" % (k, ", ".join("%s %d" % (w, tipped[k, w]) for w in WAYS)))
+
+
+if __name__ == "__main__":
+    main()

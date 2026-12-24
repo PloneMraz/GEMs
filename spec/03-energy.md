@@ -19,6 +19,9 @@ GEMs-v0 carries one battery pack, charges by cable, and rests with its motors of
 | 1 | **State-dependent gating** | Actuators tense only when needed; full-rate sensing only on attended channels; compute clocks down when still | The strongest: draw varies ~1:8 between idle and peak |
 | 2 | **Regeneration on deceleration** | Recover on limb lowering and braking | up to **~30%** *(sourced)* |
 | 3 | **Resting posture** | The body sits, lies or leans on something that carries it, and the motors let go | Removes the cost of standing still |
+| 4 | **Mechanical joint locks** | Joints locked at their angle, closed without power, and the motors let go | Removes the cost of holding a low posture, and holds the body when [the stop command](07-firmware-and-software.md#78-the-stop-command) takes the motors' power |
+
+**The locks** were in the specification before GEMs-v0 was cut from it, and were left out of this version by mistake until 2026-12-24 (Plone). The joints need them because they turn further than a person's: the knee goes 60° past straight, so nothing in the leg stops it there ([kinematics 1.5](../hardware/kinematics.md#15-range-of-motion-mechanism-not-biology)). Which joints, and what is on sale: [mechanical §2](../hardware/mechanical/README.md#joint-locks-2026-12-24).
 
 ## 3.4 Power states
 

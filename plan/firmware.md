@@ -110,7 +110,7 @@ The drive board is inside each bought actuator module, and the firmware on it is
 | Fall detection early enough to act on | L4 | F-4 |
 | Controlled descent to a supported posture — must beat the fall | L4 | F-5 |
 | The stop command: its five steps, each with the measurement that meets it; the stop request button read, passed up, and carried out when no refusal comes (spec 07.8, D-15) | L4 | F-5, E-2 |
-| The posture a stop ends in, one the body holds with no power, and the descent to it, found in simulation | L5 | F-5, V-4 |
+| The posture a stop ends in, steady against a push with its joints locked, and the descent to it, found in simulation; the locks alone are in `hardware/simulation/locks.py` | L5 | F-5, V-4 |
 | A stop not completed: the answer to each step not met, and the report repeated until acknowledged | L4 | S-5 |
 | Power-loss behaviour: what the supercapacitor tier holds up, and for how long | L4 | E-2 |
 | **Closes C-16** in simulated form (V-4) | L5 | V-1 |

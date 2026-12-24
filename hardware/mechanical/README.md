@@ -46,6 +46,22 @@ Cycloidal reducers are heavier and bulkier with more parts [5], which is accepta
 
 **Hip and knee revised 2026-11-22 (Plone).** The row read *Cycloidal / RV* alone, but its reason rules out strain-wave gears, not planetary ones. Between cycloidal and planetary the choice is made per module under D-2, on torque, speed, mass and what the datasheet says about shock, not on the reducer type.
 
+### Joint locks (2026-12-24)
+
+[Spec 03.2](../../spec/03-energy.md#32-energy-measures) measure 4, for GEMs-v0. A lock closes without power and holds its joint's angle, so that the body stays down when [the stop command](../../spec/07-firmware-and-software.md#78-the-stop-command) takes the motors' power.
+
+**Twelve joints need one**, from [`locks.py`](../simulation/locks.py), the body on one knee: trunk pitch and roll, and in each leg hip pitch, roll and yaw, knee and ankle pitch. With ten, the ankles free, it goes down; the neck, the arms, trunk yaw and ankle roll can hang free. The largest torques at the joint are 127 Nm at the knee that kneels, 108 and 94 at the hip pitches, 90 at trunk pitch; the other eight stay under 75.
+
+**It has to sit inside the module.** Slim holding brakes made for robot joints give up to about 11 Nm spring-applied and 17 by permanent magnet [47], so they stand on the motor's shaft, ahead of the reducer: at the knee, 127 Nm behind 24:1 is 5.3 Nm there, before losses. A brake at the joint's own side would have to give the whole torque. What is bought is then a module with its brake, not a brake.
+
+| Found | What it says |
+|---|---|
+| ENCOS, 30 of GEMs-v0's 31 joints | No version with a brake in manual V3.13, searched as text |
+| WEDALI (伟达立) RB200-G10024 | 24:1, 100 Nm rated and 360 peak, 48 V, 124 × 85 mm, 2.2 kg, CANopen or EtherCAT: the class of the knee's ENCOS module. Its order code has a version with a brake; the sheet's mass and size are the one's without [48]. No time under load is given |
+| Power to keep them open | 40 to 50 W for twelve, by KEB's figure as quoted in [47]: about 4% of the 1 kW the body draws at 12 W/kg |
+
+**Open.** The part for each of the twelve, its mass, its size and its bus. Whether a latch at one angle would do in place of a brake, since the stop's posture is fixed. What a lock that closes by itself does to a body that loses its power while it stands or walks: it freezes the body's shape and does not stop the fall. The blow a fall gives a locked reducer.
+
 ## 3. Protection
 
 The group 5 standard requires handgun rounds, blades and everyday impact together, and bullets and blades defeat armour by different mechanisms — a blade tip passes between soft fibres where a bullet does not. A single body facing both needs a layered package.
@@ -147,3 +163,5 @@ What the laboratory can do and the market cannot — self-healing skin, variable
 | 44 | Incropera et al., *Fundamentals of Heat and Mass Transfer*, 6th ed., 2007, Table 1.1, as reproduced in a [course handout](https://pages.mtu.edu/~fmorriso/cm3120/typical_values_heat_transfer_coefficient.pdf): free convection, gases 2–25 W/m²K; forced, gases 25–250, liquids 100–20,000 |
 | 45 | Delta Electronics, [*Specification for approval, DC fan FFB0948VH-F00*](https://www.delta-fan.com/Download/Spec/FFB0948VH-F00.pdf), sample issue 2009-04-23: 48 V (28–53 V), 0.17 A, 8.16 W, 3700 rpm, 2.321 m³/min = 81.97 CFM at zero static pressure, 8.11 mmH₂O at zero flow, 48.2 dB(A) at 1 m, 128 g, −10 to +60 °C, 70,000 h at 40 °C |
 | 46 | Emcel Filters, [*UL94 V-0 recognised air filters*](https://www.emcelfilters.co.uk/wp-content/uploads/2016/11/UL-Flame-Retardant-Filter.pdf), © 2011: polyurethane open-cell foam, 6 mm 20, 5 mm 30 and 5 mm 45 PPI; 65% arrestance (EU2) at 1 m/s; pressure drop against face velocity in a chart, about 12 Pa at 1 m/s for 5 mm 45 PPI; replace at a rise of 65 Pa |
+| 47 | [humanoid.guide — Joint brakes: what holds a humanoid when the power goes](https://humanoid.guide/humanoid-robot-joint-brakes/), 2026-08, as read 2026-12-24: brakes on the motor's side; ranges of Miki Pulley, Kendrion and KEB; KEB's 40 to 50 W for twelve |
+| 48 | WEDALI (伟达立), [*行星关节模组*](https://github.com/zj-motor/dynamic-robot-joint-actuators/blob/b568703/datasheets/16_%E4%BC%9F%E8%BE%BE%E7%AB%8B_%E8%A1%8C%E6%98%9F%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84.pdf), RB200 series data sheet, as copied in the open actuator dataset |

@@ -39,6 +39,7 @@ The hip and its [bearings](../mechanical/modules/README.md#bearings-2026-12-24),
 | [`hands.py`](hands.py) | The hands: their motors and gears, what they hold, and one hand by itself on a bar. Needs `mujoco`, `numpy` |
 | [`hand/`](hand/README.md) | The hand's model, its maker's, under Apache-2.0 |
 | [`simulate.py`](simulate.py) | The tasks and the controller that drives them. Needs `mujoco`, `numpy`, `scipy` |
+| [`locks.py`](locks.py) | Which joints need a lock for the body to stay on one knee with its motors off. Needs `mujoco`, `numpy` |
 | [`results.csv`](results.csv) | Generated: per task and joint, the peak and RMS torque and the speed, against the module's |
 | [`falls.csv`](falls.csv) | Generated: how fast head, trunk and hands met the floor, bracing and with dead motors |
 | [`media/`](media/) | The film, and a still from it |
@@ -48,6 +49,7 @@ python3 hardware/simulation/body.py --check      # audit the declaration and the
 python3 hardware/simulation/simulate.py               # run every task, two minutes
 python3 hardware/simulation/simulate.py walk          # run one
 python3 hardware/simulation/hands.py                  # what one hand holds
+python3 hardware/simulation/locks.py                  # which joints need a lock, 15 seconds
 ```
 
 ## What it does
@@ -169,6 +171,23 @@ Four further draws, with pushes from 0.9 to 1.15 of these, pushed straight to ea
 - **The hands take the blow**, at 2.1 to 3.4 m/s in these three falls, up to 4.8 in the others, and 6.1 after a step that was not enough. Nothing read says that the Linker Hand O6 survives it, and its worm gears do not give way.
 
 These are speeds and not forces: the simulated bodies are rigid, without the impact protectors, so its forces would mean nothing. The floor also spins the wrists and the neck past their modules' speed.
+
+## How it stays down with its motors off
+
+[The stop command](../../spec/07-firmware-and-software.md#78-the-stop-command) locks the joints before it cuts the motors. [`locks.py`](locks.py) sets the body down on its right knee, left foot flat, the trunk upright, locks some of its joints and lets the others turn freely; the modules' own friction would help and is not counted. The posture is kept if pelvis and head end within 20 mm of where they were 6 s before.
+
+| Locked | Floor friction 0.8, 0.5, 0.3 |
+|---|---|
+| None | falls |
+| 5: trunk pitch and roll, both hip pitches, the kneeling knee | falls at each |
+| 10: trunk pitch and roll, hips, knees | falls at each |
+| **12: those and the ankles' pitch** | **kept at each, 5 mm** |
+| 14: every leg joint | kept at each, 2 mm |
+| 31: every joint | kept at each, 2 mm |
+
+- **What each lock holds**, with twelve: up to 127 Nm at the kneeling knee, 108 and 94 at the hip pitches, 90 at trunk pitch, the rest under 75.
+- **It takes little push.** A steady force at the chest topples it at more than 160 N forward, 70 backward, 60 to the right and only 20 to the left, over the raised knee's side; with every joint locked, 160, 130, 60 and 40. The body locked standing takes 60 each way. Being low makes the fall shorter, not the body steadier. A wider or lower posture, or a hand on the floor, is to be looked for with the descent.
+- **Not shown:** the descent; a lock's play and give, and the blow when it closes; the other knee, taken as the mirror image. How the load is shared between the locks follows from the floor and the locks being equally stiff here.
 
 ## What is estimated
 

@@ -14,22 +14,30 @@ GEMs-v0 senses what moving, interacting and doing basic work need: it sees, hear
 
 | Channel | Anchor configuration | Raw rate | Note |
 |---|---|---|---|
-| Stereo vision | 2 × 4K, 30 fps, 12 bit | **5.97 Gbps** | No camera chosen |
-| Depth | 300k points/s | 0.04 Gbps | LiDAR or depth camera; not chosen |
-| Microphone array | 16 ch, 48 kHz, 24 bit | 0.02 Gbps | |
-| Voice | loudspeaker | — | Synthesis is the Main Controller's |
-| Proprioception | 43 joints × 4 channels + inertial unit, 1 kHz | 0.006 Gbps | **Must not be cut**: 5.5 |
+| Sight around the body | colour, 1280 × 800, 60 fps, counted at 12 bit | 0.74 Gbps | From the depth camera, Orbbec Gemini 335Lg |
+| Depth | 1280 × 800, 30 fps, counted at 16 bit; at least 300k points/s | 0.49 Gbps | The same camera, by stereo: 0.17–20 m, 90° × 65° |
+| Reading | one 4K, 30 fps, counted at 12 bit, autofocus | **2.99 Gbps** | e-con Systems See3CAM_130E; it compresses this itself |
+| Hearing | 4 microphones, 16 kHz, 16 bit | 0.001 Gbps | reSpeaker Flex XVF3800: finds where speech comes from and takes the unit's own voice out |
+| Voice | loudspeaker, 10 W | — | Dayton Audio CE40-4, driven by the microphones' board. Synthesis is the Main Controller's |
+| Proprioception | 43 joints × 4 channels + inertial unit, 1 kHz | 0.006 Gbps | **Must not be cut**: 5.5. The inertial unit is an Xsens MTi-630 |
 | Touch at the hands | the bought hand's own sensors ([04.6](04-shell.md#46-touch)) | negligible | |
-| Force under each sole | — | negligible | No sensor looked up: open |
+| Force under each sole | six axes, up to 5 kN and 200 Nm, 1 kHz | negligible | Sunrise Instruments M3564F, one between ankle and sole; its place is not drawn |
 | Temperature of modules and contact surfaces | — | negligible | |
+
+**The sensors were chosen on 2026-12-24** (Plone, [plan D-12](../plan/PLAN.md#3-decisions-that-block-everything-else)), all bought, for now: a better one replaces them if it turns up. Two things were given up for it.
+
+- **No stereo pair in 4K.** The two 4K cameras for robots whose sheets were read have a fixed focus and run 4K at 15 and 22 frames a second, not 30; and by reckoning, a wide lens of fixed focus is not sharp both on a page and across a room. So one camera gives depth and a colour image of 1280 × 800, and another reads.
+- **Four microphones, not sixteen.** They hear speech. At 16 kHz nothing above 8 kHz is heard, which music and the sounds around the body have. The array of sixteen found on sale is about 132 × 200 mm, too large for the head.
+
+What is not known of them is in [09](09-open-constants.md).
 
 The chain that keeps the body upright uses the inertial unit, the encoders and the soles alone; it has been run in simulation on the errors of comparable parts ([`senses.py`](../hardware/simulation/senses.py)).
 
-**Reading.** Through a lens 90° wide, a 4K camera gives about 4.8 pixels per millimetre at 0.4 m, so 10-point print, its small letters some 1.8 mm high, spans 8 to 9 pixels. Whether that is enough is not sourced; a narrower lens or a closer page gives more. The lens, the distance and the smallest print are open.
+**Reading.** The reading camera's lens is 61° wide and focuses from 0.1 m. If its 4K picture keeps the sensor's full width, it gives about 8.1 pixels per millimetre at 0.4 m, so 10-point print, its small letters some 1.8 mm high, spans 14 to 15 pixels. Whether that is enough is not sourced; a closer page gives more. The distance and the smallest print are open.
 
 ## 5.4 Aggregate rate against the link
 
-All channels together are **6.0 Gbps raw, nearly all of it sight**, against a link of 8 Gbps at ideal short range ([01](01-architecture.md#link)). The raw stream would fit the link's best figure and no worse one, so the unit still compresses, **at least 2 : 1**, before it sends.
+All channels together are **4.2 Gbps raw, nearly all of it sight**, against a link of 8 Gbps at ideal short range ([01](01-architecture.md#link)). The raw stream takes about half of the link's best figure, and the link does not always give its best, so the unit still compresses, **at least 2 : 1**, before it sends.
 
 ## 5.5 Proprioception is mandatory
 
@@ -66,6 +74,6 @@ Link round-trip is ~1 ms at ideal short range, but at kilometre range with beam 
 
 The middle — feature extraction, compression, detection, reconstruction of the space around the body — is `⟦CTRL⟧`, adjustable per mission. Predicting other agents is not in the middle: it is an expectation, and expectations are the Main Controller's (RSIL §6). The unit estimates only its own state.
 
-**Spatial data is the unit’s to acquire; the map is not.** The unit senses the space around it and reconstructs it over a bounded window — depth from the stereo pair, points from the depth sensor, occupancy around the body and within reach of its hands — and returns it to the Main Controller. A map kept beyond the window is part of the world model, built on the Main Controller (RSIL §8.6). The same reconstruction serves the unit’s own execution: the ground a foot lands on, the space a hand reaches through ([binding §2.4](../software/RSIL-in-GEMs.md#24-execution--rsil-75)).
+**Spatial data is the unit’s to acquire; the map is not.** The unit senses the space around it and reconstructs it over a bounded window — depth and points from the depth camera, occupancy around the body and within reach of its hands — and returns it to the Main Controller. A map kept beyond the window is part of the world model, built on the Main Controller (RSIL §8.6). The same reconstruction serves the unit’s own execution: the ground a foot lands on, the space a hand reaches through ([binding §2.4](../software/RSIL-in-GEMs.md#24-execution--rsil-75)).
 
 **Operating point: `⟦CTRL⟧`.**

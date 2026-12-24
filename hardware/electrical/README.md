@@ -126,7 +126,7 @@ This was a decision for the author, not something to be silently patched. The op
 | Memory | 128 GB | [9] |
 | Interconnect | PCIe Gen 5, Blackwell architecture | [9] |
 
-**Against the specification** (GEMs-v1's; GEMs-v0's raw stream is 6.0 Gbps, and asks for at least 2 : 1, [spec 05.4](../../spec/05-sensing.md#54-aggregate-rate-against-the-link)). At 130 W on a 130 kg body this is **1 W/kg** — between 4% and 10% of the 10–25 W/kg motion budget of [spec 02.2](../../versions/v1/spec/02-structure-and-motion.md#22-the-four-coefficients). Edge compute is affordable in the power budget; what it is not is free, and [spec 05.6](../../versions/v1/spec/05-sensing.md#56-the-on-body--off-body-compute-split) states why that matters.
+**Against the specification** (GEMs-v1's; GEMs-v0's raw stream is 4.2 Gbps, and asks for at least 2 : 1, [spec 05.4](../../spec/05-sensing.md#54-aggregate-rate-against-the-link)). At 130 W on a 130 kg body this is **1 W/kg** — between 4% and 10% of the 10–25 W/kg motion budget of [spec 02.2](../../versions/v1/spec/02-structure-and-motion.md#22-the-four-coefficients). Edge compute is affordable in the power budget; what it is not is free, and [spec 05.6](../../versions/v1/spec/05-sensing.md#56-the-on-body--off-body-compute-split) states why that matters.
 
 The compression duty is **≥2:1 and realistically 8:1** of 15.8 Gbps raw ([spec 05.4](../../versions/v1/spec/05-sensing.md#54-aggregate-rate-against-the-link)) — about 2 GB/s of sensor data processed in real time. Whether this part meets it is a measurement, not a datasheet reading, and it stays open until measured.
 

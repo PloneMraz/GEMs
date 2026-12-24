@@ -530,9 +530,13 @@ def collect_v0_claims():
     add("endurance", S3, "runs the %.1f kg body **%.2f h**" % (m, v0.ENDURANCE_H), "free-running time")
     add("charge", S3, "about %.1f kW" % (0.3 * kwh), "charging power at 0.3C")
     add("kneel", S4, "%.2f kN, %.2f with %g kg" % (m * G / 1000, (m + v0.HUG_KG) * G / 1000, v0.HUG_KG), "whole body on one knee")
-    raw = 2 * 3840 * 2160 * 30 * 12 / 1e9
-    add("vision", S5, "**%.2f Gbps**" % raw, "stereo vision raw rate")
-    add("raw", S5, "**%.1f Gbps raw" % (raw + 300e3 * 128 / 1e9 + 16 * 48e3 * 24 / 1e9 + 0.006), "aggregate raw rate")
+    read = 3840 * 2160 * 30 * 12 / 1e9
+    colour, depth = 1280 * 800 * 60 * 12 / 1e9, 1280 * 800 * 30 * 16 / 1e9
+    raw = read + colour + depth
+    add("reading", S5, "| **%.2f Gbps** |" % read, "reading camera, raw rate")
+    add("colour", S5, "| %.2f Gbps |" % colour, "colour image, raw rate")
+    add("depth", S5, "| %.2f Gbps |" % depth, "depth image, raw rate")
+    add("raw", S5, "**%.1f Gbps raw" % (raw + 4 * 16e3 * 16 / 1e9 + 0.006), "aggregate raw rate")
     return c
 
 

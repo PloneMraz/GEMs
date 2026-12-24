@@ -79,7 +79,13 @@ RAISED_OFFSET = 20
 # fixed mass, bottom-up", 2026-11-23): (kg, basis). Only a figure the maker or a
 # seller states for that part; comparables stay in the README, not here.
 SOURCED_MASS = {
+    "GEM-11020": ("0.007", "e-con Systems See3CAM_130E, maker's page: 7 g, board only"),
+    "GEM-11041": ("0.164", "Orbbec Gemini 335Lg, maker's page: 164 g"),
+    "GEM-11080": ("0.045", "Dayton Audio CE40-4, maker's page as excerpted by search: 0.1 lb"),
     "GEM-11100": ("0.045", "Connect Tech JCB022 datasheet: 45 g, board only"),
+    "GEM-13030": ("0.0089", "Xsens MTi-630 leaflet: 8.9 g"),
+    "GEM-16040": ("0.19", "Sunrise Instruments M3564F, maker's catalogue: 0.19 kg, without its board"),
+    "GEM-17040": ("0.19", "Sunrise Instruments M3564F, maker's catalogue: 0.19 kg, without its board"),
     "GEM-14940": ("0.37", "Linker Hand O6 manual V1.2: 370 g; what its touch sensors add is not stated"),
     "GEM-13120": ("0.21", "Orion Jr 2 specification: 7.6 oz, BMS only"),
     "GEM-13210": ("0.31", "NVIDIA Jetson T5000: a retailer's listed item weight; NVIDIA's datasheet DS-11945 states none"),
@@ -169,8 +175,8 @@ UPG_PARENTS = {"GEM-18080", "GEM-18090"}
 
 
 # Parts only one version has, among those listed in tables below.
-ONLY_V1 = {"GEM-11021", "GEM-11030", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13250", "GEM-13340"}
-ONLY_V0 = {"GEM-11020", "GEM-11080", "GEM-13190"}
+ONLY_V1 = {"GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13250", "GEM-13340"}
+ONLY_V0 = {"GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13190"}
 
 
 def bearing_loads(sz):
@@ -280,20 +286,23 @@ def build(version="v0"):
     b.use(top, head)
     b.use(head, S("GEM-11010", "Head structure"))
     for pn, d, q, ref, req, mat in [
-        ("GEM-11020", "Camera module, 4K 30 fps 12 bit", "2", "spec 05.3", "stereo pair; fine enough for print: lens IMPL", "TM"),
+        ("GEM-11020", "Reading camera, 4K 30 fps, autofocus", "1", "spec 05.3; plan D-12", "sharp from 0.1 m; at least 4.8 px/mm at 0.4 m", "TM"),
         ("GEM-11021", "Camera module, 4K 30 fps 12 bit, optical zoom, multispectral", "2", "spec 05.3", "stereo pair", "TM"),
         ("GEM-11030", "Thermal IR camera, 640x480 30 fps 16 bit", "1", "spec 05.3", "", "TM"),
         ("GEM-11040", "LiDAR / depth sensor, 300k points/s", "1", "spec 05.3", "", "TM"),
+        ("GEM-11041", "Depth camera with colour image", "1", "spec 05.3; plan D-12", "300k points/s; colour 1280x800", "TM"),
         ("GEM-11050", "Microphone, array element", "16", "spec 05.3", "16 ch, 48 kHz, 24 bit", "TM"),
+        ("GEM-11051", "Microphone array, 4 channels, with voice processor and loudspeaker amplifier", "1", "spec 05.3; plan D-12", "speech at 16 kHz, its direction, echo cancelled", "TM"),
         ("GEM-11060", "Electronic nose", "1", "spec 05.3", "5-30 ppb per compound, 5-10 s", "TM"),
         ("GEM-11070", "Taste analyser, lab-on-chip", "1", "spec 05.3", "batch-wise", "LAB"),
-        ("GEM-11080", "Loudspeaker", "1", "spec 05.3", "voice", "TM"),
+        ("GEM-11080", "Loudspeaker", "1", "spec 05.3; plan D-12", "voice; 4 ohm, 10 W", "TM"),
         ("GEM-11081", "Speaker and ultrasonic emitter", "1", "spec 05.3", "", "TM"),
         ("GEM-11090", "Micro facial and pupil actuator set", "1", "spec 05.3; kinematics 1.6", "", "LAB"),
     ]:
         if pn in (ONLY_V0 if v1 else ONLY_V1):
             continue
-        b.use(head, b.part(pn, d, "OTS", "BUY" if mat == "TM" else "OPEN",
+        m, mb_ = SOURCED_MASS.get(pn, ("", ""))
+        b.use(head, b.part(pn, d, "OTS", "BUY" if mat == "TM" else "OPEN", mass=m, basis=mb_,
                            uom="SET" if pn == "GEM-11090" else "EA",
                            mat=mat, level="L1", ref=ref, req=req), q)
     b.use(head, b.part("GEM-11100", "Head sensor interface set", "OTS", "BUY", uom="SET",
@@ -319,8 +328,10 @@ def build(version="v0"):
     b.use(torso, module_pn(8))
     b.use(torso, module_pn(7))
     b.use(torso, module_pn(18))
-    b.use(torso, b.part("GEM-13030", "IMU, torso", "OTS", "BUY", level="L1",
-                        ref="spec 05.3", req="1 kHz"), "", "count IMPL; at least 1")
+    m, mb_ = SOURCED_MASS["GEM-13030"]
+    b.use(torso, b.part("GEM-13030", "IMU, torso", "OTS", "BUY", mass=m, basis=mb_, level="L1",
+                        ref="spec 05.3; plan D-12", req="1 kHz"),
+          *(("", "count IMPL; at least 1") if v1 else ("1",)))
 
     power = b.part("GEM-13100", "Power assembly", "ASSY", "MAKE", level="L1", ref="plan E-2")
     b.use(torso, power)
@@ -339,7 +350,7 @@ def build(version="v0"):
         ("GEM-13140", "Supercapacitor bank", "OTS", "spec 03.2 measure 3", "burst power", ""),
         ("GEM-13150", "Pre-charge, contactor and fuse set", "OTS", "plan E-2", "30.0-50.4 V; %.0f A continuous, %.0f A for 30 s (D-4)" % (CELL_AH * at["parallel"], 3 * CELL_AH * at["parallel"]), ""),
         ("GEM-13160", "DC-DC converter set, HV to logic rails", "OTS", "plan E-4",
-         "HV to logic rails" + ("" if v1 else "; and a rail of 24 to 48 V for the two hands, 3 A each at 24 V, from the bus's 30.0-50.4 V"),
+         "HV to logic rails" + ("" if v1 else "; a rail of 24 to 48 V for the two hands, 3 A each at 24 V; 24 V for the boards of the two sole sensors, 0.25 A each; and 12 V for the depth camera, 0.7 A, and the microphone board; from the bus's 30.0-50.4 V"),
          "bought modules, one per rail: rails and count IMPL (plan E-4)"),
         ("GEM-13170", "Always-on rail regulator", "OTS", "spec 03.6" if v1 else "spec 03.4; spec 06.5", "tens of microwatts",
          "no bought part checked against the quiescent budget yet (2026-11-05)"),
@@ -440,8 +451,14 @@ def build(version="v0"):
         b.use(leg, module_pn(5))
         b.use(leg, module_pn(6))
         b.use(leg, S("GEM-%d" % (16030 + o), "Foot structure, %s" % side))
-        b.use(leg, b.part("GEM-%d" % (16040 + o), "Foot contact sensing, %s" % side, "OTS", "BUY",
-                          level="L0", ref="spec 06.6; plan F-4"))
+        m, mb_ = SOURCED_MASS["GEM-%d" % (16040 + o)]
+        b.use(leg, b.part("GEM-%d" % (16040 + o), "Force sensor under the ankle, six-axis, %s" % side, "OTS", "BUY",
+                          mass=m, basis=mb_, level="L1", ref="spec 05.3; spec 06.6; plan D-12, F-4",
+                          req="GEMs-v0: 2.5 kN down in a recovery step, in simulation",
+                          notes="OPEN: the moment at its place in that step; its place in the foot, not drawn"))
+        b.use(leg, b.part("GEM-%d" % (16041 + o), "Signal board of the foot's force sensor, %s" % side, "OTS", "BUY",
+                          level="L0", ref="plan D-12, E-6", req="1 kHz or more, CAN or EtherCAT",
+                          notes="mass not stated by the maker; its place in the shank, not drawn"))
 
     shell = b.part("GEM-18000", "Shell and protection assembly", "ASSY", "MAKE", level="L1",
                    ref="spec 04; spec 02.4")

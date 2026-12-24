@@ -1,6 +1,6 @@
 # GEMs-v1: 05 — Sensing
 
-> What GEMs-v1 raises: touch over the whole body, thermal sight, smell, taste, radio sensing, a moving face. Section numbers are those of [the root specification](../../../spec/05-sensing.md); a figure here is GEMs-v1's. "The baseline" and "the reference" mean GEMs-v1.
+> What GEMs-v1 raises: touch over the whole body, sight in stereo 4K, sixteen microphones, thermal sight, smell, taste, radio sensing, a moving face. Section numbers are those of [the root specification](../../../spec/05-sensing.md); a figure here is GEMs-v1's. "The baseline" and "the reference" mean GEMs-v1.
 
 This is the primary axis: the body exists to acquire physical experience. Quantifying it forces a question that a single multiplier cannot answer.
 

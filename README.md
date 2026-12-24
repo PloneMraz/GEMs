@@ -71,7 +71,7 @@ Structure, actuation and energy sit on a single coupled loop — function raises
 | Protection | its own falls and everyday knocks | handgun rounds, stab and everyday impact, as one multi-layer package |
 | Load | at most 6 kg in one hand, 12 kg in two | 15 and 20 kg |
 | Gait | walking, up to 1.0 m/s | running, 2.5 m/s for 60 s |
-| Sensing | sight, depth, hearing, its own motion, touch at the hands and soles: 6.0 Gbps raw | adds skin, thermal sight, smell, taste, radio: **16–67 Gbps** raw |
+| Sensing | sight, depth, hearing, its own motion, touch at the hands and soles: 4.2 Gbps raw | adds skin, sight in stereo 4K, thermal sight, smell, taste, radio: **16–67 Gbps** raw |
 | Actuation | a bought module declared at each joint, from its maker's sheet; peak power is limited by **the source, not the actuators** | the same, with stronger modules at the knee, ankle and trunk yaw |
 
 In both, the uplink is mmWave, up to ~8 Gbps at short range; the Main Controller is wholly off the body, on an IPC, and each unit only processes — balance ≥500 Hz and reflex ≤10 ms **must** be on it; and a signed sensor–actuator trace stays readable in every power state.
@@ -144,10 +144,10 @@ One directory per group, and the body's three design disciplines nest under `har
 | ◐ | GEMs-v0 in simulation — thirteen tasks and three falls done; reaching, reading, writing and rising to come ([`hardware/simulation/`](hardware/simulation/README.md)) |
 | 🔜 | Firmware source (awaits a target board) |
 | 🔜 | Feature extraction, fusion, link management |
-| ✅ | Component selection, sourced — actuators, power, compute, bus, materials, reducers |
+| ✅ | Component selection, sourced — actuators, power, compute, bus, materials, reducers, GEMs-v0's hand and sensors |
 | ✅ | Actuator torque density reconciled with `f_act` — peak over module mass, a bought module declared at each joint since 2026-11-23, the basis declared, the trunk sized from measured human strength, the arms from a declared 15 kg payload; `f_act` split into its scaling and fixed parts |
 | ✅ | Work plan to a complete design — decisions, packages, firmware and software task lists ([`plan/`](plan/PLAN.md)) |
-| ◐ | EBOM, MBOM and SBOM — 210 part numbers for GEMs-v0 and 228 for GEMs-v1, 59 routings each, CycloneDX SBOM; sources and prices filled only where verified ([`hardware/bom/`](hardware/bom/)) |
+| ◐ | EBOM, MBOM and SBOM — 210 part numbers for GEMs-v0 and 230 for GEMs-v1, 59 routings each, CycloneDX SBOM; sources and prices filled only where verified ([`hardware/bom/`](hardware/bom/)) |
 | ◐ | Mechanical CAD — the skeleton, the joint modules and the pack laid out, the leg's linkages, bearings and joinings as illustration; no structure, no part drawings ([`hardware/mechanical/`](hardware/mechanical/)) |
 | 🔜 | Electrical schematics |
 

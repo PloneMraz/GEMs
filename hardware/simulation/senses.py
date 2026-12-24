@@ -11,9 +11,10 @@ the feet that stand, after Bloesch et al. (RSS 2012), "State Estimation for Legg
 Robots - Consistent Fusion of Leg Kinematics and IMU". It has no other view of
 the world: where the body is on the floor, and which way it faces, drift.
 
-No sensor of the body is chosen (the BOM leaves GEM-13030, GEM-16040 and
-GEM-17040 without a candidate). The figures are published ones of comparable
-parts where there is one, and are marked assumed where there is not.
+The inertial unit and the feet's force sensors were chosen on 2026-12-24, after
+these figures were set (plan D-12: Xsens MTi-630, SRI M3564F). The figures are
+published ones of comparable parts where there is one, marked assumed where there
+is not, and none is better than what the chosen parts' makers state.
 """
 import math
 
@@ -36,7 +37,8 @@ GYRO_OFFSET = math.radians(1.0)         # BMI088, zero offset; averaged out at s
 ACC_OFFSET = math.radians(0.2) * 9.81   # what tilts level by 0.2 deg, the static accuracy of the MTi-630
 BAND = 500.0                            # Hz, half the sampling rate
 START_UP = 1.0                          # s held still before the run, to average the gyro
-# Force under each sole: no comparable part looked up; assumed.
+# Force under each sole: assumed. SRI's M3564F states 1% nonlinearity and
+# hysteresis, 3% crosstalk; its board resolves 1/5000 of the range, 1 N.
 SOLE_SCALE, SOLE_NOISE = 0.05, 5.0      # of the reading; N
 CONTACT_ON, CONTACT_OFF = 80.0, 40.0    # N, when a sole counts as standing
 

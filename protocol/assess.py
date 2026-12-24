@@ -304,7 +304,7 @@ def declaration():
         ("Peak power at the source", "%.1f kW at %.0fC" % (b["source_peak_kW"], at["c_rate"])),
         ("Link bandwidth and latency", "8 Gbps, ~1 ms PHY — specified, no radio"),
         ("Sensor configuration", "43 logged joints; no sensor exists"),
-        ("Aggregate raw rate", "6.0 Gbps (spec 05.4)"),
+        ("Aggregate raw rate", "4.2 Gbps (spec 05.4)"),
         ("Compression ratio achieved", "none — not implemented"),
         ("Compute split", "specified; nothing running"),
         ("Log rates, full tier", "%.1f Mbps, %.2f GB/h"

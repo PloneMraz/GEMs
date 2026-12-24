@@ -99,14 +99,14 @@ The summary at the top of each `EBOM.md` is the current count. At the time of wr
 
 | | GEMs-v0 | GEMs-v1 |
 |---|---|---|
-| Part numbers | 208 | 228 |
+| Part numbers | 210 | 230 |
 | of them software images, consumables | 8, 5 | 10, 5 |
 | Left open; on the upgrade path | 0; 0 | 2; 9 |
-| Operations, routings | 369, 59 | 380, 59 |
+| Operations, routings | 371, 59 | 382, 59 |
 | Parts with candidates only | 37 | 41 |
-| Mass from known figures | 48.9 of 82.9 kg | 56.7 of 102.3 kg |
+| Mass from known figures | 49.6 of 82.9 kg | 57.1 of 102.3 kg |
 
-In both, the Jetson T5000 module is selected and the price of the AKH70-16, on eight candidate lines, is verified. GEMs-v0 adds its hand, the Linker Hand O6, selected and priced on 2026-12-24. The rest is blank rather than guessed.
+In both, the Jetson T5000 module is selected and the price of the AKH70-16, on eight candidate lines, is verified. GEMs-v0 adds its hand, the Linker Hand O6, selected and priced on 2026-12-24, and its sensors, selected the same day: two of the seven kinds priced, the two cameras (plan D-12). The rest is blank rather than guessed.
 
 The notes in `avl.csv` on what a joint needs were mostly written for GEMs-v1; where a row is GEMs-v0's own, its note says so.
 
@@ -114,13 +114,13 @@ Prices were looked for on 2026-09-26. Most supplier pages were unreachable from 
 
 ## The fixed mass, bottom-up (2026-11-23)
 
-**GEMs-v0** holds 15 kg of fixed mass and **GEMs-v1** 20. The count below was made for GEMs-v1. Its parts with a figure that GEMs-v0 also has — all but the thermal camera, with GEMs-v0's own hands at 0.74 kg the pair and a second converter to feed them — take 7.5–10.4 kg, which leaves 4.6–7.5 kg of the 15 for everything without a figure: the harness, the foam, the slot filters, the ducts, the boards, the enclosure, the microphones and speaker, the contact sensing, the hands' mounts and touch sensors, and the fasteners. Whether 15 kg is enough is not shown either. GEMs-v0's module set keeps its 5% margin up to about 23.7 kg of fixed mass at the same endurance, a body of 96.5 kg, so a shortfall there costs mass and not a new set.
+**GEMs-v0** holds 15 kg of fixed mass and **GEMs-v1** 20. The count below was made for GEMs-v1. Its parts with a figure that GEMs-v0 also has — with GEMs-v0's own sensors (0.61 kg: depth camera 0.164, reading camera 0.007, loudspeaker 0.045, inertial unit 0.009, two force sensors in the feet 0.38) in place of the cameras and the LiDAR, its own hands at 0.74 kg the pair and a second converter to feed them — take 7.8–10.7 kg, which leaves 4.3–7.2 kg of the 15 for everything without a figure: the harness, the foam, the slot filters, the ducts, the boards, the enclosure, the microphones' board, the boards of the force sensors, the hands' mounts and touch sensors, and the fasteners. Whether 15 kg is enough is not shown either. GEMs-v0's module set keeps its 5% margin up to about 23.7 kg of fixed mass at the same endurance, a body of 96.5 kg, so a shortfall there costs mass and not a new set.
 
 GEMs-v1's mass loop holds **20 kg** of fixed mass — compute, sensors, hands, the shell's padding, tactile skin and textile, the harness ([spec 02.5](../../versions/v1/spec/02-structure-and-motion.md#25-mass-envelope): 15–25 kg, `⟦IMPL⟧`). It is an allowance, not a sum. Built up here from the EBOM, part by part, each with one of three bases: a figure the maker or a seller states for the part's rank-1 candidate, which the EBOM carries; a figure for a comparable bought part, where the part has no candidate, kept here and not in the EBOM; or none.
 
 | Part | Qty | kg | Basis |
 |---|---|---|---|
-| Camera module, 4K (`GEM-11020`) | 2 | 0.05–0.09 | comparable, no candidate: 4K-class GMSL2 modules, 25 g (e-con Systems STURDeCAM84, with lens and enclosure) to 45 g (TechNexion VLS-GM2-AR0821-SL) each |
+| Camera module, 4K (`GEM-11021`) | 2 | 0.05–0.09 | comparable, no candidate: 4K-class GMSL2 modules, 25 g (e-con Systems STURDeCAM84, with lens and enclosure) to 45 g (TechNexion VLS-GM2-AR0821-SL) each |
 | Thermal IR camera (`GEM-11030`) | 1 | 0.008–0.059 | comparable: Teledyne FLIR Boson 640, from 7.5 g for the core; lensed versions to about 59 g in a reseller's table |
 | LiDAR (`GEM-11040`) | 1 | 0.245–0.265 | comparable: Livox Mid-360, 265 g (maker's page); Mid-360L, 245 g |
 | Head sensor interface set (`GEM-11100`) | 1 | 0.045 | candidate Connect Tech JCB022, 45 g, datasheet |
@@ -140,7 +140,7 @@ GEMs-v1's mass loop holds **20 kg** of fixed mass — compute, sensors, hands, t
 - Harness (`GEM-19010`–`19040`): no figure, and no published mass for a humanoid's harness was found.
 - Compute: the carrier board (the AGX301 manual has a weight section that could not be fetched), the real-time computer, the CAN-to-EtherCAT bridge, storage, the SDR and the on-board computer. The edge module's cooling, for up to 130 W, is in the ventilation sub-assembly since 2026-11-24 (`GEM-18500`, spec 04.8): one fan of the compute branch is counted there; its heat sink is not.
 - Power: the pack enclosure, the supercapacitor bank (optional, spec 03.2), the pre-charge and fuse set, the always-on regulator, the DC-DC converters beyond one.
-- Head: the microphone array (16), electronic nose, taste analyser, speaker, facial actuator set. Torso: the IMU, the five communications parts, the cardiac module. Feet: contact sensing. Twelve fastener sets.
+- Head: the microphone array (16), electronic nose, taste analyser, speaker, facial actuator set. Torso: the five communications parts, the cardiac module. Feet: the boards of the force sensors. Twelve fastener sets.
 
 **What it says.** The parts with a figure take 7.6–11.2 kg of the 20 kg allowance, which leaves 8.8–12.4 kg for everything above. That includes the harness, the foam padding, the skin, the slot filters, the ducts and shrouds, and the module fans, none of which has a figure. Whether 20 kg is enough is therefore not shown: neither confirmed nor refuted.
 

@@ -63,12 +63,12 @@ Figures are derived from the specification and the budget model, never measured.
 | Endurance ceiling | 13.9 h |
 | Power states supported | none implemented |
 | Protection level and coverage | its own falls and everyday knocks: certified impact protectors under a 2 mm plastic cover over 65% of the skin — candidates, not built |
-| Actuator specific torque | a bought module declared at each joint (spec 02.6): 65 Nm/kg legs and trunk, 35 Nm/kg arms, wrists and neck, peak over module mass — not procured |
-| Summed joint torque | 1945 Nm across 31 joints |
+| Actuator specific torque | a bought module declared at each joint (spec 02.6): 65 Nm/kg legs and trunk, 37 Nm/kg arms, wrists and neck, peak over module mass — not procured |
+| Summed joint torque | 1974 Nm across 31 joints |
 | Peak power at the source | 5.8 kW at 3C |
 | Link bandwidth and latency | 8 Gbps, ~1 ms PHY — specified, no radio |
 | Sensor configuration | 43 logged joints; no sensor exists |
-| Aggregate raw rate | 6.0 Gbps (spec 05.4) |
+| Aggregate raw rate | 4.2 Gbps (spec 05.4) |
 | Compression ratio achieved | none — not implemented |
 | Compute split | specified; nothing running |
 | Log rates, full tier | 2.8 Mbps, 1.24 GB/h |

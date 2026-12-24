@@ -13,8 +13,8 @@ An upgrade of [GEMs-v0](../../spec/README.md), made by raising its specification
 | Fastest gait | walking, 1.0 m/s | running, 2.5 m/s for 60 s | [02.6](spec/02-structure-and-motion.md#motion-envelope) |
 | Balance recovery, forward or backward | a sudden 0.6 m/s | a sudden 1.0 m/s | [02.6](spec/02-structure-and-motion.md#motion-envelope) |
 | Touch | hands, soles, and pushes felt through the joints | a bought tactile skin over the body | [04.3](spec/04-shell.md#43-outer-layer-tactile-skin-and-textile) |
-| Senses | sight, depth, hearing, touch at the hands | thermal sight, smell, taste, radio sensing, and a moving face with them | [05.3](spec/05-sensing.md#53-channels) |
-| Raw data | 6.0 Gbps | 16 Gbps and more, so at least 8 : 1 compression | [05.4](spec/05-sensing.md#54-aggregate-rate-against-the-link) |
+| Senses | sight, depth, a camera to read with, four microphones, touch at the hands | sight in stereo 4K, sixteen microphones, thermal sight, smell, taste, radio sensing, and a moving face with them | [05.3](spec/05-sensing.md#53-channels) |
+| Raw data | 4.2 Gbps | 16 Gbps and more, so at least 8 : 1 compression | [05.4](spec/05-sensing.md#54-aggregate-rate-against-the-link) |
 | Pack | 48 cells, 1.93 kWh | 60 cells, 2.42 kWh | [03.1](spec/03-energy.md#31-source) |
 | Charging | by cable | by dock | [03.5](spec/03-energy.md#35-dock) |
 | Rest | motors off on a support | sleep in tiers, for months or years | [03.3](spec/03-energy.md#33-tiered-sleep) |

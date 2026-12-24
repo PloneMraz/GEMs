@@ -117,10 +117,10 @@ GEM-21809,A,"Fastener set, trunk roll",OTS,BUY,SET,,,TM,L0,CONCEPT,plan M-3,,
 GEM-10000,A,"GEMs-v0 body (48 cells, charged by cable, 1.65 m)",ASSY,MAKE,EA,,,TM,L1,CONCEPT,spec 02.5; protocol/conformance-record.md,82.9 kg derived body mass,
 GEM-11000,A,Head assembly,ASSY,MAKE,EA,,,TM,L1,CONCEPT,plan M-9,,
 GEM-11010,A,Head structure,MFG,MAKE,EA,,,TM,L2,CONCEPT,hardware/mechanical 1,"CFRP long members, 7075-T6 at joints","Section sizing IMPL; structure allowance 24.9 kg in total (gems_budget, f_str 0.30)"
-GEM-11020,A,"Camera module, 4K 30 fps 12 bit",OTS,BUY,EA,,,TM,L1,CONCEPT,spec 05.3,stereo pair; fine enough for print: lens IMPL,
-GEM-11040,A,"LiDAR / depth sensor, 300k points/s",OTS,BUY,EA,,,TM,L1,CONCEPT,spec 05.3,,
-GEM-11050,A,"Microphone, array element",OTS,BUY,EA,,,TM,L1,CONCEPT,spec 05.3,"16 ch, 48 kHz, 24 bit",
-GEM-11080,A,Loudspeaker,OTS,BUY,EA,,,TM,L1,CONCEPT,spec 05.3,voice,
+GEM-11020,A,"Reading camera, 4K 30 fps, autofocus",OTS,BUY,EA,0.007,"e-con Systems See3CAM_130E, maker's page: 7 g, board only",TM,L1,CONCEPT,spec 05.3; plan D-12,sharp from 0.1 m; at least 4.8 px/mm at 0.4 m,
+GEM-11041,A,Depth camera with colour image,OTS,BUY,EA,0.164,"Orbbec Gemini 335Lg, maker's page: 164 g",TM,L1,CONCEPT,spec 05.3; plan D-12,300k points/s; colour 1280x800,
+GEM-11051,A,"Microphone array, 4 channels, with voice processor and loudspeaker amplifier",OTS,BUY,EA,,,TM,L1,CONCEPT,spec 05.3; plan D-12,"speech at 16 kHz, its direction, echo cancelled",
+GEM-11080,A,Loudspeaker,OTS,BUY,EA,0.045,"Dayton Audio CE40-4, maker's page as excerpted by search: 0.1 lb",TM,L1,CONCEPT,spec 05.3; plan D-12,"voice; 4 ohm, 10 W",
 GEM-11100,A,Head sensor interface set,OTS,BUY,SET,0.045,"Connect Tech JCB022 datasheet: 45 g, board only",TM,L0,CONCEPT,plan E-6,,"bought interface boards for the head sensors: which, IMPL (plan E-6)"
 GEM-12000,A,Neck assembly,ASSY,MAKE,EA,,,TM,L1,CONCEPT,hardware/kinematics.md 1,,
 GEM-13000,A,Torso assembly,ASSY,MAKE,EA,,,TM,L1,CONCEPT,plan M-2,,
@@ -129,14 +129,14 @@ GEM-13020,A,"Torso structure, upper thorax",MFG,MAKE,EA,,,TM,L2,CONCEPT,hardware
 GEM-13021,A,"Spine segment structure, lumbar",MFG,MAKE,EA,,,TM,L2,CONCEPT,hardware/mechanical 1,"CFRP long members, 7075-T6 at joints","Section sizing IMPL; structure allowance 24.9 kg in total (gems_budget, f_str 0.30)"
 GEM-13022,A,"Spine segment structure, lower thoracic",MFG,MAKE,EA,,,TM,L2,CONCEPT,hardware/mechanical 1,"CFRP long members, 7075-T6 at joints","Section sizing IMPL; structure allowance 24.9 kg in total (gems_budget, f_str 0.30)"
 GEM-13023,A,"Spine coupling mechanism, three axes over three segments",MFG,MAKE,SET,,,TM,L1,CONCEPT,hardware/kinematics.md 1.4; plan D-9,,"Gearing, cable or elastic continuum element: IMPL"
-GEM-13030,A,"IMU, torso",OTS,BUY,EA,,,TM,L1,CONCEPT,spec 05.3,1 kHz,
+GEM-13030,A,"IMU, torso",OTS,BUY,EA,0.0089,Xsens MTi-630 leaflet: 8.9 g,TM,L1,CONCEPT,spec 05.3; plan D-12,1 kHz,
 GEM-13100,A,Power assembly,ASSY,MAKE,EA,,,TM,L1,CONCEPT,plan E-2,,
 GEM-13110,A,Cell stack,ASSY,MAKE,EA,4.9,"cells only: 48 x 102 g, 1.93 kWh (Amprius SA03)",TM,L2,CONCEPT,spec 03.1; hardware/electrical 3,400-500 Wh/kg,
 GEM-13111,A,"Cell, durable tier",OTS,BUY,EA,,,TM,L2,CONCEPT,spec 03.1; hardware/electrical 3,400-500 Wh/kg,"SA03, 12 in series and 4 in parallel (D-4, D-5; 2026-12-24)"
 GEM-13120,A,Battery management system,OTS,BUY,EA,0.21,"Orion Jr 2 specification: 7.6 oz, BMS only",TM,L1,CONCEPT,plan E-2,"monitoring, balancing, protection","bought, configured (plan F-9); 12 cells in series (D-4)"
 GEM-13130,A,Pack enclosure,MFG,MAKE,EA,,,TM,L1,CONCEPT,plan M-2,,
 GEM-13150,A,"Pre-charge, contactor and fuse set",OTS,BUY,SET,,,TM,L1,CONCEPT,plan E-2,"30.0-50.4 V; 46 A continuous, 139 A for 30 s (D-4)",
-GEM-13160,A,"DC-DC converter set, HV to logic rails",OTS,BUY,SET,,,TM,L1,CONCEPT,plan E-4,"HV to logic rails; and a rail of 24 to 48 V for the two hands, 3 A each at 24 V, from the bus's 30.0-50.4 V","bought modules, one per rail: rails and count IMPL (plan E-4)"
+GEM-13160,A,"DC-DC converter set, HV to logic rails",OTS,BUY,SET,,,TM,L1,CONCEPT,plan E-4,"HV to logic rails; a rail of 24 to 48 V for the two hands, 3 A each at 24 V; 24 V for the boards of the two sole sensors, 0.25 A each; and 12 V for the depth camera, 0.7 A, and the microphone board; from the bus's 30.0-50.4 V","bought modules, one per rail: rails and count IMPL (plan E-4)"
 GEM-13170,A,Always-on rail regulator,OTS,BUY,EA,,,TM,L1,CONCEPT,spec 03.4; spec 06.5,tens of microwatts,no bought part checked against the quiescent budget yet (2026-11-05)
 GEM-13190,A,Charging inlet,OTS,BUY,EA,,,TM,L1,CONCEPT,spec 03.5,about 14 A at 0.3C,"which connector, and where on the body: IMPL"
 GEM-13200,A,Compute assembly,ASSY,MAKE,EA,,,TM,L1,CONCEPT,plan E-5,,
@@ -161,7 +161,8 @@ GEM-16000,A,"Leg assembly, left",ASSY,MAKE,EA,,,TM,L1,CONCEPT,hardware/kinematic
 GEM-16010,A,"Thigh structure, left",MFG,MAKE,EA,,,TM,L2,CONCEPT,hardware/mechanical 1,"CFRP long members, 7075-T6 at joints","Section sizing IMPL; structure allowance 24.9 kg in total (gems_budget, f_str 0.30)"
 GEM-16020,A,"Shank structure, left",MFG,MAKE,EA,,,TM,L2,CONCEPT,hardware/mechanical 1,"CFRP long members, 7075-T6 at joints","Section sizing IMPL; structure allowance 24.9 kg in total (gems_budget, f_str 0.30)"
 GEM-16030,A,"Foot structure, left",MFG,MAKE,EA,,,TM,L2,CONCEPT,hardware/mechanical 1,"CFRP long members, 7075-T6 at joints","Section sizing IMPL; structure allowance 24.9 kg in total (gems_budget, f_str 0.30)"
-GEM-16040,A,"Foot contact sensing, left",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 06.6; plan F-4,,
+GEM-16040,A,"Force sensor under the ankle, six-axis, left",OTS,BUY,EA,0.19,"Sunrise Instruments M3564F, maker's catalogue: 0.19 kg, without its board",TM,L1,CONCEPT,"spec 05.3; spec 06.6; plan D-12, F-4","GEMs-v0: 2.5 kN down in a recovery step, in simulation","OPEN: the moment at its place in that step; its place in the foot, not drawn"
+GEM-16041,A,"Signal board of the foot's force sensor, left",OTS,BUY,EA,,,TM,L0,CONCEPT,"plan D-12, E-6","1 kHz or more, CAN or EtherCAT","mass not stated by the maker; its place in the shank, not drawn"
 GEM-15000,A,"Arm assembly, right",ASSY,MAKE,EA,,,TM,L1,CONCEPT,hardware/kinematics.md 1,,
 GEM-15010,A,"Upper arm structure, right",MFG,MAKE,EA,,,TM,L2,CONCEPT,hardware/mechanical 1,"CFRP long members, 7075-T6 at joints","Section sizing IMPL; structure allowance 24.9 kg in total (gems_budget, f_str 0.30)"
 GEM-15020,A,"Forearm structure, right",MFG,MAKE,EA,,,TM,L2,CONCEPT,hardware/mechanical 1,"CFRP long members, 7075-T6 at joints","Section sizing IMPL; structure allowance 24.9 kg in total (gems_budget, f_str 0.30)"
@@ -172,7 +173,8 @@ GEM-17000,A,"Leg assembly, right",ASSY,MAKE,EA,,,TM,L1,CONCEPT,hardware/kinemati
 GEM-17010,A,"Thigh structure, right",MFG,MAKE,EA,,,TM,L2,CONCEPT,hardware/mechanical 1,"CFRP long members, 7075-T6 at joints","Section sizing IMPL; structure allowance 24.9 kg in total (gems_budget, f_str 0.30)"
 GEM-17020,A,"Shank structure, right",MFG,MAKE,EA,,,TM,L2,CONCEPT,hardware/mechanical 1,"CFRP long members, 7075-T6 at joints","Section sizing IMPL; structure allowance 24.9 kg in total (gems_budget, f_str 0.30)"
 GEM-17030,A,"Foot structure, right",MFG,MAKE,EA,,,TM,L2,CONCEPT,hardware/mechanical 1,"CFRP long members, 7075-T6 at joints","Section sizing IMPL; structure allowance 24.9 kg in total (gems_budget, f_str 0.30)"
-GEM-17040,A,"Foot contact sensing, right",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 06.6; plan F-4,,
+GEM-17040,A,"Force sensor under the ankle, six-axis, right",OTS,BUY,EA,0.19,"Sunrise Instruments M3564F, maker's catalogue: 0.19 kg, without its board",TM,L1,CONCEPT,"spec 05.3; spec 06.6; plan D-12, F-4","GEMs-v0: 2.5 kN down in a recovery step, in simulation","OPEN: the moment at its place in that step; its place in the foot, not drawn"
+GEM-17041,A,"Signal board of the foot's force sensor, right",OTS,BUY,EA,,,TM,L0,CONCEPT,"plan D-12, E-6","1 kHz or more, CAN or EtherCAT","mass not stated by the maker; its place in the shank, not drawn"
 GEM-18000,A,Shell and protection assembly,ASSY,MAKE,EA,,,TM,L1,CONCEPT,spec 04; spec 02.4,,
 GEM-18110,A,"Impact padding, foam, pinch points and heat break",MATL,BUY,M2,,,TM,L2,CONCEPT,spec 04.1,pinch points; heat break between cover and hot modules (spec 04.1),areal density IMPL: thickness not set; candidates in avl.csv
 GEM-18120,A,"Impact protector set, knees, elbows, shoulders, hips, back",OTS,BUY,SET,1.10,"maker's data sheets, typical: 4 x 106 g knee/elbow, 2 x 95 g shoulder, 2 x 75 g hip (D3O Diablo L2); 336 g back (D3O BP4 L1, size M)",TM,L2,CONCEPT,spec 04.1; spec 02.6 row 6,"EN 1621-1 Level 2 at the limbs, EN 1621-2 Level 1 at the back, held provisionally (2026-11-23) until a fall model sizes the protection; at the knees also one-knee kneeling, up to 0.93 kN static (spec 04.1), no maker figure","upper service temperature not stated by the maker, over modules to 100 C (plan M-11); held on the body by GEMs integration (plan M-8); candidates in avl.csv"

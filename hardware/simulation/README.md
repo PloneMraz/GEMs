@@ -89,15 +89,15 @@ The errors of the sensors, the masses and the torques are drawn from a seed. `re
 
 ## What it senses
 
-The controller reads the sensors and nothing else of the simulated world. The body's own picture of itself is the declared one, while in the world every link weighs up to 5% more or less, with its centre up to 5 mm off, and every module gives up to 2% more or less than it was asked. **No sensor of the body has been chosen** ([BOM](../bom/README.md): GEM-13030, GEM-16040, GEM-17040); these are figures of comparable parts, or assumptions.
+The controller reads the sensors and nothing else of the simulated world. The body's own picture of itself is the declared one, while in the world every link weighs up to 5% more or less, with its centre up to 5 mm off, and every module gives up to 2% more or less than it was asked. The inertial unit and the force sensors in the feet were chosen after these runs, on 2026-12-24 ([spec 05.3](../../spec/05-sensing.md#53-channels)); the figures below are those of comparable parts, or assumptions, and none is better than what the makers of the chosen parts state, where they state one. The feet do not yet carry the sensors' 0.19 kg each.
 
 | Reading, every 1 ms | Error | Where it comes from |
 |---|---|---|
 | Joint angle, 31 | fixed, within ±0.1°; noise 0.01° | ENCOS manual V3.13: position error under 0.1°, limited by the encoder. The noise is assumed |
 | Joint speed, 31 | noise 0.02 rad/s | Assumed |
-| Turning rate, in the chest | 0.014 °/s/√Hz; fixed, within ±1 °/s, averaged out over 1 s of standing held still | [Bosch BMI088 flyer](https://www.bosch-sensortec.com/media/boschsensortec/downloads/product_flyer/bst-bmi088-fl000.pdf). [Xsens' MTi-630](https://www.xsens.com/hubfs/MTi%20product%20leaflet_07022025_MTi-630.pdf) has half the noise |
+| Turning rate, in the chest | 0.014 °/s/√Hz; fixed, within ±1 °/s, averaged out over 1 s of standing held still | [Bosch BMI088 flyer](https://www.bosch-sensortec.com/media/boschsensortec/downloads/product_flyer/bst-bmi088-fl000.pdf). [Xsens' MTi-630](https://www.xsens.com/hubfs/MTi%20product%20leaflet_07022025_MTi-630.pdf), the chosen unit, has half the noise |
 | Acceleration, in the chest | 230 µg/√Hz; fixed, within what tilts level by 0.2° on each axis | Noise from the same flyer, the worse of Bosch's two figures (its product page has 175); 0.2° is the roll and pitch accuracy of the MTi-630 |
-| Force under each sole | up to 5% in scale; noise 5 N | Assumed; no comparable part looked up |
+| Force under each sole | up to 5% in scale; noise 5 N | Assumed. The chosen sensor, SRI's M3564F, states 1% nonlinearity and hysteresis and 3% crosstalk; its board resolves 1/5000 of the range, 1 N |
 | Delay | 4 ms: 1 to acquire, 2 for the balance loop, 1 for the drive | The first two from [`firmware/`](../../firmware/ARCHITECTURE.md); the drive's is assumed |
 
 A Kalman filter carries the chest's motion on the inertial unit and corrects it by the feet that stand, after [Bloesch et al., RSS 2012](https://www.roboticsproceedings.org/rss08/p03.pdf). Tilt stays within 0.7° of the truth in every task that is not a fall, and the speed of the pelvis within 0.17 m/s, 0.41 for a moment as a foot lands from a recovery step. Where the body is on the floor drifts, as it must without eyes: 42 mm after 4.5 m, 118 mm after 5.7 m. With the gyro, the accelerometer or the sole sensors dead, or every encoder 3° off, the same walk falls.

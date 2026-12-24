@@ -64,4 +64,4 @@ The body is a general-purpose one for a single operator, working **indoors, in o
 | Fallback | LEO satellite, 5G/6G, VLF underwater | **TM** |
 | Security | End-to-end encryption and authentication | **TM** |
 
-> **This is the architectural gate.** 8 Gbps carries many high-resolution sensor streams, and GEMs-v0's raw stream, 6.0 Gbps, fits only the link's best figure — see [05.4](05-sensing.md#54-aggregate-rate-against-the-link); a later version's does not fit at all. That is why each unit carries a DAQ: the unit extracts and compresses first, and the link carries what has already been processed to the Main Controller.
+> **This is the architectural gate.** 8 Gbps carries many high-resolution sensor streams, and GEMs-v0's raw stream, 4.2 Gbps, takes about half of the link's best figure — see [05.4](05-sensing.md#54-aggregate-rate-against-the-link); a later version's does not fit at all. That is why each unit carries a DAQ: the unit extracts and compresses first, and the link carries what has already been processed to the Main Controller.

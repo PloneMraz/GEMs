@@ -18,8 +18,8 @@ None of them has been built. A version is a design; a unit, GEMs01 or GEMs02 in 
 
 ## How a version is declared
 
-A version states what it raises, from what to what, and what follows. What it does not mention is the root's. A chapter it raises has the root chapter's file name and section numbers, so the two can be read side by side.
+A version states what it raises, from what to what, and what follows. What it does not mention is the root's. What the tools need of it is in the version's `raised.py`, so both versions run on one arithmetic. A chapter it raises has the root chapter's file name and section numbers, so the two can be read side by side.
 
 ## Where the move stands
 
-Until 2026-12-24 the repository was written for GEMs-v1 alone, which its documents call "the reference design", "the reference" or "the baseline". `spec/` now speaks for GEMs-v0. **[`hardware/`](../hardware/README.md) and [`plan/`](../plan/PLAN.md) still follow GEMs-v1**, but for the simulation: the sizing, the bill of materials, the URDF's masses and the CAD are to be turned to GEMs-v0 next.
+Until 2026-12-24 the repository was written for GEMs-v1 alone, which its documents call "the reference design", "the reference" or "the baseline". `spec/` now speaks for GEMs-v0, and so do the tools: sizing, mass budget, bill of materials, URDF, simulation. For GEMs-v1 the same tools take the figures of [`v1/raised.py`](v1/raised.py) in their place. **Still GEMs-v1's: the CAD in [`hardware/mechanical/`](../hardware/mechanical/README.md), the reasoning in the documents of `hardware/`, and the [`plan/`](../plan/PLAN.md).**

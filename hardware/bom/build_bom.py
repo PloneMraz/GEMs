@@ -2,9 +2,9 @@
 # SPDX-FileCopyrightText: 2026 Plone Mraz
 # SPDX-License-Identifier: Apache-2.0
 """
-Generate the engineering BOM of GEMs-v1, and check it.
+Generate the bills of materials of every version of the body, and check them.
 
-    python3 hardware/bom/build_bom.py            # write parts.csv, ebom.csv, EBOM.md
+    python3 hardware/bom/build_bom.py            # write GEMs-v0's here, GEMs-v1's in versions/v1/bom/
     python3 hardware/bom/build_bom.py --check    # verify, write nothing
 
 Three files carry the BOM, in the form hardware teams use:
@@ -18,6 +18,11 @@ The structure is generated from the declared kinematics and the joint torque
 table in hardware/electrical/actuator_sizing.py, so that a change to the joint
 list cannot leave the BOM behind. Sourcing and prices are facts about the world,
 not about the design, so they are kept by hand in avl.csv and never generated.
+
+The versions share one item master of part numbers and one avl.csv. A part
+that a version raises has a number of its own; one number is one part in every
+version, though what is required of it may differ. An assembly keeps its number
+and has each version's contents. The check holds the versions to that.
 
 A blank is a record: it says a value has not been verified. The check refuses
 half-claims — a price without its date and page, a selected part without a
@@ -37,7 +42,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "electrical"))
-from actuator_sizing import REF_MASS, JOINTS as SIZING_JOINTS, torque_table, module, densities  # noqa: E402
+sys.path.insert(0, str(HERE.parents[1] / "scripts"))
+from gems_budget import BODY_SKIN_AREA_M2, F_STR, armour_mass, point, sizing  # noqa: E402
 
 PART_FIELDS = ["part_number", "rev", "description", "category", "make_buy",
                "uom", "unit_mass_kg", "mass_basis", "maturity", "design_level",
@@ -54,21 +60,21 @@ CATEGORIES = {"ASSY", "MFG", "OTS", "PCBA", "CABLE", "MATL", "SW", "CONS"}
 MAKE_BUY = {"MAKE", "BUY", "OPEN"}
 MATURITY = {"TM", "LAB"}
 STATUS = {"SELECTED", "CANDIDATE"}
-# UPG: on the upgrade path of spec 04.7, not in the baseline. Kept in the item
-# master so the record survives, never placed in the structure: the baseline
-# reserves no place for it (spec 04.7, 2026-11-22).
+# UPG: an upgrade past GEMs-v1 (versions/upgrades.md). Kept in GEMs-v1's item
+# master so the record survives, never placed in the structure: no version
+# reserves a place for it (2026-11-22).
 LIFECYCLE = {"CONCEPT", "UPG"}
 
 # The module of each joint is declared at the joint (spec 02.6, 2026-11-23),
 # held in actuator_sizing.py JOINT_MODULE: its mass is the maker's sheet's, and
 # it is ranked first in avl.csv with the alternates. Only the leg and trunk
 # density, derived from those modules, is quoted for a joint not yet sized.
-LEG_DENSITY = densities()[0]
-PACK_KWH, CELLS_KG = 2.42, 6.1            # 12 SA03 in series, 5 in parallel (D-4); gems_budget asks 2.46
-ARMOUR_M2, ARMOUR_KG_M2 = 1.04, 7.5       # 65% of 1.6 m2; held at 7.5 (2026-11-22), see GEM-18010
-SKIN_M2, FINE_CM2 = 1.60, 500             # skin area at 1.65 m and the fine region of spec 05.2
+SKIN_M2, FINE_CM2 = BODY_SKIN_AREA_M2, 500    # skin area at 1.65 m and the fine region of GEMs-v1's spec 05.2
 ORDINARY_CM2 = round(SKIN_M2 * 1e4 - FINE_CM2)
-BODY_MASS_BUDGET = 102.3    # scripts/gems_budget.py at the D-8 point
+CELL_AH = 11.6             # what D-4 reckons the pack's current with (hardware/electrical 6n)
+# Joints whose module GEMs-v1 raises: the raised module's part number is the
+# joint's block with this offset, not 10.
+RAISED_OFFSET = 20
 # Masses read for the rank-1 candidate of a part (hardware/bom/README.md, "The
 # fixed mass, bottom-up", 2026-11-23): (kg, basis). Only a figure the maker or a
 # seller states for that part; comparables stay in the README, not here.
@@ -109,13 +115,18 @@ MODULE_CHILDREN = [
 # and the bearings an axis needs of its own (bearings.py), there and where the
 # module's bearing is rated below the leg's load: how many, their load, and the
 # mass of the one it was checked with.
-LINKED = {"hip_roll": "1.97 kN each at 177 Nm on 45 mm cranks, 2.48 at the ends of the travel, 4.62 at the module's 330 Nm",
-          "ankle_pitch": "2.35 kN each at 212 Nm on 45 mm cranks, 3.06 at the ends of the travel, 4.63 at the module's 320 Nm"}
-AXIS_BEARING = {"hip_roll": ("2", "3.45 kN static each, one before and one behind the hip", "0.078", "SKF 6005"),
-                "hip_pitch": ("1", "crossed-roller ring at the module's output: 13.06 kN static equivalent, of 2.73 kN across the axis and 434 Nm of bending", "0.35", "THK RB7013"),
-                "hip_yaw": ("1", "crossed-roller ring under the module: 10.12 kN static equivalent, of 2.73 kN along the axis and 330 Nm across it", "0.3", "THK RB6013"),
-                "ankle_pitch": ("2", "2.25 kN static each, one on either side of the ankle", "0.045", "SKF 61905"),
-                "ankle_roll": ("2", "4.91 kN static each, one before and one behind the module", "0.13", "SKF 6205")}
+# Per version; both reckon with running's ground force (bearings.py), which
+# GEMs-v0, walking, does not reach.
+LINKED = {
+    "v0": {"hip_roll": "1.13 kN each at 102 Nm on 45 mm cranks, 1.43 at the ends of the travel, 4.62 at the module's 330 Nm",
+           "ankle_pitch": "1.29 kN each at 116 Nm on 45 mm cranks, 1.68 at the ends of the travel, 4.78 at the module's 330 Nm"},
+    "v1": {"hip_roll": "1.97 kN each at 177 Nm on 45 mm cranks, 2.48 at the ends of the travel, 4.62 at the module's 330 Nm",
+           "ankle_pitch": "2.35 kN each at 212 Nm on 45 mm cranks, 3.06 at the ends of the travel, 4.63 at the module's 320 Nm"}}
+AXIS_BEARING = {"hip_roll": ("2", "%s kN static each, one before and one behind the hip", "0.078", "SKF 6005"),
+                "hip_pitch": ("1", "crossed-roller ring at the module's output: %s kN static equivalent, the ground's force and hip roll's peak torque", "0.35", "THK RB7013"),
+                "hip_yaw": ("1", "crossed-roller ring under the module: %s kN static equivalent, the ground's force and 330 Nm across the axis", "0.3", "THK RB6013"),
+                "ankle_pitch": ("2", "%s kN static each, one on either side of the ankle", "0.045", "SKF 61905"),
+                "ankle_roll": ("2", "%s kN static each, one before and one behind the module", "0.13", "SKF 6205")}
 LINK_CHILDREN = [
     (11, "Crank set, 1:1 linkage", "MFG", "MAKE", "1"),
     (12, "Rod with two rod ends, 1:1 linkage", "OTS", "BUY", "2"),
@@ -152,6 +163,18 @@ CONSUMABLES = [
 UPG_PARENTS = {"GEM-18080", "GEM-18090"}
 
 
+# Parts only one version has, among those listed in tables below.
+ONLY_V1 = {"GEM-11021", "GEM-11030", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13250", "GEM-13340"}
+ONLY_V0 = {"GEM-11020", "GEM-11080", "GEM-13190"}
+
+
+def bearing_loads(sz):
+    """hardware/mechanical/modules/bearings.py at the version's body and modules."""
+    sys.path.insert(0, str(HERE.parent / "mechanical" / "modules"))
+    import bearings
+    return bearings.loads(sz)
+
+
 def module_pn(idx):
     return "GEM-2%02d00" % idx
 
@@ -179,13 +202,21 @@ class Bom:
                                ref_des=ref_des, notes=notes))
 
 
-def build():
-    b = Bom()
-    torque = {name: t for name, _, t, _ in torque_table(REF_MASS)}
+def build(version="v0"):
+    """The item master and the structure of one version. `v1` marks what
+    GEMs-v1 raises over the root."""
+    b, v1 = Bom(), version == "v1"
+    root, sz, at = sizing("v0"), sizing(version), point(version)
+    mass = sz.REF_MASS
+    torque = {name: t for name, _, t, _ in sz.torque_table(mass)}
+    bearing = {what.replace(" ", "_"): "%.2f" % kn for what, _, _, kn, _ in bearing_loads(sz)}
+    raises = [n for n in sz.JOINT_MODULE if sz.JOINT_MODULE[n] != root.JOINT_MODULE[n]]
     for pn, d, parent, ref, mb in SOFTWARE:
         upg = parent in UPG_PARENTS
+        if upg and not v1:
+            continue
         b.part(pn, d, "SW", mb, uom="EA", level="L0", ref=ref,
-               notes=("Upgrade path: the board it runs on is UPG (spec 04.7)" if upg else
+               notes=("Upgrade path: the board it runs on is UPG (versions/upgrades.md)" if upg else
                       "Virtual part: version recorded at programming. Nothing built yet."),
                life="UPG" if upg else "CONCEPT")
     for pn, d, uom in CONSUMABLES:
@@ -193,65 +224,66 @@ def build():
 
     # -- joints: one part number per joint type, shared left/right ---------
     for idx, name, red, _ in JOINTS:
-        nm = torque.get(name)
+        nm = torque[name]
         pn = module_pn(idx)
         b.part(pn, "Joint assembly, %s" % name.replace("_", " "), "ASSY", "MAKE",
                level="L1", ref="hardware/kinematics.md 1")
         for off, desc, cat, mb, ref in MODULE_CHILDREN:
-            cpn = "GEM-2%02d%02d" % (idx, off)
+            cpn = "GEM-2%02d%02d" % (idx, RAISED_OFFSET if off == 10 and name in raises else off)
             kw = {}
             if off == 10:
                 n = ("reducer class per hardware/mechanical 2: %s" % red if red != "unassigned" else
                      "no reducer class assigned in hardware/mechanical 2")
                 if "planetary" not in red:
                     n += "; conflicts with the planetary module family of hardware/electrical 2"
-                if nm is None:            # declared, not yet sized
-                    kw = dict(level="L1", req="torque not yet sized (D-9); >=%.0f Nm/kg over module mass" % LEG_DENSITY,
-                              notes="Trunk lateral bend, added by D-9. No torque source yet; " + n)
-                else:
-                    mk, model, peak, cont, rpm, kg = module(name)[:6]
-                    kw = dict(mass="%.3f" % kg,
-                              basis="datasheet: %s %s" % (mk, model),
-                              level="L2", req="%.0f Nm peak at %.1f kg of body (spec 02.6)" % (nm, REF_MASS),
-                              notes=("D-2: %s %s declared at this joint (spec 02.6), %g/%g Nm peak/continuous, "
-                                     "%g rpm at 48 V; alternates in avl.csv; not procured; " % (mk, model, peak, cont, rpm)) + n)
-            b.part(cpn, "%s, %s" % (desc, name.replace("_", " ")), cat, mb,
+                mk, model, peak, cont, rpm, kg = sz.module(name)[:6]
+                kw = dict(mass="%.3f" % kg,
+                          basis="datasheet: %s %s" % (mk, model),
+                          level="L2", req="%.0f Nm peak at %.1f kg of body (spec 02.6)" % (nm, mass),
+                          notes=("D-2: %s %s declared at this joint (spec 02.6), %g/%g Nm peak/continuous, "
+                                 "%g rpm at 48 V; alternates in avl.csv; not procured; " % (mk, model, peak, cont, rpm)) + n)
+            b.part(cpn, "%s, %s%s" % (desc, name.replace("_", " "), ", for GEMs-v1's loads" if off == 10 and name in raises else ""), cat, mb,
                    uom="SET" if off == 9 else "EA", ref=ref, **kw)
             b.use(pn, cpn)
             if off == 10:
                 b.use(cpn, "GEM-40010")
-        for off, desc, cat, mb, q in LINK_CHILDREN if name in LINKED else ():
-            kw = dict(req="rods: " + LINKED[name] if off == 12 else "arm 45 mm, a choice")
+        for off, desc, cat, mb, q in LINK_CHILDREN if name in LINKED[version] else ():
+            kw = dict(req="rods: " + LINKED[version][name] if off == 12 else "arm 45 mm, a choice")
             b.use(pn, b.part("GEM-2%02d%02d" % (idx, off), "%s, %s" % (desc, name.replace("_", " ")), cat, mb,
                              uom="SET" if off == 11 else "EA", ref="hardware/mechanical/modules", **kw), q)
         if name in AXIS_BEARING:
             q, load, kg, model = AXIS_BEARING[name]
             b.use(pn, b.part("GEM-2%02d13" % idx, "Bearing, joint axis, %s" % name.replace("_", " "), "OTS", "BUY",
-                             ref="hardware/mechanical/modules", req=load, mass=kg, basis="datasheet: " + model), q)
+                             ref="hardware/mechanical/modules", req=load % bearing[name], mass=kg, basis="datasheet: " + model), q)
 
     # -- structure and sub-assemblies --------------------------------------
     S = lambda pn, d: b.part(pn, d, "MFG", "MAKE", level="L2",
                              ref="hardware/mechanical 1",
                              req="CFRP long members, 7075-T6 at joints",
-                             notes="Section sizing IMPL; structure allowance 30.7 kg in total (gems_budget, f_str 0.30)")
+                             notes="Section sizing IMPL; structure allowance %.1f kg in total (gems_budget, f_str 0.30)" % (F_STR * mass))
 
-    top = b.part("GEM-10000", "GEMs-v1 body (2 h with dock, 65% armour, 1.65 m)",
+    top = b.part("GEM-10000", "GEMs-v1 body (2 h with dock, 65% armour, 1.65 m)" if v1 else
+                 "GEMs-v0 body (%d cells, charged by cable, 1.65 m)" % at["cells"],
                  "ASSY", "MAKE", level="L1", ref="spec 02.5; protocol/conformance-record.md",
-                 req="%.1f kg derived body mass" % BODY_MASS_BUDGET)
+                 req="%.1f kg derived body mass" % mass)
 
     head = b.part("GEM-11000", "Head assembly", "ASSY", "MAKE", level="L1", ref="plan M-9")
     b.use(top, head)
     b.use(head, S("GEM-11010", "Head structure"))
     for pn, d, q, ref, req, mat in [
-        ("GEM-11020", "Camera module, 4K 30 fps 12 bit", "2", "spec 05.3", "stereo pair; optical zoom, multispectral", "TM"),
+        ("GEM-11020", "Camera module, 4K 30 fps 12 bit", "2", "spec 05.3", "stereo pair; fine enough for print: lens IMPL", "TM"),
+        ("GEM-11021", "Camera module, 4K 30 fps 12 bit, optical zoom, multispectral", "2", "spec 05.3", "stereo pair", "TM"),
         ("GEM-11030", "Thermal IR camera, 640x480 30 fps 16 bit", "1", "spec 05.3", "", "TM"),
         ("GEM-11040", "LiDAR / depth sensor, 300k points/s", "1", "spec 05.3", "", "TM"),
         ("GEM-11050", "Microphone, array element", "16", "spec 05.3", "16 ch, 48 kHz, 24 bit", "TM"),
         ("GEM-11060", "Electronic nose", "1", "spec 05.3", "5-30 ppb per compound, 5-10 s", "TM"),
         ("GEM-11070", "Taste analyser, lab-on-chip", "1", "spec 05.3", "batch-wise", "LAB"),
-        ("GEM-11080", "Speaker and ultrasonic emitter", "1", "spec 05.3", "", "TM"),
+        ("GEM-11080", "Loudspeaker", "1", "spec 05.3", "voice", "TM"),
+        ("GEM-11081", "Speaker and ultrasonic emitter", "1", "spec 05.3", "", "TM"),
         ("GEM-11090", "Micro facial and pupil actuator set", "1", "spec 05.3; kinematics 1.6", "", "LAB"),
     ]:
+        if pn in (ONLY_V0 if v1 else ONLY_V1):
+            continue
         b.use(head, b.part(pn, d, "OTS", "BUY" if mat == "TM" else "OPEN",
                            uom="SET" if pn == "GEM-11090" else "EA",
                            mat=mat, level="L1", ref=ref, req=req), q)
@@ -283,25 +315,29 @@ def build():
 
     power = b.part("GEM-13100", "Power assembly", "ASSY", "MAKE", level="L1", ref="plan E-2")
     b.use(torso, power)
-    stack = b.part("GEM-13110", "Cell stack", "ASSY", "MAKE", mass="%.1f" % CELLS_KG,
-                   basis="cells only: 60 x 102 g, %.2f kWh (Amprius SA03)" % PACK_KWH,
+    stack = b.part("GEM-13110", "Cell stack", "ASSY", "MAKE", mass="%.1f" % at["cells_kg"],
+                   basis="cells only: %d x 102 g, %.2f kWh (Amprius SA03)" % (at["cells"], at["pack_kwh"]),
                    level="L2", ref="spec 03.1; hardware/electrical 3", req="400-500 Wh/kg")
     b.use(power, stack)
     b.use(stack, b.part("GEM-13111", "Cell, durable tier", "OTS", "BUY", level="L2",
                         ref="spec 03.1; hardware/electrical 3", req="400-500 Wh/kg",
-                        notes="SA03, 12 in series and 5 in parallel (D-4, D-5, 2026-11-24)"),
-          "", "60: 12 in series, 5 in parallel")
+                        notes="SA03, 12 in series and %d in parallel (D-4, D-5%s)" % (at["parallel"], ", 2026-11-24" if v1 else "; 2026-12-24")),
+          str(at["cells"]) if not v1 else "", "%d: 12 in series, %d in parallel" % (at["cells"], at["parallel"]))
     for pn, d, cat, ref, req, n in [
         ("GEM-13120", "Battery management system", "OTS", "plan E-2", "monitoring, balancing, protection",
          "bought, configured (plan F-9); 12 cells in series (D-4)"),
         ("GEM-13130", "Pack enclosure", "MFG", "plan M-2", "", ""),
         ("GEM-13140", "Supercapacitor bank", "OTS", "spec 03.2 measure 3", "burst power", ""),
-        ("GEM-13150", "Pre-charge, contactor and fuse set", "OTS", "plan E-2", "30.0-50.4 V; 58 A continuous, 174 A for 30 s (D-4)", ""),
+        ("GEM-13150", "Pre-charge, contactor and fuse set", "OTS", "plan E-2", "30.0-50.4 V; %.0f A continuous, %.0f A for 30 s (D-4)" % (CELL_AH * at["parallel"], 3 * CELL_AH * at["parallel"]), ""),
         ("GEM-13160", "DC-DC converter set, HV to logic rails", "OTS", "plan E-4", "HV to logic rails",
          "bought modules, one per rail: rails and count IMPL (plan E-4)"),
-        ("GEM-13170", "Always-on rail regulator", "OTS", "spec 03.6", "tens of microwatts",
+        ("GEM-13170", "Always-on rail regulator", "OTS", "spec 03.6" if v1 else "spec 03.4; spec 06.5", "tens of microwatts",
          "no bought part checked against the quiescent budget yet (2026-11-05)"),
+        ("GEM-13190", "Charging inlet", "OTS", "spec 03.5", "about %.0f A at 0.3C" % (0.3 * CELL_AH * at["parallel"]),
+         "which connector, and where on the body: IMPL"),
     ]:
+        if pn in (ONLY_V0 if v1 else ONLY_V1):
+            continue
         m, mb_ = SOURCED_MASS.get(pn, ("", ""))
         b.use(power, b.part(pn, d, cat, "MAKE" if cat != "OTS" else "BUY",
                             uom="SET" if pn in ("GEM-13150", "GEM-13160") else "EA", level="L1",
@@ -322,6 +358,8 @@ def build():
         ("GEM-13260", "On-board computer (OBC), link-loss kernel", "OTS", "L0", "spec 07.5", "",
          "a small computer of its own, bought; stands by while the IPC is online"),
     ]:
+        if pn in ONLY_V1 and not v1:
+            continue
         m, mb_ = SOURCED_MASS.get(pn, ("", ""))
         b.use(compute, b.part(pn, d, cat, "BUY" if cat == "OTS" else "MAKE", level=lvl,
                               mass=m, basis=mb_, ref=ref, req=req, notes=n),
@@ -336,13 +374,16 @@ def build():
         ("GEM-13330", "Low-power beacon radio", "spec 06.5", "quiescent power; RSIL C5", "L0", "D-7 open"),
         ("GEM-13340", "Spatial RF sensing front-end", "spec 05.3", "Wi-Fi / mmWave CSI", "L1", ""),
     ]:
+        if pn in ONLY_V1 and not v1:
+            continue
         b.use(comms, b.part(pn, d, "OTS", "BUY", level=lvl, ref=ref, req=req, notes=n))
     b.use(comms, b.part("GEM-13350", "Secure element", "OTS", "BUY", level="L0",
                         ref="spec 06.2; spec 06.3", notes="D-7 open"),
           "", "per node or per bus segment, IMPL")
-    b.use(torso, b.part("GEM-13400", "Cardiac co-regulation module", "OTS", "BUY", level="L1",
-                        ref="spec 05.3", req="vibration, warmth, rhythm; optional"),
-          "1", "optional, not always-on")
+    if v1:
+        b.use(torso, b.part("GEM-13400", "Cardiac co-regulation module", "OTS", "BUY", level="L1",
+                            ref="spec 05.3", req="vibration, warmth, rhythm; optional"),
+              "1", "optional, not always-on")
 
     for side, arm_pn, leg_pn, hand_pn in (("left", "GEM-14000", "GEM-16000", "GEM-14900"),
                                           ("right", "GEM-15000", "GEM-17000", "GEM-15900")):
@@ -363,10 +404,11 @@ def build():
         b.use(hand, S("GEM-%d" % (14910 + o), "Hand structure, %s" % side))
         b.use(hand, b.part("GEM-%d" % (14920 + o), "Finger actuator, %s" % side, "OTS", "BUY",
                            level="L0", ref="hardware/kinematics.md 1.2",
+                           req="" if v1 else "%g kg in one hand, %g in two (spec 02.6)" % (sz.PAYLOAD_KG, sz.HUG_KG),
                            notes="torque not derived"), "5")
         b.use(hand, b.part("GEM-%d" % (14930 + o), "Hand tactile sensor set, %s" % side, "OTS",
-                           "BUY", uom="SET", level="L1", ref="spec 04.6; spec 05.2",
-                           req="~300/cm2 at 1 kHz (spec 05.2): OPEN against it",
+                           "BUY", uom="SET", level="L1", ref="spec 04.6; spec 05.2" if v1 else "spec 04.6",
+                           req="~300/cm2 at 1 kHz (spec 05.2): OPEN against it" if v1 else "three-axis force at the fingertips and palm",
                            notes="bought 3-axis taxel modules, ~2-4.5/cm2 at 71-133 Hz; count with D-6"))
 
         leg = b.part(leg_pn, "Leg assembly, %s" % side, "ASSY", "MAKE", level="L1",
@@ -386,44 +428,52 @@ def build():
     shell = b.part("GEM-18000", "Shell and protection assembly", "ASSY", "MAKE", level="L1",
                    ref="spec 04; spec 02.4")
     b.use(top, shell)
-    # Baseline, inside out (spec 04, 2026-11-22): padding, armour shell,
-    # tactile skin, outer textile. Every layer is bought or GEMs-designed
-    # integration (CLAUDE.md §2); what is LAB waits on the upgrade path.
+    # Inside out: padding; GEMs-v0's plastic cover, or GEMs-v1's armour shell
+    # and tactile skin; outer textile (spec 04). Every layer is bought or
+    # GEMs-designed integration (CLAUDE.md §2).
     b.use(shell, b.part("GEM-18110", "Impact padding, foam, pinch points and heat break", "MATL", "BUY",
                         uom="M2", level="L2", ref="spec 04.1",
-                        req="pinch points; armour shell <= 70 C over hot modules (spec 04.1)",
+                        req="pinch points; " + ("armour shell <= 70 C over hot modules (spec 04.1)" if v1 else "heat break between cover and hot modules (spec 04.1)"),
                         notes="areal density IMPL: thickness not set; candidates in avl.csv"),
           "", "coverage IMPL (plan M-8)")
     b.use(shell, b.part("GEM-18120", "Impact protector set, knees, elbows, shoulders, hips, back",
                         "OTS", "BUY", uom="SET", mass="1.10",
                         basis="maker's data sheets, typical: 4 x 106 g knee/elbow, 2 x 95 g shoulder, "
                               "2 x 75 g hip (D3O Diablo L2); 336 g back (D3O BP4 L1, size M)",
-                        level="L2", ref="spec 04.1; spec 02.6 row 8",
+                        level="L2", ref="spec 04.1; spec 02.6 row %d" % (8 if v1 else 6),
                         req="EN 1621-1 Level 2 at the limbs, EN 1621-2 Level 1 at the back, "
                             "held provisionally (2026-11-23) until a fall model sizes the protection; at the knees "
-                            "also one-knee kneeling, up to 1.20 kN static (2026-11-24, spec 04.1), no maker figure",
+                            "also one-knee kneeling, up to %.2f kN static (spec 04.1), no maker figure" % ((mass + sz.HUG_KG) * 9.81 / 1000),
                         notes="upper service temperature not stated by the maker, over modules to 100 C "
                               "(plan M-11); held on the body by GEMs integration (plan M-8); candidates in avl.csv"))
-    b.use(shell, b.part("GEM-18010", "Armour shell, moulded hybrid laminate, UHMWPE and aramid spike plies",
-                        "MFG", "BUY", uom="M2", mass="%.1f" % ARMOUR_KG_M2,
-                        basis="per m2, held at 7.5 (2026-11-22); data sheets give 5.80 UHMWPE + 1.42 aramid = 7.22",
-                        level="L2", ref="spec 02.4; spec 04.2; hardware/mechanical 3",
-                        req="NIJ HG2 (formerly IIIA) + NIJ 0115 spike level 1, tested to, not certified; "
-                            "aramid plies outer, UHMWPE inner (spec 04.2); "
-                            "no fire standard of its own, UHMWPE <= 70 C continuous (spec 04.4)",
-                        notes="moulded per segment in one part by an armour manufacturer to the GEMs drawing (plan M-7); candidates in avl.csv"),
-          "%.2f" % ARMOUR_M2, "65% of 1.6 m2")
-    b.use(shell, b.part("GEM-18140", "Tactile skin, large-area modules, body", "OTS", "BUY",
-                        uom="M2", level="L1", ref="spec 04.3; spec 06.6",
-                        req="contact force per point over the body (spec 06.6); "
-                            "spec 05.2 density, ~20/cm2 at 1 kHz, is UPG",
-                        notes="mass not stated by the vendor; candidates in avl.csv"),
-          "%.2f" % (ORDINARY_CM2 / 1e4), "ordinary region of spec 05.2")
+    if v1:
+        b.use(shell, b.part("GEM-18010", "Armour shell, moulded hybrid laminate, UHMWPE and aramid spike plies",
+                            "MFG", "BUY", uom="M2", mass="%.1f" % at["areal"],
+                            basis="per m2, held at 7.5 (2026-11-22); data sheets give 5.80 UHMWPE + 1.42 aramid = 7.22",
+                            level="L2", ref="spec 02.4; spec 04.2; hardware/mechanical 3",
+                            req="NIJ HG2 (formerly IIIA) + NIJ 0115 spike level 1, tested to, not certified; "
+                                "aramid plies outer, UHMWPE inner (spec 04.2); "
+                                "no fire standard of its own, UHMWPE <= 70 C continuous (spec 04.4)",
+                            notes="moulded per segment in one part by an armour manufacturer to the GEMs drawing (plan M-7); candidates in avl.csv"),
+              "%.2f" % armour_mass(at["coverage"], 1.0), "65% of 1.6 m2")
+        b.use(shell, b.part("GEM-18140", "Tactile skin, large-area modules, body", "OTS", "BUY",
+                            uom="M2", level="L1", ref="spec 04.3; spec 06.6",
+                            req="contact force per point over the body (spec 06.6); "
+                                "spec 05.2 density, ~20/cm2 at 1 kHz, is UPG",
+                            notes="mass not stated by the vendor; candidates in avl.csv"),
+              "%.2f" % (ORDINARY_CM2 / 1e4), "ordinary region of spec 05.2")
+    else:
+        b.use(shell, b.part("GEM-18015", "Plastic cover, 2 mm, per segment", "MFG", "BUY", uom="M2", mass="%.1f" % at["areal"],
+                            basis="per m2: 2 mm at 1.05 g/cm3, an unfilled ABS's density; no plastic chosen",
+                            level="L0", ref="spec 04.2",
+                            req="keeps fingers out of the joints; flammability class and service temperature over a 100 C module: IMPL",
+                            notes="moulded or printed by a bought service to the GEMs drawing (plan M-7)"),
+              "%.2f" % armour_mass(at["coverage"], 1.0), "65% of 1.6 m2")
     b.use(shell, b.part("GEM-18130", "Outer textile cover set, aramid fabric", "MFG", "MAKE",
                         uom="SET", mass="%.2f" % (0.200 * SKIN_M2),
                         basis="fabric only: 200 g/m2 over %.1f m2, seams and fastenings not counted" % SKIN_M2,
-                        level="L2", ref="spec 04.3; spec 04.4",
-                        req="fabric to EN ISO 15025 limited flame spread (spec 04.4; NFPA 1970 is UPG with spec 01 group 3); removable; "
+                        level="L2", ref="spec 04.3; spec 04.4" if v1 else "spec 04.3",
+                        req=("fabric to EN ISO 15025 limited flame spread (spec 04.4; NFPA 1970 is UPG); " if v1 else "") + "removable; "
                             "joints in textile; colour fixed",
                         notes="patterned by GEMs on the surfaces of ID-2, sewn to drawing from bought "
                               "fabric (plan M-8); candidate fabric in avl.csv meets EN ISO 15025 and holds EN 469"))
@@ -437,7 +487,8 @@ def build():
     b.use(vent, b.part("GEM-18510", "Cooling fan, axial, 48 V", "OTS", "BUY", mass="0.128",
                        basis="candidate Delta FFB0948VH-F00, 128 g, maker's specification",
                        level="L1", ref="spec 04.8; hardware/electrical 6i",
-                       req="~142 CFM in all at 1.0 m/s, ~87 at 0.5 m/s, against filters, louvres and ducts; "
+                       req=("~142 CFM in all at 1.0 m/s, ~87 at 0.5 m/s, against filters, louvres and ducts; " if v1 else
+                            "flow not computed for GEMs-v0: GEMs-v1's fans, held until it is; ") +
                            "-10 to +60 C; all fans together <= 57 dB(A) at 1 m at full flow (spec 04.8)",
                        notes="count from the zones of spec 04.8, a first figure; module fans at the shrouds "
                              "not yet chosen; candidates in avl.csv"),
@@ -453,22 +504,22 @@ def build():
                        req="spine duct along the coupled trunk segments; shrouds at the hip, knee and ankle modules",
                        notes="geometry from plan M-2 and M-11; drawn by GEMs, made by a bought service"))
 
-    # Upgrade path (spec 04.7): in the item master, not in the structure.
-    for pn, d, cat, ref, req in [
-        ("GEM-18020", "Sense-and-heal layer, e-skin and self-healing polymer", "MATL", "spec 04.7", "600% stretch"),
-        ("GEM-18030", "Variable-stiffness layer, MR / ER / jamming", "MATL", "spec 04.7", "2-30x modulus, ms"),
-        ("GEM-18050", "Electrochromic colour layer", "MATL", "spec 04.7", "~1-5 s"),
-        ("GEM-18060", "Tactile taxel, fine region (hands, face)", "OTS", "spec 05.2; spec 04.7",
+    # Upgrades (versions/upgrades.md): in GEMs-v1's item master, not in the structure.
+    for pn, d, cat, ref, req in [] if not v1 else [
+        ("GEM-18020", "Sense-and-heal layer, e-skin and self-healing polymer", "MATL", "versions/upgrades.md", "600% stretch"),
+        ("GEM-18030", "Variable-stiffness layer, MR / ER / jamming", "MATL", "versions/upgrades.md", "2-30x modulus, ms"),
+        ("GEM-18050", "Electrochromic colour layer", "MATL", "versions/upgrades.md", "~1-5 s"),
+        ("GEM-18060", "Tactile taxel, fine region (hands, face)", "OTS", "spec 05.2; versions/upgrades.md",
          "~%d at ~300/cm2 over ~%d cm2" % (FINE_CM2 * 300, FINE_CM2)),
-        ("GEM-18070", "Tactile taxel, ordinary region", "OTS", "spec 05.2; spec 04.7",
+        ("GEM-18070", "Tactile taxel, ordinary region", "OTS", "spec 05.2; versions/upgrades.md",
          "~%d at ~20/cm2 over ~%d cm2" % (ORDINARY_CM2 * 20, ORDINARY_CM2)),
-        ("GEM-18080", "Tactile readout electronics", "OTS", "plan E-7; spec 04.7",
+        ("GEM-18080", "Tactile readout electronics", "OTS", "plan E-7; versions/upgrades.md",
          "~%d taxels" % (FINE_CM2 * 300 + ORDINARY_CM2 * 20)),
-        ("GEM-18090", "Shell field driver (MR coils / ER HV / electrochromic)", "OTS", "plan E-10; spec 04.7", ""),
+        ("GEM-18090", "Shell field driver (MR coils / ER HV / electrochromic)", "OTS", "plan E-10; versions/upgrades.md", ""),
     ]:
         b.part(pn, d, cat, "OPEN", uom="M2" if cat == "MATL" else "EA", mat="LAB",
                level="L0", ref=ref, req=req, life="UPG",
-               notes="Upgrade path: not in the baseline structure, no place reserved")
+               notes="Upgrade path: not in the structure, no place reserved")
 
     harness = b.part("GEM-19000", "Harness assembly", "ASSY", "MAKE", level="L0", ref="plan E-12")
     b.use(top, harness)
@@ -479,26 +530,36 @@ def build():
         b.use(harness, b.part(pn, d, "CABLE", "MAKE", uom="SET", level="L0",
                               ref="hardware/electrical 5"))
 
-    dock = b.part("GEM-30000", "Dock, seat form, with charging contacts", "ASSY", "MAKE",
-                  level="L1", ref="spec 03.5", notes="Ground equipment; not part of the body")
-    b.use(dock, S("GEM-30010", "Dock structure"))
-    b.use(dock, b.part("GEM-30020", "Charging contact set", "OTS", "BUY", uom="SET",
-                       level="L1", ref="spec 03.5"))
-    b.use(dock, b.part("GEM-30030", "Dock charger", "OTS", "BUY", level="L0",
-                       ref="plan E-2", notes="bought; charges under the BMS's control"))
+    if v1:
+        ground = b.part("GEM-30000", "Dock, seat form, with charging contacts", "ASSY", "MAKE",
+                      level="L1", ref="spec 03.5", notes="Ground equipment; not part of the body")
+        b.use(ground, S("GEM-30010", "Dock structure"))
+        b.use(ground, b.part("GEM-30020", "Charging contact set", "OTS", "BUY", uom="SET",
+                           level="L1", ref="spec 03.5"))
+        b.use(ground, b.part("GEM-30030", "Dock charger", "OTS", "BUY", level="L0",
+                           ref="plan E-2", notes="bought; charges under the BMS's control"))
+    else:
+        ground = b.part("GEM-31000", "Charging set, by cable", "ASSY", "MAKE",
+                        level="L1", ref="spec 03.5", notes="Ground equipment; not part of the body")
+        b.use(ground, b.part("GEM-31010", "Charger, cable", "OTS", "BUY", level="L0", ref="spec 03.5",
+                             req="12 cells in series, to 50.4 V; about %.1f kW, the 0.3C the cell's life is stated for" % (0.3 * at["pack_kwh"]),
+                             notes="charges under the BMS's control"))
+        b.use(ground, b.part("GEM-31020", "Charging cable and plug", "OTS", "BUY", uom="SET", level="L0", ref="spec 03.5",
+                             notes="with the inlet, GEM-13190"))
 
     for pn, _, parents, _, _ in SOFTWARE:
         if parents.startswith("GEM-") and parents not in UPG_PARENTS:
-            b.use(parents, pn)
+            if parents in b.parts:
+                b.use(parents, pn)
 
     # structural fasteners per assembly, drawn from the CAD once it exists
     for pn, p in list(b.parts.items()):
         if p["category"] == "ASSY" and not pn.startswith("GEM-2") and pn != "GEM-13110":
             fpn = pn[:-2] + "99"
-            b.use(pn, b.part(fpn, "Fastener set, %s" % p["description"].split(",")[0].lower(),
+            b.use(pn, b.part(fpn, "Fastener set, %s" % ("body" if pn == top else p["description"].split(",")[0].lower()),
                              "OTS", "BUY", uom="SET", level="L0", ref="plan M-5",
                              notes="Contents from the CAD (plan M-1, M-5)"))
-    return b, top, dock
+    return b, top, ground
 
 
 # -- manufacturing BOM ------------------------------------------------------
@@ -641,6 +702,8 @@ def check_mbom(b, ops):
 # -- software BOM -------------------------------------------------------------
 
 REPO = HERE.parent.parent
+# Where a version's files go, and the way from there back to this directory.
+OUT = {"v0": (HERE, ""), "v1": (REPO / "versions" / "v1" / "bom", "../../../hardware/bom/")}
 # Two roles, kept apart. Reference implementations are the specifications the
 # on-body code is checked against. Design tools produce and check the design;
 # they are never part of the body, so CycloneDX scope "excluded" marks them.
@@ -649,12 +712,14 @@ SBOM_SOURCES = [
     # path, CycloneDX type, role, description, depends on
     ("reference/audit_log.py", "library", REFERENCE, "Audit log: format, hash chain, Merkle batches, verifier", []),
     ("reference/agency.py", "library", REFERENCE, "Body differentiation by efference copy (RSIL R2): BODY_CAUSED, HOST_REACTED, ENV_PUSHED; golden model for the firmware port", ["reference/audit_log.py"]),
-    ("hardware/electrical/actuator_sizing.py", "application", TOOL, "Joint torque table and actuator sizing", []),
+    ("versions/v1/raised.py", "library", TOOL, "What GEMs-v1 raises over GEMs-v0, as the tools read it", []),
+    ("hardware/electrical/actuator_sizing.py", "application", TOOL, "Joint torque table and actuator sizing", ["versions/v1/raised.py"]),
+    ("hardware/mechanical/modules/bearings.py", "application", TOOL, "Joint bearings: places, loads and clearances", ["hardware/electrical/actuator_sizing.py"]),
     ("scripts/gems_budget.py", "application", TOOL, "Mass-energy-power budget model and spec check", ["hardware/electrical/actuator_sizing.py"]),
     ("protocol/assess.py", "application", TOOL, "Conformance assessment of the simulated body", ["reference/audit_log.py", "reference/agency.py", "scripts/gems_budget.py"]),
-    ("hardware/sim-model/generate_urdf.py", "application", TOOL, "URDF generator and audit", []),
+    ("hardware/sim-model/generate_urdf.py", "application", TOOL, "URDF generator and audit", ["hardware/electrical/actuator_sizing.py"]),
     ("hardware/mechanical/skeleton/generate_skeleton.py", "application", TOOL, "CAD skeleton generator (FreeCAD) and audit against the URDF", ["hardware/sim-model/generate_urdf.py"]),
-    ("hardware/bom/build_bom.py", "application", TOOL, "EBOM, MBOM and SBOM generator and check", ["hardware/electrical/actuator_sizing.py"]),
+    ("hardware/bom/build_bom.py", "application", TOOL, "EBOM, MBOM and SBOM generator and check", ["hardware/electrical/actuator_sizing.py", "scripts/gems_budget.py", "hardware/mechanical/modules/bearings.py"]),
     ("realtime_config/check_timing.py", "application", TOOL, "Timing table check against the specification and the firmware architecture", []),
 ]
 
@@ -744,7 +809,7 @@ def check_structure(b, roots, consumed=()):
             errs.append("parts: %s has an unknown lifecycle" % pn)
         if p["lifecycle"] == "UPG":
             if pn in placed:
-                errs.append("parts: %s is UPG and placed in the structure: the baseline reserves no place (spec 04.7)" % pn)
+                errs.append("parts: %s is UPG and placed in the structure: no version reserves a place for it" % pn)
             continue
         if pn not in used:
             errs.append("parts: %s is not used by any assembly" % pn)
@@ -770,6 +835,28 @@ def check_structure(b, roots, consumed=()):
     for r in roots:
         visit(r)
     return errs, children
+
+
+def check_versions(boms):
+    """One part number is one part in every version: the same description,
+    category, unit and mass. Assemblies have each version's contents."""
+    errs, seen = [], {}
+    for version, b in boms.items():
+        for pn, p in b.parts.items():
+            if p["category"] == "ASSY":
+                continue
+            key = [p[k] for k in ("description", "category", "make_buy", "uom", "unit_mass_kg", "mass_basis", "maturity")]
+            if seen.setdefault(pn, (version, key))[1] != key:
+                errs.append("parts: %s is not the same part in %s and %s" % (pn, seen[pn][0], version))
+    return errs
+
+
+def check_modules(b, avl):
+    """The module declared at a joint is ranked first in avl.csv."""
+    first = {a["part_number"]: a["mpn"] for a in avl if a["rank"] == "1"}
+    return ["avl: %s is declared with %s, ranked first is %s" % (pn, p["mass_basis"], first.get(pn, "nothing"))
+            for pn, p in b.parts.items() if p["description"].startswith("Actuator module")
+            and not first.get(pn, "").startswith(p["mass_basis"].split()[-1])]
 
 
 def check_avl(avl, parts):
@@ -833,6 +920,8 @@ def indented(b, children, avl_by_pn, root):
 
 
 def summary(b, children, avl, top):
+    avl = [a for a in avl if a["part_number"] in b.parts]
+    budget = float(b.parts[top]["requirement"].split()[0])
     kg, complete = rollup(b, children, top)
     n = len(b.parts)
     cats = defaultdict(int)
@@ -856,14 +945,14 @@ def summary(b, children, avl, top):
         "| Parts with a verified price | %d |" % len(priced),
         "| Parts with a mass figure | %d |" % massed,
         "| Body mass rolled up from known figures | %.1f kg of a %.1f kg budget — %s |" % (
-            kg, BODY_MASS_BUDGET, "complete" if complete else "**incomplete**, blanks count as zero"),
+            kg, budget, "complete" if complete else "**incomplete**, blanks count as zero"),
     ]
 
 
-def render_mbom(b, ops):
-    md = ["# Manufacturing BOM — routings", "",
-          "Generated by [`build_bom.py`](build_bom.py). Do not hand-edit; see "
-          "[`README.md`](README.md#mbom). Every EBOM line is consumed by exactly one "
+def render_mbom(b, ops, version, at):
+    md = ["# GEMs-%s manufacturing BOM — routings" % version, "",
+          "Generated by [`build_bom.py`](" + at + "build_bom.py). Do not hand-edit; see "
+          "[`README.md`](" + at + "README.md#mbom). Every EBOM line is consumed by exactly one "
           "operation of its parent's routing; the check fails otherwise.", "",
           "## Work centres", "", "| Code | Work centre |", "|---|---|"]
     md += ["| `%s` | %s |" % kv for kv in WORK_CENTERS.items()]
@@ -882,26 +971,27 @@ def render_mbom(b, ops):
     return "\n".join(md) + "\n"
 
 
-def render(b, top, dock, avl, ops=()):
-    errs, children = check_structure(b, [top, dock], {o["consumes"] for o in ops if o["consumes"]})
+def render(b, top, ground, avl, ops, version, at):
+    errs, children = check_structure(b, [top, ground], {o["consumes"] for o in ops if o["consumes"]})
     by_pn = defaultdict(list)
     for a in avl:
         by_pn[a["part_number"]].append(a)
-    md = ["# Engineering BOM — indented view", "",
-          "Generated by [`build_bom.py`](build_bom.py) from `parts.csv`, `ebom.csv` and "
-          "`avl.csv`. Do not hand-edit; see [`README.md`](README.md).", "",
+    md = ["# GEMs-%s engineering BOM — indented view" % version, "",
+          "Generated by [`build_bom.py`](" + at + "build_bom.py) from `parts.csv`, `ebom.csv` and "
+          "[`avl.csv`](" + at + "avl.csv). Do not hand-edit; see [`README.md`](" + at + "README.md).", "",
           "## Summary", ""] + summary(b, children, avl, top) + [
           "", "## Body", ""] + indented(b, children, by_pn, top) + [
-          "", "## Ground equipment", ""] + indented(b, children, by_pn, dock) + [
-          "", "## Upgrade path — not in the structure", "",
-          "Parts with lifecycle `UPG` ([upgrades](../../versions/upgrades.md)): "
-          "recorded so the requirement survives, placed in no assembly, so they carry no "
-          "quantity and no mass.", "",
-          "| Part number | Description | Cat | Maturity | Spec | Requirement |",
-          "|---|---|---|---|---|---|"] + [
-          "| `%s` | %s | %s | %s | %s | %s |" % (pn, p["description"], p["category"],
-                                                p["maturity"], p["spec_ref"], p["requirement"])
-          for pn, p in sorted(b.parts.items()) if p["lifecycle"] == "UPG"]
+          "", "## Ground equipment", ""] + indented(b, children, by_pn, ground)
+    if any(p["lifecycle"] == "UPG" for p in b.parts.values()):
+        md += ["", "## Upgrade path — not in the structure", "",
+               "Parts with lifecycle `UPG` ([upgrades](../../upgrades.md)): "
+               "recorded so the requirement survives, placed in no assembly, so they carry no "
+               "quantity and no mass.", "",
+               "| Part number | Description | Cat | Maturity | Spec | Requirement |",
+               "|---|---|---|---|---|---|"] + [
+               "| `%s` | %s | %s | %s | %s | %s |" % (pn, p["description"], p["category"],
+                                                     p["maturity"], p["spec_ref"], p["requirement"])
+               for pn, p in sorted(b.parts.items()) if p["lifecycle"] == "UPG"]
     return errs, "\n".join(md) + "\n"
 
 
@@ -911,41 +1001,44 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     from datetime import datetime, timezone
-    b, top, dock = build()
-    ops = build_mbom(b, [top, dock])
-    parts_csv = to_csv(PART_FIELDS, list(b.parts.values()))
-    ebom_csv = to_csv(EBOM_FIELDS, b.lines)
     avl = read_csv(HERE / "avl.csv", AVL_FIELDS)
-    errs, md = render(b, top, dock, avl, ops)
-    errs += check_avl(avl, b.parts)
-    errs += check_mbom(b, ops)
+    errs, files, boms, said = [], {}, {}, []
+    for version, (out, at) in OUT.items():
+        b, top, ground = build(version)
+        boms[version] = b
+        ops = build_mbom(b, [top, ground])
+        bad, md = render(b, top, ground, avl, ops, version, at)
+        errs += ["%s %s" % (version, e) for e in bad + check_mbom(b, ops) + check_modules(b, avl)]
+        files.update({out / "parts.csv": to_csv(PART_FIELDS, list(b.parts.values())),
+                      out / "ebom.csv": to_csv(EBOM_FIELDS, b.lines), out / "EBOM.md": md,
+                      out / "mbom.csv": to_csv(MBOM_FIELDS, ops), out / "MBOM.md": render_mbom(b, ops, version, at)})
+        said += ["GEMs-%s" % version] + [l for l in summary(b, check_structure(b, [top, ground])[1], avl, top)
+                                         if l.startswith("| ") and not l.startswith("| |")]
+        said.append("MBOM: %d operations across %d routings\n" % (len(ops), len({o["assembly"] for o in ops})))
+    errs += check_versions(boms)
+    errs += check_avl(avl, {pn: p for b in boms.values() for pn, p in b.parts.items()})
     sbom = build_sbom(datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    sbom_at = HERE / "sbom.cdx.json"
+    sbom_ok = sbom_at.exists() and sbom_equal(sbom_at.read_text(encoding="utf-8"), sbom)
 
-    files = {"parts.csv": parts_csv, "ebom.csv": ebom_csv, "EBOM.md": md,
-             "mbom.csv": to_csv(MBOM_FIELDS, ops), "MBOM.md": render_mbom(b, ops)}
     if a.check:
-        for name, text in files.items():
-            p = HERE / name
-            if not p.exists() or p.read_text(encoding="utf-8") != text:
-                errs.append("%s is out of date — run build_bom.py" % name)
-        p = HERE / "sbom.cdx.json"
-        if not p.exists() or not sbom_equal(p.read_text(encoding="utf-8"), sbom):
+        errs += ["%s is out of date — run build_bom.py" % p.relative_to(REPO) for p, text in files.items()
+                 if not p.exists() or p.read_text(encoding="utf-8") != text]
+        if not sbom_ok:
             errs.append("sbom.cdx.json is out of date — run build_bom.py")
     for e in errs:
         print("ERROR " + e)
     if errs:
         return 1
     if not a.check:
-        for name, text in files.items():
-            (HERE / name).write_text(text, encoding="utf-8")
-        p = HERE / "sbom.cdx.json"
-        if not p.exists() or not sbom_equal(p.read_text(encoding="utf-8"), sbom):
-            p.write_text(sbom, encoding="utf-8")
-    print("\n".join(l for l in summary(b, check_structure(b, [top, dock])[1], avl, top)
-                    if l.startswith("| ") and not l.startswith("| |")))
-    print("MBOM: %d operations across %d routings" % (len(ops), len({o["assembly"] for o in ops})))
-    print("\n%s." % ("Checked; nothing written" if a.check else
-                     "Wrote parts.csv, ebom.csv, EBOM.md, mbom.csv, MBOM.md, sbom.cdx.json"))
+        for p, text in files.items():
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(text, encoding="utf-8")
+        if not sbom_ok:
+            sbom_at.write_text(sbom, encoding="utf-8")
+    print("\n".join(said))
+    print("Checked; nothing written." if a.check else "Wrote parts.csv, ebom.csv, EBOM.md, mbom.csv, MBOM.md in %s, and sbom.cdx.json."
+          % " and ".join(str(o.relative_to(REPO)) for o, _ in OUT.values()))
     return 0
 
 

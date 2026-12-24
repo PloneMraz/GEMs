@@ -9,7 +9,8 @@ Python 3, standard library only. No installation.
 ## Pricing an operating point
 
 ```bash
-python3 scripts/gems_budget.py                 # GEMs-v1's point, D-8: 2 h with a dock, 65% armour, 1.65 m
+python3 scripts/gems_budget.py                 # GEMs-v0, the root version: 48 cells, 2 mm plastic cover, 1.65 m
+python3 scripts/gems_budget.py --version v1    # GEMs-v1: 2 h with a dock, 65% armour
 python3 scripts/gems_budget.py --endurance 6   # ask what six hours costs
 python3 scripts/gems_budget.py --json          # machine-readable
 python3 scripts/gems_budget.py --help          # every input
@@ -22,7 +23,7 @@ It also refuses to pretend. Past the endurance ceiling it reports that the desig
 ```
 loop     Sf = 1.022   (converges when Sf < 1)
 VERDICT  DOES NOT CONVERGE. The scaling terms consume the whole body;
-         nothing is left for armour, sensors or hands. This is not an
+         nothing is left for cover, sensors or hands. This is not an
          expensive design, it is not a design.
 ```
 
@@ -34,13 +35,17 @@ Exit status is `0` when the point converges, `2` when it does not.
 python3 scripts/gems_budget.py --check
 ```
 
-Recomputes the figures the specification quotes, for GEMs-v0 from its declaration in [`hardware/simulation/body.py`](../hardware/simulation/body.py) against `spec/`, and for GEMs-v1 against `versions/v1/spec/` — endurance ceilings, growth factors, armour masses, shoulder torques, both operating points with their pack sizes and power bands, self-discharge, sleep durations, log rates — and confirms each one still appears in the chapter that claims it.
+Recomputes the figures the specification quotes, for GEMs-v0 against `spec/`, and for GEMs-v1 against `versions/v1/spec/` — endurance ceilings, growth factors, armour masses, shoulder torques, both operating points with their pack sizes and power bands, self-discharge, sleep durations, log rates — and confirms each one still appears in the chapter that claims it.
 
 Exit status is `0` when all agree, `1` otherwise.
 
 **What a mismatch means.** Either the arithmetic drifted, or the chapter's wording changed. The check says which figure and where; it does not guess which of the two is wrong. Look at both.
 
 This is the only thing in the repository that holds the specification's numbers to account. Without it, those figures rest on having been calculated carefully once.
+
+## Two versions, one arithmetic
+
+The tools hold GEMs-v0's figures. What GEMs-v1 raises is in one file, [`versions/v1/raised.py`](../versions/v1/raised.py), and `--version v1` puts those values in their place, here and in [`actuator_sizing.py`](../hardware/electrical/actuator_sizing.py). The bill of materials is written for both.
 
 ## Scope
 

@@ -52,7 +52,7 @@ The specification admits laboratory technology where the physics exists but the 
 | GEMs-v0, the root [version](../versions/README.md) (Plone, 2026-12-24) | Runs in simulation, on estimated structure, with a test controller fed by sensors whose errors are partly assumed | [`hardware/simulation/`](../hardware/simulation/README.md) — what is missing is listed there |
 | Everything else | L0 | — |
 
-No item is at L3. The engineering BOM exists — [`hardware/bom/`](../hardware/bom/), 225 part numbers in a multi-level structure, with MBOM routings and an SBOM — with one selected manufacturer part and one verified price (the AKH70-16, [`avl.csv`](../hardware/bom/avl.csv)).
+No item is at L3. The engineering BOM exists — [`hardware/bom/`](../hardware/bom/), 207 part numbers for GEMs-v0 and 225 for GEMs-v1, in a multi-level structure, with MBOM routings and an SBOM — with one selected manufacturer part and one verified price (the AKH70-16, [`avl.csv`](../hardware/bom/avl.csv)).
 
 ---
 

@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T06:36:36Z",
+    "timestamp": "2026-12-24T06:51:57Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -88,10 +88,40 @@
       ]
     },
     {
+      "type": "library",
+      "bom-ref": "versions/v1/raised.py",
+      "name": "versions/v1/raised.py",
+      "version": "sha256:34e6ec4194cf",
+      "description": "What GEMs-v1 raises over GEMs-v0, as the tools read it",
+      "supplier": {
+        "name": "Plone Mraz"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "34e6ec4194cf48437bb6f82c7e26d65387984f20b61ace7bdc267c60cad80a31"
+        }
+      ],
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "gems:role",
+          "value": "design-tool"
+        }
+      ]
+    },
+    {
       "type": "application",
       "bom-ref": "hardware/electrical/actuator_sizing.py",
       "name": "hardware/electrical/actuator_sizing.py",
-      "version": "sha256:c41873018358",
+      "version": "sha256:dc061abcd79c",
       "description": "Joint torque table and actuator sizing",
       "supplier": {
         "name": "Plone Mraz"
@@ -106,7 +136,37 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c41873018358a3d0cde2b8edb4bad05608c57b60d22eb85c2b2f396a67e3fd7a"
+          "content": "dc061abcd79cbaf3feb47a5b24ed6e359740d38fb55c34849afc3225b800ed34"
+        }
+      ],
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "gems:role",
+          "value": "design-tool"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "hardware/mechanical/modules/bearings.py",
+      "name": "hardware/mechanical/modules/bearings.py",
+      "version": "sha256:8083d2186470",
+      "description": "Joint bearings: places, loads and clearances",
+      "supplier": {
+        "name": "Plone Mraz"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8083d218647010b2ce0b412dcdd13040a5239dfe3dc2bfec8b3cf4ff8dd2b782"
         }
       ],
       "scope": "excluded",
@@ -121,7 +181,7 @@
       "type": "application",
       "bom-ref": "scripts/gems_budget.py",
       "name": "scripts/gems_budget.py",
-      "version": "sha256:868f8e25f9a4",
+      "version": "sha256:89518fabed84",
       "description": "Mass-energy-power budget model and spec check",
       "supplier": {
         "name": "Plone Mraz"
@@ -136,7 +196,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "868f8e25f9a45ab6a5f0cf197c741db5596325191c95da4489812e246694ae7d"
+          "content": "89518fabed845e8921b6a402eae0605297a25ab026e6cf1c1476052898a9eae6"
         }
       ],
       "scope": "excluded",
@@ -151,7 +211,7 @@
       "type": "application",
       "bom-ref": "protocol/assess.py",
       "name": "protocol/assess.py",
-      "version": "sha256:35ea25925a02",
+      "version": "sha256:d41134fa2a58",
       "description": "Conformance assessment of the simulated body",
       "supplier": {
         "name": "Plone Mraz"
@@ -166,7 +226,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "35ea25925a0235c46d00ff3893b74c5e44b5b5a6e1b487ec1f4da3e2b059d111"
+          "content": "d41134fa2a585a49488bedd96cd3ff2261fa6086975d2c659c32f8864d818f2c"
         }
       ],
       "scope": "excluded",
@@ -181,7 +241,7 @@
       "type": "application",
       "bom-ref": "hardware/sim-model/generate_urdf.py",
       "name": "hardware/sim-model/generate_urdf.py",
-      "version": "sha256:8b1cc6c09522",
+      "version": "sha256:f1cbcc6dba55",
       "description": "URDF generator and audit",
       "supplier": {
         "name": "Plone Mraz"
@@ -196,7 +256,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8b1cc6c09522011894c44f23471443540923a41983eb2ffa68215b699e2da411"
+          "content": "f1cbcc6dba55b5e4595c44d775ce9ecac6e2b10379b7ac97042fb2cc9b5879ec"
         }
       ],
       "scope": "excluded",
@@ -211,7 +271,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/skeleton/generate_skeleton.py",
       "name": "hardware/mechanical/skeleton/generate_skeleton.py",
-      "version": "sha256:5f4ad49685ce",
+      "version": "sha256:d550a57b194f",
       "description": "CAD skeleton generator (FreeCAD) and audit against the URDF",
       "supplier": {
         "name": "Plone Mraz"
@@ -226,7 +286,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5f4ad49685ceeb4b5902bcf2c348fcc85cc842f2bc0003ffd69634309024b8c7"
+          "content": "d550a57b194fc80c99c2ab308d250dc9f5fd37ca7face5d1b996603228fa1dcd"
         }
       ],
       "scope": "excluded",
@@ -241,7 +301,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:456749f3e4f8",
+      "version": "sha256:30be62cf3c35",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -256,7 +316,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "456749f3e4f88861c4c5e00c47bec17831a30fa477cd0588ee10c118d5b1033f"
+          "content": "30be62cf3c3506cd3b02299b291ddf6dfd28b3c50b67705be6e22580d2d020fa"
         }
       ],
       "scope": "excluded",
@@ -318,7 +378,9 @@
       "dependsOn": [
         "reference/audit_log.py",
         "reference/agency.py",
+        "versions/v1/raised.py",
         "hardware/electrical/actuator_sizing.py",
+        "hardware/mechanical/modules/bearings.py",
         "scripts/gems_budget.py",
         "protocol/assess.py",
         "hardware/sim-model/generate_urdf.py",
@@ -341,8 +403,22 @@
       ]
     },
     {
+      "ref": "versions/v1/raised.py",
+      "dependsOn": [
+        "cpython"
+      ]
+    },
+    {
       "ref": "hardware/electrical/actuator_sizing.py",
       "dependsOn": [
+        "versions/v1/raised.py",
+        "cpython"
+      ]
+    },
+    {
+      "ref": "hardware/mechanical/modules/bearings.py",
+      "dependsOn": [
+        "hardware/electrical/actuator_sizing.py",
         "cpython"
       ]
     },
@@ -365,6 +441,7 @@
     {
       "ref": "hardware/sim-model/generate_urdf.py",
       "dependsOn": [
+        "hardware/electrical/actuator_sizing.py",
         "cpython"
       ]
     },
@@ -379,6 +456,8 @@
       "ref": "hardware/bom/build_bom.py",
       "dependsOn": [
         "hardware/electrical/actuator_sizing.py",
+        "scripts/gems_budget.py",
+        "hardware/mechanical/modules/bearings.py",
         "cpython"
       ]
     },

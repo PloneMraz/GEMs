@@ -2,7 +2,9 @@
 
 The body itself, as a design. The skeleton, the catalogue of joint modules and the hip are those of every [version](../versions/README.md).
 
-**The rest of this directory still follows GEMs-v1**, whose raised specification is in [`versions/v1/`](../versions/v1/README.md), and is to be turned to GEMs-v0, the root of [`spec/`](../spec/README.md): the module sizing, the bill of materials, the URDF's masses and the CAD. Only [`simulation/`](simulation/README.md) is GEMs-v0's already. In these documents "the reference", "the reference design" and "spec 02" to "spec 05" mean GEMs-v1 and its chapters.
+**GEMs-v0's here:** the kinematics, the module sizing, the bills of materials, the URDF and the simulation. The tools take `--version v1`, or write both, for [GEMs-v1](../versions/v1/README.md).
+
+**Still GEMs-v1's:** the CAD in `mechanical/` — its knee, ankle pitch and trunk yaw modules are the larger ones, its pack 60 cells — which is to be redrawn next; and the reasoning in the documents of `mechanical/` and `electrical/`, where "the reference", "the reference design" and "spec 02" to "spec 05" mean GEMs-v1 and its chapters.
 
 | Document | Contents | Status |
 |---|---|---|
@@ -12,7 +14,7 @@ The body itself, as a design. The skeleton, the catalogue of joint modules and t
 | [`sim-model/`](sim-model/) | URDF generated from the kinematics, with an audit that holds it to the declaration | ✅ |
 | [`simulation/`](simulation/README.md) | GEMs-v0 declared, generated as a MuJoCo model and run through its tasks and falls | ◐ eight tasks and three falls done; grasping, reading, writing, catching itself and rising to come |
 | [`design/`](design/) | How the body looks and what it can express: concept art now; industrial design and expression to follow (plan ID) | ◐ concept art |
-| [`bom/`](bom/) | EBOM, MBOM and SBOM generated from the kinematics and checked against each other; approved manufacturer list with source and price where verified | ◐ 225 parts, one priced |
+| [`bom/`](bom/) | EBOM, MBOM and SBOM of GEMs-v0, generated from the kinematics and checked against each other; approved manufacturer list with source and price where verified | ◐ 207 parts, one priced |
 
 ## Specification and design
 

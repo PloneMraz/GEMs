@@ -288,22 +288,23 @@ def assess():
 
 
 def declaration():
-    b = budget.budget(0.30, budget.LEG_DENSITY, budget.P_REF, budget.REF_ENDURANCE_H, budget.E_REF, 0.65, 7.5, 20.0)
+    b, at = budget.at_point(), budget.point()        # GEMs-v0, the root version
     total_nm = budget.joint_torque_total(b["body_mass_kg"])
     log_bps = budget.log_bytes_per_s()
     return [
+        ("Version", "GEMs-v0"),
         ("Simulated or physical", "**simulated** — no physical body exists"),
         ("Mass", "%.0f kg (derived, not weighed)" % b["body_mass_kg"]),
-        ("Free-running endurance", "2 h at the declared operating point, with a dock"),
+        ("Free-running endurance", "%.2f h on %d cells, charged by cable" % (at["endurance"], at["cells"])),
         ("Endurance ceiling", "%.1f h" % b["endurance_ceiling_h"]),
-        ("Sleep states supported", "none implemented"),
-        ("Protection level and coverage", "NIJ HG2 (formerly IIIA) + spike level 1, 65% coverage, moulded UHMWPE–aramid armour shell — selected, not built"),
-        ("Actuator specific torque", "a bought module declared at each joint (spec 02.6): %.0f Nm/kg legs and trunk, %.0f Nm/kg arms, wrists and neck, peak over module mass — not procured" % (budget.LEG_DENSITY, budget.ARM_DENSITY)),
+        ("Power states supported", "none implemented"),
+        ("Protection level and coverage", "its own falls and everyday knocks: certified impact protectors under a 2 mm plastic cover over 65% of the skin — candidates, not built"),
+        ("Actuator specific torque", "a bought module declared at each joint (spec 02.6): %.0f Nm/kg legs and trunk, %.0f Nm/kg arms, wrists and neck, peak over module mass — not procured" % (at["leg_density"], at["arm_density"])),
         ("Summed joint torque", "%.0f Nm across 31 joints" % total_nm),
-        ("Peak power at the source", "%.1f kW at 5C" % b["source_peak_kW"]),
+        ("Peak power at the source", "%.1f kW at %.0fC" % (b["source_peak_kW"], at["c_rate"])),
         ("Link bandwidth and latency", "8 Gbps, ~1 ms PHY — specified, no radio"),
         ("Sensor configuration", "41 logged joints; no sensor exists"),
-        ("Aggregate raw rate", "15.1 Gbps at the conservative configuration"),
+        ("Aggregate raw rate", "6.0 Gbps (spec 05.4)"),
         ("Compression ratio achieved", "none — not implemented"),
         ("Compute split", "specified; nothing running"),
         ("Log rates, full tier", "%.1f Mbps, %.2f GB/h"

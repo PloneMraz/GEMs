@@ -4,7 +4,27 @@ Component selection against the specification. Every figure below is sourced; §
 
 | File | Contents |
 |---|---|
-| [`actuator_sizing.py`](actuator_sizing.py) | Sizes every joint from its peak torque and reports the resulting `f_act` |
+| [`actuator_sizing.py`](actuator_sizing.py) | Sizes every joint from its peak torque, checks its bought module and reports the resulting `f_act`: GEMs-v0 by default, GEMs-v1 with `--version v1` |
+
+**How to read this page.** The sources, the makers' sheets and the method hold for every [version](../../versions/README.md). The derivations of §1 and §6 to §6n, dated 2026-09-22 to 2026-11-24, were made for GEMs-v1: "the reference point", "the reference" and "spec 02" to "spec 05" there mean GEMs-v1 and its chapters, and its loads. What GEMs-v0 takes from them is next.
+
+## GEMs-v0's modules — 2026-12-24
+
+The joints, their torques and their modules are in [spec 02.6](../../spec/02-structure-and-motion.md#26-actuation-and-manipulation). They come from the same per-kilogram figures as GEMs-v1's, less running: the knee asks 1.77 Nm/kg (§6c), hip roll 1.23 and ankle pitch 1.40, the figures held before running entered on 2026-11-23. The body is 82.9 kg, and the load 5 kg in one hand and 10 kg against the chest. The knee and ankle pitch then take the hip's EC-A10020-P2-24, and trunk yaw hip yaw's EC-A4315-P2-36: six models of module in all, against nine.
+
+**What decides each module**, run against the 13 modules of the catalogue, the lighter ones first:
+
+| Joints | What the next lighter modules miss |
+|---|---|
+| Hip pitch, hip roll, knee, ankle pitch | Walking's RMS, 61 to 68 Nm, on the robot's gait and at ankle pitch on people's: SEmotor's SETZ90CI-1FG has 60 continuous. At the knee and hip pitch its maker also gives no time for the squat |
+| Trunk pitch | The lift, 70 Nm for 10 s: no time from the makers of the lighter ones |
+| Trunk roll | Peak: 79 Nm against the EC-A4315's 75 |
+| Shoulders, elbow | The reducer class, 6:1 to 15:1 (18:1 at the elbow and shoulder yaw), and the holds: SEmotor gives no time for any |
+| Hip yaw, ankle roll, trunk yaw, wrists, neck | They already have the lightest that fits their reducer class or torque |
+
+The set holds up to 101.4 kg of body. **The nearest limit is the squat with 10 kg**: the knee holds its 110 Nm for about 145 s on the maker's bench, against 30 s asked. The knee's speed in balance recovery, 89.8 rpm, needs at least 35.0 V, so in the last part of the discharge, down to 30 V, it is not reached.
+
+**Not computed for GEMs-v0:** the heat and the airflow of §6h to §6j, whose bodies weigh 98 to 107 kg, and any lighter arm module from makers not read yet.
 
 ---
 
@@ -106,7 +126,7 @@ This was a decision for the author, not something to be silently patched. The op
 | Memory | 128 GB | [9] |
 | Interconnect | PCIe Gen 5, Blackwell architecture | [9] |
 
-**Against the specification.** At 130 W on a 130 kg body this is **1 W/kg** — between 4% and 10% of the 10–25 W/kg motion budget of [spec 02.2](../../versions/v1/spec/02-structure-and-motion.md#22-the-four-coefficients). Edge compute is affordable in the power budget; what it is not is free, and [spec 05.6](../../versions/v1/spec/05-sensing.md#56-the-on-body--off-body-compute-split) states why that matters.
+**Against the specification** (GEMs-v1's; GEMs-v0's raw stream is 6.0 Gbps, and asks for at least 2 : 1, [spec 05.4](../../spec/05-sensing.md#54-aggregate-rate-against-the-link)). At 130 W on a 130 kg body this is **1 W/kg** — between 4% and 10% of the 10–25 W/kg motion budget of [spec 02.2](../../versions/v1/spec/02-structure-and-motion.md#22-the-four-coefficients). Edge compute is affordable in the power budget; what it is not is free, and [spec 05.6](../../versions/v1/spec/05-sensing.md#56-the-on-body--off-body-compute-split) states why that matters.
 
 The compression duty is **≥2:1 and realistically 8:1** of 15.8 Gbps raw ([spec 05.4](../../versions/v1/spec/05-sensing.md#54-aggregate-rate-against-the-link)) — about 2 GB/s of sensor data processed in real time. Whether this part meets it is a measurement, not a datasheet reading, and it stays open until measured.
 

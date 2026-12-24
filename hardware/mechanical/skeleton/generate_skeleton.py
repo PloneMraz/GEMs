@@ -87,7 +87,8 @@ sys.path.insert(0, str(REPO / "hardware" / "sim-model"))
 
 import generate_urdf as gu  # noqa: E402  (the declaration, encoded once)
 sys.path.insert(0, str(REPO / "hardware" / "electrical"))
-import actuator_sizing as asz  # noqa: E402  (the modules spec 02.6 declares)
+from actuator_sizing import load as sizing  # noqa: E402  (the modules spec 02.6 declares)
+asz = sizing("v1")  # the drawings still hold GEMs-v1's modules and loads
 
 # Author of the released file (workspace rule, 2026-11-03), in the STEP
 # header's encoding: ISO 10303-21 strings are ASCII, wider characters \X2\.

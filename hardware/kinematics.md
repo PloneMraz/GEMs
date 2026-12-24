@@ -61,7 +61,7 @@ Rejected: one actuator per segment per axis, the approach of musculoskeletal hum
 
 The coupling ratio between segments is `⟦IMPL⟧`. The simulation model spreads each axis equally; the human distribution — most rotation thoracic, little lumbar — is the reference the mechanical design should move toward. The battery pack sits on the top segment, rigid with the shoulders, so the spine turns beneath it.
 
-**Lateral bend is new with this decision.** It is sized, with the other two trunk axes, from measured human trunk strength per kilogram ([`electrical/`](electrical/README.md#6a-trunk-lateral-bend-torque--research-2026-09-26)): 0.95 Nm/kg, 97 Nm at the 102.3 kg reference point (91 Nm at the 96 kg point of that date).
+**Lateral bend is new with this decision.** It is sized, with the other two trunk axes, from measured human trunk strength per kilogram ([`electrical/`](electrical/README.md#6a-trunk-lateral-bend-torque--research-2026-09-26)): 0.95 Nm/kg, 79 Nm at GEMs-v0's 82.9 kg and 97 at GEMs-v1's 102.3 (91 Nm at the 96 kg point of that date).
 
 ### 1.5 Range of motion: mechanism, not biology
 
@@ -93,7 +93,7 @@ Where flexion is already bounded by segments meeting — a forearm against an up
 
 ### 1.6 Not counted as joints
 
-Facial micro-actuators and pupil actuation ([spec 05.3](../versions/v1/spec/05-sensing.md#53-channels)) are not structural joints: they carry no load, need no torque sensing, and are not logged per-joint. They are declared with the sensing channels they serve.
+GEMs-v1's facial micro-actuators and pupil actuation ([spec 05.3](../versions/v1/spec/05-sensing.md#53-channels)) are not structural joints: they carry no load, need no torque sensing, and are not logged per-joint. They are declared with the sensing channels they serve.
 
 ## 2. Reach and segment lengths
 
@@ -114,16 +114,16 @@ For a ~1.65 m body (D-8, 2026-09-26; 1.75 m before), taken from ordinary human p
 | Hip to knee | ~0.40 m |
 | Knee to ankle | ~0.40 m |
 
-The **0.66 m** figure is full reach. The arm-torque sizing of [spec 02.6](../versions/v1/spec/02-structure-and-motion.md#26-actuation-and-manipulation) uses the **0.61 m** grip-centre lever, since 2026-09-26; before that it used the fingertip, which overstated the shoulder lever by a tenth.
+The **0.66 m** figure is full reach. The arm-torque sizing of [spec 02.6](../spec/02-structure-and-motion.md#26-actuation-and-manipulation) uses the **0.61 m** grip-centre lever, since 2026-09-26; before that it used the fingertip, which overstated the shoulder lever by a tenth.
 
 ## 3. What this configuration commits elsewhere
 
 | Declared here | Consumed by |
 |---|---|
 | 41 logged joints | Full-tier log rate, [spec 06.4](../spec/06-audit-surface.md#64-audit-log) |
-| 41 joints × 4 channels | Proprioception channel, [spec 05.3](../versions/v1/spec/05-sensing.md#53-channels) |
-| Joint count and gearing | `f_act`, [spec 02.2](../versions/v1/spec/02-structure-and-motion.md#22-the-four-coefficients) — still `⟦IMPL⟧`, because count alone does not fix mass |
-| 0.61 m shoulder-to-grip, 0.31 m elbow-to-grip | Arm torque, [spec 02.6](../versions/v1/spec/02-structure-and-motion.md#26-actuation-and-manipulation) |
+| 41 joints × 4 channels | Proprioception channel, [spec 05.3](../spec/05-sensing.md#53-channels) |
+| Joint count and gearing | `f_act`, [spec 02.2](../spec/02-structure-and-motion.md#22-the-four-coefficients) — still `⟦IMPL⟧`, because count alone does not fix mass |
+| 0.61 m shoulder-to-grip, 0.31 m elbow-to-grip | Arm torque, [spec 02.6](../spec/02-structure-and-motion.md#26-actuation-and-manipulation) |
 | Joint count | Module count in [firmware](../firmware/ARCHITECTURE.md) |
 
 > **Joint count does not fix `f_act`.** More joints means more actuators, but a joint's actuator is sized by the torque it carries, and an ankle carries nothing like a wrist. The actuator mass fraction stays `⟦IMPL⟧` until parts are chosen; what this document fixes is how many there are, not what they weigh.

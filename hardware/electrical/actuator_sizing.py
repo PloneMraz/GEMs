@@ -8,7 +8,8 @@ Sizes every joint from its peak torque requirement, checks the bought module
 declared at each joint against it (spec 02.6, JOINT_MODULE), sums the module
 masses, and reports the resulting `f_act` against the range spec 02.2 assumes.
 
-    python3 hardware/electrical/actuator_sizing.py
+    python3 hardware/electrical/actuator_sizing.py                # GEMs-v0, the root version
+    python3 hardware/electrical/actuator_sizing.py --version v1   # GEMs-v1: versions/v1/raised.py in place of these figures
     python3 hardware/electrical/actuator_sizing.py --mass 95
 
 Torque requirements are scaled from published gait and task data; arm joints
@@ -23,10 +24,12 @@ from __future__ import annotations
 
 import argparse
 import functools
+import importlib.util
 import sys
+from pathlib import Path
 
 G = 9.81
-REF_MASS = 102.3           # the reference point of D-8 (2 h, 65% armour, 1.65 m), scripts/gems_budget.py; checked there
+REF_MASS = 82.9            # GEMs-v0's body, hardware/simulation/body.py; checked by scripts/gems_budget.py
 
 MARGIN = 0.05              # room the module set keeps over REF_MASS before a joint fails, decided 2026-11-24 (README §6m); a choice, no source
 
@@ -66,8 +69,8 @@ HOLD_60S = {
 }
 JOINT_MODULE = {
     "hip_pitch": "EC-A10020-P2-24", "hip_roll": "EC-A10020-P2-24", "hip_yaw": "EC-A4315-P2-36",
-    "knee": "EC-A13715-P1-12.67", "ankle_pitch": "RMD-X12-P20-320", "ankle_roll": "EC-A4315-P2-36",
-    "trunk_pitch": "EC-A10020-P2-24", "trunk_roll": "SEAF70A16NG02", "trunk_yaw": "EC-A6416-P2-25",
+    "knee": "EC-A10020-P2-24", "ankle_pitch": "EC-A10020-P2-24", "ankle_roll": "EC-A4315-P2-36",
+    "trunk_pitch": "EC-A10020-P2-24", "trunk_roll": "SEAF70A16NG02", "trunk_yaw": "EC-A4315-P2-36",
     "shoulder_pitch": "EC-A10020-P1-12", "shoulder_roll": "EC-A10020-P1-12",
     "shoulder_yaw": "EC-A8116-P1-18", "elbow": "EC-A8116-P1-18",
     "wrist_yaw": "EC-A3814-H14-107", "wrist_pitch": "EC-A3814-H14-107", "wrist_roll": "EC-A3814-H14-107",
@@ -97,35 +100,28 @@ PASS_S, LIFT_S = 2.0, 10.0
 # that axis, and the shoulders above that axis, m.
 UPPER_FRAC, UPPER_COM, SHOULDER_HEIGHT = 0.536, 0.2857, 0.335
 LIFT_LEAN_DEG = 30.0       # trunk lean allowed with PAYLOAD_KG in the hands
-HUG_KG, HUG_SHOULDER, HUG_ELBOW = 20.0, 0.30, 0.20   # LOAD_CASES, two hands
+HUG_KG, HUG_SHOULDER, HUG_ELBOW = 10.0, 0.30, 0.20   # LOAD_CASES, two hands; 10 kg is GEMs-v0's (Plone, 2026-12-24)
 # Squatting to work, decided 2026-11-24 (Plone; README §6l): how long is the
 # situation's, and what the hardware must hold at least is (load kg, trunk lean
-# limit deg, seconds). Kneeling, on one knee by preference, is in README §6l.
-SQUATS = [(0.0, 30.0, 300.0), (HUG_KG, 10.0, 30.0)]
+# limit deg, seconds): SQUATS, set in derive(). Kneeling, on one knee by
+# preference, is in README §6l.
 # The squat: planar, both legs alike, feet flat. Lengths of the URDF and
 # Winter's mass fractions; shank tilt to the ankle's 30 deg, and the centre of
 # mass kept 3 cm inside the heel and 6 cm inside the toe.
 THIGH, SHANK, FOOT_HALF, UPPER_ABOVE_HIP, SHOULDER_ABOVE_HIP = 0.40, 0.40, 0.125, 0.4357, 0.485
 PELVIS_FRAC, THIGH_FRAC, SHANK_FRAC = 0.142, 0.100, 0.0465
-# Speed a joint's module must reach, output rpm (README §6e): the knee's 11 rad/s
-# in running, hip pitch's 7.4 rad/s (the hip's highest in running at 2.5 m/s),
-# ankle pitch's 3.7 rad/s (walking; no running figure).
-MIN_RPM = {"knee": 105.0, "hip_pitch": 71.0, "ankle_pitch": 35.0}
+# Speed a joint's module must reach, output rpm (README §6e): the knee's 9.4
+# rad/s in balance recovery, ankle pitch's 3.7 rad/s in walking.
+MIN_RPM = {"knee": 89.8, "ankle_pitch": 35.0}
 # The bus, decided 2026-11-24 (plan D-4; README §6n): 12 SA03 cells in series. The
 # sheets give a module's speed at 48 V; it is scaled with the bus voltage, an
 # estimate. Checked at the nominal voltage, reported down to the empty one.
 SHEET_V, BUS_V = 48.0, (30.0, 40.8, 50.4)   # empty, nominal, full
 # What else a joint's speed must reach, rpm at the output, not sized to: the
-# knee's 9.4 rad/s in balance recovery and 6.9 walking at 1.0 m/s (README §6e).
-OTHER_RPM = [("knee", "balance recovery", 89.8), ("knee", "walking at 1.0 m/s", 65.9)]
-# RMS moment of running at 2.5 m/s, Nm per kg of body (README §6e, Fukuchi et
-# al., participants 1-35, each one's cycle-averaged curve), for row 5's 60 s,
-# against HOLD_60S where the module has it and its continuous torque elsewhere.
-# Sagittal (Z) since 2026-11-23; hip roll and ankle roll from the frontal axis
-# (X, abduction/adduction) and hip yaw from the transverse (Y), added
-# 2026-11-23 (README §6g). Trunk, arms, wrists, neck: no figure.
-RUN_RMS = {"hip_pitch": 0.56, "knee": 0.96, "ankle_pitch": 0.77,
-           "hip_roll": 0.65, "hip_yaw": 0.11, "ankle_roll": 0.08}
+# knee's 6.9 rad/s walking at 1.0 m/s (README §6e).
+OTHER_RPM = [("knee", "walking at 1.0 m/s", 65.9)]
+# RMS moment of running, Nm per kg of body: GEMs-v0 does not run.
+RUN_RMS = {}
 # RMS torque of walking at 1.0 m/s, Nm per kg of body, against the module's
 # continuous torque, since walking is held (README §6g). Legs: people walking
 # on a treadmill at 0.9-1.1 m/s without holding the rails, the 90th percentile
@@ -156,11 +152,12 @@ WRIST_TO_GRIP = 0.06      # wrist to the centre of a held object, assumed ⟦IMP
 SHOULDER_TO_GRIP = UPPER_ARM + FOREARM + WRIST_TO_GRIP   # 0.61 m
 ELBOW_TO_GRIP = FOREARM + WRIST_TO_GRIP                  # 0.31 m
 
-# Arm payload, decided 2026-09-26 (README §6b): 15 kg in one hand, arm
-# horizontal, load at the grip centre. Shoulder roll carries the same posture
-# abducted, at 11 kg.
-PAYLOAD_KG = 15.0
-PAYLOAD_ROLL_KG = 11.0
+# Arm payload, decided 2026-12-24 for GEMs-v0 (spec 02.6): 5 kg in one hand,
+# arm horizontal, load at the grip centre. Shoulder roll carries the same
+# posture abducted, at 3.7 kg, the ratio of 15 to 11 that README §6b set.
+PAYLOAD_KG = 5.0
+PAYLOAD_ROLL_KG = 3.7
+SHOULDER_YAW_NM = 30.0     # the forearm level and turned out with PAYLOAD_KG asks 21; a choice
 
 # Arm self-weight. Joint modules are the bought ones of JOINT_MODULE;
 # structure and hand are allowances until CAD exists (⟦IMPL⟧). Positions are along the straight arm from the shoulder.
@@ -179,14 +176,8 @@ WRIST_POS = UPPER_ARM + FOREARM      # three wrist modules at the wrist
 # Levers are horizontal distances from the shoulder and elbow axes to the
 # load's centre of mass; a load on the legs adds its mass to every per-kg
 # leg and trunk row. Masses marked "proposed" await the author's figures.
-LOAD_CASES = [
-    # (name, mass kg, hands, lever from shoulder m, lever from elbow m, status)
-    ("one hand, arm straight and horizontal",   PAYLOAD_KG, 1, SHOULDER_TO_GRIP, ELBOW_TO_GRIP, "decided D-10"),
-    ("bag hanging from one hand, arm down",     20.0, 1, 0.0,  0.0,  "proposed"),
-    ("object hugged to the chest, two hands",   20.0, 2, 0.30, 0.20, "proposed"),
-    ("light object to a high shelf, one hand",  5.0,  1, SHOULDER_TO_GRIP, ELBOW_TO_GRIP, "proposed"),
-    ("stairs with a load held close, two hands", 20.0, 2, 0.15, 0.10, "proposed"),
-]
+# The list, LOAD_CASES, is set in derive().
+SHELF_KG = 5.0             # light object to a high shelf; the same case as the first where PAYLOAD_KG is 5
 
 # The carry capacity is reported against the bought modules of hip pitch and
 # knee, the lower of the two. Carrying is a stand-up or a step, so the demand
@@ -195,32 +186,86 @@ STAND_PER_KG = 1.77       # hip pitch, and the knee in walking, stairs and risin
 
 # Per-joint peak torque. Leg and trunk figures scale with body mass; arm
 # figures follow from the payload and the arm's own weight; the rest are fixed.
-# Sources are listed per row in README.md.
-JOINTS = [
-    # (name, count, basis, value)
-    ("hip_pitch",      2, "per_kg", 1.77),   # 100-150 Nm at 70 kg, scaled; unsourced (README §6d), above the 1.3 Nm/kg of a walking human
-    ("hip_roll",       2, "per_kg", 1.73),   # running at 2.5 m/s, abduction peak (Fukuchi et al., README §6g), 2026-11-23; 1.23 before
-    ("hip_yaw",        2, "per_kg", 0.62),
-    ("knee",           2, "per_kg", 2.79),   # running at 2.5 m/s, stance peak (Fukuchi et al., README §6e; spec 02.6 row 5), 2026-11-23; 1.77 before, walking, stairs and rising (README §6c)
-    ("ankle_pitch",    2, "per_kg", 2.07),   # running at 2.5 m/s (Fukuchi et al., README §6e), 2026-11-23; 1.40 before, push-off in walking
-    ("ankle_roll",     2, "per_kg", 0.54),
+# Sources are listed per row in README.md. Nm per kg of body:
+PER_KG = {
+    "hip_pitch": 1.77,     # 100-150 Nm at 70 kg, scaled; unsourced (README §6d), above the 1.3 Nm/kg of a walking human
+    "hip_roll": 1.23,      # walking and stairs, as held until running entered on 2026-11-23
+    "hip_yaw": 0.62,
+    "knee": 1.77,          # walking, stairs and rising (README §6c)
+    "ankle_pitch": 1.40,   # push-off in walking
+    "ankle_roll": 0.54,
     # Trunk: human isometric peak, normalised to body weight, male medians
     # (Pan et al. 2025, README ref 14): extension 1.74, lateral bending 0.95
     # (left, the larger side), axial rotation 0.74 Nm/kg. Adopted 2026-09-26
     # (README §6a, option B); the roll axis is decision D-9.
-    ("trunk_pitch",    1, "per_kg", 1.74),   # sourced: extension
-    ("trunk_roll",     1, "per_kg", 0.95),   # sourced: lateral bending
-    ("trunk_yaw",      1, "per_kg", 0.74),   # sourced: axial rotation
-    ("shoulder_pitch", 2, "arm",    ("shoulder", PAYLOAD_KG)),
-    ("shoulder_roll",  2, "arm",    ("shoulder", PAYLOAD_ROLL_KG)),
-    ("shoulder_yaw",   2, "fixed",  60.0),
-    ("elbow",          2, "arm",    ("elbow", PAYLOAD_KG)),
-    ("wrist_yaw",      2, "fixed",  20.0),
-    ("wrist_pitch",    2, "fixed",  20.0),
-    ("wrist_roll",     2, "fixed",  20.0),
-    ("neck_yaw",       1, "fixed",  15.0),
-    ("neck_pitch",     1, "fixed",  15.0),
-]
+    "trunk_pitch": 1.74,   # sourced: extension
+    "trunk_roll": 0.95,    # sourced: lateral bending
+    "trunk_yaw": 0.74,     # sourced: axial rotation
+}
+
+
+def derive():
+    """The tables that follow from the figures above: JOINTS, LOAD_CASES, SQUATS."""
+    global JOINTS, LOAD_CASES, SQUATS
+    single = ("trunk_pitch", "trunk_roll", "trunk_yaw")
+    JOINTS = [(n, 1 if n in single else 2, "per_kg", v) for n, v in PER_KG.items()] + [
+        # (name, count, basis, value)
+        ("shoulder_pitch", 2, "arm",    ("shoulder", PAYLOAD_KG)),
+        ("shoulder_roll",  2, "arm",    ("shoulder", PAYLOAD_ROLL_KG)),
+        ("shoulder_yaw",   2, "fixed",  SHOULDER_YAW_NM),
+        ("elbow",          2, "arm",    ("elbow", PAYLOAD_KG)),
+        ("wrist_yaw",      2, "fixed",  20.0),
+        ("wrist_pitch",    2, "fixed",  20.0),
+        ("wrist_roll",     2, "fixed",  20.0),
+        ("neck_yaw",       1, "fixed",  15.0),
+        ("neck_pitch",     1, "fixed",  15.0),
+    ]
+    LOAD_CASES = [
+        # (name, mass kg, hands, lever from shoulder m, lever from elbow m, status)
+        ("one hand, arm straight and horizontal",   PAYLOAD_KG, 1, SHOULDER_TO_GRIP, ELBOW_TO_GRIP, "declared"),
+        ("bag hanging from one hand, arm down",     HUG_KG, 1, 0.0,  0.0,  "proposed"),
+        ("object hugged to the chest, two hands",   HUG_KG, 2, HUG_SHOULDER, HUG_ELBOW, "declared"),
+    ] + ([("light object to a high shelf, one hand", SHELF_KG, 1, SHOULDER_TO_GRIP, ELBOW_TO_GRIP, "proposed")]
+         if SHELF_KG != PAYLOAD_KG else []) + [
+        ("stairs with a load held close, two hands", HUG_KG, 2, 0.15, 0.10, "proposed"),
+    ]
+    SQUATS = [(0.0, 30.0, 300.0), (HUG_KG, 10.0, 30.0)]
+
+
+derive()
+
+VERSIONS = ("v0", "v1")
+
+
+def raised(version):
+    """versions/<version>/raised.py, what that version raises; None for the root."""
+    if version not in VERSIONS:
+        raise ValueError("no version %r" % version)
+    if version == "v0":
+        return None
+    path = Path(__file__).resolve().parents[2] / "versions" / version / "raised.py"
+    s = importlib.util.spec_from_file_location("raised_" + version, path)
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    return m
+
+
+@functools.lru_cache(maxsize=None)
+def load(version="v0"):
+    """This module as it stands for `version`: a private copy, its figures
+    replaced by those the version raises. A table is raised entry by entry."""
+    s = importlib.util.spec_from_file_location("actuator_sizing_" + version, Path(__file__).resolve())
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    up = raised(version)
+    for name, value in (up.SIZING if up else {}).items():
+        old = getattr(m, name)       # a name the tool does not have is an error
+        if isinstance(old, dict):
+            old.update(value)
+        else:
+            setattr(m, name, value)
+    m.derive()
+    return m
 
 # Published torque densities, peak torque per actuator kilogram.
 DENSITIES = [
@@ -322,7 +367,7 @@ def load_case_table(body_mass):
     return rows
 
 
-def split(body_mass=REF_MASS):
+def split(body_mass=None):
     """The summed torque in two parts: the part that scales with body mass,
     as Nm per kg of body, and the part that does not, in Nm.
 
@@ -330,6 +375,7 @@ def split(body_mass=REF_MASS):
     geometry, so their actuator mass is non-scaling and belongs in m_ext of
     the mass loop (spec 02.1), not in f_act.
     """
+    body_mass = body_mass or REF_MASS
     basis = {name: b for name, _, b, _ in JOINTS}
     per_kg = sum(n * v for _, n, b, v in JOINTS if b == "per_kg")
     fixed = sum(tot for name, _, _, tot in torque_table(body_mass)
@@ -346,9 +392,10 @@ def module_masses():
     return legs, fixed
 
 
-def densities(body_mass=REF_MASS):
+def densities(body_mass=None):
     """Peak torque over bought module mass, legs and trunk and the rest, at
     `body_mass`: no longer declared, derived from JOINT_MODULE (spec 02.6)."""
+    body_mass = body_mass or REF_MASS
     per_kg, fixed_nm = split(body_mass)
     legs, fixed = module_masses()
     return per_kg * body_mass / legs, fixed_nm / fixed
@@ -391,6 +438,23 @@ def module_check(body_mass):
             if walk:
                 limit = min(limit, cont / walk)
     return bad, limit
+
+
+def lighter(body_mass):
+    """Joints where a module of the catalogue lighter than the declared one
+    would meet the joint too, at `body_mass` and at MARGIN over it, with a
+    maker's time for every static hold asked of the joint."""
+    out = []
+    for name in list(JOINT_MODULE):
+        kept = JOINT_MODULE[name]
+        for model, row in MODULE_CATALOGUE.items():
+            if row[5] < MODULE_CATALOGUE[kept][5]:
+                JOINT_MODULE[name] = model
+                if not any(b.startswith(name + ":") for m in (body_mass, body_mass * (1 + MARGIN)) for b in module_check(m)[0]) \
+                        and all(h[5] is not None for h in static_holds(body_mass) if h[0] == name):
+                    out.append((name, kept, model))
+        JOINT_MODULE[name] = kept
+    return out
 
 
 def stall_hold(model, torque):
@@ -464,7 +528,7 @@ def static_holds(body_mass):
     yaw = next(v for n, _, _, v in JOINTS if n == "shoulder_yaw")
     rows = [
         ("shoulder_pitch", "pass", "%.0f kg at full reach" % PAYLOAD_KG, sum(arms["shoulder"]), PASS_S),
-        ("shoulder_roll", "pass", "%.0f kg at full reach, abducted" % PAYLOAD_ROLL_KG, sum(arms["shoulder_roll"]), PASS_S),
+        ("shoulder_roll", "pass", "%g kg at full reach, abducted" % PAYLOAD_ROLL_KG, sum(arms["shoulder_roll"]), PASS_S),
         ("shoulder_pitch", "lift", "%.0f kg, upper arm down, forearm level" % PAYLOAD_KG, sum(arms["elbow"]), LIFT_S),
         ("shoulder_yaw", "lift", "its declared torque", yaw, LIFT_S),
         ("elbow", "lift", "%.0f kg, forearm level" % PAYLOAD_KG, sum(arms["elbow"]), LIFT_S),
@@ -484,18 +548,22 @@ def static_holds(body_mass):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
-    ap.add_argument("--mass", type=float, default=REF_MASS,
-                    help="body mass in kg (default: the D-8 reference point)")
+    ap.add_argument("--version", choices=VERSIONS, default="v0", help="the version of the body to size (default: v0, the root)")
+    ap.add_argument("--mass", type=float, help="body mass in kg (default: the version's)")
     ap.add_argument("--carry", type=float, default=0.0,
                     help="load held close to the body, kg, added to the leg and trunk rows")
     a = ap.parse_args(argv)
+    return load(a.version).report(a)
 
+
+def report(a):
+    a.mass = a.mass or REF_MASS
     rows = torque_table(a.mass, carry_kg=a.carry)
     total_nm = sum(r[3] for r in rows)
     n_joints = sum(r[1] for r in rows)
 
-    print("Actuator sizing — %d joints, body mass %.1f kg%s"
-          % (n_joints, a.mass, ", carrying %.0f kg" % a.carry if a.carry else ""))
+    print("Actuator sizing, GEMs-%s — %d joints, body mass %.1f kg%s"
+          % (a.version, n_joints, a.mass, ", carrying %.0f kg" % a.carry if a.carry else ""))
     print("=" * 96)
     print("  %-15s %2s %8s  %-8s %-17s %6s %5s %6s %6s %7s" % (
         "joint", "n", "peak Nm", "maker", "module", "peak", "cont", "rpm", "kg", "Nm/kg"))
@@ -516,12 +584,18 @@ def main(argv=None):
         for b in bad:
             print("  " + b)
     else:
-        print("Every module meets its joint's peak, reducer class, speed, running and walking RMS (people's and the robot's), static holds")
+        print("Every module meets its joint's peak, reducer class, speed, %swalking RMS (people's and the robot's), static holds" % ("running and " if RUN_RMS else ""))
         print("at %.1f kg; the set holds up to %.1f kg of body." % (a.mass + a.carry, limit))
+
+    spare = lighter(a.mass)
+    for name, kept, model in spare:
+        print("  %s: %s would do as well as %s, and is lighter" % (name, model, kept))
+    if not spare:
+        print("No lighter module of the catalogue would do at any joint.")
 
     print()
     print("Speed on the bus (the sheet's at 48 V, scaled with the voltage, an estimate): empty %.1f, nominal %.1f, full %.1f V" % BUS_V)
-    for name, what, need in [(n, "running" if n != "ankle_pitch" else "walking", v) for n, v in MIN_RPM.items()] + OTHER_RPM:
+    for name, what, need in [(n, "walking" if n == "ankle_pitch" else "running" if RUN_RMS else "balance recovery", v) for n, v in MIN_RPM.items()] + OTHER_RPM:
         rpm = module(name)[4]
         print("  %-12s %-20s needs %5.1f rpm: %5.1f at nominal; down to %.1f V%s"
               % (name, what, need, rpm * BUS_V[1] / SHEET_V, need / rpm * SHEET_V, "" if need / rpm * SHEET_V <= BUS_V[0] else ", above the empty pack"))
@@ -545,7 +619,7 @@ def main(argv=None):
     print()
     print("Arm sizing: %.0f kg at the grip centre, %.2f m from the shoulder, arm horizontal"
           % (PAYLOAD_KG, SHOULDER_TO_GRIP))
-    for k, label in (("shoulder", "shoulder pitch"), ("shoulder_roll", "shoulder roll (%.0f kg)" % PAYLOAD_ROLL_KG), ("elbow", "elbow")):
+    for k, label in (("shoulder", "shoulder pitch"), ("shoulder_roll", "shoulder roll (%g kg)" % PAYLOAD_ROLL_KG), ("elbow", "elbow")):
         pay, own = arms[k]
         print("  %-22s payload %5.1f Nm + self-weight %4.1f Nm = %5.1f Nm"
               % (label, pay, own, pay + own))

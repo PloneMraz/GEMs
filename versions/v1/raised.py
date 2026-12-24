@@ -1,0 +1,60 @@
+# SPDX-FileCopyrightText: 2026 Plone Mraz
+# SPDX-License-Identifier: Apache-2.0
+"""
+What GEMs-v1 raises over GEMs-v0, as the tools read it.
+
+The tools hold GEMs-v0's figures. For GEMs-v1 they take the values below in
+their place and run the same arithmetic, so the two versions cannot drift
+apart. A value not listed is GEMs-v0's.
+
+    python3 hardware/electrical/actuator_sizing.py --version v1
+    python3 scripts/gems_budget.py --version v1
+    python3 hardware/bom/build_bom.py            # writes both versions
+
+SIZING goes to hardware/electrical/actuator_sizing.py, POINT to
+scripts/gems_budget.py; the bill of materials reads both.
+"""
+
+SIZING = {
+    "REF_MASS": 102.3,          # the point of D-8 (2 h, 65% armour, 1.65 m), scripts/gems_budget.py; checked there
+
+    # The three joints that take a stronger module than GEMs-v0's.
+    "JOINT_MODULE": {"knee": "EC-A13715-P1-12.67", "ankle_pitch": "RMD-X12-P20-320", "trunk_yaw": "EC-A6416-P2-25"},
+
+    # Arm payload, decided 2026-09-26 (hardware/electrical §6b), and the load
+    # of two hands against the chest.
+    "PAYLOAD_KG": 15.0,
+    "PAYLOAD_ROLL_KG": 11.0,
+    "SHOULDER_YAW_NM": 60.0,
+    "HUG_KG": 20.0,
+
+    # Peak torque, Nm per kg of body: running at 2.5 m/s (Fukuchi et al.).
+    "PER_KG": {
+        "hip_roll": 1.73,       # abduction peak (hardware/electrical §6g), 2026-11-23
+        "knee": 2.79,           # stance peak (§6e; spec 02.6 row 5), 2026-11-23
+        "ankle_pitch": 2.07,    # §6e, 2026-11-23
+    },
+    # RMS moment of running at 2.5 m/s, Nm per kg of body (§6e, Fukuchi et
+    # al., participants 1-35, each one's cycle-averaged curve), for row 5's 60 s,
+    # against HOLD_60S where the module has it and its continuous torque elsewhere.
+    # Sagittal (Z) since 2026-11-23; hip roll and ankle roll from the frontal axis
+    # (X, abduction/adduction) and hip yaw from the transverse (Y), added
+    # 2026-11-23 (§6g). Trunk, arms, wrists, neck: no figure.
+    "RUN_RMS": {"hip_pitch": 0.56, "knee": 0.96, "ankle_pitch": 0.77,
+                "hip_roll": 0.65, "hip_yaw": 0.11, "ankle_roll": 0.08},
+    # Output rpm (§6e): the knee's 11 rad/s in running, hip pitch's 7.4 rad/s
+    # (the hip's highest in running at 2.5 m/s).
+    "MIN_RPM": {"knee": 105.0, "hip_pitch": 71.0},
+    # What else the knee's speed must reach, not sized to: 9.4 rad/s in balance
+    # recovery and 6.9 walking at 1.0 m/s (§6e).
+    "OTHER_RPM": [("knee", "balance recovery", 89.8), ("knee", "walking at 1.0 m/s", 65.9)],
+}
+
+POINT = {
+    "endurance": 2.0,           # h, free-running with a dock (D-8, 2026-09-26)
+    "parallel": 5,              # 12 in series, 5 in parallel (D-4, 2026-11-24)
+    "coverage": 0.65,           # armour, share of the skin area (D-8)
+    "areal": 7.5,               # kg/m2 of armour shell, held at 7.5 (2026-11-22)
+    "fixed": 20.0,              # kg
+    "c_rate": 5.0,              # what the budget prices the pack's burst at
+}

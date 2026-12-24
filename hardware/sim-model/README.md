@@ -1,6 +1,6 @@
 # Simulation model
 
-A URDF of the GEMs body, generated from the declared kinematic configuration.
+A URDF of the GEMs body, generated from the declared kinematic configuration, at GEMs-v0's mass. The skeleton is every version's; only the masses differ.
 
 | File | Contents |
 |---|---|
@@ -10,7 +10,7 @@ A URDF of the GEMs body, generated from the declared kinematic configuration.
 ```bash
 python3 hardware/sim-model/generate_urdf.py            # write gems.urdf
 python3 hardware/sim-model/generate_urdf.py --check    # audit only
-python3 hardware/sim-model/generate_urdf.py --mass 125 # the old 4 h operating point
+python3 hardware/sim-model/generate_urdf.py --mass 102.3 # GEMs-v1's body
 ```
 
 Python 3, standard library only.
@@ -25,7 +25,7 @@ The audit closes that loop. It recomputes the model's own properties and compare
   core DOF             31         expected 31         ok
   trunk spread 3 segs  True       expected True       ok
   mech covers soft     True       expected True       ok
-  total mass kg        102.3      expected 102.3      ok
+  total mass kg        82.9       expected 82.9       ok
   reach m              0.66       expected 0.66       ok
   standing height m    1.656      expected 1.65       ok
   drawn height m       1.656      expected 1.65       ok
@@ -62,7 +62,7 @@ Impact, precise torque prediction, energy per step, or any claim about stability
 
 ## Model notes
 
-**Twenty-one intermediate links carry 1 g each.** URDF gives every joint a child link, so a three-axis shoulder needs two massless links between the torso and the upper arm, and each of the three trunk segments needs two. Some tools reject exactly-zero mass, so they carry a gram — 21 g across the body, 0.02% of it. They carry no geometry: each segment is drawn once, on the link that holds its mass.
+**Twenty-one intermediate links carry 1 g each.** URDF gives every joint a child link, so a three-axis shoulder needs two massless links between the torso and the upper arm, and each of the three trunk segments needs two. Some tools reject exactly-zero mass, so they carry a gram — 21 g across the body, 0.03% of it. They carry no geometry: each segment is drawn once, on the link that holds its mass.
 
 **Axes follow the URDF convention** — x forward, y left, z up. The zero pose stands upright with arms at the sides and palms facing the thighs; the torso and head extend upward from their joints, every other segment hangs below its own. Joint angles follow the right-hand rule about each axis, so flexion that carries a limb forward is negative, and roll and yaw limits are mirrored between the left and right sides.
 

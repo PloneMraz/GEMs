@@ -9,13 +9,13 @@ because structure, actuation and energy sit on one coupled loop. This script is
 that loop, executable: give it a point and it tells you what the body weighs,
 whether the design converges at all, and what the numbers cost elsewhere.
 
-    python3 scripts/gems_budget.py                  # budget at the default point
+    python3 scripts/gems_budget.py                  # GEMs-v0, the root version, at its point
+    python3 scripts/gems_budget.py --version v1     # GEMs-v1: versions/v1/raised.py in place of these figures
     python3 scripts/gems_budget.py --endurance 6    # a different point
     python3 scripts/gems_budget.py --json           # machine-readable
     python3 scripts/gems_budget.py --check          # verify the figures in spec/ and versions/v1/
 
-Its default point is GEMs-v1's; --check recomputes both versions: GEMs-v0, the
-root, from its declaration in hardware/simulation/body.py, and GEMs-v1 here.
+--check recomputes the figures of both versions, each against its own chapters.
 
 Nothing here is a design recommendation. Every operating point is the
 controller's to choose; this only prices the choice.
@@ -28,12 +28,51 @@ from pathlib import Path
 
 HEIGHT_M = 1.65            # declared height, spec 00 — 1.75 m until 2026-09-26 (D-8)
 BODY_SKIN_AREA_M2 = round(1.8 * (HEIGHT_M / 1.75) ** 2, 2)   # 1.8 m2 at 1.75 m, scaled by the square: 1.60 m2
-REF_ENDURANCE_H = 2.0      # reference operating point, D-8: 2 h free-running with a dock
 P_REF = 12.0               # W/kg in motion, decided 2026-11-24 (spec 02.2; electrical §6m)
-PACK_SERIES, PACK_PARALLEL = 12, 5   # decided 2026-11-24 (plan D-4)
-CELL_WH, CELL_V = 40.26, (2.5, 3.4, 4.2)   # Amprius SA03: typical energy; empty, nominal, full
+PACK_SERIES = 12           # decided 2026-11-24 (plan D-4)
+CELL_WH, CELL_V, CELL_KG = 40.26, (2.5, 3.4, 4.2), 0.102   # Amprius SA03: typical energy; empty, nominal, full; mass
 E_REF = 395.0              # Wh/kg, Amprius SA03, 40.26 Wh over 102 g, decided 2026-11-24 (plan D-5)
 G = 9.81
+F_STR = 0.30               # structure over body, spec 02.2
+
+_ELECTRICAL = str(Path(__file__).resolve().parent.parent / "hardware" / "electrical")
+if _ELECTRICAL not in sys.path:
+    sys.path.insert(0, _ELECTRICAL)
+import actuator_sizing  # noqa: E402  (the torque table and the modules have one home; duplicating them here is how the two would drift)
+
+# GEMs-v0's point (Plone, 2026-12-24). A later version's is in its raised.py.
+V0_POINT = {
+    "parallel": 4,         # 48 cells
+    "coverage": 0.65,      # the plastic cover, share of the skin area
+    "areal": 2.1,          # kg/m2: 2 mm at 1.05 g/cm3
+    "fixed": 15.0,         # kg, listed in hardware/simulation/body.py
+    "c_rate": 3.0,         # SA03's burst, 30 s
+}
+
+
+def sizing(version="v0"):
+    """hardware/electrical/actuator_sizing.py as it stands for the version."""
+    return actuator_sizing.load(version)
+
+
+def point(version="v0"):
+    """The version's operating point. Where no endurance is declared, it is
+    what the version's pack gives its body."""
+    up = actuator_sizing.raised(version)
+    p = dict(V0_POINT, **(up.POINT if up else {}))
+    p["cells"] = PACK_SERIES * p["parallel"]
+    p["pack_kwh"], p["cells_kg"] = p["cells"] * CELL_WH / 1000.0, p["cells"] * CELL_KG
+    p.setdefault("endurance", p["cells_kg"] * E_REF / (P_REF * sizing(version).REF_MASS))
+    p["leg_density"], p["arm_density"] = sizing(version).densities()
+    return p
+
+
+def at_point(version="v0", **change):
+    """The budget at the version's point, `change` put in place of its figures."""
+    p = point(version)
+    k = dict(f_str=F_STR, density=p["leg_density"], p=P_REF, endurance=p["endurance"], e=E_REF, coverage=p["coverage"],
+             areal=p["areal"], m_fixed=p["fixed"], c_rate=p["c_rate"], density_fixed=p["arm_density"], version=version)
+    return budget(**dict(k, **change))
 
 
 # --------------------------------------------------------------------------
@@ -88,68 +127,27 @@ def sleep_hours(pack_kwh, floor_w):
     return pack_kwh * 1000.0 / floor_w
 
 
-def joint_torque_total(body_mass_kg):
-    """Summed peak joint torque of the declared kinematics.
-
-    Delegates to the sizing model in hardware/electrical so that the torque
-    table has one home. Duplicating it here is how the two would drift.
-    """
-    import sys
-    from pathlib import Path
-    d = str(Path(__file__).resolve().parent.parent / "hardware" / "electrical")
-    if d not in sys.path:
-        sys.path.insert(0, d)
-    from actuator_sizing import torque_table
-    return sum(r[3] for r in torque_table(body_mass_kg))
+def joint_torque_total(body_mass_kg, version="v0"):
+    """Summed peak joint torque of the declared kinematics."""
+    return sum(r[3] for r in sizing(version).torque_table(body_mass_kg))
 
 
-def carry_capacity(body_mass_kg):
-    """(kg at the modules' peak, kg at their continuous torque, limiting joint) —
-    hardware/electrical/actuator_sizing.py, against the bought hip pitch and
-    knee modules."""
-    import sys
-    from pathlib import Path
-    d = str(Path(__file__).resolve().parent.parent / "hardware" / "electrical")
-    if d not in sys.path:
-        sys.path.insert(0, d)
-    from actuator_sizing import carry_capacity as cc
-    return cc(body_mass_kg)
+def carry_capacity(body_mass_kg, version="v0"):
+    """(kg at the modules' peak, kg at their continuous torque, limiting joint),
+    against the bought hip pitch and knee modules."""
+    return sizing(version).carry_capacity(body_mass_kg)
 
 
-def torque_split():
-    """(Nm per kg of body for legs and trunk, fixed Nm for arms, wrists, neck)."""
-    import sys
-    from pathlib import Path
-    d = str(Path(__file__).resolve().parent.parent / "hardware" / "electrical")
-    if d not in sys.path:
-        sys.path.insert(0, d)
-    from actuator_sizing import split
-    return split()
-
-
-def module_densities():
-    """(legs and trunk, arms wrists and neck), Nm/kg — no longer declared
-    (spec 02.6, 2026-11-23): peak torque over the mass of the bought modules
-    of hardware/electrical/actuator_sizing.py, at its reference mass. The loop
-    scales them linearly away from that point, which the modules, coming in
-    steps, do not: away from it the figures are a first approximation."""
-    import sys
-    from pathlib import Path
-    d = str(Path(__file__).resolve().parent.parent / "hardware" / "electrical")
-    if d not in sys.path:
-        sys.path.insert(0, d)
-    from actuator_sizing import densities
-    return densities()
-
-
-LEG_DENSITY, ARM_DENSITY = module_densities()
-
-
-def actuator_split(density, density_fixed=ARM_DENSITY):
+def actuator_split(density, density_fixed, version="v0"):
     """f_act_s: the actuator fraction that scales with body mass (legs, trunk),
     at `density`; m_act_fixed: the actuator mass that does not (arms, wrists,
-    neck), at `density_fixed`, which the loop carries in m_ext."""
-    per_kg, fixed = torque_split()
+    neck), at `density_fixed`, which the loop carries in m_ext.
+
+    The densities are no longer declared (spec 02.6, 2026-11-23): they are peak
+    torque over the mass of the bought modules at the version's reference mass.
+    The loop scales them linearly away from that point, which the modules,
+    coming in steps, do not: away from it the figures are a first approximation."""
+    per_kg, fixed = sizing(version).split()
     return per_kg / density, fixed / density_fixed
 
 
@@ -166,8 +164,9 @@ def gbps(bytes_per_s):
 # --------------------------------------------------------------------------
 
 def budget(f_str, density, p, endurance, e, coverage, areal, m_fixed,
-           kw_per_kg=4.0, c_rate=5.0, density_fixed=ARM_DENSITY):
-    f_act_s, m_act_fixed = actuator_split(density, density_fixed)
+           density_fixed, kw_per_kg=4.0, c_rate=5.0, version="v0"):
+    """`coverage` and `areal` are the armour's, or the plastic cover's in GEMs-v0."""
+    f_act_s, m_act_fixed = actuator_split(density, density_fixed, version)
     sf = sigma_f(f_str, f_act_s, p, endurance, e)
     gamma = growth_factor(sf)
     t_max = endurance_ceiling(f_str, f_act_s, e, p)
@@ -175,11 +174,12 @@ def budget(f_str, density, p, endurance, e, coverage, areal, m_fixed,
     m_ext = m_arm + m_fixed + m_act_fixed
 
     out = {
+        "version": version,
         "inputs": {
             "f_str": f_str, "density_Nm_per_kg": density,
             "density_fixed_Nm_per_kg": density_fixed, "p_W_per_kg": p,
             "endurance_h": endurance, "e_Wh_per_kg": e,
-            "armour_coverage": coverage, "armour_areal_kg_per_m2": areal,
+            "cover_coverage": coverage, "cover_areal_kg_per_m2": areal,
             "m_fixed_kg": m_fixed,
         },
         "f_act_scaling": round(f_act_s, 4),
@@ -187,13 +187,13 @@ def budget(f_str, density, p, endurance, e, coverage, areal, m_fixed,
         "sigma_f": round(sf, 4),
         "converges": gamma is not None,
         "endurance_ceiling_h": round(t_max, 2),
-        "armour_kg": round(m_arm, 2),
+        "cover_kg": round(m_arm, 2),
         "non_scaling_kg": round(m_ext, 2),
     }
     if gamma is None:
         out["verdict"] = (
             "DOES NOT CONVERGE. The scaling terms consume the whole body; "
-            "nothing is left for armour, sensors or hands. This is not an "
+            "nothing is left for cover, sensors or hands. This is not an "
             "expensive design, it is not a design."
         )
         return out
@@ -201,7 +201,7 @@ def budget(f_str, density, p, endurance, e, coverage, areal, m_fixed,
     m = gamma * m_ext
     m_act = m * f_act_s + m_act_fixed
     pack_kwh = m * battery_fraction(p, endurance, e) * e / 1000.0
-    carry_peak, carry_rated, carry_joint = carry_capacity(m)
+    carry_peak, carry_rated, carry_joint = carry_capacity(m, version)
     out.update({
         "gamma": round(gamma, 2),
         "body_mass_kg": round(m, 1),
@@ -225,13 +225,14 @@ def budget(f_str, density, p, endurance, e, coverage, areal, m_fixed,
 
 def print_report(b):
     i = b["inputs"]
-    print("GEMs budget — one operating point")
+    shell = "cover" if b["version"] == "v0" else "armour"
+    print("GEMs-%s budget — one operating point" % b["version"])
     print("=" * 60)
-    print("inputs   f_str %.2f  actuators %.1f Nm/kg legs and trunk, %.1f arms  p %g W/kg  t %g h  e %g Wh/kg"
+    print("inputs   f_str %.2f  actuators %.1f Nm/kg legs and trunk, %.1f arms  p %g W/kg  t %.3g h  e %g Wh/kg"
           % (i["f_str"], i["density_Nm_per_kg"], i["density_fixed_Nm_per_kg"], i["p_W_per_kg"],
              i["endurance_h"], i["e_Wh_per_kg"]))
-    print("         armour %d%% coverage at %g kg/m2, fixed mass %g kg"
-          % (i["armour_coverage"] * 100, i["armour_areal_kg_per_m2"], i["m_fixed_kg"]))
+    print("         %s over %d%% of the skin area at %g kg/m2, fixed mass %g kg"
+          % (shell, i["cover_coverage"] * 100, i["cover_areal_kg_per_m2"], i["m_fixed_kg"]))
     print()
     print("actuators  scaling part f_act_s = %.3f of body (legs, trunk)" % b["f_act_scaling"])
     print("           fixed part   %.1f kg (arms, wrists, neck) -> in m_ext" % b["actuator_fixed_kg"])
@@ -250,7 +251,7 @@ def print_report(b):
     print("         actuators      %6.1f kg   (f_act %.2f)" % (b["actuator_kg"], b["f_act"]))
     print("         battery        %6.1f kg   (%.2f kWh)"
           % (b["battery_kg"], b["pack_kWh"]))
-    print("         armour         %6.1f kg" % b["armour_kg"])
+    print("         %-14s %6.1f kg" % (shell, b["cover_kg"]))
     print("         fixed          %6.1f kg   (compute, sensors, hands, shell, harness)" % i["m_fixed_kg"])
     print()
     print("carry    legs, limited by %s, at its peak and continuous torque:" % b["carry_limited_by"])
@@ -271,25 +272,29 @@ def _fmt(v, nd=1):
     return ("%." + str(nd) + "f") % v
 
 
-def collect_claims():
-    """(id, spec file, computed string, description)"""
+def collect_v1_claims():
+    """(id, file, computed string, description), GEMs-v1's chapters"""
     c = []
 
-    F_STR = 0.30
-    DENSITY = LEG_DENSITY
-    f_act_s, m_act_fixed = actuator_split(DENSITY)
-    REF = budget(F_STR, DENSITY, P_REF, REF_ENDURANCE_H, E_REF, 0.65, 7.5, 20.0)
+    V = "v1"
+    at = point(V)
+    a = sizing(V)
+    REF_MASS, SHOULDER_TO_GRIP, ELBOW_TO_GRIP = a.REF_MASS, a.SHOULDER_TO_GRIP, a.ELBOW_TO_GRIP
+    REF_ENDURANCE_H = at["endurance"]
+    DENSITY = LEG_DENSITY = at["leg_density"]
+    ARM_DENSITY = at["arm_density"]
+    f_act_s, m_act_fixed = actuator_split(DENSITY, ARM_DENSITY, V)
+    REF = at_point(V)
     REF_M = REF["body_mass_kg"]
-    from actuator_sizing import REF_MASS, arm_torques, SHOULDER_TO_GRIP, ELBOW_TO_GRIP, load_case_table, module_check  # noqa: E402
 
     # the sizing script's reference mass must be the loop's output
-    c.append(("ref mass", "hardware/electrical/actuator_sizing.py",
-              "REF_MASS = %.1f" % REF_M if abs(REF_MASS - REF_M) < 0.05 else "REF_MASS must be %.1f" % REF_M,
+    c.append(("ref mass", "versions/v1/raised.py",
+              '"REF_MASS": %.1f' % REF_M if abs(REF_MASS - REF_M) < 0.05 else "REF_MASS must be %.1f" % REF_M,
               "reference mass in the sizing script equals the loop's output at D-8"))
     # every bought module must still meet its joint at the loop's output
-    bad, limit = module_check(REF_M)
-    c.append(("modules", "hardware/electrical/actuator_sizing.py",
-              "JOINT_MODULE = {" if not bad else "MODULES FAIL: " + "; ".join(bad),
+    bad, limit = a.module_check(REF_M)
+    c.append(("modules", "versions/v1/raised.py",
+              '"JOINT_MODULE": {' if not bad else "MODULES FAIL: " + "; ".join(bad),
               "each joint's bought module meets its joint at the reference mass"))
 
     # 00 / 02.4 height and skin area
@@ -363,7 +368,7 @@ def collect_claims():
         c.append(("torque %dkg %.2fm" % (load, reach), "versions/v1/spec/02-structure-and-motion.md",
                   "%d Nm (%.2f kg)" % (round(t), actuator_mass_for_torque(t, 80.0)),
                   "shoulder torque and actuator mass at 80 Nm/kg, %d kg at %.2f m" % (load, reach)))
-    arms = arm_torques()
+    arms = a.arm_torques()
     for key, label in (("shoulder", "shoulder pitch"), ("shoulder_roll", "shoulder roll"), ("elbow", "elbow")):
         pay, own = arms[key]
         c.append(("sized %s" % key, "versions/v1/spec/02-structure-and-motion.md",
@@ -372,14 +377,14 @@ def collect_claims():
     c.append(("grip levers", "versions/v1/spec/02-structure-and-motion.md",
               "%.2f m from the shoulder and %.2f m from the elbow" % (SHOULDER_TO_GRIP, ELBOW_TO_GRIP),
               "grip-centre levers"))
-    for name, m, status, ts, te, th, tt in load_case_table(REF_MASS):
+    for name, m, status, ts, te, th, tt in a.load_case_table(REF_MASS):
         c.append(("case %s" % name[:20], "versions/v1/spec/02-structure-and-motion.md",
                   "| %d | %d | %d | %d | %d |" % (round(m), round(ts), round(te), round(th), round(tt)),
                   "load case: %s" % name))
 
     # 02.6 the density-to-f_act mapping — the coupling that must not drift
-    total_nm = joint_torque_total(REF_MASS)
-    per_kg, fixed_nm = torque_split()
+    total_nm = joint_torque_total(REF_MASS, V)
+    per_kg, fixed_nm = a.split()
     c.append(("joint torque total", "versions/v1/spec/02-structure-and-motion.md",
               "**%d Nm** summed across 31 joints at the %.1f kg" % (round(total_nm), REF_MASS),
               "summed joint torque of the declared kinematics at the reference point"))
@@ -394,7 +399,7 @@ def collect_claims():
                   "actuator mass and f_act, legs and trunk at %d Nm/kg" % d))
     # 02.6 carry capacity at both operating points
     for t in (2, 4):
-        b = budget(F_STR, DENSITY, P_REF, t, E_REF, 0.65, 7.5, 20.0)
+        b = at_point(V, endurance=float(t))
         v = b["carry_kg_at_peak"]
         c.append(("carry t%dh" % t, "versions/v1/spec/02-structure-and-motion.md",
                   ("%d-hour body at %d kg carries **%d kg**" % (t, round(b["body_mass_kg"]), round(v))) if v >= 0
@@ -403,7 +408,7 @@ def collect_claims():
 
     # 02.7 both operating points, derived here rather than transcribed
     for t in (2, 4):
-        b = budget(F_STR, DENSITY, P_REF, t, E_REF, 0.65, 7.5, 20.0)
+        b = at_point(V, endurance=float(t))
         m, kwh, m_act = b["body_mass_kg"], b["pack_kWh"], b["actuator_kg"]
         c.append(("body t%dh" % t, "versions/v1/spec/02-structure-and-motion.md",
                   "~%d kg" % round(m), "body mass at the %d h point" % t))
@@ -469,8 +474,8 @@ def collect_v0_claims():
         sys.path.insert(0, d)
     import body as v0
     a, m, c = v0.asz, v0.BODY_KG, []
+    at = at_point()
     S2, S3, S4, S5 = ("spec/02-structure-and-motion.md", "spec/03-energy.md", "spec/04-shell.md", "spec/05-sensing.md")
-    a.REF_MASS = m
     scaling, fixed = a.module_masses()
     fs, fb = scaling / m, v0.PACK_KG / m
     m_ext = v0.COVER_KG + v0.FIXED_KG + fixed
@@ -479,6 +484,9 @@ def collect_v0_claims():
     def add(cid, path, text, desc):
         c.append(("v0 " + cid, path, text, desc))
 
+    # the sizing script, the loop and the body declared part by part agree
+    add("ref mass", "hardware/electrical/actuator_sizing.py", "REF_MASS = %.1f " % m if abs(a.REF_MASS - m) < 0.05 else "REF_MASS must be %.1f" % m, "reference mass in the sizing script")
+    add("budget", S2, "| **Body** | **%.1f kg** |" % at["body_mass_kg"], "the loop at GEMs-v0's point gives the declared body")
     # 02.1-02.3 the loop
     add("loop", S2, "it is **%.1f**:" % gamma if abs(gamma * m_ext - m) < 0.05 else "THE LOOP GIVES %.1f kg" % (gamma * m_ext), "growth factor, and the loop returns the declared body")
     add("f_act_s", S2, "**%.3f** for legs and trunk" % fs, "scaling actuator fraction")
@@ -495,7 +503,9 @@ def collect_v0_claims():
     add("body", S2, "| **Body** | **%.1f kg** |" % m, "mass: body")
     bad, limit = a.module_check(m)
     over, _ = a.module_check(m * (1 + a.MARGIN))
-    add("modules", S2, "up to %.1f kg for the set" % limit if not bad and not over else "MODULES FAIL", "the modules hold, and to what mass")
+    add("modules", S2, "the set holds up to %.1f kg, and keeps its 5%% margin up to %.1f" % (limit, limit / (1 + a.MARGIN))
+        if not bad and not over else "MODULES FAIL", "the modules hold, and to what mass")
+    add("same set", S2, "costs only %.1f kg of body" % (1 / (1 - v0.F_STR - v0.PACK_KG / m)), "a kilogram while no module grows")
     # 02.6 the joints
     names = {"hip_pitch": "Hip pitch ×2", "hip_roll": "Hip roll ×2", "hip_yaw": "Hip yaw ×2", "knee": "Knee ×2",
              "ankle_pitch": "Ankle pitch ×2", "ankle_roll": "Ankle roll ×2", "trunk_pitch": "Trunk pitch",
@@ -509,11 +519,8 @@ def collect_v0_claims():
     for key, label in (("shoulder", "Shoulder pitch"), ("shoulder_roll", "Shoulder roll"), ("elbow", "Elbow")):
         pay, own = arms[key]
         add(key, S2, "| %s | %d | %d | **%d Nm** |" % (label, round(pay), round(own), round(pay + own)), "arm torque: " + label)
-    kg = {15.0: v0.PAYLOAD_KG, 20.0: v0.HUG_KG}
-    a.LOAD_CASES = [(x[0], kg.get(x[1], x[1])) + tuple(x[2:]) for x in a.LOAD_CASES]
     for name, load, _, ts, te, th, tt in a.load_case_table(m):
-        if "shelf" not in name.lower():
-            add("case " + name[:12], S2, "| %d | %d | %d | %d | %d |" % (round(load), round(ts), round(te), round(th), round(tt)), "load case: " + name)
+        add("case " + name[:12], S2, "| %d | %d | %d | %d | %d |" % (round(load), round(ts), round(te), round(th), round(tt)), "load case: " + name)
     # 02.7, 03, 04, 05
     kwh = v0.PACK_WH / 1000
     add("power", S2, "**%.1f kW and %.1f kW**" % (kwh, 3 * kwh), "pack power at 1C and 3C")
@@ -529,7 +536,7 @@ def collect_v0_claims():
 
 
 def run_check(root):
-    claims = collect_claims() + collect_v0_claims()
+    claims = collect_v0_claims() + collect_v1_claims()
     missing = []
     for cid, path, text, desc in claims:
         f = root / path
@@ -559,32 +566,32 @@ def run_check(root):
 def main(argv=None):
     ap = argparse.ArgumentParser(
         description="GEMs mass, energy and power budget.",
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="Defaults sit at the point of GEMs-v1, D-8: 2 h free-running with a dock, durable pack, 65%% armour, 1.65 m.")
-    ap.add_argument("--f-str", type=float, default=0.30, help="structure mass fraction")
-    ap.add_argument("--density", type=float, default=LEG_DENSITY,
+        epilog="A figure left out is the version's own: GEMs-v0's is a 48-cell pack, a plastic cover and 15 kg of fixed mass; "
+               "GEMs-v1's is 2 h with a dock, 65%% armour and 20 kg.")
+    ap.add_argument("--version", choices=actuator_sizing.VERSIONS, default="v0", help="the version of the body (default: v0, the root)")
+    ap.add_argument("--f-str", type=float, help="structure mass fraction")
+    ap.add_argument("--density", type=float,
                     help="leg and trunk actuator torque density, Nm/kg peak over module mass")
-    ap.add_argument("--density-fixed", type=float, default=ARM_DENSITY,
+    ap.add_argument("--density-fixed", type=float,
                     help="arm, wrist and neck actuator torque density, Nm/kg")
-    ap.add_argument("--p", type=float, default=P_REF, help="specific power, W/kg")
-    ap.add_argument("--endurance", type=float, default=REF_ENDURANCE_H, help="free-running hours")
-    ap.add_argument("--e", type=float, default=E_REF, help="battery density, Wh/kg")
-    ap.add_argument("--coverage", type=float, default=0.65, help="armour coverage, 0-1")
-    ap.add_argument("--areal", type=float, default=7.5, help="armour areal density, kg/m2")
-    ap.add_argument("--m-fixed", type=float, default=20.0, help="fixed non-scaling mass, kg")
-    ap.add_argument("--kw-per-kg", type=float, default=4.0, help="actuator specific power")
-    ap.add_argument("--c-rate", type=float, default=5.0, help="pack discharge C-rate")
+    ap.add_argument("--p", type=float, help="specific power, W/kg")
+    ap.add_argument("--endurance", type=float, help="free-running hours")
+    ap.add_argument("--e", type=float, help="battery density, Wh/kg")
+    ap.add_argument("--coverage", type=float, help="cover or armour coverage, 0-1")
+    ap.add_argument("--areal", type=float, help="cover or armour areal density, kg/m2")
+    ap.add_argument("--m-fixed", type=float, help="fixed non-scaling mass, kg")
+    ap.add_argument("--kw-per-kg", type=float, help="actuator specific power")
+    ap.add_argument("--c-rate", type=float, help="pack discharge C-rate")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     ap.add_argument("--check", action="store_true",
                     help="recompute the figures quoted in spec/ and versions/v1/ and compare")
     a = ap.parse_args(argv)
 
-    root = Path(__file__).resolve().parent.parent
     if a.check:
-        return run_check(root)
+        return run_check(Path(__file__).resolve().parent.parent)
 
-    b = budget(a.f_str, a.density, a.p, a.endurance, a.e,
-               a.coverage, a.areal, a.m_fixed, a.kw_per_kg, a.c_rate, a.density_fixed)
+    given = {k: v for k, v in vars(a).items() if v is not None and k not in ("version", "json", "check")}
+    b = at_point(a.version, **given)
     if a.json:
         print(json.dumps(b, indent=2))
     else:

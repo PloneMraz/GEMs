@@ -46,10 +46,11 @@ for p in ("hardware/sim-model", "hardware/electrical", "hardware/mechanical/skel
 sys.path.insert(0, str(HERE))
 
 import bearings as br  # noqa: E402
-import actuator_sizing as asz  # noqa: E402
 import gems_budget as gb  # noqa: E402
 import generate_skeleton as gs  # noqa: E402
 import generate_urdf as gu  # noqa: E402
+
+asz, AT = gb.sizing("v1"), gb.point("v1")  # the drawings still hold GEMs-v1's modules and loads
 
 GAP = 3.0                 # mm between neighbouring modules, a choice
 ENV_MODE, ENV_OUT, ENV_MESH = "GEMS_MODULES_MODE", "GEMS_MODULES_OUT", "GEMS_MODULES_MESH"
@@ -731,12 +732,12 @@ def build(mode, out, mesh):
 
     # 4. the pack
     cells = pack_cells()
-    need = asz.REF_MASS * gb.P_REF * gb.REF_ENDURANCE_H / 1000.0
+    need = asz.REF_MASS * gb.P_REF * AT["endurance"] / 1000.0
     kwh = len(cells) * gb.CELL_WH / 1000.0
-    ok("cells", len(cells), gb.PACK_SERIES * gb.PACK_PARALLEL, len(cells) == gb.PACK_SERIES * gb.PACK_PARALLEL)
-    ok("cells per box / parallel", sorted({sum(1 for b, _, _ in cells if b == n) % gb.PACK_PARALLEL for n in ("upper", "lower")}), [0],
-       all(sum(1 for b, _, _ in cells if b == n) % gb.PACK_PARALLEL == 0 for n in ("upper", "lower")))
-    ok("pack endurance h", "%.2f" % (kwh / need * gb.REF_ENDURANCE_H), "%.2f - 2%%" % gb.REF_ENDURANCE_H, kwh >= 0.98 * need)
+    ok("cells", len(cells), gb.PACK_SERIES * AT["parallel"], len(cells) == gb.PACK_SERIES * AT["parallel"])
+    ok("cells per box / parallel", sorted({sum(1 for b, _, _ in cells if b == n) % AT["parallel"] for n in ("upper", "lower")}), [0],
+       all(sum(1 for b, _, _ in cells if b == n) % AT["parallel"] == 0 for n in ("upper", "lower")))
+    ok("pack endurance h", "%.2f" % (kwh / need * AT["endurance"]), "%.2f - 2%%" % AT["endurance"], kwh >= 0.98 * need)
     cc, cm = cell_clashes(cells, rows)
     ok("cells on cells", cc, 0, cc == 0)
     ok("cells in modules", cm, 0, cm == 0)

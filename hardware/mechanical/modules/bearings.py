@@ -355,7 +355,8 @@ def main():
     import pathlib
     import sys
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "electrical"))
-    import actuator_sizing as asz
+    from actuator_sizing import load as sizing
+    asz = sizing("v1")  # the drawings still hold GEMs-v1's modules and loads
     kg, bad = asz.REF_MASS, False
     peak = lambda n: asz.MODULE_CATALOGUE[asz.JOINT_MODULE[n]][2]
     for what, name, rated, kn, least in loads(asz):

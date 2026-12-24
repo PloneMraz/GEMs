@@ -2,7 +2,7 @@
 
 What GEMs-v0 weighs, how it is driven, and what it must be able to do. Structure, actuation and energy are one coupled loop: they cannot be specified separately.
 
-> The figures of this chapter are recomputed by `python3 scripts/gems_budget.py --check` from the body declared in [`hardware/simulation/body.py`](../hardware/simulation/body.py), and each must still appear here.
+> The figures of this chapter are recomputed by `python3 scripts/gems_budget.py --check` from the figures declared in the tools — the joints and their modules in [`actuator_sizing.py`](../hardware/electrical/actuator_sizing.py), the pack, cover and fixed mass in the script itself — and each must still appear here.
 
 ## 2.1 The mass loop
 
@@ -42,7 +42,7 @@ m  =  m_ext / (1 − Σf)      where  Σf = f_str + f_act + p·t/e
 | `p` — specific power | **12 W/kg** in motion | An estimate, decided 2026-11-24. Commercial humanoids draw 300–1500 W walking *(sourced)*; the walking losses computed for GEMs come to about 7–9 W/kg, and 12–15 on a simulated robot's gait at 1.0 m/s ([electrical §6m](../hardware/electrical/README.md#6m-specific-power-the-cell-and-the-modules-margin--2026-11-24)) |
 | `e` — battery density | **395 Wh/kg** | A catalogue cell, Amprius SA03, 40.26 Wh over 102 g ([03.1](03-energy.md#31-source)) |
 
-Modules come in steps, so the leg and trunk modules are a fixed fraction of the body only while the set stays the same — up to 101.4 kg for the set of 2.6.
+Modules come in steps. While the set of 2.6 still holds, a kilogram added to the body's function costs only 1.6 kg of body, since no module has to grow; the set holds up to 101.4 kg, and keeps its 5% margin up to 96.5. Past that, the price is `γ`.
 
 ## 2.3 The endurance ceiling
 
@@ -102,7 +102,7 @@ GEMs-v0 is protected against **its own falls and everyday knocks**, and nothing 
 
 The leg figures are per kilogram of body: walking, stairs and rising ([electrical §6c](../hardware/electrical/README.md#6c-knee-torque--d-1-2026-11-21)); the trunk's are measured human strength ([§6a](../hardware/electrical/README.md#6a-trunk-lateral-bend-torque--research-2026-09-26)); the RMS is the larger of people's walking and a simulated robot's at 1.0 m/s ([§6j](../hardware/electrical/README.md#6j-walking-like-a-person--d-2-and-f-5-2026-11-24)). The modules meet their joints at 82.9 kg and at 5% more.
 
-**The arm modules are stronger than this version asks.** The shoulder takes 48 of 150 Nm and the elbow 21 of 130. They were chosen for GEMs-v1's 15 kg and are kept here because the layout exists for them; lighter ones would take mass off this body, and none has been looked for: open.
+**The arm modules are stronger than this version asks.** The shoulder takes 48 of 150 Nm and the elbow 21 of 130. They came from GEMs-v1's 15 kg. None of the 13 modules read is a lighter one that would do: each misses its joint's speed, torque or reducer class, or its maker gives no time for the holds below. A search for lighter modules among makers not yet read is open, and would take mass off this body.
 
 ### The basis matters as much as the number
 

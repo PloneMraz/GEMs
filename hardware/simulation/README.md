@@ -33,7 +33,7 @@ The hip and its [bearings](../mechanical/modules/README.md#bearings-2026-12-24),
 
 | File | Contents |
 |---|---|
-| [`body.py`](body.py) | The declaration: what GEMs-v0 asks for, its masses, its modules. Generates the model and audits it. Standard library only |
+| [`body.py`](body.py) | The body: the masses and modules that [`actuator_sizing.py`](../electrical/actuator_sizing.py) and [`gems_budget.py`](../../scripts/gems_budget.py) declare for GEMs-v0, placed on the skeleton, with its contacts. Generates the model and audits it. Standard library only |
 | [`gems-v0.xml`](gems-v0.xml) | Generated MuJoCo model. Do not hand-edit |
 | [`senses.py`](senses.py) | The sensors with their errors, and the estimate of the body's motion made from them |
 | [`simulate.py`](simulate.py) | The tasks and the controller that drives them. Needs `mujoco`, `numpy`, `scipy` |

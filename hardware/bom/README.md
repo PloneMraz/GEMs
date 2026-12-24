@@ -1,6 +1,6 @@
 # Bills of materials
 
-The three bills of materials of [GEMs-v1](../../versions/v1/README.md), in the form hardware teams use (GEMs-v0, the root, has none yet; "spec 02" to "spec 05" here and in the tables are GEMs-v1's chapters):
+The three bills of materials of GEMs-v0, the root [version](../../versions/README.md), in the form hardware teams use. GEMs-v1's are written by the same script into [`versions/v1/bom/`](../../versions/v1/bom/EBOM.md); there, "spec 02" to "spec 05" are [its own chapters](../../versions/v1/README.md#chapters).
 
 - **EBOM** — engineering BOM: the product as designed, a multi-level structure.
 - **MBOM** — manufacturing BOM: the same parts regrouped into routings — build operations at work centres — plus the consumables the design never shows.
@@ -14,9 +14,9 @@ The three bills of materials of [GEMs-v1](../../versions/v1/README.md), in the f
 | [`ebom.csv`](ebom.csv) | Product structure — parent, find number, child, quantity | generated |
 | [`mbom.csv`](mbom.csv) | Routings — assembly, operation, work centre, what each operation consumes | generated |
 | [`sbom.cdx.json`](sbom.cdx.json) | Software components, hashes, licences and dependencies, CycloneDX 1.7 | generated |
-| [`avl.csv`](avl.csv) | Approved manufacturer list — manufacturer, part number, source, price, date | **by hand** |
+| [`avl.csv`](avl.csv) | Approved manufacturer list, one for both versions — manufacturer, part number, source, price, date | **by hand** |
 | [`EBOM.md`](EBOM.md), [`MBOM.md`](MBOM.md) | Readable views, with mass roll-up and sourcing status | generated |
-| [`build_bom.py`](build_bom.py) | Generates all of the above from one definition, and checks them against each other | — |
+| [`build_bom.py`](build_bom.py) | Generates all of the above, for both versions, from one definition, and checks them against each other | — |
 
 ```bash
 python3 hardware/bom/build_bom.py            # regenerate
@@ -49,7 +49,7 @@ A flat list of what the specification names is a requirements list, not a BOM. I
 
 ## Columns
 
-**`parts.csv`** — `part_number`, `rev`, `description`, `category`, `make_buy` (MAKE, BUY, or OPEN: nothing on sale meets the requirement, and the gap is left open rather than filled with an in-house design, [`CLAUDE.md`](../../CLAUDE.md) §2), `uom` (EA, SET, M2), `unit_mass_kg` and `mass_basis`, `maturity` (TM or LAB, as in [spec 00](../../spec/00-scope-and-criteria.md)), `design_level` (L0–L5, as in [`plan/`](../../plan/PLAN.md#levels-of-detail)), `lifecycle` (`CONCEPT` until a design is released; `UPG` for a part on the upgrade path of [spec 04.7](../../versions/upgrades.md), kept in the item master and placed in no assembly), `spec_ref`, `requirement`, `notes`.
+**`parts.csv`** — `part_number`, `rev`, `description`, `category`, `make_buy` (MAKE, BUY, or OPEN: nothing on sale meets the requirement, and the gap is left open rather than filled with an in-house design, [`CLAUDE.md`](../../CLAUDE.md) §2), `uom` (EA, SET, M2), `unit_mass_kg` and `mass_basis`, `maturity` (TM or LAB, as in [spec 00](../../spec/00-scope-and-criteria.md)), `design_level` (L0–L5, as in [`plan/`](../../plan/PLAN.md#levels-of-detail)), `lifecycle` (`CONCEPT` until a design is released; `UPG` for a part of an [upgrade](../../versions/upgrades.md) past GEMs-v1, kept in GEMs-v1's item master and placed in no assembly), `spec_ref`, `requirement`, `notes`.
 
 **`ebom.csv`** — `parent`, `find_no` (10, 20, 30… per parent), `child`, `qty`, `qty_basis` (required when `qty` is empty), `ref_des` (for PCBA lines, once they exist), `notes`.
 
@@ -57,12 +57,14 @@ A flat list of what the specification names is a requirements list, not a BOM. I
 
 ## Rules the check enforces
 
-- Every part is used by an assembly, every line points at a part, and the structure has no cycles. A `UPG` part is the exception, and the reverse: it is used by none, since the baseline reserves no place for it; [`EBOM.md`](EBOM.md) lists those parts apart.
+- Every part is used by an assembly, every line points at a part, and the structure has no cycles. A `UPG` part is the exception, and the reverse: it is used by none, since no version reserves a place for it; [GEMs-v1's `EBOM.md`](../../versions/v1/bom/EBOM.md) lists those parts apart.
 - An empty quantity carries a basis saying why it is empty.
 - A price carries all of its currency, order quantity, date and page. A price that cannot be re-checked is refused.
 - A `SELECTED` AVL entry carries a manufacturer, a manufacturer part number and a source.
 - A **LAB** part carries no manufacturer part number: none exists to give.
 - `make_buy` is MAKE, BUY or OPEN, and a **LAB** part is never MAKE: what cannot be bought is OPEN.
+- **One number is one part in every version**: the same description, unit and mass, though each version may require something else of it. A part that a version raises has a number of its own — the knee's module is `GEM-20410` in GEMs-v0 and `GEM-20420` in GEMs-v1. An assembly keeps its number and has each version's contents.
+- The module declared at a joint is ranked first in `avl.csv`.
 - The generated files match what the generator produces now.
 
 ## MBOM
@@ -93,13 +95,28 @@ The firmware images and the edge module's OS image are in the EBOM as virtual pa
 
 ## Where it stands
 
-The summary at the top of [`EBOM.md`](EBOM.md) is the current count. At the time of writing: 225 part numbers, including 10 software images and 5 consumables; 2 parts left open and 9 on the upgrade path; 377 operations across 59 routings; one selected manufacturer part (the Jetson T5000 module), candidates for 41 parts, **one verified price** (the AKH70-16, on eight candidate lines), and a mass roll-up of 56.7 kg out of the 102.3 kg budget — the rest is blank rather than guessed.
+The summary at the top of each `EBOM.md` is the current count. At the time of writing:
+
+| | GEMs-v0 | GEMs-v1 |
+|---|---|---|
+| Part numbers | 207 | 225 |
+| of them software images, consumables | 8, 5 | 10, 5 |
+| Left open; on the upgrade path | 0; 0 | 2; 9 |
+| Operations, routings | 368, 59 | 377, 59 |
+| Parts with candidates only | 39 | 41 |
+| Mass from known figures | 48.2 of 82.9 kg | 56.7 of 102.3 kg |
+
+In both, one manufacturer part is selected (the Jetson T5000 module) and **one price is verified** (the AKH70-16, on eight candidate lines). The rest is blank rather than guessed.
+
+The notes in `avl.csv` on what a joint needs were mostly written for GEMs-v1; where a row is GEMs-v0's own, its note says so.
 
 Prices were looked for on 2026-09-26. Most supplier pages were unreachable from the environment this was written in, so the AVL rests on search results and on the pages that could be read, and each entry's notes say which. The candidates for the boards bought instead of designed were looked for on 2026-11-05, from search excerpts; no price among them is recorded as verified.
 
 ## The fixed mass, bottom-up (2026-11-23)
 
-The mass loop holds **20 kg** of fixed mass — compute, sensors, hands, the shell's padding, tactile skin and textile, the harness ([spec 02.5](../../versions/v1/spec/02-structure-and-motion.md#25-mass-envelope): 15–25 kg, `⟦IMPL⟧`). It is an allowance, not a sum. Built up here from the EBOM, part by part, each with one of three bases: a figure the maker or a seller states for the part's rank-1 candidate, which the EBOM carries; a figure for a comparable bought part, where the part has no candidate, kept here and not in the EBOM; or none.
+**GEMs-v0** holds 15 kg of fixed mass and **GEMs-v1** 20. The count below was made for GEMs-v1. Its parts with a figure that GEMs-v0 also has — all but the thermal camera — take 7.6–11.1 kg, which leaves 3.9–7.4 kg of the 15 for everything without a figure: the harness, the foam, the slot filters, the ducts, the boards, the enclosure, the microphones and speaker, the contact sensing and the fasteners. Whether 15 kg is enough is not shown either. GEMs-v0's module set keeps its 5% margin up to about 23.7 kg of fixed mass at the same endurance, a body of 96.5 kg, so a shortfall there costs mass and not a new set.
+
+GEMs-v1's mass loop holds **20 kg** of fixed mass — compute, sensors, hands, the shell's padding, tactile skin and textile, the harness ([spec 02.5](../../versions/v1/spec/02-structure-and-motion.md#25-mass-envelope): 15–25 kg, `⟦IMPL⟧`). It is an allowance, not a sum. Built up here from the EBOM, part by part, each with one of three bases: a figure the maker or a seller states for the part's rank-1 candidate, which the EBOM carries; a figure for a comparable bought part, where the part has no candidate, kept here and not in the EBOM; or none.
 
 | Part | Qty | kg | Basis |
 |---|---|---|---|
@@ -127,7 +144,7 @@ The mass loop holds **20 kg** of fixed mass — compute, sensors, hands, the she
 
 **What it says.** The parts with a figure take 7.6–11.2 kg of the 20 kg allowance, which leaves 8.8–12.4 kg for everything above. That includes the harness, the foam padding, the skin, the slot filters, the ducts and shrouds, and the module fans, none of which has a figure. Whether 20 kg is enough is therefore not shown: neither confirmed nor refuted.
 
-**What the fixed mass does to the body.** This is the mass loop of spec 02.1, run on the bought modules of spec 02.6, with the modules chosen again at each point by the rule of [electrical §6f](../electrical/README.md#6f-modules-declared-at-the-joint--d-2-2026-11-23), the walking and frontal-plane checks of [§6g](../electrical/README.md#6g-walking-rms-and-the-frontal-plane--d-2-2026-11-23) the static lift of [§6k](../electrical/README.md#6k-static-holds--d-2-2026-11-24) and the 5% margin of [§6m](../electrical/README.md#6m-specific-power-the-cell-and-the-modules-margin--2026-11-24), at 12 W/kg and 395 Wh/kg. Where the loop closes on more than one body, the lightest is given. It is 2 h, 65% armour at 7.5 kg/m², f_str 0.30:
+**What the fixed mass does to GEMs-v1's body.** This is the mass loop of spec 02.1, run on the bought modules of spec 02.6, with the modules chosen again at each point by the rule of [electrical §6f](../electrical/README.md#6f-modules-declared-at-the-joint--d-2-2026-11-23), the walking and frontal-plane checks of [§6g](../electrical/README.md#6g-walking-rms-and-the-frontal-plane--d-2-2026-11-23) the static lift of [§6k](../electrical/README.md#6k-static-holds--d-2-2026-11-24) and the 5% margin of [§6m](../electrical/README.md#6m-specific-power-the-cell-and-the-modules-margin--2026-11-24), at 12 W/kg and 395 Wh/kg. Where the loop closes on more than one body, the lightest is given. It is 2 h, 65% armour at 7.5 kg/m², f_str 0.30:
 
 | Fixed mass | Body | Actuators | `f_act` | Pack |
 |---|---|---|---|---|
@@ -148,7 +165,7 @@ Each kilogram of fixed mass costs about 2 kg of body here, in steps as modules c
 
 **The reducer classes and the actuator family disagree at the wrists and neck.** `hardware/mechanical` §2 assigns harmonic drives to wrists and neck; `hardware/electrical` §2 selects a hollow-shaft planetary module for every joint. The actuator module rows carry the conflict in their notes until D-2 decides. At hips and knees it is gone since 2026-11-22, when §2 allowed cycloidal or planetary there.
 
-**The shell went from five layers to three** (2026-11-22, [spec 04](../../versions/v1/spec/04-shell.md)). The structure carried an armour panel and four layers that could not be bought — sense-and-heal skin, variable stiffness, a fire layer and electrochromic colour — with 350,000 ordinary-region taxels counted on the 1.8 m² skin area of the 1.75 m body, against the 310,000 of spec 05.2 at 1.6 m². It now carries the baseline, inside out: impact padding, the armour shell moulded as one hybrid laminate of UHMWPE and aramid spike plies, a bought tactile skin and an aramid textile cover; the hands carry bought tactile modules. The LAB layers, the whole-body taxels at the density of spec 05.2, their readout, the shell driver and the two firmware images for them are `UPG`: kept, with their requirements, out of the structure. The separate fire layer is withdrawn; its requirement is now the textile's.
+**GEMs-v1's shell went from five layers to three** (2026-11-22, [spec 04](../../versions/v1/spec/04-shell.md)). The structure carried an armour panel and four layers that could not be bought — sense-and-heal skin, variable stiffness, a fire layer and electrochromic colour — with 350,000 ordinary-region taxels counted on the 1.8 m² skin area of the 1.75 m body, against the 310,000 of spec 05.2 at 1.6 m². It now carries the baseline, inside out: impact padding, the armour shell moulded as one hybrid laminate of UHMWPE and aramid spike plies, a bought tactile skin and an aramid textile cover; the hands carry bought tactile modules. The LAB layers, the whole-body taxels at the density of spec 05.2, their readout, the shell driver and the two firmware images for them are `UPG`: kept, with their requirements, out of the structure. The separate fire layer is withdrawn; its requirement is now the textile's.
 
 **Ankle and waist have no reducer class.** The mechanical table stops at hip, knee, shoulder, elbow, wrist and neck.
 

@@ -36,9 +36,13 @@ from __future__ import annotations
 
 import argparse
 import math
+import pathlib
 import sys
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "electrical"))
+from actuator_sizing import REF_MASS  # noqa: E402  (GEMs-v0's body mass)
 
 # -- declared in hardware/kinematics.md §2 ---------------------------------
 # URDF axes: x forward, y left, z up. For boxes, w is lateral (y), d is
@@ -487,8 +491,8 @@ def audit(robot, total_mass):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mass", type=float, default=102.3,
-                    help="total body mass in kg (default: the D-8 reference point)")
+    ap.add_argument("--mass", type=float, default=REF_MASS,
+                    help="total body mass in kg (default: GEMs-v0's; GEMs-v1's is 102.3)")
     ap.add_argument("--out", default=None, help="output path")
     ap.add_argument("--check", action="store_true",
                     help="audit against the declaration, write nothing")

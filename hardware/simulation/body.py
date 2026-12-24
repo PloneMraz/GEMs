@@ -6,10 +6,11 @@ GEMs-v0, the root version of the GEMs body, declared here and generated as a
 MuJoCo model.
 
 The skeleton is every version's (hardware/kinematics.md, through
-hardware/sim-model/generate_urdf.py) and so are the modules' figures
-(hardware/electrical/actuator_sizing.py) and places
-(hardware/mechanical/modules/layout.csv). Those files still hold
-GEMs-v1's demands; what GEMs-v0 asks instead is declared below.
+hardware/sim-model/generate_urdf.py). What GEMs-v0 asks of its joints, and
+their modules, are in hardware/electrical/actuator_sizing.py; its pack, cover
+and fixed mass in scripts/gems_budget.py. Here are what the fixed mass is made
+of, where every mass sits (the modules' places from
+hardware/mechanical/modules/layout.csv), and the model.
 
     python3 hardware/simulation/body.py          # write gems-v0.xml
     python3 hardware/simulation/body.py --check  # audit, write nothing
@@ -18,7 +19,6 @@ Python 3, standard library only. Running the model needs MuJoCo: simulate.py.
 """
 import argparse
 import csv
-import importlib.util
 import math
 import pathlib
 import sys
@@ -30,46 +30,23 @@ ROOT = HERE.parents[1]
 OUT = HERE / "gems-v0.xml"
 
 
-def _load(name, rel):
-    """A private copy of a repository module: changing it here changes nothing there."""
-    s = importlib.util.spec_from_file_location(name, ROOT / rel)
-    m = importlib.util.module_from_spec(s)
-    sys.path.insert(0, str((ROOT / rel).parent))
-    try:
-        s.loader.exec_module(m)
-    finally:
-        sys.path.pop(0)
-    return m
+for _p in ("scripts", "hardware/electrical", "hardware/sim-model"):
+    sys.path.insert(0, str(ROOT / _p))
+import actuator_sizing as asz  # noqa: E402
+import gems_budget as gb  # noqa: E402
+import generate_urdf as gu  # noqa: E402
 
+AT = gb.point("v0")
+PAYLOAD_KG, HUG_KG = asz.PAYLOAD_KG, asz.HUG_KG
+F_STR, FIXED_KG, P_W_PER_KG = gb.F_STR, AT["fixed"], gb.P_REF
+COVER_KG = gb.armour_mass(AT["coverage"], AT["areal"])      # a 2 mm plastic cover
+CELLS_S, CELLS_P = gb.PACK_SERIES, AT["parallel"]
 
-gu = _load("proto_urdf", "hardware/sim-model/generate_urdf.py")
-asz = _load("proto_sizing", "hardware/electrical/actuator_sizing.py")
-
-# -- what GEMs-v0 asks for (Plone, 2026-12-24) --------------------------
-# No heavy lifting, no fire, no stab or ballistic armour; the body lives in a
-# simulated world. Every figure here is a choice, not a source.
-PAYLOAD_KG, PAYLOAD_ROLL_KG = 5.0, 3.7      # one hand at full reach; abducted, in GEMs-v1's 15:11 ratio
-HUG_KG = 10.0                               # two hands, against the chest
-SHOULDER_YAW_NM = 30.0                      # the forearm level and turned out with 5 kg asks 21
-# Walking only. The per-kilogram peaks are those actuator_sizing.py records as
-# held before running at 2.5 m/s entered the sizing on 2026-11-23.
-WALK_ONLY = {"hip_roll": 1.23, "knee": 1.77, "ankle_pitch": 1.40}
-MIN_RPM = {"knee": 89.8, "ankle_pitch": 35.0}   # balance recovery; walking
-
-# Modules: GEMs-v1's set, but for three joints that carry less. All are in
-# GEMs-v1's catalogue, so nothing new has to be read or drawn.
-CHANGED = {"knee": "EC-A10020-P2-24", "ankle_pitch": "EC-A10020-P2-24", "trunk_yaw": "EC-A4315-P2-36"}
-
-F_STR = 0.30                                # structure over body, spec 02.2, unchanged
-COVER_KG = 1.60 * 0.65 * 2.1                # a 2 mm plastic cover (1.05 g/cm3) over the area the armour held
-CELLS_S, CELLS_P, CELL_KG, CELL_WH = 12, 4, 0.102, 40.26    # Amprius SA03, as GEMs-v1; four in parallel, not five
-P_W_PER_KG = 12.0
-
-# The fixed mass, 15 kg: the bottom of spec 02.5's band. The first rows are
-# figures of hardware/bom/README.md; those marked (a) are allowances.
+# The fixed mass. The first rows are figures of hardware/bom/README.md; those
+# marked (a) are allowances.
 FIXED = [
     # (what, kg, where: link or rule)
-    ("cameras, thermal camera, LiDAR, interface; (a) the rest of the head", 1.20, "head"),
+    ("cameras, depth sensor, interface; (a) the rest of the head", 1.20, "head"),
     ("hands, Inspire RH56E2 class", 1.58, "hands"),
     ("joint torque sensors, 31 x 110 g", 3.41, "modules"),
     ("impact protectors", 1.10, "segments"),
@@ -78,7 +55,6 @@ FIXED = [
     ("compute 0.31, BMS 0.21, one DC-DC 0.11, (a) boards, radios, IMU, storage", 2.50, "torso"),
     ("(a) harness, foam, fasteners", 3.39, "segments"),
 ]
-FIXED_KG = 15.0
 
 # Rotor inertia, kg mm2: ENCOS manual V3.13. SEmotor's sheet gives none, so
 # trunk roll holds the figure of the ENCOS motor nearest its size (assumed).
@@ -97,29 +73,6 @@ WAIST_W = 0.25
 NARROW = ("spine_lumbar", "spine_thoracic")
 
 
-def configure():
-    """Put GEMs-v0's demands into the private copy of the sizing."""
-    asz.PAYLOAD_KG, asz.PAYLOAD_ROLL_KG, asz.HUG_KG = PAYLOAD_KG, PAYLOAD_ROLL_KG, HUG_KG
-    asz.SQUATS = [(0.0, 30.0, 300.0), (HUG_KG, 10.0, 30.0)]
-    rows = []
-    for n, c, basis, v in asz.JOINTS:
-        if n in ("shoulder_pitch", "elbow"):
-            v = (v[0], PAYLOAD_KG)
-        elif n == "shoulder_roll":
-            v = (v[0], PAYLOAD_ROLL_KG)
-        elif n == "shoulder_yaw":
-            v = SHOULDER_YAW_NM
-        rows.append((n, c, basis, WALK_ONLY.get(n, v)))
-    asz.JOINTS = rows
-    asz.JOINT_MODULE.update(CHANGED)
-    asz.RUN_RMS.clear()
-    asz.MIN_RPM.clear()
-    asz.MIN_RPM.update(MIN_RPM)
-
-
-configure()
-
-
 def base(joint):
     return joint[2:] if joint[:2] in ("l_", "r_") else joint
 
@@ -128,8 +81,8 @@ def module_kg():
     return sum(n * asz.module(j)[5] for j, n, _, _ in asz.JOINTS)
 
 
-PACK_KG = CELLS_S * CELLS_P * CELL_KG
-PACK_WH = CELLS_S * CELLS_P * CELL_WH
+PACK_KG = AT["cells_kg"]
+PACK_WH = AT["pack_kwh"] * 1000
 BODY_KG = (COVER_KG + FIXED_KG + PACK_KG + module_kg()) / (1.0 - F_STR)
 ENDURANCE_H = PACK_WH / (P_W_PER_KG * BODY_KG)
 

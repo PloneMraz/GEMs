@@ -14,14 +14,13 @@
   </asset>
   <worldbody>
     <light type="directional" pos="1 -2 4" dir="-0.2 0.4 -1" diffuse="0.45 0.45 0.45" castshadow="true"/>
-    <geom name="floor" type="plane" size="20 20 0.1" material="floor" friction="0.8 0.005 0.0001" contype="1" conaffinity="1"/>
+    <geom name="floor" type="plane" size="20 20 0.1" material="floor" friction="0.8 0.005 0.0001" contype="1" conaffinity="2"/>
     <body name="pelvis" pos="0 0 1.016">
       <freejoint name="root"/>
       <inertial pos="0 0 -0.0436441" mass="9.03058" fullinertia="0.0796362 0.0344477 0.0719166 0 0 0"/>
-      <geom name="pelvis" pos="0 0 -0.075" rgba="0.25 0.25 0.28 1" friction="0.8 0.005 0.0001" contype="0" conaffinity="1" group="1" type="box" size="0.085 0.14 0.075"/>
-      <geom name="module_l_hip_roll" type="cylinder" size="0.062" fromto="-0.0425 0.074 -0.014 0.0425 0.074 -0.014" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
-      <geom name="module_r_hip_roll" type="cylinder" size="0.062" fromto="-0.0425 -0.074 -0.014 0.0425 -0.074 -0.014" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
-      <site name="imu" size="0.01"/>
+      <geom name="pelvis" pos="0 0 -0.075" rgba="0.25 0.25 0.28 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="box" size="0.085 0.14 0.075"/>
+      <geom name="module_l_hip_roll" type="cylinder" size="0.062" fromto="-0.0425 0.074 -0.014 0.0425 0.074 -0.014" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
+      <geom name="module_r_hip_roll" type="cylinder" size="0.062" fromto="-0.0425 -0.074 -0.014 0.0425 -0.074 -0.014" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
       <body name="trunk_yaw_link" pos="0 0 0">
         <joint name="trunk_yaw" type="hinge" axis="0 0 1" range="-0.5233 0.5233" damping="4.5" armature="0.2916"/>
         <inertial pos="0 0 0" mass="0.001" fullinertia="1e-06 1e-06 1e-06 0 0 0"/>
@@ -31,73 +30,74 @@
           <body name="spine_lumbar" pos="0 0 0">
             <joint name="trunk_roll" type="hinge" axis="1 0 0" range="-0.2633 0.2633" damping="4.5" armature="0.142848"/>
             <inertial pos="0 0 0.055" mass="2.84305" fullinertia="0.0271274 0.0123436 0.0337375 0 0 0"/>
-            <geom name="spine_lumbar" pos="0 0 0.055" rgba="0.33 0.36 0.42 1" friction="0.8 0.005 0.0001" contype="0" conaffinity="1" group="1" type="box" size="0.1 0.16 0.055"/>
+            <geom name="spine_lumbar" pos="0 0 0.055" rgba="0.33 0.36 0.42 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="box" size="0.1 0.125 0.055"/>
             <body name="trunk_yaw_2_link" pos="0 0 0.11">
               <joint name="trunk_yaw_2" type="hinge" axis="0 0 1" range="-0.5233 0.5233" damping="0.5"/>
               <inertial pos="0 0 0" mass="0.001" fullinertia="1e-06 1e-06 1e-06 0 0 0"/>
               <body name="trunk_pitch_2_link" pos="0 0 0">
                 <joint name="trunk_pitch_2" type="hinge" axis="0 1 0" range="-0.1733 0.35" damping="0.5"/>
                 <inertial pos="0 0 0" mass="2.321" fullinertia="0.00362792 0.00446096 0.00362792 0 0 0"/>
-                <geom name="module_trunk_pitch" type="cylinder" size="0.062" fromto="0 -0.0425 0 0 0.0425 0" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                <geom name="module_trunk_pitch" type="cylinder" size="0.062" fromto="0 -0.0425 0 0 0.0425 0" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
                 <body name="spine_thoracic" pos="0 0 0">
                   <joint name="trunk_roll_2" type="hinge" axis="1 0 0" range="-0.2633 0.2633" damping="0.5"/>
                   <inertial pos="-0.0289379 0 0.0610361" mass="5.07005" fullinertia="0.0339431 0.0251114 0.0468861 0 -0.00107633 0"/>
-                  <geom name="spine_thoracic" pos="0 0 0.055" rgba="0.46 0.5 0.58 1" friction="0.8 0.005 0.0001" contype="0" conaffinity="1" group="1" type="box" size="0.1 0.16 0.055"/>
-                  <geom name="module_trunk_yaw" type="cylinder" size="0.028" fromto="0 0 0.07525 0 0 0.14475" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                  <geom name="spine_thoracic" pos="0 0 0.055" rgba="0.46 0.5 0.58 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="box" size="0.1 0.125 0.055"/>
+                  <geom name="module_trunk_yaw" type="cylinder" size="0.028" fromto="0 0 0.07525 0 0 0.14475" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
                   <body name="trunk_yaw_3_link" pos="0 0 0.11">
                     <joint name="trunk_yaw_3" type="hinge" axis="0 0 1" range="-0.5233 0.5233" damping="0.5"/>
                     <inertial pos="0 0 0" mass="0.001" fullinertia="1e-06 1e-06 1e-06 0 0 0"/>
                     <body name="trunk_pitch_3_link" pos="0 0 0">
                       <joint name="trunk_pitch_3" type="hinge" axis="0 1 0" range="-0.1733 0.35" damping="0.5"/>
                       <inertial pos="0.0875 0 0" mass="0.91" fullinertia="0.000692055 0.000666423 0.000666423 0 0 0"/>
-                      <geom name="module_trunk_roll" type="cylinder" size="0.039" fromto="0.055 0 0 0.12 0 0" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                      <geom name="module_trunk_roll" type="cylinder" size="0.039" fromto="0.055 0 0 0.12 0 0" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
                       <body name="torso" pos="0 0 0">
                         <joint name="trunk_roll_3" type="hinge" axis="1 0 0" range="-0.2633 0.2633" damping="0.5"/>
                         <inertial pos="-0.0146433 0 0.0994581" mass="16.2016" fullinertia="0.138992 0.101802 0.163944 0 2.7851e-05 0"/>
-                        <geom name="torso" pos="0 0 0.105" rgba="0.4 0.44 0.52 1" friction="0.8 0.005 0.0001" contype="0" conaffinity="1" group="1" type="box" size="0.1 0.16 0.105"/>
-                        <geom name="module_l_shoulder_pitch" type="cylinder" size="0.062" fromto="0 0.065 0.115 0 0.125 0.115" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
-                        <geom name="module_r_shoulder_pitch" type="cylinder" size="0.062" fromto="0 -0.125 0.115 0 -0.065 0.115" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
-                        <geom name="module_neck_yaw" type="cylinder" size="0.0265" fromto="0 0 0.102 0 0 0.1805" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                        <geom name="torso" pos="0 0 0.105" rgba="0.4 0.44 0.52 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="box" size="0.1 0.16 0.105"/>
+                        <geom name="module_l_shoulder_pitch" type="cylinder" size="0.062" fromto="0 0.065 0.115 0 0.125 0.115" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
+                        <geom name="module_r_shoulder_pitch" type="cylinder" size="0.062" fromto="0 -0.125 0.115 0 -0.065 0.115" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
+                        <geom name="module_neck_yaw" type="cylinder" size="0.0265" fromto="0 0 0.102 0 0 0.1805" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
+                        <site name="imu" pos="0 0 0.1" size="0.01"/>
                         <body name="neck_yaw_link" pos="0 0 0.21">
                           <joint name="neck_yaw" type="hinge" axis="0 0 1" range="-1.31 1.31" damping="0.5" armature="0.034347"/>
                           <inertial pos="0 0 0" mass="0.544" fullinertia="0.000374861 0.000191012 0.000374861 0 0 0"/>
-                          <geom name="module_neck_pitch" type="cylinder" size="0.0265" fromto="0 -0.03925 0 0 0.03925 0" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                          <geom name="module_neck_pitch" type="cylinder" size="0.0265" fromto="0 -0.03925 0 0 0.03925 0" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
                           <body name="head" pos="0 0 0">
                             <joint name="neck_pitch" type="hinge" axis="0 1 0" range="-0.7 0.7" damping="0.5" armature="0.034347"/>
                             <inertial pos="0 0 0.105" mass="3.78324" fullinertia="0.020997 0.0241182 0.0173083 0 0 0"/>
-                            <geom name="head" pos="0 0 0.105" rgba="0.8 0.8 0.82 1" friction="0.8 0.005 0.0001" contype="0" conaffinity="1" group="1" type="box" size="0.09 0.075 0.105"/>
+                            <geom name="head" pos="0 0 0.105" rgba="0.8 0.8 0.82 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="box" size="0.09 0.075 0.105"/>
                           </body>
                         </body>
                         <body name="l_shoulder_pitch_link" pos="0 0.19 0.115">
                           <joint name="l_shoulder_pitch" type="hinge" axis="0 1 0" range="-3.14 1.22" damping="0.5" armature="0.06984"/>
                           <inertial pos="0 0 0" mass="1.483" fullinertia="0.00285033 0.00187006 0.00187006 0 0 0"/>
-                          <geom name="module_l_shoulder_roll" type="cylinder" size="0.062" fromto="-0.03 0 0 0.03 0 0" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                          <geom name="module_l_shoulder_roll" type="cylinder" size="0.062" fromto="-0.03 0 0 0.03 0 0" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
                           <body name="l_shoulder_roll_link" pos="0 0 0">
                             <joint name="l_shoulder_roll" type="hinge" axis="1 0 0" range="-0.7 3.14" damping="0.5" armature="0.06984"/>
                             <inertial pos="0 0 -0.0935" mass="1.071" fullinertia="0.00102796 0.00102796 0.00147597 0 0 0"/>
-                            <geom name="module_l_shoulder_yaw" type="cylinder" size="0.0525" fromto="0 0 -0.122 0 0 -0.065" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                            <geom name="module_l_shoulder_yaw" type="cylinder" size="0.0525" fromto="0 0 -0.122 0 0 -0.065" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
                             <body name="l_upper_arm" pos="0 0 0">
                               <joint name="l_shoulder_yaw" type="hinge" axis="0 0 1" range="-1.57 1.57" damping="0.5" armature="0.061236"/>
                               <inertial pos="0 0 -0.229852" mass="2.01185" fullinertia="0.01983 0.020278 0.00198057 0 0 0"/>
-                              <geom name="l_upper_arm" pos="0 0 -0.15" rgba="0.9 0.55 0.2 1" friction="0.8 0.005 0.0001" contype="0" conaffinity="1" group="1" type="capsule" size="0.045 0.105"/>
-                              <geom name="module_l_elbow" type="cylinder" size="0.0525" fromto="0 -0.0285 -0.3 0 0.0285 -0.3" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                              <geom name="l_upper_arm" pos="0 0 -0.15" rgba="0.9 0.55 0.2 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="capsule" size="0.045 0.105"/>
+                              <geom name="module_l_elbow" type="cylinder" size="0.0525" fromto="0 -0.0285 -0.3 0 0.0285 -0.3" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
                               <body name="l_forearm" pos="0 0 -0.3">
                                 <joint name="l_elbow" type="hinge" axis="0 1 0" range="-2.62 0.87" damping="0.5" armature="0.061236"/>
                                 <inertial pos="0 0 -0.125124" mass="1.09618" fullinertia="0.00345017 0.00345017 0.000589689 0 0 0"/>
-                                <geom name="l_forearm" pos="0 0 -0.125" rgba="0.96 0.8 0.5 1" friction="0.8 0.005 0.0001" contype="0" conaffinity="1" group="1" type="capsule" size="0.038 0.087"/>
-                                <geom name="module_l_wrist_yaw" type="cylinder" size="0.0265" fromto="0 0 -0.1645 0 0 -0.086" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                                <geom name="l_forearm" pos="0 0 -0.125" rgba="0.96 0.8 0.5 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="capsule" size="0.038 0.087"/>
+                                <geom name="module_l_wrist_yaw" type="cylinder" size="0.0265" fromto="0 0 -0.1645 0 0 -0.086" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
                                 <body name="l_wrist_yaw_link" pos="0 0 -0.194">
                                   <joint name="l_wrist_yaw" type="hinge" axis="0 0 1" range="-1.57 1.57" damping="0.5" armature="0.034347"/>
                                   <inertial pos="0 0 -2.77556e-17" mass="0.544" fullinertia="0.000374861 0.000191012 0.000374861 0 0 0"/>
-                                  <geom name="module_l_wrist_pitch" type="cylinder" size="0.0265" fromto="0 -0.03925 -2.77556e-17 0 0.03925 -2.77556e-17" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                                  <geom name="module_l_wrist_pitch" type="cylinder" size="0.0265" fromto="0 -0.03925 -2.77556e-17 0 0.03925 -2.77556e-17" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
                                   <body name="l_wrist_pitch_link" pos="0 0 0">
                                     <joint name="l_wrist_pitch" type="hinge" axis="0 1 0" range="-1.22 1.22" damping="0.5" armature="0.034347"/>
                                     <inertial pos="0 0 -0.056" mass="0.544" fullinertia="0.000191012 0.000374861 0.000374861 0 0 0"/>
-                                    <geom name="module_l_wrist_roll" type="cylinder" size="0.0265" fromto="-0.03925 0 -0.056 0.03925 0 -0.056" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                                    <geom name="module_l_wrist_roll" type="cylinder" size="0.0265" fromto="-0.03925 0 -0.056 0.03925 0 -0.056" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
                                     <body name="l_hand" pos="0 0 -0.056">
                                       <joint name="l_wrist_roll" type="hinge" axis="1 0 0" range="-1.57 1.57" damping="0.5" armature="0.034347"/>
                                       <inertial pos="0 0 -0.055" mass="1.00371" fullinertia="0.0011459 0.00161638 0.000738142 0 0 0"/>
-                                      <geom name="l_hand" pos="0 0 -0.055" rgba="0.65 0.33 0.1 1" friction="0.8 0.005 0.0001" contype="0" conaffinity="1" group="1" type="box" size="0.0425 0.02 0.055"/>
+                                      <geom name="l_hand" pos="0 0 -0.055" rgba="0.65 0.33 0.1 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="box" size="0.0425 0.02 0.055"/>
                                       <site name="l_hand_grip" pos="0 0 -0.06" size="0.01"/>
                                     </body>
                                   </body>
@@ -109,33 +109,33 @@
                         <body name="r_shoulder_pitch_link" pos="0 -0.19 0.115">
                           <joint name="r_shoulder_pitch" type="hinge" axis="0 1 0" range="-3.14 1.22" damping="0.5" armature="0.06984"/>
                           <inertial pos="0 0 0" mass="1.483" fullinertia="0.00285033 0.00187006 0.00187006 0 0 0"/>
-                          <geom name="module_r_shoulder_roll" type="cylinder" size="0.062" fromto="-0.03 0 0 0.03 0 0" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                          <geom name="module_r_shoulder_roll" type="cylinder" size="0.062" fromto="-0.03 0 0 0.03 0 0" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
                           <body name="r_shoulder_roll_link" pos="0 0 0">
                             <joint name="r_shoulder_roll" type="hinge" axis="1 0 0" range="-3.14 0.7" damping="0.5" armature="0.06984"/>
                             <inertial pos="0 0 -0.0935" mass="1.071" fullinertia="0.00102796 0.00102796 0.00147597 0 0 0"/>
-                            <geom name="module_r_shoulder_yaw" type="cylinder" size="0.0525" fromto="0 0 -0.122 0 0 -0.065" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                            <geom name="module_r_shoulder_yaw" type="cylinder" size="0.0525" fromto="0 0 -0.122 0 0 -0.065" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
                             <body name="r_upper_arm" pos="0 0 0">
                               <joint name="r_shoulder_yaw" type="hinge" axis="0 0 1" range="-1.57 1.57" damping="0.5" armature="0.061236"/>
                               <inertial pos="0 0 -0.229852" mass="2.01185" fullinertia="0.01983 0.020278 0.00198057 0 0 0"/>
-                              <geom name="r_upper_arm" pos="0 0 -0.15" rgba="0.2 0.58 0.75 1" friction="0.8 0.005 0.0001" contype="0" conaffinity="1" group="1" type="capsule" size="0.045 0.105"/>
-                              <geom name="module_r_elbow" type="cylinder" size="0.0525" fromto="0 -0.0285 -0.3 0 0.0285 -0.3" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                              <geom name="r_upper_arm" pos="0 0 -0.15" rgba="0.2 0.58 0.75 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="capsule" size="0.045 0.105"/>
+                              <geom name="module_r_elbow" type="cylinder" size="0.0525" fromto="0 -0.0285 -0.3 0 0.0285 -0.3" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
                               <body name="r_forearm" pos="0 0 -0.3">
                                 <joint name="r_elbow" type="hinge" axis="0 1 0" range="-2.62 0.87" damping="0.5" armature="0.061236"/>
                                 <inertial pos="0 0 -0.125124" mass="1.09618" fullinertia="0.00345017 0.00345017 0.000589689 0 0 0"/>
-                                <geom name="r_forearm" pos="0 0 -0.125" rgba="0.58 0.82 0.92 1" friction="0.8 0.005 0.0001" contype="0" conaffinity="1" group="1" type="capsule" size="0.038 0.087"/>
-                                <geom name="module_r_wrist_yaw" type="cylinder" size="0.0265" fromto="0 0 -0.1645 0 0 -0.086" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                                <geom name="r_forearm" pos="0 0 -0.125" rgba="0.58 0.82 0.92 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="capsule" size="0.038 0.087"/>
+                                <geom name="module_r_wrist_yaw" type="cylinder" size="0.0265" fromto="0 0 -0.1645 0 0 -0.086" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
                                 <body name="r_wrist_yaw_link" pos="0 0 -0.194">
                                   <joint name="r_wrist_yaw" type="hinge" axis="0 0 1" range="-1.57 1.57" damping="0.5" armature="0.034347"/>
                                   <inertial pos="0 0 -2.77556e-17" mass="0.544" fullinertia="0.000374861 0.000191012 0.000374861 0 0 0"/>
-                                  <geom name="module_r_wrist_pitch" type="cylinder" size="0.0265" fromto="0 -0.03925 -2.77556e-17 0 0.03925 -2.77556e-17" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                                  <geom name="module_r_wrist_pitch" type="cylinder" size="0.0265" fromto="0 -0.03925 -2.77556e-17 0 0.03925 -2.77556e-17" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
                                   <body name="r_wrist_pitch_link" pos="0 0 0">
                                     <joint name="r_wrist_pitch" type="hinge" axis="0 1 0" range="-1.22 1.22" damping="0.5" armature="0.034347"/>
                                     <inertial pos="0 0 -0.056" mass="0.544" fullinertia="0.000191012 0.000374861 0.000374861 0 0 0"/>
-                                    <geom name="module_r_wrist_roll" type="cylinder" size="0.0265" fromto="-0.03925 0 -0.056 0.03925 0 -0.056" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                                    <geom name="module_r_wrist_roll" type="cylinder" size="0.0265" fromto="-0.03925 0 -0.056 0.03925 0 -0.056" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
                                     <body name="r_hand" pos="0 0 -0.056">
                                       <joint name="r_wrist_roll" type="hinge" axis="1 0 0" range="-1.57 1.57" damping="0.5" armature="0.034347"/>
                                       <inertial pos="0 0 -0.055" mass="1.00371" fullinertia="0.0011459 0.00161638 0.000738142 0 0 0"/>
-                                      <geom name="r_hand" pos="0 0 -0.055" rgba="0.1 0.38 0.55 1" friction="0.8 0.005 0.0001" contype="0" conaffinity="1" group="1" type="box" size="0.0425 0.02 0.055"/>
+                                      <geom name="r_hand" pos="0 0 -0.055" rgba="0.1 0.38 0.55 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="box" size="0.0425 0.02 0.055"/>
                                       <site name="r_hand_grip" pos="0 0 -0.06" size="0.01"/>
                                     </body>
                                   </body>
@@ -156,30 +156,31 @@
       <body name="l_hip_roll_link" pos="0 0.09 -0.15">
         <joint name="l_hip_roll" type="hinge" axis="1 0 0" range="-0.52 0.79" damping="0.5" armature="0.274752"/>
         <inertial pos="0 0 0" mass="2.321" fullinertia="0.00362792 0.00446096 0.00362792 0 0 0"/>
-        <geom name="module_l_hip_pitch" type="cylinder" size="0.062" fromto="0 -0.0425 0 0 0.0425 0" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+        <geom name="module_l_hip_pitch" type="cylinder" size="0.062" fromto="0 -0.0425 0 0 0.0425 0" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
         <body name="l_hip_pitch_link" pos="0 0 0">
           <joint name="l_hip_pitch" type="hinge" axis="0 1 0" range="-2.09 1.57" damping="0.5" armature="0.274752"/>
           <inertial pos="0 0 -0.09975" mass="0.595" fullinertia="0.00035612 0.00035612 0.00023324 0 0 0"/>
-          <geom name="module_l_hip_yaw" type="cylinder" size="0.028" fromto="0 0 -0.1345 0 0 -0.065" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+          <geom name="module_l_hip_yaw" type="cylinder" size="0.028" fromto="0 0 -0.1345 0 0 -0.065" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
           <body name="l_thigh" pos="0 0 0">
             <joint name="l_hip_yaw" type="hinge" axis="0 0 1" range="-0.79 0.79" damping="0.5" armature="0.0324"/>
             <inertial pos="0 0 -0.28475" mass="5.47731" fullinertia="0.101866 0.102699 0.00893684 0 0 0"/>
-            <geom name="l_thigh" pos="0 0 -0.2" rgba="0.9 0.55 0.2 1" friction="0.8 0.005 0.0001" contype="0" conaffinity="1" group="1" type="capsule" size="0.058 0.142"/>
-            <geom name="module_l_knee" type="cylinder" size="0.062" fromto="0 -0.0425 -0.4 0 0.0425 -0.4" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+            <geom name="l_thigh" pos="0 0 -0.2" rgba="0.9 0.55 0.2 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="capsule" size="0.058 0.142"/>
+            <geom name="module_l_knee" type="cylinder" size="0.062" fromto="0 -0.0425 -0.4 0 0.0425 -0.4" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
             <body name="l_shank" pos="0 0 -0.4">
               <joint name="l_knee" type="hinge" axis="0 1 0" range="-1.05 2.44" damping="0.5" armature="0.274752"/>
               <inertial pos="0 0 -0.320447" mass="3.85399" fullinertia="0.0618429 0.062676 0.0053211 0 0 0"/>
-              <geom name="l_shank" pos="0 0 -0.2" rgba="0.96 0.8 0.5 1" friction="0.8 0.005 0.0001" contype="0" conaffinity="1" group="1" type="capsule" size="0.047 0.153"/>
-              <geom name="module_l_ankle_pitch" type="cylinder" size="0.062" fromto="0 -0.0425 -0.4 0 0.0425 -0.4" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+              <geom name="l_shank" pos="0 0 -0.2" rgba="0.96 0.8 0.5 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="capsule" size="0.047 0.153"/>
+              <geom name="module_l_ankle_pitch" type="cylinder" size="0.062" fromto="0 -0.0425 -0.4 0 0.0425 -0.4" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
               <body name="l_ankle_pitch_link" pos="0 0 -0.4">
                 <joint name="l_ankle_pitch" type="hinge" axis="0 1 0" range="-0.52 0.87" damping="0.5" armature="0.274752"/>
                 <inertial pos="-0.09975 0 1.11022e-16" mass="0.595" fullinertia="0.00023324 0.00035612 0.00035612 0 0 0"/>
-                <geom name="module_l_ankle_roll" type="cylinder" size="0.028" fromto="-0.1345 0 1.11022e-16 -0.065 0 1.11022e-16" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                <geom name="module_l_ankle_roll" type="cylinder" size="0.028" fromto="-0.1345 0 1.11022e-16 -0.065 0 1.11022e-16" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
                 <body name="l_foot" pos="0 0 0">
                   <joint name="l_ankle_roll" type="hinge" axis="1 0 0" range="-0.35 0.35" damping="0.5" armature="0.0324"/>
                   <inertial pos="0 0 -0.033" mass="0.48932" fullinertia="0.000545633 0.00272617 0.00291655 0 0 0"/>
-                  <geom name="l_foot" pos="0 0 -0.033" rgba="0.65 0.33 0.1 1" friction="0.8 0.005 0.0001" contype="0" conaffinity="1" group="1" type="box" size="0.125 0.0475 0.033"/>
+                  <geom name="l_foot" pos="0 0 -0.033" rgba="0.65 0.33 0.1 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="box" size="0.125 0.0475 0.033"/>
                   <site name="l_foot_sole" pos="0 0 -0.066" size="0.01"/>
+                  <site name="l_foot_pad" type="box" pos="0 0 -0.066" rgba="0 0 0 0" size="0.135 0.0575 0.01"/>
                 </body>
               </body>
             </body>
@@ -189,30 +190,31 @@
       <body name="r_hip_roll_link" pos="0 -0.09 -0.15">
         <joint name="r_hip_roll" type="hinge" axis="1 0 0" range="-0.79 0.52" damping="0.5" armature="0.274752"/>
         <inertial pos="0 0 0" mass="2.321" fullinertia="0.00362792 0.00446096 0.00362792 0 0 0"/>
-        <geom name="module_r_hip_pitch" type="cylinder" size="0.062" fromto="0 -0.0425 0 0 0.0425 0" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+        <geom name="module_r_hip_pitch" type="cylinder" size="0.062" fromto="0 -0.0425 0 0 0.0425 0" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
         <body name="r_hip_pitch_link" pos="0 0 0">
           <joint name="r_hip_pitch" type="hinge" axis="0 1 0" range="-2.09 1.57" damping="0.5" armature="0.274752"/>
           <inertial pos="0 0 -0.09975" mass="0.595" fullinertia="0.00035612 0.00035612 0.00023324 0 0 0"/>
-          <geom name="module_r_hip_yaw" type="cylinder" size="0.028" fromto="0 0 -0.1345 0 0 -0.065" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+          <geom name="module_r_hip_yaw" type="cylinder" size="0.028" fromto="0 0 -0.1345 0 0 -0.065" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
           <body name="r_thigh" pos="0 0 0">
             <joint name="r_hip_yaw" type="hinge" axis="0 0 1" range="-0.79 0.79" damping="0.5" armature="0.0324"/>
             <inertial pos="0 0 -0.28475" mass="5.47731" fullinertia="0.101866 0.102699 0.00893684 0 0 0"/>
-            <geom name="r_thigh" pos="0 0 -0.2" rgba="0.2 0.58 0.75 1" friction="0.8 0.005 0.0001" contype="0" conaffinity="1" group="1" type="capsule" size="0.058 0.142"/>
-            <geom name="module_r_knee" type="cylinder" size="0.062" fromto="0 -0.0425 -0.4 0 0.0425 -0.4" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+            <geom name="r_thigh" pos="0 0 -0.2" rgba="0.2 0.58 0.75 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="capsule" size="0.058 0.142"/>
+            <geom name="module_r_knee" type="cylinder" size="0.062" fromto="0 -0.0425 -0.4 0 0.0425 -0.4" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
             <body name="r_shank" pos="0 0 -0.4">
               <joint name="r_knee" type="hinge" axis="0 1 0" range="-1.05 2.44" damping="0.5" armature="0.274752"/>
               <inertial pos="0 0 -0.320447" mass="3.85399" fullinertia="0.0618429 0.062676 0.0053211 0 0 0"/>
-              <geom name="r_shank" pos="0 0 -0.2" rgba="0.58 0.82 0.92 1" friction="0.8 0.005 0.0001" contype="0" conaffinity="1" group="1" type="capsule" size="0.047 0.153"/>
-              <geom name="module_r_ankle_pitch" type="cylinder" size="0.062" fromto="0 -0.0425 -0.4 0 0.0425 -0.4" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+              <geom name="r_shank" pos="0 0 -0.2" rgba="0.58 0.82 0.92 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="capsule" size="0.047 0.153"/>
+              <geom name="module_r_ankle_pitch" type="cylinder" size="0.062" fromto="0 -0.0425 -0.4 0 0.0425 -0.4" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
               <body name="r_ankle_pitch_link" pos="0 0 -0.4">
                 <joint name="r_ankle_pitch" type="hinge" axis="0 1 0" range="-0.52 0.87" damping="0.5" armature="0.274752"/>
                 <inertial pos="-0.09975 0 1.11022e-16" mass="0.595" fullinertia="0.00023324 0.00035612 0.00035612 0 0 0"/>
-                <geom name="module_r_ankle_roll" type="cylinder" size="0.028" fromto="-0.1345 0 1.11022e-16 -0.065 0 1.11022e-16" rgba="0.18 0.19 0.21 1" contype="0" conaffinity="0" group="2"/>
+                <geom name="module_r_ankle_roll" type="cylinder" size="0.028" fromto="-0.1345 0 1.11022e-16 -0.065 0 1.11022e-16" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
                 <body name="r_foot" pos="0 0 0">
                   <joint name="r_ankle_roll" type="hinge" axis="1 0 0" range="-0.35 0.35" damping="0.5" armature="0.0324"/>
                   <inertial pos="0 0 -0.033" mass="0.48932" fullinertia="0.000545633 0.00272617 0.00291655 0 0 0"/>
-                  <geom name="r_foot" pos="0 0 -0.033" rgba="0.1 0.38 0.55 1" friction="0.8 0.005 0.0001" contype="0" conaffinity="1" group="1" type="box" size="0.125 0.0475 0.033"/>
+                  <geom name="r_foot" pos="0 0 -0.033" rgba="0.1 0.38 0.55 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="box" size="0.125 0.0475 0.033"/>
                   <site name="r_foot_sole" pos="0 0 -0.066" size="0.01"/>
+                  <site name="r_foot_pad" type="box" pos="0 0 -0.066" rgba="0 0 0 0" size="0.135 0.0575 0.01"/>
                 </body>
               </body>
             </body>
@@ -221,6 +223,70 @@
       </body>
     </body>
   </worldbody>
+  <contact>
+    <exclude body1="head" body2="neck_yaw_link"/>
+    <exclude body1="head" body2="torso"/>
+    <exclude body1="l_ankle_pitch_link" body2="l_foot"/>
+    <exclude body1="l_ankle_pitch_link" body2="l_shank"/>
+    <exclude body1="l_foot" body2="l_shank"/>
+    <exclude body1="l_forearm" body2="l_hand"/>
+    <exclude body1="l_forearm" body2="l_upper_arm"/>
+    <exclude body1="l_forearm" body2="l_wrist_pitch_link"/>
+    <exclude body1="l_forearm" body2="l_wrist_yaw_link"/>
+    <exclude body1="l_hand" body2="l_wrist_pitch_link"/>
+    <exclude body1="l_hand" body2="l_wrist_yaw_link"/>
+    <exclude body1="l_hip_pitch_link" body2="l_hip_roll_link"/>
+    <exclude body1="l_hip_pitch_link" body2="l_thigh"/>
+    <exclude body1="l_hip_pitch_link" body2="pelvis"/>
+    <exclude body1="l_hip_roll_link" body2="l_thigh"/>
+    <exclude body1="l_hip_roll_link" body2="pelvis"/>
+    <exclude body1="l_shank" body2="l_thigh"/>
+    <exclude body1="l_shoulder_pitch_link" body2="l_shoulder_roll_link"/>
+    <exclude body1="l_shoulder_pitch_link" body2="l_upper_arm"/>
+    <exclude body1="l_shoulder_pitch_link" body2="torso"/>
+    <exclude body1="l_shoulder_roll_link" body2="l_upper_arm"/>
+    <exclude body1="l_shoulder_roll_link" body2="torso"/>
+    <exclude body1="l_thigh" body2="pelvis"/>
+    <exclude body1="l_upper_arm" body2="torso"/>
+    <exclude body1="l_wrist_pitch_link" body2="l_wrist_yaw_link"/>
+    <exclude body1="neck_yaw_link" body2="torso"/>
+    <exclude body1="pelvis" body2="r_hip_pitch_link"/>
+    <exclude body1="pelvis" body2="r_hip_roll_link"/>
+    <exclude body1="pelvis" body2="r_thigh"/>
+    <exclude body1="pelvis" body2="spine_lumbar"/>
+    <exclude body1="r_ankle_pitch_link" body2="r_foot"/>
+    <exclude body1="r_ankle_pitch_link" body2="r_shank"/>
+    <exclude body1="r_foot" body2="r_shank"/>
+    <exclude body1="r_forearm" body2="r_hand"/>
+    <exclude body1="r_forearm" body2="r_upper_arm"/>
+    <exclude body1="r_forearm" body2="r_wrist_pitch_link"/>
+    <exclude body1="r_forearm" body2="r_wrist_yaw_link"/>
+    <exclude body1="r_hand" body2="r_wrist_pitch_link"/>
+    <exclude body1="r_hand" body2="r_wrist_yaw_link"/>
+    <exclude body1="r_hip_pitch_link" body2="r_hip_roll_link"/>
+    <exclude body1="r_hip_pitch_link" body2="r_thigh"/>
+    <exclude body1="r_hip_roll_link" body2="r_thigh"/>
+    <exclude body1="r_shank" body2="r_thigh"/>
+    <exclude body1="r_shoulder_pitch_link" body2="r_shoulder_roll_link"/>
+    <exclude body1="r_shoulder_pitch_link" body2="r_upper_arm"/>
+    <exclude body1="r_shoulder_pitch_link" body2="torso"/>
+    <exclude body1="r_shoulder_roll_link" body2="r_upper_arm"/>
+    <exclude body1="r_shoulder_roll_link" body2="torso"/>
+    <exclude body1="r_upper_arm" body2="torso"/>
+    <exclude body1="r_wrist_pitch_link" body2="r_wrist_yaw_link"/>
+    <exclude body1="spine_lumbar" body2="spine_thoracic"/>
+    <exclude body1="spine_lumbar" body2="trunk_pitch_2_link"/>
+    <exclude body1="spine_thoracic" body2="torso"/>
+    <exclude body1="spine_thoracic" body2="trunk_pitch_2_link"/>
+    <exclude body1="spine_thoracic" body2="trunk_pitch_3_link"/>
+    <exclude body1="torso" body2="trunk_pitch_3_link"/>
+  </contact>
+  <sensor>
+    <gyro name="gyro" site="imu"/>
+    <accelerometer name="accel" site="imu"/>
+    <touch name="l_sole_force" site="l_foot_pad"/>
+    <touch name="r_sole_force" site="r_foot_pad"/>
+  </sensor>
   <equality>
     <joint joint1="trunk_yaw_2" joint2="trunk_yaw" polycoef="0 1 0 0 0" solref="0.004 1"/>
     <joint joint1="trunk_pitch_2" joint2="trunk_pitch" polycoef="0 1 0 0 0" solref="0.004 1"/>

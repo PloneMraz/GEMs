@@ -5,19 +5,25 @@
 Run the simulation prototype through its tasks and record what the joints were asked.
 
     pip install "mujoco>=4" numpy scipy
-    python3 variants/sim-prototype/simulate.py                 # every task; writes results.csv
+    python3 variants/sim-prototype/simulate.py                 # every task; writes results.csv, falls.csv
     python3 variants/sim-prototype/simulate.py walk            # one task, writes nothing
     MUJOCO_GL=egl python3 variants/sim-prototype/simulate.py --video media/x.webm   # films it; needs ffmpeg and Pillow
 
 The controller is a test driver, not GEMs' controller and not its firmware. It
-reads the simulator's true state (no sensor, no delay, no noise) and knows every
-mass, a held load included. Every 2 ms it finds the joint accelerations and the
-sole forces that best meet the task, forces that can only push and stay inside
-the friction of the sole, and sends the torques; a module never gives more than
-its peak, less as it turns faster.
+knows the world only through senses.py: encoders, one inertial unit and the
+force under each sole, with their errors, late. Its picture of the body is the
+declared one, while the body in the world weighs up to 5% more or less in every
+part. Every 2 ms it finds the joint accelerations and the sole forces that best
+meet the task, forces that can only push and stay inside the friction of the
+sole, and sends the torques; a module never gives more than its peak, less as
+it turns faster. When it finds itself falling it stops balancing and braces.
+
+Limbs, modules and held loads touch one another and the floor. A task in
+which anything but a sole has touched something is not done, falls apart.
 """
 import argparse
 import concurrent.futures
+import copy
 import csv
 import math
 import os
@@ -25,6 +31,7 @@ import pathlib
 import subprocess
 import sys
 import tempfile
+from collections import deque
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")       # tasks run side by side, one core each
 
@@ -35,10 +42,16 @@ from scipy.optimize import nnls
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import prototype as pt  # noqa: E402
+import senses  # noqa: E402
 
 G = 9.81
 CTRL_DT = 0.002
 MU = 0.6                    # friction the controller lets itself use; the floor has more
+DELAY = 0.004               # s from a reading to the torque it leads to: 1 ms to acquire (firmware/ARCHITECTURE.md),
+                            # 2 for the balance loop, 1 for the drive to answer (assumed)
+MASS_ERR, PLACE_ERR = 0.05, 0.005   # how far a link's mass and centre (m) may be from the declared (assumed)
+TORQUE_ERR = 0.02           # how far a module's torque may be from the one asked (assumed)
+SEED = 1                    # draws the errors; the same seed gives the same run
 BUS = pt.asz.BUS_V[1]       # nominal pack voltage; the modules' speeds are the sheets' at 48 V
 
 
@@ -67,7 +80,7 @@ class Body:
         spec = mujoco.MjSpec.from_file(str(pt.OUT))
         for hand, kg, at, half in payload:
             spec.body(hand).add_geom(name="load_" + hand, type=mujoco.mjtGeom.mjGEOM_BOX, size=half, pos=at, mass=kg,
-                                     contype=0, conaffinity=0, rgba=[0.75, 0.2, 0.15, 1])
+                                     contype=2, conaffinity=3, rgba=[0.75, 0.2, 0.15, 1])
         # a geom's mass only counts where the inertial is not given: add it by hand
         self.m = m = spec.compile()
         for hand, kg, at, half in payload:
@@ -113,6 +126,16 @@ class Body:
         self.mass = float(m.body_subtreemass[1])
         self.lo, self.hi = (np.array([m.joint(n).range[k] for n in self.names]) for k in (0, 1))
 
+    def world(self, seed):
+        """The same body as the world has it: every link's mass and centre a little off."""
+        m, r = copy.deepcopy(self.m), np.random.default_rng(1000 + seed)
+        e = 1 + r.uniform(-MASS_ERR, MASS_ERR, m.nbody)
+        m.body_mass[:] *= e
+        m.body_inertia[:] *= e[:, None]
+        m.body_ipos[1:] += r.uniform(-PLACE_ERR, PLACE_ERR, (m.nbody - 1, 3)) * (m.body_mass[1:, None] > 0.1)
+        mujoco.mj_setConst(m, mujoco.MjData(m))
+        return m, 1 + r.uniform(-TORQUE_ERR, TORQUE_ERR, m.nu)
+
     def limit(self, tau, w):
         """What the modules can give: peak at rest, falling in a straight line to
         nothing at the top speed; braking keeps the peak. No maker's curve is used."""
@@ -123,12 +146,35 @@ class Body:
 
 POSE = {"l_shoulder_roll": 0.12, "r_shoulder_roll": -0.12, "l_elbow": -0.35, "r_elbow": -0.35}
 FOOT = pt.gu.SEG["foot"]
+# When a fall is taken as certain, and the posture it is met in. Found by trial in this simulation.
+LOST, LOST_WALKING, TILTED = 0.05, 0.16, 0.5
+BRACE_IN, BRACE_HOLD, BRACE_OUT = 0.30, 1.5, 1.0       # s: into the posture, held, let go
+MIRRORED = ("hip_roll", "hip_yaw", "ankle_roll", "shoulder_roll", "shoulder_yaw", "wrist_roll")
+BRACE = {                   # rad; what is not named goes to zero
+    "front": {"trunk_pitch": -0.45, "hip_pitch": -0.77, "knee": 1.38, "ankle_pitch": -0.80, "hip_roll": 0.03,
+              "shoulder_pitch": -1.56, "elbow": -0.82, "neck_pitch": -0.64},
+    "back": {"trunk_pitch": 0.30, "hip_pitch": -1.20, "knee": 1.50, "ankle_pitch": -0.30, "hip_roll": 0.10,
+             "shoulder_pitch": 0.60, "shoulder_roll": 0.30, "elbow": -0.40, "neck_pitch": 0.50},
+    "left": {"trunk_pitch": -0.08, "hip_pitch": -1.34, "knee": 0.93, "ankle_pitch": -0.26, "hip_roll": 0.18,
+             "shoulder_pitch": -0.45, "shoulder_roll": 0.42, "elbow": -1.55, "neck_pitch": 0.22},
+}
+BRACE["right"] = BRACE["left"]          # mirrored where it is used
 
 
 class Run:
-    def __init__(self, seconds, payload=(), pose=None, drop=0.045):
+    """One run. `m`, `d` are the body's own picture of itself, all that the
+    controller and the plans read; `wm`, `wd` are the world, which only the
+    sensors, the push, the film and the log read."""
+
+    def __init__(self, seconds, payload=(), pose=None, drop=0.045, seed=None, delay=None, brace=True, falls=False):
         self.b = b = Body(payload)
+        self.seed = SEED if seed is None else seed
+        self.late = round(((DELAY if delay is None else delay) - senses.DT) / senses.DT)
+        self.falls, self.can_brace = falls, brace
+        self.wm, self.gain = b.world(self.seed)
+        self.wd = mujoco.MjData(self.wm)
         self.m, self.T = b.m, seconds
+        self.m.opt.disableflags |= mujoco.mjtDisableBit.mjDSBL_CONTACT     # its picture feels no floor
         self.d = mujoco.MjData(self.m)
         self.pose = np.zeros(len(b.names))
         for k, v in {**POSE, **(pose or {})}.items():
@@ -139,7 +185,7 @@ class Run:
         self.corners = np.array([[x, y, -FOOT["h"]] for x in (-FOOT["d"] / 2, FOOT["d"] / 2) for y in (-FOOT["w"] / 2, FOOT["w"] / 2)])
         self.Si = np.linalg.pinv(b.S)
         self.stance = {"l_foot": True, "r_foot": True}
-        self.log = []
+        self.log, self.err = [], []
         self.com0 = self.d.subtree_com[1].copy()
         self.foot0 = {n: self.d.body(n).xpos.copy() for n in self.feet}
         self.ref = dict(com=self.com0.copy(), dcom=np.zeros(3), ddcom=np.zeros(3), pose=self.pose.copy(),
@@ -147,7 +193,16 @@ class Run:
         self.kcom, self.dcom = np.array([16.0, 16.0, 60.0]), np.array([8.0, 8.0, 15.0])
         self.omega = math.sqrt(G / self.com0[2])
         self.zmp_ref = None
-        self.fallen = None
+        self.fallen = self.bracing = None
+        self.floor = self.wm.geom("floor").id
+        self.sole = np.isin(np.arange(self.wm.ngeom), [self.wm.geom(n).id for n in self.feet])
+        self.touched, self.hits, self.touching = {}, {}, set()
+        self.wd.qpos[:] = self.d.qpos
+        mujoco.mj_forward(self.wm, self.wd)
+        self.senses = senses.Senses(self.wm, b.names, self.seed)
+        z = self.senses.read(self.wd, self.wd.qpos, self.wd.qvel)
+        R = self.wd.site("imu").xmat.reshape(3, 3).copy()
+        self.est = senses.Estimator(self.m, b.S, z["q"], self.d.qpos[:3].copy(), self.senses.start_up(R))
 
     def crouch(self, drop):
         """Bend the knees until the pelvis is `drop` lower, soles flat on the floor."""
@@ -236,8 +291,7 @@ class Run:
         tau = (M @ a + h - B @ f_)[6:] / b.gear       # at the module's output
         w = v[6:] * b.gear
         tau = b.limit(tau, w)
-        d.ctrl[:] = tau
-        return tau, w
+        return tau
 
     def clip_support(self, z):
         """Keep a wanted centre of pressure inside the soles that stand."""
@@ -246,32 +300,116 @@ class Run:
         hi = np.max(pts, axis=0) + np.array([FOOT["d"] / 2, FOOT["w"] / 2]) * 0.88
         return np.clip(z, lo, hi)
 
+    def falling(self):
+        """Past saving, as far as the body can tell: which way, or None. While it
+        stands, the point it is toppling over is well outside the soles; while it
+        walks, far from where the step wants it; or the chest is far from upright."""
+        d = self.d
+        xi = d.subtree_com[1][:2] + self.vcom()[:2] / self.omega
+        off = xi - (self.clip_support(xi) if self.zmp_ref is None else self.ref["dcm"])
+        tilt = d.body("torso").xmat.reshape(3, 3)[:2, 2]
+        self.off = max(getattr(self, "off", 0.0), float(np.linalg.norm(off)))
+        if np.linalg.norm(off) > (LOST if self.zmp_ref is None else LOST_WALKING) or np.linalg.norm(tilt) > TILTED:
+            return off + tilt
+        return None
+
+    def vcom(self):
+        J = np.zeros((3, self.m.nv))
+        mujoco.mj_jacSubtreeCom(self.m, self.d, J, 1)
+        return J @ self.d.qvel
+
+    def brace(self, t):
+        """Fold toward the floor on the side it falls to, then let go: down is
+        only safe if the body lies there with no torque at all (spec 07.3)."""
+        t0, way, q0 = self.bracing
+        b, d = self.b, self.d
+        q, dq = d.qpos[b.qadr], d.qvel[b.dadr]
+        x, y = way @ d.body("pelvis").xmat.reshape(3, 3)[:2, :2]
+        kind = "front" if x > 2 * abs(y) else "back" if -x > 0.5 * abs(y) else "left" if y > 0 else "right"
+        want = np.zeros(len(b.names))
+        for j, v in BRACE[kind].items():
+            for n in ([j] if j in b.names else ["l_" + j, "r_" + j]):
+                want[b.names.index(n)] = -v if n[0] == "r" and n[2:] in MIRRORED else v
+        want = np.clip(want, b.lo + 0.03, b.hi - 0.03)
+        s = smooth((t - t0) / BRACE_IN)[0]
+        hold = 1 - smooth((t - t0 - BRACE_HOLD) / BRACE_OUT)[0]     # to no torque at all
+        kp = np.minimum(b.peak * b.gear * 2.5, 400.0)
+        tau = hold * (kp * (q0 + (want - q0) * s - q) - 0.12 * kp * dq) / b.gear
+        return b.limit(tau, dq * b.gear)
+
+    def feel(self, t, v):
+        """Note what touches what in the world besides sole and floor, and how fast it struck."""
+        m, d = self.wm, self.wd
+        now, geoms = set(), d.contact.geom
+        for c in np.flatnonzero(~(self.sole[geoms].any(axis=1) & (geoms == self.floor).any(axis=1))):
+            g = geoms[c]
+            one, two = sorted((m.geom(g[0]).name, m.geom(g[1]).name), key=lambda n: n != "floor")
+            now.add((one, two))
+            self.touched.setdefault((one, two), t)
+            if one == "floor" and (one, two) not in self.touching:
+                bid = m.geom_bodyid[m.geom(two).id]
+                J = np.zeros((3, m.nv))
+                mujoco.mj_jac(m, d, J, None, d.contact.pos[c], bid)
+                k = m.body(bid).name
+                self.hits[k] = max(self.hits.get(k, 0.0), -float(J[2] @ v))
+        self.touching = now
+
     def go(self, plan, push=None, video=None):
-        m, d = self.m, self.d
-        every = round(CTRL_DT / m.opt.timestep)
-        frames = Film(m, *video) if video else None
-        steps = round(self.T / m.opt.timestep)
-        for k in range(steps):
-            t = d.time
+        m, d, b, wm, wd = self.m, self.d, self.b, self.wm, self.wd
+        every = round(CTRL_DT / wm.opt.timestep)
+        frames = Film(wm, *video) if video else None
+        mujoco.mj_forward(m, d)
+        cmd = self.control()                # what holds it as the run begins
+        sent = deque()
+        for k in range(round(self.T / wm.opt.timestep)):
+            t = k * wm.opt.timestep
+            if k:
+                self.est.step(z)
             if k % every == 0:
-                plan(self, t)
-                mujoco.mj_forward(m, d)
-                tau, w = self.control()
-                self.log.append(np.concatenate([[t], d.qpos[:3], d.subtree_com[1], tau, w]))
-                up = d.body("torso").xmat.reshape(3, 3)[2, 2]
-                if up < 0.5 or d.qpos[2] < 0.35:
+                if k:
+                    self.est.write(d)
+                    mujoco.mj_forward(m, d)
+                if self.bracing is None:
+                    plan(self, t)
+                    way = self.falling()
+                    if way is not None and self.can_brace is not None:
+                        self.bracing = (t, way, d.qpos[b.qadr].copy())
+                if self.bracing is None:
+                    tau = self.control()
+                else:
+                    tau = self.brace(t) if self.can_brace else np.zeros(len(b.names))
+                sent.append((k + self.late, tau))
+            while sent and sent[0][0] <= k:
+                cmd = sent.popleft()[1]
+            w = wd.qvel[b.dadr] * b.gear
+            wd.ctrl[:] = tau = b.limit(cmd * self.gain, w)
+            if k % every == 0:
+                self.log.append(np.concatenate([[t], wd.qpos[:3], wd.subtree_com[1], tau, w]))
+                self.err.append(self.error())
+                up = wd.body("torso").xmat.reshape(3, 3)[2, 2]
+                if self.fallen is None and (up < 0.5 or wd.qpos[2] < 0.35):
                     self.fallen = t
-                    break
-            d.xfrc_applied[:] = 0
+                    if not self.falls:
+                        break
+            wd.xfrc_applied[:] = 0
             if push and push[0] <= t < push[0] + push[1]:
-                d.xfrc_applied[m.body("torso").id, :3] = push[2]
-            mujoco.mj_step(m, d)
-            if frames and d.time * 30 >= frames.n:
-                frames.shoot(d)
+                wd.xfrc_applied[wm.body("torso").id, :3] = push[2]
+            q, v = wd.qpos.copy(), wd.qvel.copy()
+            mujoco.mj_step(wm, wd)
+            z = self.senses.read(wd, q, v)  # as things stood when the step began: 1 ms old when used
+            self.feel(t, v)
+            if frames and wd.time * 30 >= frames.n:
+                frames.shoot(wd)
         if frames:
             frames.close()
-        self.log = np.array(self.log)
+        self.log, self.err = np.array(self.log), np.array(self.err)
         return self
+
+    def error(self):
+        """How wrong the estimate is: tilt (rad), speed of the pelvis (m/s), place (m)."""
+        d, w = self.d, self.wd
+        A, B = (x.body("pelvis").xmat.reshape(3, 3) for x in (d, w))
+        return [np.linalg.norm(A[2] - B[2]), np.linalg.norm(d.qvel[:3] - w.qvel[:3]), np.linalg.norm(d.qpos[:3] - w.qpos[:3])]
 
 
 class Film:
@@ -306,6 +444,12 @@ def stand(**k):
 
 def push(force=(0, 0, 0), **k):
     return Run(6.0).go(lambda r, t: None, push=(1.0, 0.1, np.array(force, float)), **k)
+
+
+def fall(force=(0, 0, 0), brace=True, **k):
+    """A push too strong to stand against, and what becomes of the body. With
+    `brace` false the motors go dead where the fall is noticed, to compare."""
+    return Run(6.5, brace=brace, falls=True).go(lambda r, t: None, push=(0.5, 0.1, np.array(force, float)), **k)
 
 
 def move_pose(r, start, targets, t, t0, dt):
@@ -365,7 +509,6 @@ class Walk:
 
     def setup(self, r):
         y = {n: r.foot0[n][1] for n in r.feet}
-        self.z = r.foot0["l_foot"][2]
         x0 = r.foot0["l_foot"][0]
         # support foot of each step, and where the swing foot lands
         self.sup, self.land = [], []
@@ -398,7 +541,7 @@ class Walk:
         w0, ref = r.omega, r.ref
         r.zmp_ref = self.start.copy()
         ref["dcm"] = self.start.copy()
-        ref["com"][2] = r.com0[2]
+        ref["com"][2] = r.com0[2] - r.foot0["l_foot"][2] + np.mean([r.d.body(n).xpos[2] for n in r.feet if r.stance[n]])
         tau = t - self.t0
         for n in r.feet:
             r.stance[n] = True
@@ -434,10 +577,7 @@ class Walk:
             self.moved[i] = foot.copy()
         a = self.moved[i]
         # where the divergent component will be when this step ends
-        com = r.d.subtree_com[1]
-        J = np.zeros((3, r.m.nv))
-        mujoco.mj_jacSubtreeCom(r.m, r.d, J, 1)
-        xi = com[:2] + (J @ r.d.qvel)[:2] / w0
+        xi = r.d.subtree_com[1][:2] + r.vcom()[:2] / w0
         err = (xi - ref["dcm"]) * math.exp(w0 * (self.T - ph) * 0.6)
         if s0 < 0.75:
             goal = b + drift + np.clip(err, [-0.12, -self.SIDE], [0.12, self.SIDE])
@@ -451,7 +591,7 @@ class Walk:
         p[:2] = a[:2] + (self.goal - a[:2]) * s
         dp[:2], ddp[:2] = (self.goal - a[:2]) * ds / T, (self.goal - a[:2]) * dds / T**2
         u = math.sin(math.pi * s0)
-        p[2] = self.z + self.h * u * u - 0.004 * s0
+        p[2] = r.d.body(sup).xpos[2] + self.h * u * u - 0.004 * s0
         dp[2] = self.h * math.pi / T * math.sin(2 * math.pi * s0)
         ddp[2] = 2 * self.h * (math.pi / T)**2 * math.cos(2 * math.pi * s0)
         ref["swing"] = (p, dp, ddp)
@@ -471,7 +611,23 @@ TASKS = {
     "walk": (walk, "Walk 16 steps of 0.30 m, 0.7 s each, stop"),
     "walk_push": (lambda **k: walk(push=(4.0, 0.1, np.array([0.0, 80.0, 0.0])), **k), "The same walk, 80 N sideways for 0.1 s"),
     "walk_fast": (lambda **k: walk(0.40, 0.50, 0.10, 16, drop=0.07, **k), "Walk 16 steps of 0.40 m, two a second, stop"),
+    "fall_front": (lambda **k: fall((350, 0, 0), **k), "Pushed over forward, 350 N for 0.1 s"),
+    "fall_back": (lambda **k: fall((-400, 0, 0), **k), "Pushed over backward, 400 N for 0.1 s"),
+    "fall_side": (lambda **k: fall((0, 450, 0), **k), "Pushed over sideways, 450 N for 0.1 s"),
 }
+FALLS = [n for n in TASKS if n.startswith("fall")]
+TRUNK = ("pelvis", "spine_lumbar", "spine_thoracic", "torso")
+# The ankle pitch drum, 62 mm in radius, turns 66 mm above the floor: it touches
+# as soon as the shank leans about 6 deg to the side. A finding on the layout,
+# printed every time and not counted against the task.
+LOW = ("module_l_ankle_pitch", "module_r_ankle_pitch")
+STILL = 0.5                 # rad/s (or m/s): slower than this in every joint at the end is lying still
+
+
+def strikes(r):
+    """Fastest speed at which head, trunk and hands met the floor, m/s; and whether it lies still."""
+    top = lambda *n: max(r.hits.get(x, 0.0) for x in n)
+    return top("head"), top(*TRUNK), top("l_hand", "r_hand"), float(np.abs(r.wd.qvel).max()) < STILL
 
 
 def report(name, r):
@@ -481,8 +637,21 @@ def report(name, r):
     use = np.abs(tau) / b.peak
     power = np.clip(tau * w, 0, None).sum(axis=1)
     fast = [x for i, x in enumerate(b.names) if np.abs(w[:, i]).max() > b.wmax[i]]
-    ok = r.fallen is None and not fast          # a joint turned faster than its module can is not a pass
-    out = ["\n%s: %s" % (name, "done" if ok else "FELL at %.2f s" % r.fallen if r.fallen else "FAILED, faster than the module turns: " + ", ".join(fast))]
+    touched = [x for x in r.touched if x[1] not in LOW]
+    if name in FALLS:                           # the floor may spin a joint faster than its motor could
+        ok = r.bracing is not None and strikes(r)[3]
+        out = ["\n%s: %s" % (name, "down and still, no torque" if ok else "FAILED, not down and still")]
+        out.append("  known as a fall %.2f s after the push began; down %.2f s later" % (r.bracing[0] - 0.5, r.fallen - r.bracing[0]) if ok and r.fallen else "  never down")
+        if fast:
+            out.append("  turned faster than their modules: " + ", ".join(fast))
+    else:                                       # a joint turned faster than its module can is not a pass, nor is a knock
+        ok = r.fallen is None and not fast and not touched and r.bracing is None
+        out = ["\n%s: %s" % (name, "done" if ok else "FELL at %.2f s" % r.fallen if r.fallen else "GAVE UP at %.2f s" % r.bracing[0] if r.bracing
+                             else "FAILED, touched: " + ", ".join("/".join(x) for x in touched) if touched else "FAILED, faster than the module turns: " + ", ".join(fast))]
+    if any(x[1] in LOW for x in r.touched) and name not in FALLS:
+        out.append("  the ankle pitch drum brushed the floor")
+    out.append("  the estimate was off by at most %.2f deg in tilt and %.2f m/s, and by %.0f mm in place at the end" % (
+        math.degrees(r.err[:, 0].max()), r.err[:, 1].max(), 1000 * r.err[-1, 2]))
     out.append("  centre of mass moved %.2f m forward, %+.2f m sideways; joint power, peak %.0f W, mean %.0f W" % (
         com[-1, 0] - com[0, 0], com[-1, 1] - com[0, 1], power.max(), power.mean()))
     v = com[len(com) // 3:2 * len(com) // 3, 0]
@@ -503,22 +672,31 @@ def report(name, r):
 def one(name, video=None):
     text = TASKS[name][1]
     r = TASKS[name][0](video=(video, text) if video else None)
-    return report(name, r)
+    ok, rows, out = report(name, r)
+    falls = []
+    if name in FALLS:                           # and the same push with dead motors
+        limp = TASKS[name][0](brace=False)
+        for how, x in (("braced", r), ("limp", limp)):
+            a = strikes(x)
+            falls.append((name, how) + tuple("%.2f" % v for v in a[:3]) + ("yes" if a[3] else "no",))
+            out += "\n  %-7s met the floor at: head %.2f, trunk %.2f, hands %.2f m/s" % ((how,) + a[:3])
+        ok = ok and strikes(r)[0] < strikes(limp)[0]
+    return ok, rows, out, falls
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Run the simulation prototype")
-    ap.add_argument("task", nargs="?", choices=list(TASKS), help="one task; without it, all of them, and results.csv is written")
+    ap.add_argument("task", nargs="?", choices=list(TASKS), help="one task; without it, all of them, and results.csv and falls.csv are written")
     ap.add_argument("--video", help="film to this .webm")
     a = ap.parse_args(argv)
     names = [a.task] if a.task else list(TASKS)
-    good, rows = True, []
+    good, rows, falls = True, [], []
     with tempfile.TemporaryDirectory() as tmp:
         clips = [str(pathlib.Path(tmp) / (n + ".webm")) if a.video else None for n in names]
         with concurrent.futures.ProcessPoolExecutor(min(len(names), max(1, (os.cpu_count() or 2) // 2))) as pool:
-            for ok, x, text in pool.map(one, names, clips):
+            for ok, x, text, y in pool.map(one, names, clips):
                 print(text)
-                good, rows = good and ok, rows + x
+                good, rows, falls = good and ok, rows + x, falls + y
         if a.video:
             lst = pathlib.Path(tmp) / "list.txt"
             lst.write_text("".join("file '%s'\n" % c for c in clips))
@@ -529,6 +707,10 @@ def main(argv=None):
             c.writerow(["task", "done", "joint", "module", "peak_nm", "module_peak_nm", "rms_nm", "module_continuous_nm", "speed_rpm", "module_rpm_at_40v8"])
             for x in rows:
                 c.writerow(x[:4] + tuple("%.1f" % v for v in x[4:10]))
+        with open(HERE / "falls.csv", "w", newline="", encoding="utf-8") as fh:
+            c = csv.writer(fh, lineterminator="\n")
+            c.writerow(["task", "how", "head_m_s", "trunk_m_s", "hands_m_s", "still_at_the_end"])
+            c.writerows(falls)
     return 0 if good else 1
 
 

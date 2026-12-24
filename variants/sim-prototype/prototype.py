@@ -86,6 +86,14 @@ ROTOR = {"EC-A4315-P2-36": 25.0, "EC-A8116-P1-18": 189.0, "EC-A10020-P1-12": 485
 DAMPING = 0.5           # Nm s/rad at the output; no maker publishes one (assumed)
 SOLE_FRICTION = 0.8     # dry rubber on a floor (assumed)
 TRUNK_SEGMENTS = 3
+IMU_AT = (0.0, 0.0, 0.10)   # in the chest, as the BOM's GEM-13030; the place is a choice
+
+
+# The skeleton draws the trunk as one box 320 mm wide, which the hanging upper
+# arms (inner face at 137.5 mm) would stand inside. Where the arms hang, the
+# variant's trunk is narrower; its mass and inertia keep the skeleton's box.
+WAIST_W = 0.25
+NARROW = ("spine_lumbar", "spine_thoracic")
 
 
 def configure():
@@ -257,7 +265,7 @@ def generate():
     w = ET.SubElement(mj, "worldbody")
     ET.SubElement(w, "light", type="directional", pos="1 -2 4", dir="-0.2 0.4 -1", diffuse="0.45 0.45 0.45", castshadow="true")
     ET.SubElement(w, "geom", name="floor", type="plane", size="20 20 0.1", material="floor",
-                  friction=f(SOLE_FRICTION, 0.005, 0.0001), contype="1", conaffinity="1")
+                  friction=f(SOLE_FRICTION, 0.005, 0.0001), contype="1", conaffinity="2")
     stand = gu.SEG["pelvis"]["h"] + gu.SEG["thigh"]["h"] + gu.SEG["shank"]["h"] + gu.SEG["foot"]["h"]
 
     def add(parent_el, link):
@@ -284,30 +292,40 @@ def generate():
         if seg in gu.SEG:
             s = gu.SEG[seg]
             g = ET.SubElement(el, "geom", name=link, pos=f(0, 0, gu.seg_centre_z(seg)), rgba=f(*gu.colour(link, seg), 1),
-                              friction=f(SOLE_FRICTION, 0.005, 0.0001), contype="0", conaffinity="1", group="1")
+                              friction=f(SOLE_FRICTION, 0.005, 0.0001), contype="2", conaffinity="3", group="1")
             if s["kind"] == "box":
                 g.set("type", "box")
-                g.set("size", f(s["d"] / 2, s["w"] / 2, s["h"] / 2))
+                g.set("size", f(s["d"] / 2, (WAIST_W if seg in NARROW else s["w"]) / 2, s["h"] / 2))
             else:
                 g.set("type", "capsule")
                 g.set("size", f(s["r"], max(s["h"] / 2 - s["r"], 0.01)))
         for _, name, _, c, kind, size in by_link.get(link, []):
-            if name in dims:             # the module as drawn: seen, not touched
+            if name in dims:             # the module as drawn
                 e = [0.0, 0.0, 0.0]
                 e[size[2]] = size[1] / 2
                 ET.SubElement(el, "geom", name="module_" + name, type="cylinder", size=f(size[0]),
                               fromto=f(*(a - b for a, b in zip(c, e)), *(a + b for a, b in zip(c, e))),
-                              rgba="0.18 0.19 0.21 1", contype="0", conaffinity="0", group="2")
-        if link == "pelvis":
-            ET.SubElement(el, "site", name="imu", size="0.01")
+                              rgba="0.18 0.19 0.21 1", friction=f(SOLE_FRICTION, 0.005, 0.0001), contype="2", conaffinity="3", group="2")
+        if link == "torso":
+            ET.SubElement(el, "site", name="imu", pos=f(*IMU_AT), size="0.01")
         if seg == "foot":
             ET.SubElement(el, "site", name=link + "_sole", pos=f(0, 0, -gu.SEG["foot"]["h"]), size="0.01")
+            ET.SubElement(el, "site", name=link + "_pad", type="box", pos=f(0, 0, -gu.SEG["foot"]["h"]), rgba="0 0 0 0",
+                          size=f(gu.SEG["foot"]["d"] / 2 + 0.01, gu.SEG["foot"]["w"] / 2 + 0.01, 0.01))
         if seg == "hand":
             ET.SubElement(el, "site", name=link + "_grip", pos=f(0, 0, -asz.WRIST_TO_GRIP), size="0.01")
         for c in kids.get(link, []):
             add(el, c)
 
     add(w, "pelvis")
+    con = ET.SubElement(mj, "contact")
+    for one, two in neighbours(kids, {l for l in by_link}):
+        ET.SubElement(con, "exclude", body1=one, body2=two)
+    sen = ET.SubElement(mj, "sensor")
+    ET.SubElement(sen, "gyro", name="gyro", site="imu")
+    ET.SubElement(sen, "accelerometer", name="accel", site="imu")
+    for p in ("l_", "r_"):
+        ET.SubElement(sen, "touch", name=p + "sole_force", site=p + "foot_pad")
     eq = ET.SubElement(mj, "equality")
     act = ET.SubElement(mj, "actuator")
     for j in robot.findall("joint"):
@@ -319,6 +337,30 @@ def generate():
         peak = asz.module(base(name))[2]
         ET.SubElement(act, "motor", name=name, joint=name, gear=f(k), ctrlrange=f(-peak, peak))
     return mj, items
+
+
+def neighbours(kids, bodies):
+    """Pairs of bodies that share a joint and so are never checked against each
+    other: no drawn segment lies between them on the way from one to the other."""
+    up = {c: p for p, cs in kids.items() for c in cs}
+    drawn = lambda l: (l[2:] if l[:2] in ("l_", "r_") else l) in gu.SEG
+
+    def line(l):
+        out = [l]
+        while out[-1] in up:
+            out.append(up[out[-1]])
+        return out
+    names, out = sorted(bodies), []
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            la, lb = line(a), line(b)
+            top = next(x for x in la if x in lb)
+            between = la[1:la.index(top) + 1] + lb[1:lb.index(top)] if a != top else lb[1:lb.index(top)]
+            if b == top:
+                between = la[1:la.index(top)]
+            if not any(drawn(x) for x in between):
+                out.append((a, b))
+    return out
 
 
 def audit(mj, items):

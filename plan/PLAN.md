@@ -47,7 +47,7 @@ The specification admits laboratory technology where the physics exists but the 
 | Audit log, agency tagging | **L4** in reference form | `reference/`, 36 tests |
 | Firmware | L1 | `firmware/ARCHITECTURE.md` |
 | Kinematic simulation model | L4 for kinematics only | `hardware/sim-model/` — inertias estimated |
-| Simulation prototype, a lower-spec variant beside the reference (Plone, 2026-12-24) | Runs in simulation, on estimated structure and a test controller with the true state | [`variants/sim-prototype/`](../variants/sim-prototype/README.md) — what is missing is listed there |
+| Simulation prototype, a lower-spec variant beside the reference (Plone, 2026-12-24) | Runs in simulation, on estimated structure, with a test controller fed by sensors whose errors are partly assumed | [`variants/sim-prototype/`](../variants/sim-prototype/README.md) — what is missing is listed there |
 | Everything else | L0 | — |
 
 No item is at L3. The engineering BOM exists — [`hardware/bom/`](../hardware/bom/), 206 part numbers in a multi-level structure, with MBOM routings and an SBOM — with one selected manufacturer part and one verified price (the AKH70-16, [`avl.csv`](../hardware/bom/avl.csv)).

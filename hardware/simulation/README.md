@@ -117,7 +117,7 @@ Four further draws, with pushes from 0.9 to 1.15 of these, held up when pushed s
 - **Forward, the head still strikes**, and how hard depends on small things: at about half of the limp fall's speed in the table. Moving the hip's modules by 12 mm took the tabled run from 1.62 to 0.62, and moving trunk roll's by 16 and the pack by 11 to 17 took it to 1.57; before that last move the worst draw was 2.60. No one of these figures stands for the design.
 - **Forward, the body can come to rest on its arms and slip off them later.** Before the pack moved, the tabled run lay nearly still from the fourth second, and just after the sixth the right arm slipped and the pelvis shifted by 3 cm. The falls were watched to 6.5 s until this showed.
 - **Diagonally forward** bracing does not protect it: 1.0–2.9 over eight falls, against 0.9–3.6 limp.
-- **Pushed over while walking**, sideways, bracing did no better than going limp. Forward it did, the head at 0–1.6 against 0–5.3 over four falls.
+- **Pushed over while walking**, sideways, bracing did no better than going limp. Forward it did: over four pushes the head struck at 0.8, 1.6, 0.2 and 0 m/s against 2.2, 5.3, 1.7 and 0. In the last, neither head, trunk nor hands met the floor, braced or limp.
 - **The hands take the blow**, at 2.3 to 3.2 m/s in these three falls and up to 5.0 in the others. Nothing here says that an RH56 class hand survives it.
 
 These are speeds and not forces: the simulated bodies are rigid, without the impact protectors, so its forces would mean nothing. The floor also spins the wrists and the neck past their modules' speed.

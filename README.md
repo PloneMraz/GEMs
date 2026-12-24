@@ -34,13 +34,13 @@ Open-source designs of a physical robot body.
 
 **Documentation:** https://plonemraz.github.io/vault/gems/
 
-GEMs specifies a ~1.65 m humanoid body whose purpose is to acquire physical experience on behalf of a controller that lives wholly off it: the Main Controller, on an IPC, for which each GEMs unit is a set of sensors and effectors. It is a **platform specification**: it declares capability envelopes and the trade-offs between them, and deliberately leaves the operating point to whoever runs the body.
+GEMs specifies a ~1.65 m humanoid body whose purpose is to acquire physical experience on behalf of a controller that lives wholly off it: the Main Controller, on an IPC, for which each GEMs unit is a set of sensors and effectors. It is a **platform specification**, in [versions](#versions): a basic one at the root, and upgrades made by raising it. How the body is used is left to whoever runs it.
 
 ---
 
 > [!IMPORTANT] **This is a paper design. Nothing here has been built.**
 >
-> The plain reason is money. There is no funding behind this work and no budget to buy parts with — the actuator modules §2.6 calls for, a pack of cells, a multi-threat armour layup, thirty joints' worth of anything, are simply beyond what one person can pay for. So nothing has been procured, nothing has been assembled, and no figure in this repository has been measured on hardware. What exists is a specification, a conformance protocol, executable models, and a component selection drawn from published sources.
+> The plain reason is money. There is no funding behind this work and no budget to buy parts with — the actuator modules §2.6 calls for, a pack of cells, thirty joints' worth of anything, are simply beyond what one person can pay for. So nothing has been procured, nothing has been assembled, and no figure in this repository has been measured on hardware. What exists is a specification, a conformance protocol, executable models, and a component selection drawn from published sources.
 >
 > Every number below is therefore a **derivation or a citation, never a measurement**. The models check their own arithmetic and hold the specification to it; what they cannot do is check either against a physical body. No amount of internal consistency substitutes for that, and the figures should be read as what a body of this description would require — not as what one has been observed to do.
 
@@ -50,34 +50,33 @@ GEMs specifies a ~1.65 m humanoid body whose purpose is to acquire physical expe
 
 | Version | What it is for | Where |
 |---|---|---|
-| **GEMs-0** | The basic body: it moves, and does a few everyday things, such as grasping, carrying, reading and writing. 82.9 kg; it stands, lifts, walks and falls in simulation, and does not grasp, read or write yet | [`versions/gems-0/`](versions/gems-0/README.md) |
-| **GEMs-1** | The higher body: it meets more requirements — armour, heavier loads, running, touch over the whole body. ~102 kg, on paper | [`spec/`](spec/), [`hardware/`](hardware/) |
-| **Upgrades** | Ideas past GEMs-1: skin that heals, changing stiffness and colour, rescue in fire and water, and others | [`versions/`](versions/README.md#upgrades-past-gems-1) |
+| **GEMs-v0** | The root: moving, interacting, and a few basic activities — grasping, carrying, reading, writing. 82.9 kg; it stands, lifts, walks and falls in [simulation](hardware/simulation/README.md), and does not grasp, read or write yet | [`spec/`](spec/) |
+| **GEMs-v1** | An upgrade by a raised specification: armour, heavier loads, running, touch over the whole body, more senses. ~102 kg, on paper | [`versions/v1/`](versions/v1/README.md) |
+| **Upgrades** | Ideas past GEMs-v1: skin that heals, changing stiffness and colour, rescue in fire and water, and others | [`versions/upgrades.md`](versions/upgrades.md) |
+
+[`hardware/`](hardware/README.md) and [`plan/`](plan/PLAN.md) still follow GEMs-v1, but for the simulation; turning them to GEMs-v0 is the work in hand.
 
 ---
 
-## Design envelopes
+## The two bodies
 
-These are the envelopes of GEMs-1; GEMs-0 is a [version](#versions) of its own.
+Structure, actuation and energy sit on a single coupled loop — function raises mass, mass raises actuator demand, demand raises battery mass, battery mass raises mass again — so fixing any one figure fixes the rest. Each version states what it requires and the body that closes the loop on it.
 
-The specification does not publish one configuration. Structure, actuation and energy sit on a single coupled loop — armour raises mass, mass raises actuator demand, demand raises battery mass, battery mass raises mass again — so fixing any one figure fixes the rest. What the specification publishes is the **envelope and the trade-off**, not a chosen point on it.
+| Property | GEMs-v0 | GEMs-v1 |
+|---|---|---|
+| Height, joints | 1.65 m, 31 and the hands | the same |
+| Mass | **82.9 kg** | **~102 kg**; 83–151 across endurance and armour |
+| Free-running endurance | 1.9 h, charged by cable | 2 h, with a dock |
+| Rest | motors off, on a support | asleep for **~years**, bounded by the cells' self-discharge |
+| Protection | its own falls and everyday knocks | handgun rounds, stab and everyday impact, as one multi-layer package |
+| Load | 5 kg in one hand, 10 kg against the chest | 15 and 20 kg |
+| Gait | walking, up to 1.0 m/s | running, 2.5 m/s for 60 s |
+| Sensing | sight, depth, hearing, its own motion, touch at the hands and soles: 6.0 Gbps raw | adds skin, thermal sight, smell, taste, radio: **16–67 Gbps** raw |
+| Actuation | a bought module declared at each joint, from its maker's sheet; peak power is limited by **the source, not the actuators** | the same, with stronger modules at the knee, ankle and trunk yaw |
 
-| Property | Declared envelope |
-|---|---|
-| Height | ~1.65 m — 1.75 m until 2026-09-26 |
-| Mass | **83–151 kg**, depending on endurance and armour coverage; GEMs-1 sits at ~102 kg, 2 h with a dock |
-| Free-running endurance | Hours, under a **hard ceiling** — past it no convergent design exists at any price |
-| Deep-sleep endurance | **~years**, bounded by battery self-discharge rather than by standby electronics |
-| Protection | Handgun-calibre ballistic + stab + everyday impact, as one multi-layer package |
-| Actuation | a bought module declared at each joint, from its maker's sheet — 110 Nm/kg peak over module mass for legs and trunk, 58 for arms, wrists and neck, as they come out; 3–5 kW/kg declared, under review. Peak power is limited by **the source, not the actuators** |
-| Uplink | mmWave, up to ~8 Gbps, ~1 ms PHY latency at short range |
-| Sensing | **16–67 Gbps** raw aggregate; ≥2:1 on-body compression is mandatory, ~8:1 realistic |
-| Compute | The Main Controller wholly off the body, on an IPC; on each unit, processing only, by four tiers that do not decide — the Real-time Control Layer, MCUs, DAQ and the OBC for link loss. Balance loop ≥500 Hz and reflex ≤10 ms **must** be on the unit |
-| Audit surface | Signed sensor–actuator trace; a readable trace remains emittable at quiescent power while the body sleeps |
+In both, the uplink is mmWave, up to ~8 Gbps at short range; the Main Controller is wholly off the body, on an IPC, and each unit only processes — balance ≥500 Hz and reflex ≤10 ms **must** be on it; and a signed sensor–actuator trace stays readable in every power state.
 
-Every figure above is reproducible — `python3 scripts/gems_budget.py --check` recomputes them against the chapters that state them.
-
-> [!NOTE] Several of these envelopes are bounded by something other than the obvious candidate. Peak power is capped by the battery rather than the actuators; sleep duration is capped by cell chemistry rather than by the standby circuit; tactile fidelity is capped by link bandwidth and fabrication density rather than by ambition. The specification states which constraint actually binds in each case.
+The masses, torques, energies and data rates are reproducible — `python3 scripts/gems_budget.py --check` recomputes them against the chapters that state them.
 
 ---
 
@@ -99,21 +98,22 @@ One directory per group, and the body's three design disciplines nest under `har
 
 | Path | Contents | Status |
 |---|---|---|
-| [`spec/`](spec/) | Platform specification — the capability envelopes and their derivations | ✅ ten chapters |
+| [`spec/`](spec/) | Platform specification of GEMs-v0, the root version: what the body must do, what each capability costs, and the derivations | ✅ ten chapters |
 | [`plan/`](plan/PLAN.md) | What remains between the specification and a complete design: definition of done, open decisions, work packages, and the firmware and software work down to the task | ✅ v1 |
 | [`protocol/`](protocol/) | Platform conformance protocol, and an assessment of this repository's simulated body against it | ✅ v0.1 draft + record |
-| [`hardware/`](hardware/) | The body itself | ◐ kinematics declared |
+| [`hardware/`](hardware/) | The body itself | ◐ kinematics declared; still GEMs-v1's but for the simulation |
 | [`hardware/mechanical/`](hardware/mechanical/) | Material and mechanism selection, sourced; CAD begun with the skeleton of plan M-1, generated from the kinematics and audited against the URDF, and the joint modules drawn and laid out | ◐ selection done, skeleton and module layout generated |
 | [`hardware/electrical/`](hardware/electrical/) | Actuator, power, compute and bus selection, sourced, with joint-by-joint sizing | ◐ selection done |
 | [`hardware/sim-model/`](hardware/sim-model/) | URDF generated from the kinematics, audited against it | ✅ |
+| [`hardware/simulation/`](hardware/simulation/README.md) | GEMs-v0 declared, generated as a MuJoCo model and run through its tasks | ◐ eight tasks and three falls; grasping, reading, writing, catching itself and rising to come |
 | [`hardware/design/`](hardware/design/) | Concept art, then industrial design and expressive capability (plan ID) | ◐ concept art |
 | [`hardware/bom/`](hardware/bom/) | EBOM, MBOM and SBOM from one definition, checked against each other; approved manufacturer list, blanks where not yet verified | ◐ 225 parts, one priced |
-| [`versions/`](versions/README.md) | The versions of the body and what separates them, and the ideas for upgrades. Holds GEMs-0; GEMs-1 is `spec/` and `hardware/` | ◐ GEMs-0 does eight tasks and three falls in simulation; grasping, reading, writing, catching itself and rising to come |
+| [`versions/`](versions/README.md) | How the versions relate; GEMs-v1, as what it raises over `spec/`; the ideas for upgrades | ✅ |
 | [`firmware/`](firmware/) | Code that runs directly on the microcontrollers, bare metal or RTOS: joint control, battery management, secure boot and attestation, low-power beacon — and the Real-time Control Layer's balance, reflex and supervisor modules if D-3 makes its computer a microcontroller | ◐ architecture; source awaits a target |
 | [`software/`](software/) | Code that runs under Linux on the embedded computers: capture drivers, feature extraction and compression, sensor fusion, log synchronisation, link management | 🔜 no source yet |
 | [`reference/`](reference/) | Executable specifications the on-body code is checked against: audit log, agency tagging. They run on no target | ✅ with tests |
 | [`realtime_config/`](realtime_config/) | Timing policy, apart from code: each task's deadline class (the requirement) and its platform, scheduling policy and latency bound (how it is met), checked against `spec/` and the firmware architecture | ◐ requirement set; scheduling waits for D-2, D-3 |
-| [`scripts/`](scripts/) | The coupled mass–energy–power loop, executable; checks the figures in `spec/` | ✅ |
+| [`scripts/`](scripts/) | The coupled mass–energy–power loop, executable; checks the figures in `spec/` and `versions/v1/` | ✅ |
 
 Directories marked 🔜 do not exist yet. They are named in advance so that the place a file belongs is never in question at the moment it is added.
 

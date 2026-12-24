@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T06:17:33Z",
+    "timestamp": "2026-12-24T06:36:36Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -121,7 +121,7 @@
       "type": "application",
       "bom-ref": "scripts/gems_budget.py",
       "name": "scripts/gems_budget.py",
-      "version": "sha256:c382b8ab83c7",
+      "version": "sha256:868f8e25f9a4",
       "description": "Mass-energy-power budget model and spec check",
       "supplier": {
         "name": "Plone Mraz"
@@ -136,7 +136,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c382b8ab83c7fb6eb0325fd4dbe3c4928a1ac632c84aef661876e5813c2d46b3"
+          "content": "868f8e25f9a45ab6a5f0cf197c741db5596325191c95da4489812e246694ae7d"
         }
       ],
       "scope": "excluded",
@@ -241,7 +241,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:f6d8dc89e503",
+      "version": "sha256:456749f3e4f8",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -256,7 +256,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f6d8dc89e5039f452e874af696d72dd160559bd112ffd2fc0f2e5c65c0a1dc04"
+          "content": "456749f3e4f88861c4c5e00c47bec17831a30fa477cd0588ee10c118d5b1033f"
         }
       ],
       "scope": "excluded",

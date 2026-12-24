@@ -1,6 +1,8 @@
 # Hardware
 
-The body itself. What [spec chapters 02–06](../spec/) specify as envelopes, this directory fixes as a design: that of **GEMs-1**. GEMs-0 takes its skeleton, module catalogue and hip from here ([versions](../versions/README.md)).
+The body itself, as a design. The skeleton, the catalogue of joint modules and the hip are those of every [version](../versions/README.md).
+
+**The rest of this directory still follows GEMs-v1**, whose raised specification is in [`versions/v1/`](../versions/v1/README.md), and is to be turned to GEMs-v0, the root of [`spec/`](../spec/README.md): the module sizing, the bill of materials, the URDF's masses and the CAD. Only [`simulation/`](simulation/README.md) is GEMs-v0's already. In these documents "the reference", "the reference design" and "spec 02" to "spec 05" mean GEMs-v1 and its chapters.
 
 | Document | Contents | Status |
 |---|---|---|
@@ -8,6 +10,7 @@ The body itself. What [spec chapters 02–06](../spec/) specify as envelopes, th
 | [`mechanical/`](mechanical/) | Material and mechanism selection, sourced. CAD begun: the skeleton of plan M-1, generated from the kinematics and audited against the URDF, in [`mechanical/skeleton/`](mechanical/skeleton/); the joint modules drawn and laid out in [`mechanical/modules/`](mechanical/modules/) | ◐ selection done, skeleton and module layout generated |
 | [`electrical/`](electrical/) | Actuator, power, compute and bus selection, sourced, with joint-by-joint actuator sizing | ◐ selection done |
 | [`sim-model/`](sim-model/) | URDF generated from the kinematics, with an audit that holds it to the declaration | ✅ |
+| [`simulation/`](simulation/README.md) | GEMs-v0 declared, generated as a MuJoCo model and run through its tasks and falls | ◐ eight tasks and three falls done; grasping, reading, writing, catching itself and rising to come |
 | [`design/`](design/) | How the body looks and what it can express: concept art now; industrial design and expression to follow (plan ID) | ◐ concept art |
 | [`bom/`](bom/) | EBOM, MBOM and SBOM generated from the kinematics and checked against each other; approved manufacturer list with source and price where verified | ◐ 225 parts, one priced |
 

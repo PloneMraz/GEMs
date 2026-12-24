@@ -12,7 +12,10 @@ whether the design converges at all, and what the numbers cost elsewhere.
     python3 scripts/gems_budget.py                  # budget at the default point
     python3 scripts/gems_budget.py --endurance 6    # a different point
     python3 scripts/gems_budget.py --json           # machine-readable
-    python3 scripts/gems_budget.py --check          # verify the figures in spec/
+    python3 scripts/gems_budget.py --check          # verify the figures in spec/ and versions/v1/
+
+Its default point is GEMs-v1's; --check recomputes both versions: GEMs-v0, the
+root, from its declaration in hardware/simulation/body.py, and GEMs-v1 here.
 
 Nothing here is a design recommendation. Every operating point is the
 controller's to choose; this only prices the choice.
@@ -291,57 +294,57 @@ def collect_claims():
 
     # 00 / 02.4 height and skin area
     c.append(("height", "spec/00-scope-and-criteria.md", "~%.2f m" % HEIGHT_M, "declared height"))
-    c.append(("skin area", "spec/02-structure-and-motion.md", "~%.1f m² for a %.2f m body" % (BODY_SKIN_AREA_M2, HEIGHT_M), "skin area at the declared height"))
+    c.append(("skin area", "versions/v1/spec/02-structure-and-motion.md", "~%.1f m² for a %.2f m body" % (BODY_SKIN_AREA_M2, HEIGHT_M), "skin area at the declared height"))
 
     # 02.2 the split
-    c.append(("f_act_s", "spec/02-structure-and-motion.md",
+    c.append(("f_act_s", "versions/v1/spec/02-structure-and-motion.md",
               "**%.3f**" % f_act_s, "scaling actuator fraction, legs and trunk at the declared density"))
-    c.append(("m_act_fixed", "spec/02-structure-and-motion.md",
+    c.append(("m_act_fixed", "versions/v1/spec/02-structure-and-motion.md",
               "**%.1f kg**" % m_act_fixed, "fixed actuator mass, the bought arm, wrist and neck modules"))
-    c.append(("densities", "spec/02-structure-and-motion.md",
+    c.append(("densities", "versions/v1/spec/02-structure-and-motion.md",
               "**%d Nm/kg for legs and trunk, %d Nm/kg for arms, wrists and neck**" % (round(LEG_DENSITY), round(ARM_DENSITY)),
               "the densities the bought modules give, as the sizing script derives them"))
-    c.append(("f_act ref", "spec/02-structure-and-motion.md",
+    c.append(("f_act ref", "versions/v1/spec/02-structure-and-motion.md",
               "%.2f at the %d-hour point" % (REF["f_act"], REF_ENDURANCE_H), "f_act at the reference point"))
 
     # 02.3 endurance ceilings, f_str + f_act_s
     for p in (10, 12, 15, 20):
-        c.append(("t_max e395 p%d" % p, "spec/02-structure-and-motion.md",
+        c.append(("t_max e395 p%d" % p, "versions/v1/spec/02-structure-and-motion.md",
                   _fmt(endurance_ceiling(F_STR, f_act_s, E_REF, p)) + " h",
                   "endurance ceiling at e=395, p=%d" % p))
     for p in (10, 12, 15, 20):
-        c.append(("t_max e900 p%d" % p, "spec/02-structure-and-motion.md",
+        c.append(("t_max e900 p%d" % p, "versions/v1/spec/02-structure-and-motion.md",
                   _fmt(endurance_ceiling(F_STR, f_act_s, 900, p)) + " h",
                   "endurance ceiling at e=900, p=%d" % p))
 
     # 02.3 growth factors at e=395
     for p, t in ((10, 2), (10, 10), (12, 2), (12, 4), (12, 6), (12, 8), (12, 10), (15, 4), (15, 10), (20, 8)):
         g = growth_factor(sigma_f(F_STR, f_act_s, p, t, E_REF))
-        c.append(("gamma p%d t%d" % (p, t), "spec/02-structure-and-motion.md",
+        c.append(("gamma p%d t%d" % (p, t), "versions/v1/spec/02-structure-and-motion.md",
                   _fmt(g, 1) if g else "*diverges*", "growth factor at p=%d, t=%dh" % (p, t)))
 
     # 02.4 armour mass, and its price at the reference point
     for cov, areal in ((0.50, 6), (0.50, 9), (0.65, 6), (0.65, 9), (0.80, 6), (0.80, 9)):
-        c.append(("armour %d%% @%d" % (cov * 100, areal), "spec/02-structure-and-motion.md",
+        c.append(("armour %d%% @%d" % (cov * 100, areal), "versions/v1/spec/02-structure-and-motion.md",
                   "| %.2f m² |" % (BODY_SKIN_AREA_M2 * cov) if areal == 6 else "",
                   "armour area at %d%% coverage" % (cov * 100)) if areal == 6 else None)
-        c.append(("armour %d%% @%d" % (cov * 100, areal), "spec/02-structure-and-motion.md",
+        c.append(("armour %d%% @%d" % (cov * 100, areal), "versions/v1/spec/02-structure-and-motion.md",
                   _fmt(armour_mass(cov, areal)) + " kg",
                   "armour at %d%% coverage, %d kg/m2" % (cov * 100, areal)))
     c[:] = [x for x in c if x]
     g_ref = REF["gamma"]
     d_arm = armour_mass(0.80, 6) - armour_mass(0.50, 6)
-    c.append(("gamma ref", "spec/02-structure-and-motion.md", "γ=%.1f" % g_ref,
+    c.append(("gamma ref", "versions/v1/spec/02-structure-and-motion.md", "γ=%.1f" % g_ref,
               "growth factor at the reference point"))
-    c.append(("armour price", "spec/02-structure-and-motion.md",
+    c.append(("armour price", "versions/v1/spec/02-structure-and-motion.md",
               "~%d kg of armour — and **~%d kg of body**" % (round(d_arm), round(d_arm * g_ref)),
               "body cost of 80% over 50% coverage at 6 kg/m2, times γ"))
 
     # 02.5 scaling cross-check
     scaled = 35.0 * (HEIGHT_M / 1.2) ** 3
-    c.append(("asimov scale", "spec/02-structure-and-motion.md",
+    c.append(("asimov scale", "versions/v1/spec/02-structure-and-motion.md",
               "`(%.2f/1.2)³ = %.2f`" % (HEIGHT_M, (HEIGHT_M / 1.2) ** 3), "mass scaling ratio"))
-    c.append(("asimov mass", "spec/02-structure-and-motion.md",
+    c.append(("asimov mass", "versions/v1/spec/02-structure-and-motion.md",
               "**~%d kg** for a %.2f m body" % (round(scaled), HEIGHT_M), "35 kg body scaled to the declared height"))
 
     # 02.5 mass envelope: gamma and body range per operating point
@@ -349,7 +352,7 @@ def collect_claims():
                         ("8h ceiling", 8, 900), ("6h durable", 6, E_REF)):
         g = growth_factor(sigma_f(F_STR, f_act_s, P_REF, t, e))
         lo, hi = (20 + m_act_fixed) * g, (38 + m_act_fixed) * g
-        c.append(("envelope %s" % label, "spec/02-structure-and-motion.md",
+        c.append(("envelope %s" % label, "versions/v1/spec/02-structure-and-motion.md",
                   "| %.1f | **%d–%d kg** |" % (g, round(lo), round(hi)) if t != 6
                   else "| %.1f | %d–%d kg" % (g, round(lo), round(hi)),
                   "growth factor and body range, %s" % label))
@@ -357,35 +360,35 @@ def collect_claims():
     # 02.6 shoulder torque as a lever, M*g*L, and the sized arm joints
     for load, reach in ((5, 0.40), (15, SHOULDER_TO_GRIP), (30, SHOULDER_TO_GRIP), (50, SHOULDER_TO_GRIP)):
         t = shoulder_torque(load, reach)
-        c.append(("torque %dkg %.2fm" % (load, reach), "spec/02-structure-and-motion.md",
+        c.append(("torque %dkg %.2fm" % (load, reach), "versions/v1/spec/02-structure-and-motion.md",
                   "%d Nm (%.2f kg)" % (round(t), actuator_mass_for_torque(t, 80.0)),
                   "shoulder torque and actuator mass at 80 Nm/kg, %d kg at %.2f m" % (load, reach)))
     arms = arm_torques()
     for key, label in (("shoulder", "shoulder pitch"), ("shoulder_roll", "shoulder roll"), ("elbow", "elbow")):
         pay, own = arms[key]
-        c.append(("sized %s" % key, "spec/02-structure-and-motion.md",
+        c.append(("sized %s" % key, "versions/v1/spec/02-structure-and-motion.md",
                   "| %d | %d | **%d Nm** |" % (round(pay), round(own), round(pay + own)),
                   "%s: payload, self-weight, total" % label))
-    c.append(("grip levers", "spec/02-structure-and-motion.md",
+    c.append(("grip levers", "versions/v1/spec/02-structure-and-motion.md",
               "%.2f m from the shoulder and %.2f m from the elbow" % (SHOULDER_TO_GRIP, ELBOW_TO_GRIP),
               "grip-centre levers"))
     for name, m, status, ts, te, th, tt in load_case_table(REF_MASS):
-        c.append(("case %s" % name[:20], "spec/02-structure-and-motion.md",
+        c.append(("case %s" % name[:20], "versions/v1/spec/02-structure-and-motion.md",
                   "| %d | %d | %d | %d | %d |" % (round(m), round(ts), round(te), round(th), round(tt)),
                   "load case: %s" % name))
 
     # 02.6 the density-to-f_act mapping — the coupling that must not drift
     total_nm = joint_torque_total(REF_MASS)
     per_kg, fixed_nm = torque_split()
-    c.append(("joint torque total", "spec/02-structure-and-motion.md",
+    c.append(("joint torque total", "versions/v1/spec/02-structure-and-motion.md",
               "**%d Nm** summed across 31 joints at the %.1f kg" % (round(total_nm), REF_MASS),
               "summed joint torque of the declared kinematics at the reference point"))
-    c.append(("torque split", "spec/02-structure-and-motion.md",
+    c.append(("torque split", "versions/v1/spec/02-structure-and-motion.md",
               "%d Nm of it scales with body mass and %d Nm does not" % (round(per_kg * REF_MASS), round(fixed_nm)),
               "the two parts of the summed torque"))
     for d in (80, 133, 150, LEG_DENSITY):
         m = per_kg * REF_MASS / d + fixed_nm / ARM_DENSITY
-        c.append(("f_act @%d" % d, "spec/02-structure-and-motion.md",
+        c.append(("f_act @%d" % d, "versions/v1/spec/02-structure-and-motion.md",
                   ("| %d Nm/kg | %.1f kg | %.2f |" % (d, m, m / REF_MASS)) if d != LEG_DENSITY else
                   ("| the bought modules, %d Nm/kg | %.1f kg | **%.2f** |" % (round(d), m, m / REF_MASS)),
                   "actuator mass and f_act, legs and trunk at %d Nm/kg" % d))
@@ -393,7 +396,7 @@ def collect_claims():
     for t in (2, 4):
         b = budget(F_STR, DENSITY, P_REF, t, E_REF, 0.65, 7.5, 20.0)
         v = b["carry_kg_at_peak"]
-        c.append(("carry t%dh" % t, "spec/02-structure-and-motion.md",
+        c.append(("carry t%dh" % t, "versions/v1/spec/02-structure-and-motion.md",
                   ("%d-hour body at %d kg carries **%d kg**" % (t, round(b["body_mass_kg"]), round(v))) if v >= 0
                   else ("%d-hour body at %d kg carries nothing — the body alone exceeds it by %d kg" % (t, round(b["body_mass_kg"]), round(-v))),
                   "carry capacity at peak, %d h point" % t))
@@ -402,15 +405,15 @@ def collect_claims():
     for t in (2, 4):
         b = budget(F_STR, DENSITY, P_REF, t, E_REF, 0.65, 7.5, 20.0)
         m, kwh, m_act = b["body_mass_kg"], b["pack_kWh"], b["actuator_kg"]
-        c.append(("body t%dh" % t, "spec/02-structure-and-motion.md",
+        c.append(("body t%dh" % t, "versions/v1/spec/02-structure-and-motion.md",
                   "~%d kg" % round(m), "body mass at the %d h point" % t))
-        c.append(("pack t%dh" % t, "spec/02-structure-and-motion.md",
+        c.append(("pack t%dh" % t, "versions/v1/spec/02-structure-and-motion.md",
                   "%.1f kWh" % kwh, "pack size at the %d h point" % t))
-        c.append(("actuators t%dh" % t, "spec/02-structure-and-motion.md",
+        c.append(("actuators t%dh" % t, "versions/v1/spec/02-structure-and-motion.md",
                   "%d–%d kW" % (round(m_act * 3), round(m_act * 5)),
                   "actuator power band at the %d h point" % t))
         for cr in (3, 5, 10):
-            c.append(("source t%dh %dC" % (t, cr), "spec/02-structure-and-motion.md",
+            c.append(("source t%dh %dC" % (t, cr), "versions/v1/spec/02-structure-and-motion.md",
                       "%d kW" % round(source_peak_kw(kwh, cr)),
                       "source peak at the %d h point, %dC" % (t, cr)))
 
@@ -419,24 +422,24 @@ def collect_claims():
     ord_cm2 = BODY_SKIN_AREA_M2 * 1e4 - fine_cm2
     points = fine_cm2 * fine_d + ord_cm2 * ord_d
     tact_gbps = points * 1000 * 12 / 1e9
-    c.append(("tactile area", "spec/05-sensing.md", "| **Total** | %.1f m² |" % BODY_SKIN_AREA_M2, "tactile total area"))
-    c.append(("tactile ordinary", "spec/05-sensing.md", "~%s cm²" % format(int(round(ord_cm2, -2)), ","), "ordinary-region area"))
-    c.append(("tactile points", "spec/05-sensing.md", "**~%s**" % format(int(round(points, -4)), ","), "tactile point count"))
-    c.append(("tactile Gbps", "spec/05-sensing.md", "**%.1f Gbps** raw" % tact_gbps, "tactile raw rate"))
-    c.append(("aggregate A", "spec/05-sensing.md", "**%.1f Gbps**" % (5.97 + tact_gbps + 3.58), "aggregate raw rate, configuration A"))
-    c.append(("dense points", "spec/05-sensing.md", "**%d million points**" % round(24100 * BODY_SKIN_AREA_M2 * 1e4 / 1e6), "points at 100x human density"))
+    c.append(("tactile area", "versions/v1/spec/05-sensing.md", "| **Total** | %.1f m² |" % BODY_SKIN_AREA_M2, "tactile total area"))
+    c.append(("tactile ordinary", "versions/v1/spec/05-sensing.md", "~%s cm²" % format(int(round(ord_cm2, -2)), ","), "ordinary-region area"))
+    c.append(("tactile points", "versions/v1/spec/05-sensing.md", "**~%s**" % format(int(round(points, -4)), ","), "tactile point count"))
+    c.append(("tactile Gbps", "versions/v1/spec/05-sensing.md", "**%.1f Gbps** raw" % tact_gbps, "tactile raw rate"))
+    c.append(("aggregate A", "versions/v1/spec/05-sensing.md", "**%.1f Gbps**" % (5.97 + tact_gbps + 3.58), "aggregate raw rate, configuration A"))
+    c.append(("dense points", "versions/v1/spec/05-sensing.md", "**%d million points**" % round(24100 * BODY_SKIN_AREA_M2 * 1e4 / 1e6), "points at 100x human density"))
 
     # 03.6 self-discharge and sleep, on the pack figure 02.7 quotes
     PACK = round(REF["pack_kWh"], 1)
     for pct in (1, 2, 3):
-        c.append(("selfdisch %d%%" % pct, "spec/03-energy.md",
+        c.append(("selfdisch %d%%" % pct, "versions/v1/spec/03-energy.md",
                   "%d mW" % round(self_discharge_w(PACK, pct) * 1000),
                   "self-discharge on the %.1f kWh pack at %d%%/month" % (PACK, pct)))
     base = self_discharge_w(PACK, 2)
     for extra, label in ((0.0008, "deep"), (0.0188, "passive sensing"),
                          (0.2008, "full-CSI sensing")):
         yrs = sleep_hours(PACK, base + extra) / 8760.0
-        c.append(("sleep %s" % label, "spec/03-energy.md", "~%.1f years" % yrs,
+        c.append(("sleep %s" % label, "versions/v1/spec/03-energy.md", "~%.1f years" % yrs,
                   "sleep duration, %s" % label))
 
     # 06.4 log rate at the declared joint count
@@ -459,8 +462,74 @@ def collect_claims():
     return c
 
 
+def collect_v0_claims():
+    """The figures of spec/ that follow from GEMs-v0's declaration."""
+    d = str(Path(__file__).resolve().parent.parent / "hardware" / "simulation")
+    if d not in sys.path:
+        sys.path.insert(0, d)
+    import body as v0
+    a, m, c = v0.asz, v0.BODY_KG, []
+    S2, S3, S4, S5 = ("spec/02-structure-and-motion.md", "spec/03-energy.md", "spec/04-shell.md", "spec/05-sensing.md")
+    a.REF_MASS = m
+    scaling, fixed = a.module_masses()
+    fs, fb = scaling / m, v0.PACK_KG / m
+    m_ext = v0.COVER_KG + v0.FIXED_KG + fixed
+    gamma = growth_factor(v0.F_STR + fs + fb)
+
+    def add(cid, path, text, desc):
+        c.append(("v0 " + cid, path, text, desc))
+
+    # 02.1-02.3 the loop
+    add("loop", S2, "it is **%.1f**:" % gamma if abs(gamma * m_ext - m) < 0.05 else "THE LOOP GIVES %.1f kg" % (gamma * m_ext), "growth factor, and the loop returns the declared body")
+    add("f_act_s", S2, "**%.3f** for legs and trunk" % fs, "scaling actuator fraction")
+    add("m_act_fixed", S2, "**%.1f kg** of non-scaling mass" % fixed, "arm, wrist and neck modules")
+    add("t_max", S2, "beyond **%.1f h** at 12 W/kg" % endurance_ceiling(v0.F_STR, fs, E_REF, 12), "endurance ceiling")
+    for p, mark in ((12, "**%d W/kg**"), (15, "%d W/kg")):
+        g = [growth_factor(sigma_f(v0.F_STR, fs, p, t, E_REF)) for t in (2, 4, 6, 8)]
+        add("gamma p%d" % p, S2, "| " + mark % p + " | " + " | ".join("%.1f" % x for x in g) + " |", "growth factors at %d W/kg" % p)
+    # 02.5 the masses
+    for label, kg in (("Structure, 30% of the body", v0.F_STR * m), ("Joint modules, 31", v0.module_kg()),
+                      ("Pack, %d cells" % (v0.CELLS_S * v0.CELLS_P), v0.PACK_KG), ("Plastic cover", v0.COVER_KG)):
+        add(label[:14], S2, "| %s | %.1f kg |" % (label, kg), "mass: " + label)
+    add("fixed", S2, "fans, harness | %.1f kg |" % v0.FIXED_KG, "mass: fixed")
+    add("body", S2, "| **Body** | **%.1f kg** |" % m, "mass: body")
+    bad, limit = a.module_check(m)
+    over, _ = a.module_check(m * (1 + a.MARGIN))
+    add("modules", S2, "up to %.1f kg for the set" % limit if not bad and not over else "MODULES FAIL", "the modules hold, and to what mass")
+    # 02.6 the joints
+    names = {"hip_pitch": "Hip pitch ×2", "hip_roll": "Hip roll ×2", "hip_yaw": "Hip yaw ×2", "knee": "Knee ×2",
+             "ankle_pitch": "Ankle pitch ×2", "ankle_roll": "Ankle roll ×2", "trunk_pitch": "Trunk pitch",
+             "trunk_roll": "Trunk roll", "trunk_yaw": "Trunk yaw"}
+    peak = {r[0]: r[3] / r[1] for r in a.torque_table(m)}
+    for j, label in names.items():
+        mod = a.module(j)
+        rms = max(a.WALK_RMS.get(j, 0), a.WALK_RMS_OLI.get(j, 0)) * m
+        add(j, S2, "| %s | %d Nm | %d Nm | %s | %d / %d Nm |" % (label, round(peak[j]), round(rms), " ".join(mod[:2]), mod[2], mod[3]), "joint row: " + label)
+    arms = a.arm_torques()
+    for key, label in (("shoulder", "Shoulder pitch"), ("shoulder_roll", "Shoulder roll"), ("elbow", "Elbow")):
+        pay, own = arms[key]
+        add(key, S2, "| %s | %d | %d | **%d Nm** |" % (label, round(pay), round(own), round(pay + own)), "arm torque: " + label)
+    kg = {15.0: v0.PAYLOAD_KG, 20.0: v0.HUG_KG}
+    a.LOAD_CASES = [(x[0], kg.get(x[1], x[1])) + tuple(x[2:]) for x in a.LOAD_CASES]
+    for name, load, _, ts, te, th, tt in a.load_case_table(m):
+        if "shelf" not in name.lower():
+            add("case " + name[:12], S2, "| %d | %d | %d | %d | %d |" % (round(load), round(ts), round(te), round(th), round(tt)), "load case: " + name)
+    # 02.7, 03, 04, 05
+    kwh = v0.PACK_WH / 1000
+    add("power", S2, "**%.1f kW and %.1f kW**" % (kwh, 3 * kwh), "pack power at 1C and 3C")
+    add("actuator power", S2, "%d–%d kW" % (round(3 * v0.module_kg()), round(5 * v0.module_kg())), "modules at 3-5 kW/kg")
+    add("pack", S3, "**%.2f kWh**, %.1f kg of cells" % (kwh, v0.PACK_KG), "pack energy and mass")
+    add("endurance", S3, "runs the %.1f kg body **%.2f h**" % (m, v0.ENDURANCE_H), "free-running time")
+    add("charge", S3, "about %.1f kW" % (0.3 * kwh), "charging power at 0.3C")
+    add("kneel", S4, "%.2f kN, %.2f with 10 kg" % (m * G / 1000, (m + v0.HUG_KG) * G / 1000), "whole body on one knee")
+    raw = 2 * 3840 * 2160 * 30 * 12 / 1e9
+    add("vision", S5, "**%.2f Gbps**" % raw, "stereo vision raw rate")
+    add("raw", S5, "**%.1f Gbps raw" % (raw + 300e3 * 128 / 1e9 + 16 * 48e3 * 24 / 1e9 + 0.006), "aggregate raw rate")
+    return c
+
+
 def run_check(root):
-    claims = collect_claims()
+    claims = collect_claims() + collect_v0_claims()
     missing = []
     for cid, path, text, desc in claims:
         f = root / path
@@ -470,7 +539,7 @@ def run_check(root):
         if text not in f.read_text(encoding="utf-8"):
             missing.append((cid, path, text, desc, "not found in text"))
 
-    print("GEMs budget check — %d computed figures against spec/" % len(claims))
+    print("GEMs budget check — %d computed figures against spec/ and versions/v1/" % len(claims))
     print("=" * 60)
     if not missing:
         print("OK  every figure recomputed here appears in the specification.")
@@ -491,7 +560,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(
         description="GEMs mass, energy and power budget.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="Defaults sit at the reference point of D-8: 2 h free-running with a dock, durable pack, 65%% armour, 1.65 m.")
+        epilog="Defaults sit at the point of GEMs-v1, D-8: 2 h free-running with a dock, durable pack, 65%% armour, 1.65 m.")
     ap.add_argument("--f-str", type=float, default=0.30, help="structure mass fraction")
     ap.add_argument("--density", type=float, default=LEG_DENSITY,
                     help="leg and trunk actuator torque density, Nm/kg peak over module mass")
@@ -507,7 +576,7 @@ def main(argv=None):
     ap.add_argument("--c-rate", type=float, default=5.0, help="pack discharge C-rate")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     ap.add_argument("--check", action="store_true",
-                    help="recompute the figures quoted in spec/ and compare")
+                    help="recompute the figures quoted in spec/ and versions/v1/ and compare")
     a = ap.parse_args(argv)
 
     root = Path(__file__).resolve().parent.parent

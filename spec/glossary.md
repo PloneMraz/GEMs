@@ -9,7 +9,7 @@ Technical terms in this repository follow standard usage in robotics, embedded s
 | **Main Controller** | The operating intelligence: it decides, and holds the memory, the world model and the accumulated experience. It runs by DIL, wholly off the body, and is not specified in this repository ([01](01-architecture.md)) | This repository's term (Plone, 2026-11-05) |
 | **IPC** | Industrial PC: the computer at the control station where the Main Controller runs | General usage |
 | **Unit** | One GEMs body: a set of sensor and effector channels the Main Controller's host takes in, with an identity of its own (GEMs01, GEMs02). It runs by RSIL | This repository's term |
-| **Version** | A design of the body: GEMs-0, the basic one; GEMs-1, the higher one, which this specification and [`hardware/`](../hardware/README.md) declare and which was called the reference design until 2026-12-24 ([versions](../versions/README.md)). Not a unit: GEMs-1 is a design, GEMs01 is one body | This repository's term (Plone, 2026-12-24) |
+| **Version** | A design of the body. GEMs-v0 is the root, declared by this specification; a later version is an upgrade of it, made by raising the specification ([versions](../versions/README.md)). GEMs-v1 is what was called the reference design until 2026-12-24. Not a unit: GEMs-v1 is a design, GEMs01 is one body | This repository's term (Plone, 2026-12-24) |
 | **Real-time Control Layer** | The unit's tier for the whole-body loops the link is too slow to close — state estimation, balance, reflex, the safe-state supervisor. It executes setpoints; it does not decide | This repository's term, for a role, not a product |
 | **Real-time computer** | The processor that carries the Real-time Control Layer; decision D-3 chooses a microcontroller under an RTOS or an embedded computer under a real-time Linux kernel | — |
 | **MCU** | Microcontroller: here, the tier of per-device loops — joint current and position, battery management, secure element, beacon | General usage |
@@ -30,7 +30,7 @@ Technical terms in this repository follow standard usage in robotics, embedded s
 | **EBOM**, **MBOM**, **SBOM** | Engineering, manufacturing and software bills of materials | see [`hardware/bom/`](../hardware/bom/README.md) |
 | **TM**, **LAB** | Commercially available; demonstrated in the laboratory but not scaled | [00](00-scope-and-criteria.md) |
 | **`⟦IMPL⟧`**, **`⟦CTRL⟧`** | Left open until parts are chosen; left to the operator | [09](09-open-constants.md) |
-| **`UPG`** | On the upgrade path, past GEMs-1: not in the baseline, no place reserved for it; it enters only as a revision that runs the mass loop again | [04.7](04-shell.md#47-upgrade-path) |
+| **`UPG`** | On the upgrade path, past GEMs-v1: in no version yet, no place reserved for it; it enters only as a revision that runs the mass loop again | [Upgrades](../versions/upgrades.md) |
 
 ## Where each vocabulary belongs
 

@@ -1,6 +1,6 @@
 # Bills of materials
 
-The three bills of materials of GEMs-1, in the form hardware teams use:
+The three bills of materials of [GEMs-v1](../../versions/v1/README.md), in the form hardware teams use (GEMs-v0, the root, has none yet; "spec 02" to "spec 05" here and in the tables are GEMs-v1's chapters):
 
 - **EBOM** — engineering BOM: the product as designed, a multi-level structure.
 - **MBOM** — manufacturing BOM: the same parts regrouped into routings — build operations at work centres — plus the consumables the design never shows.
@@ -49,7 +49,7 @@ A flat list of what the specification names is a requirements list, not a BOM. I
 
 ## Columns
 
-**`parts.csv`** — `part_number`, `rev`, `description`, `category`, `make_buy` (MAKE, BUY, or OPEN: nothing on sale meets the requirement, and the gap is left open rather than filled with an in-house design, [`CLAUDE.md`](../../CLAUDE.md) §2), `uom` (EA, SET, M2), `unit_mass_kg` and `mass_basis`, `maturity` (TM or LAB, as in [spec 00](../../spec/00-scope-and-criteria.md)), `design_level` (L0–L5, as in [`plan/`](../../plan/PLAN.md#levels-of-detail)), `lifecycle` (`CONCEPT` until a design is released; `UPG` for a part on the upgrade path of [spec 04.7](../../spec/04-shell.md#47-upgrade-path), kept in the item master and placed in no assembly), `spec_ref`, `requirement`, `notes`.
+**`parts.csv`** — `part_number`, `rev`, `description`, `category`, `make_buy` (MAKE, BUY, or OPEN: nothing on sale meets the requirement, and the gap is left open rather than filled with an in-house design, [`CLAUDE.md`](../../CLAUDE.md) §2), `uom` (EA, SET, M2), `unit_mass_kg` and `mass_basis`, `maturity` (TM or LAB, as in [spec 00](../../spec/00-scope-and-criteria.md)), `design_level` (L0–L5, as in [`plan/`](../../plan/PLAN.md#levels-of-detail)), `lifecycle` (`CONCEPT` until a design is released; `UPG` for a part on the upgrade path of [spec 04.7](../../versions/upgrades.md), kept in the item master and placed in no assembly), `spec_ref`, `requirement`, `notes`.
 
 **`ebom.csv`** — `parent`, `find_no` (10, 20, 30… per parent), `child`, `qty`, `qty_basis` (required when `qty` is empty), `ref_des` (for PCBA lines, once they exist), `notes`.
 
@@ -99,7 +99,7 @@ Prices were looked for on 2026-09-26. Most supplier pages were unreachable from 
 
 ## The fixed mass, bottom-up (2026-11-23)
 
-The mass loop holds **20 kg** of fixed mass — compute, sensors, hands, the shell's padding, tactile skin and textile, the harness ([spec 02.5](../../spec/02-structure-and-motion.md#25-mass-envelope): 15–25 kg, `⟦IMPL⟧`). It is an allowance, not a sum. Built up here from the EBOM, part by part, each with one of three bases: a figure the maker or a seller states for the part's rank-1 candidate, which the EBOM carries; a figure for a comparable bought part, where the part has no candidate, kept here and not in the EBOM; or none.
+The mass loop holds **20 kg** of fixed mass — compute, sensors, hands, the shell's padding, tactile skin and textile, the harness ([spec 02.5](../../versions/v1/spec/02-structure-and-motion.md#25-mass-envelope): 15–25 kg, `⟦IMPL⟧`). It is an allowance, not a sum. Built up here from the EBOM, part by part, each with one of three bases: a figure the maker or a seller states for the part's rank-1 candidate, which the EBOM carries; a figure for a comparable bought part, where the part has no candidate, kept here and not in the EBOM; or none.
 
 | Part | Qty | kg | Basis |
 |---|---|---|---|
@@ -148,7 +148,7 @@ Each kilogram of fixed mass costs about 2 kg of body here, in steps as modules c
 
 **The reducer classes and the actuator family disagree at the wrists and neck.** `hardware/mechanical` §2 assigns harmonic drives to wrists and neck; `hardware/electrical` §2 selects a hollow-shaft planetary module for every joint. The actuator module rows carry the conflict in their notes until D-2 decides. At hips and knees it is gone since 2026-11-22, when §2 allowed cycloidal or planetary there.
 
-**The shell went from five layers to three** (2026-11-22, [spec 04](../../spec/04-shell.md)). The structure carried an armour panel and four layers that could not be bought — sense-and-heal skin, variable stiffness, a fire layer and electrochromic colour — with 350,000 ordinary-region taxels counted on the 1.8 m² skin area of the 1.75 m body, against the 310,000 of spec 05.2 at 1.6 m². It now carries the baseline, inside out: impact padding, the armour shell moulded as one hybrid laminate of UHMWPE and aramid spike plies, a bought tactile skin and an aramid textile cover; the hands carry bought tactile modules. The LAB layers, the whole-body taxels at the density of spec 05.2, their readout, the shell driver and the two firmware images for them are `UPG`: kept, with their requirements, out of the structure. The separate fire layer is withdrawn; its requirement is now the textile's.
+**The shell went from five layers to three** (2026-11-22, [spec 04](../../versions/v1/spec/04-shell.md)). The structure carried an armour panel and four layers that could not be bought — sense-and-heal skin, variable stiffness, a fire layer and electrochromic colour — with 350,000 ordinary-region taxels counted on the 1.8 m² skin area of the 1.75 m body, against the 310,000 of spec 05.2 at 1.6 m². It now carries the baseline, inside out: impact padding, the armour shell moulded as one hybrid laminate of UHMWPE and aramid spike plies, a bought tactile skin and an aramid textile cover; the hands carry bought tactile modules. The LAB layers, the whole-body taxels at the density of spec 05.2, their readout, the shell driver and the two firmware images for them are `UPG`: kept, with their requirements, out of the structure. The separate fire layer is withdrawn; its requirement is now the textile's.
 
 **Ankle and waist have no reducer class.** The mechanical table stops at hip, knee, shoulder, elbow, wrist and neck.
 

@@ -14,7 +14,7 @@ Nothing below fixes a part. Where a figure depends on hardware not yet chosen it
 | **State estimator** | Joint state, IMU fusion, contact state | 1 kHz | 07.2 |
 | **Balance controller** | Posture and ZMP | **≥ 500 Hz** | 07.2 |
 | **Reflex path** | Reflex decision and command | **≤ 10 ms** end to end | 07.2 |
-| **Power state machine** | The four levels, and wake latency per level | transition-bounded | [03.4](../spec/03-energy.md#34-four-state-levels) |
+| **Power state machine** | The four states, and wake latency per state | transition-bounded | [03.4](../spec/03-energy.md#34-power-states) |
 | **Safe-state supervisor** | Reaching a supported posture on fault | must beat the fall | [07.3](../spec/07-firmware-and-software.md#73-what-the-real-time-code-must-guarantee) |
 | **Attestation agent** | Measured boot, per-node signatures, challenge responses | boot and on demand | [06.3](../spec/06-audit-surface.md#63-three-tiers-of-attestation) |
 | **Log writer** | Full-tier records, hash-chained at loop rate | loop rate | [06.4](../spec/06-audit-surface.md#64-audit-log) |

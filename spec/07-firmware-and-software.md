@@ -13,7 +13,7 @@ Two classifications apply to every piece of code on the body, and they are indep
 | Layer | Runs on | Contents |
 |---|---|---|
 | **Firmware** | The MCU tier: joint drive boards, the battery management board, the secure element, the beacon radio | Current and position loops, battery management, secure boot and attestation, low-power beacon |
-| **Software** | The edge AI module, under Linux — the DAQ's computer | Camera, LiDAR, audio and SDR drivers and capture, feature extraction and compression, sensor fusion, log assembly and synchronisation, link management. Prediction of other entities is not here: it is an expectation, and expectations are the Main Controller's (RSIL §6) |
+| **Software** | The edge AI module, under Linux — the DAQ's computer | Camera, depth and audio drivers and capture, feature extraction and compression, sensor fusion, log assembly and synchronisation, link management. Prediction of other entities is not here: it is an expectation, and expectations are the Main Controller's (RSIL §6) |
 | **Either, by decision D-3** | The real-time computer, which carries the Real-time Control Layer: a microcontroller under an RTOS, or an embedded computer under Linux with a real-time kernel | State estimation, balance loop, reflex path including agency tagging, safety supervisor, power-state machine, full-tier log writing at loop rate |
 | **Either, by its processor** | The OBC, a small computer of its own | The kernel for a lagging or lost link: the loaded reflexes and field, and the four duties of [7.5](#75-link-loss-and-the-obc) |
 
@@ -59,22 +59,22 @@ These bind the firmware and the Real-time Control Layer together — whichever l
 | # | Guarantee | Note |
 |---|---|---|
 | 1 | **Determinism within the budgets of 7.2** | Watchdogs and deadline-miss reporting on every hard real-time task |
-| 2 | **A supported failure state** | On fault the body must reach a posture a passive structure can hold — the same requirement sleep places on posture ([03.3](03-energy.md#33-tiered-sleep)). Collapsing is not a failure state; it is a second failure |
-| 3 | **Power-state transitions** | The four levels of [03.4](03-energy.md#34-four-state-levels), including wake latency appropriate to the level left |
+| 2 | **A supported failure state** | On fault the body must reach a posture a passive structure can hold — the same requirement resting places on posture ([03.4](03-energy.md#34-power-states)). Collapsing is not a failure state; it is a second failure |
+| 3 | **Power-state transitions** | The four states of [03.4](03-energy.md#34-power-states), including wake latency appropriate to the state left |
 | 4 | **Measured boot and attestation** | Every sensor and actuator node under the root of trust ([06.2](06-audit-surface.md#62-root-of-trust-and-its-limit)) |
-| 5 | **Beacon transmission at quiescent power** | Survives sleep levels 2 and 4 ([06.5](06-audit-surface.md#65-low-power-beacon)) |
+| 5 | **Beacon transmission at quiescent power** | In every power state, standby included ([06.5](06-audit-surface.md#65-low-power-beacon)) |
 | 6 | **Full-tier logging at loop rate** | Hash-chained, not signed per record ([06.4](06-audit-surface.md#64-audit-log)) |
 | 7 | **Agency tagging at acquisition** | Every change tagged `BODY_CAUSED`, `HOST_REACTED` (a declared faculty acted) or `ENV_PUSHED` where the commanded and measured values meet, within the 0.5 ms stage of the reflex budget ([firmware architecture §2](../firmware/ARCHITECTURE.md#2-the-reflex-budget); RSIL §3.3, R2) |
 | 8 | **Declared faculties** | Every way the unit acts of itself — the actuator modules' protections and fault reactions, the BMS, a safe torque off where there is one, the safe-state supervisor — is declared to the Main Controller, with what it reacts to and the channel its action leaves by. A faculty reads neither the store nor the cache, and acts whether the Main Controller runs, the link holds or the cache is intact. Every action no command asked for is a declared faculty's or a reflex the Main Controller loaded (RSIL §7.2, §10; [binding §2.5](../software/RSIL-in-GEMs.md#25-declared-faculties--rsil-72)). No faculty is yet specified for an electrical stimulus from outside: open ([binding §4](../software/RSIL-in-GEMs.md#4-open-in-this-binding)) |
 | 9 | **Estimation under a given model** | The state estimator's model and noise parameters are fixed, or loaded by the Main Controller; nothing tunes them on the unit from experience. Its innovation is not a prediction error and is never recorded as resistance. Its covariance is reported, so a degraded estimate says it is degraded. It estimates the unit's own state only ([05.6](05-sensing.md#56-the-on-body--off-body-compute-split); RSIL §6; [binding §2.2](../software/RSIL-in-GEMs.md#22-estimation--rsil-6)) |
 
-> Guarantee 2 deserves emphasis because it is easy to specify as an afterthought. A body that loses power or loses its balance solver while standing is a falling mass of 70–160 kg ([02.5](02-structure-and-motion.md#25-mass-envelope)) that may be in contact with a person. The failure state is a design requirement of the same rank as the loops themselves.
+> Guarantee 2 deserves emphasis because it is easy to specify as an afterthought. A body that loses power or loses its balance solver while standing is a falling mass of 83 kg ([02.5](02-structure-and-motion.md#25-mass-envelope)) that may be in contact with a person. The failure state is a design requirement of the same rank as the loops themselves.
 
 ## 7.4 What software must guarantee
 
 | # | Guarantee | Source |
 |---|---|---|
-| 1 | **Compression of at least 2:1, realistically 8:1** | [05.4](05-sensing.md#54-aggregate-rate-against-the-link) — below this the link cannot carry the body's own senses |
+| 1 | **Compression of at least 2:1** | [05.4](05-sensing.md#54-aggregate-rate-against-the-link) — without it the body's senses fit only the link's best figure |
 | 2 | **Agency tag carried to interpretation** | Nothing interprets an untagged change, and no stage strips the tag that firmware attached (7.3 guarantee 7; [08.1](08-platform-contract.md#81-conformance-map)) |
 | 3 | **A context record for every output event** | Including reflexes — RSIL INV-8: anchored context on every emission. Each reflex's record also carries the version and the age of the field it ran under, so a third party sees how old the field was (RSIL §7.1). A fast action that leaves no context record is what the contract forbids ([08.2](08-platform-contract.md#82-traced-appraisal-not-mute-reflex)) |
 | 4 | **Log assembly and synchronisation** | Two tiers, Merkle-batched signing ([06.4](06-audit-surface.md#64-audit-log)) |

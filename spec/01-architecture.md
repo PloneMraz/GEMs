@@ -19,7 +19,7 @@ On each unit, four tiers execute and none decides:
 
 **What a unit holds is not the record.** A unit holds three things (RSIL §8; [binding §2.10](../software/RSIL-in-GEMs.md#210-three-things-a-unit-holds--rsil-8)): the **cache** — the reflexes and the field the Main Controller loads into it, which the unit never writes; the **record buffer** — every record its Real-time Control Layer, MCUs and DAQ make, chained and signed by the unit's own root of trust, kept until the Main Controller has appended it and said so; and its **working state** — the windows its sensors and estimators run on. Its calibration is configuration, fixed or loaded, not experience. Without these the Main Controller could neither read the unit nor drive it. The experience store — its `[data]` and its `[event]` log, the world model, what was learned through every unit — is the Main Controller's and stays with it. Replacing a unit is replacing a hand: the hand's own sense of where it is goes with it; the one who uses it does not change.
 
-The link carries **processed data, not raw data**. This is not a preference; it is forced by the numbers, and [05](05-sensing.md) shows where.
+The link carries **processed data, not raw data**. The numbers ask for it, and [05.4](05-sensing.md#54-aggregate-rate-against-the-link) shows where.
 
 ### What follows
 
@@ -34,19 +34,17 @@ The link carries **processed data, not raw data**. This is not a preference; it 
 
 ## Application frame
 
-The body is a general-purpose one for a single operator, working in **ordinary social environments**, for the purpose of acquiring physical experience.
+The body is a general-purpose one for a single operator, working **indoors, in ordinary social environments**, for the purpose of acquiring physical experience. GEMs-v0 serves three kinds of it, at a basic level (Plone, 2026-12-24):
 
-**"As human as possible" means sensory bandwidth, not appearance.** The body should acquire every kind of physical information a human body acquires, plus the capacity to reconfigure in ways a human body cannot.
+| Experience | What GEMs-v0 does | Not in this version |
+|---|---|---|
+| **Moving** | Stands, walks, squats, kneels, rises, keeps its balance, falls safely ([02.6](02-structure-and-motion.md#motion-envelope)) | Running, jumping |
+| **Interacting** | Sees, hears, speaks; touches with its hands and feels itself pushed; is safe to touch ([05](05-sensing.md), [04.8](04-shell.md#48-ventilation-and-surface-temperature)) | Skin over the body, a moving face, smell, taste, radio sensing |
+| **Basic activities** | Grasps, carries up to 5 kg in one hand and 10 kg against the chest, reads, writes ([02.6](02-structure-and-motion.md#hands-and-fine-work)) | Heavier loads, industrial force |
 
-| Group | Level |
-|---|---|
-| **1 — Sensing and experience acquisition** | **Primary axis.** At or above human. Only the extreme surveillance end is trimmed |
-| **2 — Technical manipulation** | Daily tasks and moderate precision, on static objects. Industrial force is out; so is lifting, carrying or dragging a person ([02.6](02-structure-and-motion.md#load-cases)) |
-| **3 — Harsh environments** | **On the upgrade path** (2026-11-24): civil rescue in house fires and ordinary-depth water is not in the baseline, since with the robotics of today an independent author cannot build a body that serves it ([04.7](04-shell.md#civil-rescue-in-fires-and-water)). The baseline works mainly indoors, and limits rain, water and direct contact with strong heat ([04.8](04-shell.md#48-ventilation-and-surface-temperature)). Vacuum, radiation, deep sea and foundry work are out |
-| **4 — Interaction and presence** | **Core.** Safe human contact, social presence |
-| **5 — Durability** | One material standard covering everyday physical impact: strikes, knives, vehicle contact, handgun rounds, training impact |
+**Protection** is against its own falls and everyday knocks. Blades, bullets, fire, rain and water are outside it. Lifting, carrying or dragging a person is outside every version so far declared.
 
-**Where group 1 is trimmed:** everything that enriches direct physical experience is kept. What is reduced is the extreme through-obstacle reconnaissance end. **One deliberate exception:** RF and Wi-Fi sensing keeps its full capability at the hardware level. What it is used for is `⟦CTRL⟧`.
+**"As human as possible" means sensory bandwidth, not appearance**, and it is the direction of the versions, not a claim of this one. The groups of capability the later versions work through — sensing at or above human, harsh environments, durability — are in [GEMs-v1](../versions/v1/README.md#application-frame).
 
 ## Architectural baseline
 
@@ -66,4 +64,4 @@ The body is a general-purpose one for a single operator, working in **ordinary s
 | Fallback | LEO satellite, 5G/6G, VLF underwater | **TM** |
 | Security | End-to-end encryption and authentication | **TM** |
 
-> **This is the architectural gate.** 8 Gbps carries many high-resolution sensor streams, but not the full raw sensor set at full rate simultaneously — see [05](05-sensing.md). That single constraint is why each unit carries a DAQ: the unit extracts and compresses first, and the link carries what has already been processed to the Main Controller.
+> **This is the architectural gate.** 8 Gbps carries many high-resolution sensor streams, and GEMs-v0's raw stream, 6.0 Gbps, fits only the link's best figure — see [05.4](05-sensing.md#54-aggregate-rate-against-the-link); a later version's does not fit at all. That is why each unit carries a DAQ: the unit extracts and compresses first, and the link carries what has already been processed to the Main Controller.

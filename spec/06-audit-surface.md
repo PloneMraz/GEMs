@@ -53,7 +53,7 @@ Budget:
 
 ## 6.5 Low-power beacon
 
-The beacon is the channel by which this body meets RSIL C5 (spec 08.1). It must survive sleep levels 2 and 4 ([03.4](03-energy.md#34-four-state-levels)). Mechanism: a low-duty-cycle radio periodically emitting a signed summary.
+The beacon is the channel by which this body meets RSIL C5 (spec 08.1). It must run in every power state of [03.4](03-energy.md#34-power-states), standby included. Mechanism: a low-duty-cycle radio periodically emitting a signed summary.
 
 **What "low power" means in C5.** DIL defines C5 (DIL §8.1), and RSIL has the body carry it (RSIL §5): *"Self-reports low power. The system emits a trace of “the loop is running weakly” — an observable behavioral/structural signal"*; and DIL limits it: C5 is *"NOT a criterion for detecting a dead loop"*. Low power there is the strength of the loop, not the charge of the battery. The body does not produce that report — the loop does, and the loop is not specified here ([README](../README.md#scope-boundary)). The body's obligation is to **carry** it, unaltered, including while it sleeps.
 
@@ -61,7 +61,7 @@ The beacon is the channel by which this body meets RSIL C5 (spec 08.1). It must 
 |---|---|---|---|
 | `loop_state` | **The loop**, through the intent interface ([firmware architecture §4](../firmware/ARCHITECTURE.md#4-the-interface-to-the-edge-software)) | The loop's latest self-report, opaque to the body, carried byte for byte; `NONE` if the loop has never written one | **RSIL C5** |
 | `loop_state_age` | The body | Time since `loop_state` was written, on the body's clock | C5 — a stale report must read as stale |
-| `body_state` | The body | Power-state level ([03.4](03-energy.md#34-four-state-levels)) and fault flags | Delegated watch during sleep |
+| `body_state` | The body | Power state ([03.4](03-energy.md#34-power-states)) and fault flags | Delegated watch in standby |
 | `log_root` | The body | Merkle root of the latest sealed audit-log batch ([06.4](#64-audit-log)) | Ties the beacon to the record |
 | `alive` | The body | The body is transmitting | Delegated watch — **not** C5 |
 
@@ -69,9 +69,9 @@ The beacon is the channel by which this body meets RSIL C5 (spec 08.1). It must 
 
 Anchored on a common BLE SoC: **4.6 mA at 0 dBm** while transmitting for a few milliseconds, **~1.5 µA** between. At a 1-second advertising interval the average lands in the **tens of µA** — **under one milliwatt**. *Sourced.*
 
-> **This is effectively free in power terms.** Against the quiescent power of [03.6](03-energy.md#36-quiescent-power-and-the-sleep-ceiling) and against hundreds to thousands of watts in motion, sub-milliwatt is rounding noise. **The low-power beacon is not an energy problem; it is a specification omission**, and this chapter closes it without touching the mass budget.
+> **This is effectively free in power terms.** Against hundreds to thousands of watts in motion, sub-milliwatt is rounding noise. **The low-power beacon is not an energy problem; it is a specification omission**, and this chapter closes it without touching the mass budget.
 >
-> Note the direction: this is a **transmit** path, distinct from the receive-side spatial sensing that stays awake during sleep. Shared radio hardware is acceptable; conflated roles are not.
+> Note the direction: this is a **transmit** path, distinct from the receive-side spatial sensing that stays awake in standby. Shared radio hardware is acceptable; conflated roles are not.
 
 ## 6.6 Contact amplitude
 
@@ -79,14 +79,13 @@ The division that applies here is the one from [00](00-scope-and-criteria.md): *
 
 | Measured | Where | Why |
 |---|---|---|
-| Contact force and torque | Hands, forearms, every human-contact surface | The mechanical amplitude actually transmitted to a person |
-| Surface temperature | Contact regions | The modules beneath run hot — up to 100 °C in the thermal test of [electrical §6e](../hardware/electrical/README.md) — and the shell insulates them without regulating its own temperature ([04.1](04-shell.md#41-impact-padding)); what a person touches is measured, not assumed, against the limits of [04.8](04-shell.md#48-ventilation-and-surface-temperature): 48 °C where touched for more than a minute, 36 °C as the comfort target at the palms and the front of the trunk |
-| Vibration amplitude and frequency | The cardiac co-regulation module ([05.3](05-sensing.md#53-channels)) | This is a **measurable** physiological intervention channel |
+| Contact force and torque | At the hands, by taxels; elsewhere, estimated from the torque on the joints, since GEMs-v0 has no skin ([04.6](04-shell.md#46-touch)) | The mechanical amplitude actually transmitted to a person |
+| Surface temperature | Contact regions | The modules beneath run hot — up to 100 °C in the thermal test of [electrical §6e](../hardware/electrical/README.md) — and the shell does not regulate its own temperature; what a person touches is measured, not assumed, against the limits of [04.8](04-shell.md#48-ventilation-and-surface-temperature): 48 °C where touched for more than a minute, 36 °C as the comfort target at the palms and the front of the trunk |
 | Contact duration and frequency | Whole body | A brief intervention is not a sustained one |
 
 Every contact event enters the anchored tier of 6.4 with its measured amplitude.
 
-> **What this does and does not achieve.** It makes the **intervention** visible: how much vibration, at what rhythm, for how long, how often — readable by a third party, independent of whether the party performing it noticed.
+> **What this does and does not achieve.** It makes the **contact** visible: how hard, how hot, for how long, how often — readable by a third party, independent of whether the party performing it noticed.
 >
 > **It does not make consent visible.** Whether a person is being steered toward a state they did not choose is not readable from physiological indices, and it is not readable from an amplitude log either. The hardware supplies the **trace**; the **standard against which the trace is judged** belongs to a third party. A deployment that supplies the body and not the standard has supplied half of what is required.
 

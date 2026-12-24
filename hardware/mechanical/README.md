@@ -20,11 +20,11 @@ What is fixed here is what the CAD will be made of and what the joints will be m
 
 **Selection: carbon fibre composite for long members, 7075-T6 at joints and load-introduction points.**
 
-> **This is not a preference, it is what the mass loop leaves room for.** The actuator finding in [`../electrical/`](../electrical/) shows `f_act` is under severe pressure — with the knee sized to running, 80 Nm/kg for every joint puts it outside the assumed range, and only the denser leg modules declared since 2026-11-23 bring it back ([spec 02.6](../../spec/02-structure-and-motion.md#what-the-two-figures-give)). If actuators are going to sit at the top of their band, structure has to sit at the top of its own, and a 40% saving against 7075 is the difference between a loop that closes and one that does not.
+> **This is not a preference, it is what the mass loop leaves room for.** The actuator finding in [`../electrical/`](../electrical/) shows `f_act` is under severe pressure — with the knee sized to running, 80 Nm/kg for every joint puts it outside the assumed range, and only the denser leg modules declared since 2026-11-23 bring it back ([spec 02.6](../../versions/v1/spec/02-structure-and-motion.md#what-the-two-figures-give)). If actuators are going to sit at the top of their band, structure has to sit at the top of its own, and a 40% saving against 7075 is the difference between a loop that closes and one that does not.
 >
 > Aluminium stays where composite is poor: bolted joints, bearing seats, anywhere load enters a member through a small area. Composite carries length; metal carries concentration.
 
-**`f_str` is not closed by this.** Material fixes the density and the modulus; the mass fraction depends on section sizing, safety factor and joint design, none of which exist yet. [Spec 02.2](../../spec/02-structure-and-motion.md#22-the-four-coefficients) leaves it at 0.25–0.35 and it stays there — but the choice above is what makes the lower end reachable rather than aspirational.
+**`f_str` is not closed by this.** Material fixes the density and the modulus; the mass fraction depends on section sizing, safety factor and joint design, none of which exist yet. [Spec 02.2](../../versions/v1/spec/02-structure-and-motion.md#22-the-four-coefficients) leaves it at 0.25–0.35 and it stays there — but the choice above is what makes the lower end reachable rather than aspirational.
 
 ## 2. Reducers, by joint class
 
@@ -60,15 +60,15 @@ The group 5 standard requires handgun rounds, blades and everyday impact togethe
 
 The handgun levels were renamed when NIJ Standard 0101.07 moved its levels into NIJ Standard 0123.00: Level II is now HG1 and Level IIIA HG2 [17][18]. The spike row read ~3.2 kg/m² until 2026-11-22, citing the standard itself [9], which sets the test and gives no areal density; the figure now comes from a bought panel's specification.
 
-**The armour is the shell** (2026-11-22, [spec 04.2](../../spec/04-shell.md#42-armour-shell)): a hybrid laminate moulded per body segment in one part — UHMWPE plies for the handgun level, 5.80 kg/m² [24], with aramid spike plies, 1.42 kg/m² [16] — carrying the protection and the body's form. That is 7.22 kg/m² before finish and curvature; the mass loop keeps 7.5 kg/m². The bought hard plate above is heavier because it also stops special threats. The aramid plies lie on the outer face and the UHMWPE behind them, as the hybrid studies read find best against ballistic impact [30][31][32]; whether that order holds spike level 1 is for the moulder to test [33][34]. Para-aramid keeps its strength to 250 °C in short peaks [28]; UHMWPE is recommended for continuous use at 70 °C or lower [29], and is the layer's thermal limit.
+**The armour is the shell** (2026-11-22, [spec 04.2](../../versions/v1/spec/04-shell.md#42-armour-shell)): a hybrid laminate moulded per body segment in one part — UHMWPE plies for the handgun level, 5.80 kg/m² [24], with aramid spike plies, 1.42 kg/m² [16] — carrying the protection and the body's form. That is 7.22 kg/m² before finish and curvature; the mass loop keeps 7.5 kg/m². The bought hard plate above is heavier because it also stops special threats. The aramid plies lie on the outer face and the UHMWPE behind them, as the hybrid studies read find best against ballistic impact [30][31][32]; whether that order holds spike level 1 is for the moulder to test [33][34]. Para-aramid keeps its strength to 250 °C in short peaks [28]; UHMWPE is recommended for continuous use at 70 °C or lower [29], and is the layer's thermal limit.
 
-Against 1.6 m² of skin area at 1.65 m, at the coverage bands of [spec 02.4](../../spec/02-structure-and-motion.md#24-protection): **4.8 kg** at 50% coverage and 6 kg/m², up to **11.5 kg** at 80% and 9 kg/m².
+Against 1.6 m² of skin area at 1.65 m, at the coverage bands of [spec 02.4](../../versions/v1/spec/02-structure-and-motion.md#24-protection): **4.8 kg** at 50% coverage and 6 kg/m², up to **11.5 kg** at 80% and 9 kg/m².
 
 > Armour is non-scaling mass. It enters `m_ext` and is multiplied by `γ`, so at γ = 2.2 the difference between 50% and 80% coverage is ~3 kg of armour and **~6 kg of body**. With `f_act` already under pressure, coverage is the cheapest place to buy margin back — and the most visible thing to lose.
 
 ## 4. Shell layers
 
-[Spec 04](../../spec/04-shell.md) sets the shell at three layers, inside out: impact padding, the armour shell of §3, and an outer layer of tactile skin under textile. All three are non-scaling mass: the armour shell is the armour term of `m_ext`; the padding, the skin and the textile sit in its fixed mass, 15–25 kg.
+[Spec 04](../../versions/v1/spec/04-shell.md) sets the shell at three layers, inside out: impact padding, the armour shell of §3, and an outer layer of tactile skin under textile. All three are non-scaling mass: the armour shell is the armour term of `m_ext`; the padding, the skin and the textile sit in its fixed mass, 15–25 kg.
 
 | Layer | Bought candidate | Areal density |
 |---|---|---|
@@ -78,7 +78,7 @@ Against 1.6 m² of skin area at 1.65 m, at the coverage bands of [spec 02.4](../
 | Tactile skin | Ensuring Technology HexSkin [20] | `⟦IMPL⟧` — not stated by the vendor |
 | Textile | Aramid outer-shell fabric, TenCate Nomex Advance Truecolor AV 9400 [27], EN ISO 15025 compliant, certified to EN 469; the requirement is EN ISO 15025 since 2026-11-24, NFPA 1970 (2025) [19] moving with group 3 of spec 01 to the upgrade path | **0.20 kg/m²** |
 
-What the laboratory can do and the market cannot — self-healing skin, variable stiffness, electrochromic colour, whole-body touch at the density of spec 05.2, responsive padding [23] — is on the upgrade path of [spec 04.7](../../spec/04-shell.md#47-upgrade-path), with no place reserved for it.
+What the laboratory can do and the market cannot — self-healing skin, variable stiffness, electrochromic colour, whole-body touch at the density of spec 05.2, responsive padding [23] — is on the upgrade path of [spec 04.7](../../versions/upgrades.md), with no place reserved for it.
 
 ## 5. Open
 

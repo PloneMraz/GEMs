@@ -4,15 +4,17 @@
 
 GEMs specifies a ~1.65 m humanoid body built to acquire physical experience on behalf of a controller that lives wholly off it: the Main Controller, on an IPC, for which each GEMs unit is a set of sensors and effectors ([01](01-architecture.md)).
 
-It specifies **the range of what the body can do and what each capability costs**. It does not set the operating point. Wherever a value is marked `⟦CTRL⟧`, the blank is deliberate: it marks a decision that is not the body's to make.
+**This is the specification of GEMs-v0, the root version** (Plone, 2026-12-24): what a body needs, at the least, for the experience of moving, of interacting, and of a few basic activities — grasping, carrying, reading, writing. Later versions are upgrades of it, made by raising this specification: each states only what it raises, and what follows from that ([versions](../versions/README.md)).
+
+It specifies **what the body can do and what each capability costs**. How the body is used within that is not set here. Wherever a value is marked `⟦CTRL⟧`, the blank is deliberate: it marks a decision that is not the body's to make.
 
 ## Two acceptance criteria
 
 Everything in this specification has to pass both.
 
-**1 — The physical ceiling.** No mechanism may call for physics that does not exist. Laboratory work that is expensive, unscaled, or not yet on the market is allowed. Invented physics is not. The target is the maximum that is actually achievable, reaching or slightly exceeding the near term.
+**1 — The physical ceiling.** No mechanism may call for physics that does not exist. Laboratory work that is expensive, unscaled, or not yet on the market is allowed. Invented physics is not. GEMs-v0 asks only for what is on sale; what stands in the laboratory waits for a later version.
 
-**2 — Service to experience.** Every capability has to earn its place by serving what the body is for: acquiring physical experience as a human body does, plus selected capabilities a human body does not have. Anything that bends toward purely industrial, combat or surveillance use is reduced to the experience-serving level.
+**2 — Service to experience.** Every capability has to earn its place by serving what the body is for: acquiring physical experience as a human body does. Capabilities a human body does not have are for later versions. Anything that bends toward purely industrial, combat or surveillance use is reduced to the experience-serving level.
 
 ## The division of authority
 

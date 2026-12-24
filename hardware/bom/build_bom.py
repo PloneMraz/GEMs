@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Plone Mraz
 # SPDX-License-Identifier: Apache-2.0
 """
-Generate the engineering BOM of GEMs-1, and check it.
+Generate the engineering BOM of GEMs-v1, and check it.
 
     python3 hardware/bom/build_bom.py            # write parts.csv, ebom.csv, EBOM.md
     python3 hardware/bom/build_bom.py --check    # verify, write nothing
@@ -235,7 +235,7 @@ def build():
                              req="CFRP long members, 7075-T6 at joints",
                              notes="Section sizing IMPL; structure allowance 30.7 kg in total (gems_budget, f_str 0.30)")
 
-    top = b.part("GEM-10000", "GEMs-1 body (2 h with dock, 65% armour, 1.65 m)",
+    top = b.part("GEM-10000", "GEMs-v1 body (2 h with dock, 65% armour, 1.65 m)",
                  "ASSY", "MAKE", level="L1", ref="spec 02.5; protocol/conformance-record.md",
                  req="%.1f kg derived body mass" % BODY_MASS_BUDGET)
 
@@ -894,7 +894,7 @@ def render(b, top, dock, avl, ops=()):
           "", "## Body", ""] + indented(b, children, by_pn, top) + [
           "", "## Ground equipment", ""] + indented(b, children, by_pn, dock) + [
           "", "## Upgrade path — not in the structure", "",
-          "Parts with lifecycle `UPG` ([spec 04.7](../../spec/04-shell.md#47-upgrade-path)): "
+          "Parts with lifecycle `UPG` ([upgrades](../../versions/upgrades.md)): "
           "recorded so the requirement survives, placed in no assembly, so they carry no "
           "quantity and no mass.", "",
           "| Part number | Description | Cat | Maturity | Spec | Requirement |",

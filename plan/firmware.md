@@ -152,7 +152,7 @@ The drive board is inside each bought actuator module, and the firmware on it is
 
 ## F-13 — Shell controllers
 
-`UPG` (2026-11-22): the baseline shell has no actuated layer ([spec 04.7](../spec/04-shell.md#47-upgrade-path)). The tasks stay recorded for the revision that brings one.
+`UPG` (2026-11-22): the baseline shell has no actuated layer ([spec 04.7](../versions/upgrades.md)). The tasks stay recorded for the revision that brings one.
 
 | Task | To | Waits for |
 |---|---|---|

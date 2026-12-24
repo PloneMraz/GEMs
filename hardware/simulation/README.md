@@ -1,20 +1,21 @@
-# GEMs-0
+# GEMs-v0 in simulation
 
-The basic [version](../README.md) of the GEMs body: it moves, and does a few everyday things, such as grasping, carrying, reading and writing. It is made to be complete and to run in a simulated world. GEMs-1, the higher version of [`spec/`](../../spec/) and [`hardware/`](../../hardware/), is not changed by anything here. Until 2026-12-24 this was called the simulation prototype.
+GEMs-v0, the root [version](../../versions/README.md) of the body, declared in one file and run through its tasks in a simulated world. What it must do is in [`spec/`](../../spec/README.md); this page says what of that the simulation shows, and on what assumptions. Until 2026-12-24 this was called the simulation prototype.
 
-[![GEMs-0 running its tasks in simulation](media/gems-0.webp)](media/gems-0.webm)
+[![GEMs-v0 running its tasks in simulation](media/gems-v0.webp)](media/gems-v0.webm)
 
-*Simulation. The [film](media/gems-0.webm) shows all eleven tasks. The dark drums are the bought joint modules at their places; the coloured shapes are the simulation's segments, not a design of the outer form.*
+*Simulation. The [film](media/gems-v0.webm) shows all eleven tasks. The dark drums are the bought joint modules at their places; the coloured shapes are the simulation's segments, not a design of the outer form.*
 
 > [!IMPORTANT] **This is a paper design.** Nothing here has been built. A task done in this simulation says that the body, as declared, can do it with sensors as good as assumed here and a controller that knows its declared masses. It does not say that a built one would.
 
-## What it has to do
+## What it has to do, and does so far
 
-Declared by Plone, 2026-12-24. The four things after moving are his examples of basic work, not a closed list.
+Moving, interacting and a few basic activities ([spec 01](../../spec/01-architecture.md#application-frame)). The four activities below are Plone's examples of basic work (2026-12-24), not a closed list.
 
 | It has to | Now, in simulation | Still missing |
 |---|---|---|
 | **Move** | Stands, squats, takes a push, walks at 0.43 and 0.75 m/s, falls and ends lying still | A step to catch itself, turning, stairs, rising from the floor |
+| **Interact** | Takes a push; senses its joints, its chest's motion and its soles | Sight, hearing, speech, touch at the hands: none is in the model |
 | **Grasp** | No: each hand is one rigid piece | A hand chosen, its fingers and their grip in the model |
 | **Carry** | Standing, lifts 5 kg to arm's length in one hand; squats with 10 kg at the chest. The loads are fixed to the hands | Loads held by grip, and walking with them |
 | **Read** | No: the model has no camera | A camera and lens that resolve print at reading distance, light, and holding the page or the gaze still. The body brings the image; the Main Controller reads it |
@@ -22,29 +23,18 @@ Declared by Plone, 2026-12-24. The four things after moving are his examples of 
 
 No figure is set yet for reading and writing: size of print, distance, size of letters, error of the pen's tip.
 
-## What it asks for, and what it does not
+## What it is made of
 
-Decided by Plone, 2026-12-24: no heavy lifting, no fire, no stab protection; a design on paper, to operate in a simulated world. The figures that follow from that are choices.
+82.9 kg: structure 24.9, joint modules 35.9, fixed mass 15.0, pack 4.9, cover 2.2, as [spec 02.5](../../spec/02-structure-and-motion.md#25-mass-envelope) states them. The modules are those of [spec 02.6](../../spec/02-structure-and-motion.md#26-actuation-and-manipulation). They hold every check of [`actuator_sizing.py`](../electrical/actuator_sizing.py) with this version's demands, and still hold at 5% over the body's mass. How it differs from GEMs-v1 is in [that version's page](../../versions/v1/README.md).
 
-| | GEMs-1 | GEMs-0 |
-|---|---|---|
-| Height, joints | 1.65 m, 31 | the same |
-| Body | 102.3 kg | **82.9 kg** |
-| Protection | armour shell, 7.8 kg | a 2 mm plastic cover, 2.2 kg; the impact protectors stay |
-| One hand, arm level | 15 kg | 5 kg |
-| Two hands, against the chest | 20 kg | 10 kg |
-| Gait the legs are sized to | running at 2.5 m/s | walking |
-| Pack | 60 cells, 2.42 kWh, 1.97 h | 48 cells, 1.93 kWh, 1.94 h, at the same 12 W/kg |
-| Fixed mass | 20 kg | 15 kg, the bottom of [spec 02.5](../../spec/02-structure-and-motion.md#25-mass-envelope)'s band; no whole-body tactile skin |
-
-The modules are GEMs-1's, all from its catalogue, but at three joints: the knee and ankle pitch take the hip's EC-A10020-P2-24, and trunk yaw the EC-A4315-P2-36. They hold every check of [`actuator_sizing.py`](../../hardware/electrical/actuator_sizing.py) with GEMs-0's demands, and still hold at 5% over the body's mass. The hip is GEMs-1's, and so are its [bearings](../../hardware/mechanical/modules/README.md#bearings-2026-12-24) and what is open there. The hip's limits in the model are the declared ones, 120° of flexion and 50 of extension; no task or fall goes past 97 and 17.
+The hip and its [bearings](../mechanical/modules/README.md#bearings-2026-12-24), with what is open there, are the same in both versions. The hip's limits in the model are the declared ones, 120° of flexion and 50 of extension; no task or fall goes past 97 and 17.
 
 ## Files
 
 | File | Contents |
 |---|---|
-| [`prototype.py`](prototype.py) | The declaration: what GEMs-0 asks for, its masses, its modules. Generates the model and audits it. Standard library only |
-| [`gems-0.xml`](gems-0.xml) | Generated MuJoCo model. Do not hand-edit |
+| [`body.py`](body.py) | The declaration: what GEMs-v0 asks for, its masses, its modules. Generates the model and audits it. Standard library only |
+| [`gems-v0.xml`](gems-v0.xml) | Generated MuJoCo model. Do not hand-edit |
 | [`senses.py`](senses.py) | The sensors with their errors, and the estimate of the body's motion made from them |
 | [`simulate.py`](simulate.py) | The tasks and the controller that drives them. Needs `mujoco`, `numpy`, `scipy` |
 | [`results.csv`](results.csv) | Generated: per task and joint, the peak and RMS torque and the speed, against the module's |
@@ -52,9 +42,9 @@ The modules are GEMs-1's, all from its catalogue, but at three joints: the knee 
 | [`media/`](media/) | The film, and a still from it |
 
 ```bash
-python3 versions/gems-0/prototype.py --check      # audit the declaration and the model
-python3 versions/gems-0/simulate.py               # run every task, under a minute
-python3 versions/gems-0/simulate.py walk          # run one
+python3 hardware/simulation/body.py --check      # audit the declaration and the model
+python3 hardware/simulation/simulate.py               # run every task, under a minute
+python3 hardware/simulation/simulate.py walk          # run one
 ```
 
 ## What it does
@@ -91,7 +81,7 @@ The errors of the sensors, the masses and the torques are drawn from a seed. `re
 
 ## What it senses
 
-The controller reads the sensors and nothing else of the simulated world. The body's own picture of itself is the declared one, while in the world every link weighs up to 5% more or less, with its centre up to 5 mm off, and every module gives up to 2% more or less than it was asked. **No sensor of the body has been chosen** ([BOM](../../hardware/bom/README.md): GEM-13030, GEM-16040, GEM-17040); these are figures of comparable parts, or assumptions.
+The controller reads the sensors and nothing else of the simulated world. The body's own picture of itself is the declared one, while in the world every link weighs up to 5% more or less, with its centre up to 5 mm off, and every module gives up to 2% more or less than it was asked. **No sensor of the body has been chosen** ([BOM](../bom/README.md): GEM-13030, GEM-16040, GEM-17040); these are figures of comparable parts, or assumptions.
 
 | Reading, every 1 ms | Error | Where it comes from |
 |---|---|---|
@@ -106,9 +96,9 @@ A Kalman filter carries the chest's motion on the inertial unit and corrects it 
 
 ## What it touches
 
-Segments, module drums and held loads collide with one another and with the floor, but for parts that share a joint. The skeleton draws the trunk as one box 320 mm wide, inside which the hanging upper arms would stand; GEMs-0's two lower trunk segments are 250 mm wide.
+Segments, module drums and held loads collide with one another and with the floor, but for parts that share a joint. The skeleton draws the trunk as one box 320 mm wide, inside which the hanging upper arms would stand; GEMs-v0's two lower trunk segments are 250 mm wide.
 
-**What the contact found.** The first run with it, on 2026-12-24, showed the ankle pitch drum brushing the floor in four of the eight tasks: it stood on the ankle's axis with 4 mm under it. The same day the module moved into the calf, here and in GEMs-1, and drives the ankle by a [1:1 parallelogram](../../hardware/mechanical/modules/README.md#ankle-2026-12-24); in the eight tasks nothing but the soles now touches anything. The linkage is ideal in the model: no rod, no play, no friction of its own.
+**What the contact found.** The first run with it, on 2026-12-24, showed the ankle pitch drum brushing the floor in four of the eight tasks: it stood on the ankle's axis with 4 mm under it. The same day the module moved into the calf, in both versions, and drives the ankle by a [1:1 parallelogram](../mechanical/modules/README.md#ankle-2026-12-24); in the eight tasks nothing but the soles now touches anything. The linkage is ideal in the model: no rod, no play, no friction of its own.
 
 ## How it falls
 
@@ -136,11 +126,11 @@ These are speeds and not forces: the simulated bodies are rigid, without the imp
 
 | Quantity | Where it comes from | What that costs |
 |---|---|---|
-| Modules: mass, torque, speed, place | Makers' sheets and the [module layout](../../hardware/mechanical/modules/README.md) | The best part of the model. The speed is scaled from 48 to 40.8 V |
+| Modules: mass, torque, speed, place | Makers' sheets and the [module layout](../mechanical/modules/README.md) | The best part of the model. The speed is scaled from 48 to 40.8 V |
 | Torque against speed | A straight line from the peak at rest to nothing at top speed | No maker's curve is used |
 | Rotor inertia | ENCOS manual V3.13; trunk roll's is assumed, its sheet gives none | — |
 | Structure | 30% of the body, spread by human segment fractions, as solids | An estimate: no structure is designed |
-| Fixed mass | 15 kg, part figures and allowances, listed in `prototype.py` | Not shown to be enough: the [bottom-up count](../../hardware/bom/README.md#the-fixed-mass-bottom-up-2026-11-23) has blanks |
+| Fixed mass | 15 kg, part figures and allowances, listed in `body.py` | Not shown to be enough: the [bottom-up count](../bom/README.md#the-fixed-mass-bottom-up-2026-11-23) has blanks |
 | Friction in the joints, friction of the sole | Assumed | Reducer losses and heat are not modelled |
 | The parallelograms of hip roll and ankle pitch, the coupling of the trunk | Taken as ideal | None is designed; both linkages and their bearings are laid out |
 
@@ -148,11 +138,11 @@ The hands are one rigid piece each, and a load is fixed to them. The encoders re
 
 **The controller is a test driver, not GEMs' controller.** It knows the declared masses, the held load included, and when each foot is meant to land. The Main Controller is out of this repository's scope ([spec 00](../../spec/00-scope-and-criteria.md)), and the balance loop of [`firmware/`](../../firmware/ARCHITECTURE.md) is still to be written.
 
-## What is missing for a complete GEMs-0
+## What is missing for a complete GEMs-v0
 
 Senses, contact between limbs and falls were added on 2026-12-24.
 
 1. A step to catch itself, turning, stairs and uneven floor, rising from the floor. Falls diagonally and while walking.
 2. Hands that grip, a camera that reads, a pen that writes, and a simulated room with things in it.
 3. Heat and charge: the modules' losses, and the pack running down.
-4. The outer form, from the [concept](../../hardware/design/concept/README.md).
+4. The outer form, from the [concept](../design/concept/README.md).

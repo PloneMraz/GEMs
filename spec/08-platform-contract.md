@@ -60,7 +60,7 @@ DIL distinguishes two grades of resistance (DIL §2, §3), and RSIL keeps them: 
 
 A loop running only against inert resistance degrades: it feeds on its own output and digests itself (DIL §8.3).
 
-**Therefore the sensing requirement is not decoration.** Sensors must be good enough to register the fine mismatches that occur when a real person responds outside prediction. This is the principled justification for keeping group 1 at full requirement in [01](01-architecture.md).
+**Therefore the sensing requirement is not decoration.** Sensors must be good enough to register the fine mismatches that occur when a real person responds outside prediction. GEMs-v0 meets a person by sight, hearing, touch at the hands and pushes on its joints ([05](05-sensing.md)); raising the senses is the first direction of the later versions ([01](01-architecture.md#application-frame)).
 
 ## 8.5 What the contract does not cover
 

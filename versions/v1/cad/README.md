@@ -36,9 +36,10 @@ The other modules, the linkages and the bearings are the same parts at the same 
 | Hip pitch's ring, equivalent | 12.07 kN | 13.06 | 27.7 |
 | Hip yaw's ring, equivalent | 9.89 kN | 10.12 | 24.3 |
 | Ankle pitch's bearings, on one | 1.98 kN | 2.25 | 4.30 |
-| Ankle roll's bearings, on one | 4.75 kN | 4.91 | 7.80 |
+| Ankle roll's bearings, on one | 4.53 kN | 4.73 | 7.80 |
 | The knee module's own bearing, mean runner and highest | 174, 235 Nm | 199, 274 Nm | 300 Nm |
 | Hip pitch's own bearing, had it no ring | 237, 271 Nm; up to 324 in its recovery step | 293, 334 Nm | 300 Nm |
+| The module's own bearing, [as joined](../../../hardware/mechanical/modules/README.md#how-a-module-is-joined-to-its-joint-2026-12-24): hip pitch, hip yaw, ankle roll | 71, 17, 40% | 78, 17, 41% | of its rating |
 | Hip roll's rods, each, at the joint's torque: mid-travel, ends | 1.13, 1.43 kN at 102 Nm | 1.97, 2.48 at 177 | |
 | The ankle's rods, the same | 1.29, 1.68 kN at 116 Nm | 2.35, 3.06 at 212 | |
 | The thigh's arm, sideways | 126 MPa at 257 Nm; 165 at 336 in its recovery step | 156 at 318 | |

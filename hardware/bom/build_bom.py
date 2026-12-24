@@ -127,6 +127,10 @@ AXIS_BEARING = {"hip_roll": ("2", "%s kN static each, one before and one behind 
                 "hip_yaw": ("1", "crossed-roller ring under the module: %s kN static equivalent, the ground's force and 330 Nm across the axis", "0.3", "THK RB6013"),
                 "ankle_pitch": ("2", "%s kN static each, one on either side of the ankle", "0.045", "SKF 61905"),
                 "ankle_roll": ("2", "%s kN static each, one before and one behind the module", "0.13", "SKF 6205")}
+# What keeps a joint's load off the bearing inside its module (bearings.py, joins).
+JOINED = {"hip_pitch": ("Holding plate, module housing", "1.5 mm steel, on the housing's ten front M4, clamped in the joint's link by two tabs; 330 Nm; the module set within 0.015 mm of the joint's axis"),
+          "hip_yaw": ("Coupling, two steel discs", "75 Nm; discs of 0.3 mm, 9 mm apart; 53 mm across, 14.5 long with the flange"),
+          "ankle_roll": ("Coupling, two steel discs", "75 Nm; discs of 0.3 mm, 9 mm apart; 53 mm across, 14.5 long with the flange")}
 LINK_CHILDREN = [
     (11, "Crank set, 1:1 linkage", "MFG", "MAKE", "1"),
     (12, "Rod with two rod ends, 1:1 linkage", "OTS", "BUY", "2"),
@@ -255,6 +259,10 @@ def build(version="v0"):
             q, load, kg, model = AXIS_BEARING[name]
             b.use(pn, b.part("GEM-2%02d13" % idx, "Bearing, joint axis, %s" % name.replace("_", " "), "OTS", "BUY",
                              ref="hardware/mechanical/modules", req=load % bearing[name], mass=kg, basis="datasheet: " + model), q)
+        if name in JOINED:
+            what, need = JOINED[name]
+            b.use(pn, b.part("GEM-2%02d14" % idx, "%s, %s" % (what, name.replace("_", " ")), "MFG", "MAKE",
+                             ref="hardware/mechanical/modules", req=need))
 
     # -- structure and sub-assemblies --------------------------------------
     S = lambda pn, d: b.part(pn, d, "MFG", "MAKE", level="L2",
@@ -616,11 +624,13 @@ def build_mbom(b, roots):
                      ("Actuator module", "Mount actuator module to adapter; thermal interface", "GEM-50030"),
                      ("Joint torque sensor", "Install joint torque sensor at the output", None),
                      ("Bearing, joint axis", "Press the axis's bearings into their brackets; fit the joint's link between them", None),
+                     ("Holding plate", "Bolt the holding plate to the housing's front; set the module to the joint's axis, then clamp the tabs", None),
+                     ("Coupling", "Bolt the coupling to the output, then to what it turns", None),
                      ("Crank set", "Fit cranks to the output and to the joint", None),
                      ("Rod with", "Fit rods between the cranks; set both to one length", None),
                      ("Fastener set", "Fasten and torque to drawing", "GEM-50010")]
             have = [b.parts[l["child"]]["description"] for l in children[asm]]
-            steps = [x for x in steps if x[0] not in ("Bearing, joint axis", "Crank set", "Rod with") or any(d.startswith(x[0]) for d in have)]
+            steps = [x for x in steps if x[0] not in ("Bearing, joint axis", "Holding plate", "Coupling", "Crank set", "Rod with") or any(d.startswith(x[0]) for d in have)]
             for key, text, cons in steps:
                 l = line(asm, key)
                 op(asm, "WC-JNT", text, l["child"], l["qty"], l["qty_basis"])

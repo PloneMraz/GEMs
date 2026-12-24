@@ -72,11 +72,11 @@ A module on its own axis brings a bearing with it. Hip roll and ankle pitch are 
 | Hip pitch | one ring at the module's output, 38 mm outward of the hip's middle | 12.07 kN equivalent | THK RB7013, crossed rollers, 70 × 100 × 13 mm | 27.7 kN | 2.3, 2.0 |
 | Hip yaw | one ring under the module, 178 mm below the hip | 9.89 kN equivalent | THK RB6013, crossed rollers, 60 × 90 × 13 mm | 24.3 kN | 2.5, 2.0 |
 | Ankle pitch | 43.5 mm inside and 48 mm outside the ankle | 1.98 kN on one | SKF 61905, 25 × 42 × 9 mm | 4.30 kN | 2.2, 1.5 |
-| Ankle roll | 49 mm before and 43 mm behind the ankle | 4.75 kN on one | SKF 6205, 25 × 52 × 15 mm | 7.80 kN | 1.6, 1.5 |
+| Ankle roll | 58 mm before and 43 mm behind the ankle | 4.53 kN on one | SKF 6205, 25 × 52 × 15 mm | 7.80 kN | 1.7, 1.5 |
 
 **The load** is the ground's force at its highest in running, 2.72 body weights, 2.21 kN, together with the peak torque of the neighbouring module that crosses the axis: 330 Nm of hip roll at hip pitch and hip yaw, 75 Nm from ankle roll at ankle pitch, 330 from ankle pitch at ankle roll. GEMs-v0 does not run, so this is an upper bound for its gait, and the two peaks need not fall together. Its recovery step was put to the same bearings moment by moment, sixteen runs: up to 2.2 kN under the sole, with the least margin at ankle roll, 1.7 times, stepping backward, and 2.1 or more at every other axis. The 2.72 is the hardest single step in the 31 trials at 2.5 m/s of Fukuchi et al.'s [running dataset](https://doi.org/10.7717/peerj.3298), counted from the treadmill's vertical force; the runners' own medians reach 2.61. The ground's horizontal force is left out.
 
-**The ratings and margins.** The 6005 is from [its sheet](https://cdn.shopify.com/s/files/1/0749/0302/8007/files/SKF_6005_specification.pdf), the 61905 and 6205 from a [page of SKF's catalogue](https://baa.vn/document/type-6-skf-bac-dan-cau-ranh-sau-don-day-d25-30mm-12079-catalog.pdf), the rings and their formula, `P0 = Fr + 2M/dp + 0.44 Fa`, from [THK's catalogue](https://cdn.shopify.com/s/files/1/1148/4670/files/Cross_Roller_Ring_-_Catalog.pdf). THK asks at least 2 to 3 under impact, and recommends 7 for long life, which this is far from. The 1.5 for ball bearings under peak loads, some permanent deformation accepted, is a [distributor's table](https://coolenbearings.com/tech/rolling-bearings/bearing-size/bearing-size-selection-based-static-load); it asks 2 where none is accepted, which ankle roll's 1.6 would not meet. A fall, life, and wear under a small swing that reverses at every step are not checked.
+**The ratings and margins.** The 6005 is from [its sheet](https://cdn.shopify.com/s/files/1/0749/0302/8007/files/SKF_6005_specification.pdf), the 61905 and 6205 from a [page of SKF's catalogue](https://baa.vn/document/type-6-skf-bac-dan-cau-ranh-sau-don-day-d25-30mm-12079-catalog.pdf), the rings and their formula, `P0 = Fr + 2M/dp + 0.44 Fa`, from [THK's catalogue](https://cdn.shopify.com/s/files/1/1148/4670/files/Cross_Roller_Ring_-_Catalog.pdf). THK asks at least 2 to 3 under impact, and recommends 7 for long life, which this is far from. The 1.5 for ball bearings under peak loads, some permanent deformation accepted, is a [distributor's table](https://coolenbearings.com/tech/rolling-bearings/bearing-size/bearing-size-selection-based-static-load); it asks 2 where none is accepted, which ankle roll's 1.7 would not meet. A fall, life, and wear under a small swing that reverses at every step are not checked.
 
 **Around the hip:**
 
@@ -106,7 +106,32 @@ A module on its own axis brings a bearing with it. Hip roll and ankle pitch are 
 |---|---|---|---|
 | Knee, EC-A10020-P2-24 | 6.76 kN, 300 Nm | 2.21 kN, 174 Nm | 235 Nm |
 
-**It holds. Open: how the modules of hip pitch, hip yaw and ankle roll are joined to what they turn.** Bolted fast at both ends, a module's own bearing shares the load the new ones are there to carry. Either a coupling stiff in torsion and soft in bending goes between, or the module hangs on the shaft it turns and its housing is only kept from turning, as shaft-mounted reducers are. Neither is designed.
+It holds.
+
+## How a module is joined to its joint, 2026-12-24
+
+At hip pitch, hip yaw and ankle roll two bearings sit on one axis, the joint's and the one inside the module. Bolted fast at both ends they share the load by their stiffness, and the module's is by no means the softer: at hip pitch it would take more of the bending than the ring put there to relieve it. So something between them has to give in every direction but the turning one.
+
+![Sections through the three joints: a thin plate holds hip pitch's housing by its front; two thin discs stand between the output and what it turns at hip yaw and ankle roll](media/gems-modules-joining.webp)
+
+- **Hip pitch: the housing is held by its front alone**, by a 1.5 mm steel plate on its ten M4, clamped in the roll link by a tab before and one behind. The plate stands 11 mm from the ring's middle, so when the ring tilts the housing tilts with it, and its rear is free. The output is bolted fast to the thigh's arm.
+- **Hip yaw and ankle roll: two steel discs**, 0.3 mm thick and 9 mm apart, joined at their rims, between the output and what it turns. The housing is bolted fast. The coupling is the same part at both, 53 mm across and 14.5 long with the flange it turns. At hip yaw it fits inside the ring; at ankle roll it moved the front bearing 8.5 mm forward.
+
+| Module | Rated | Bolted fast | As joined | On its bearing |
+|---|---|---|---|---|
+| Hip pitch, EC-A10020-P2-24 | 6.76 kN, 300 Nm | 147% | **71%** | 4.42 kN, 18 Nm |
+| Hip yaw, EC-A4315-P2-36 | 1.89 kN, 28 Nm | 541% | **17%** | 0.16 kN, 3 Nm |
+| Ankle roll, EC-A4315-P2-36 | 1.89 kN, 28 Nm | 305% | **40%** | 0.34 kN, 6 Nm |
+
+The share is the force over its rating plus the bending over its own, under the same peak loads as the bearings' table. It is the worst over what is not known: the ring's seat may give twice as much again as the ring, the 3005 inside the small module may be twice as stiff as guessed, and the module's axis may run 0.015 mm off the joint's.
+
+**That last figure is a requirement on assembly, and hip pitch is the one that needs it.** The bearings go in first, the module last, set to the joint's axis before its housing is clamped. At 0.02 mm hip pitch is at 83%, and at 0.05 it would be past its rating, at 152. The discs do better on that count, and still ask for it.
+
+**The stiffnesses** are read off THK's diagrams for the rings (catalogue A18-18). ENCOS names the bearings inside its modules, a 9008 and a 3005. For the first, THK's RA9008 is taken, whose dynamic rating is the 6.76 kN that ENCOS prints; at 300 Nm THK's RA9008 is at half its static rating. The second is an estimate, scaled from a larger one. How stiff a bearing is across its axis is an estimate too.
+
+**In the discs**, at the module's 75 Nm peak and the worst tilt: 146 MPa in shear and up to 386 in bending, at the inner edge. They add about 3.5 arc minutes of twist at that peak, against the 10 of play ENCOS gives the reducer. Spring steel stands that once. **Fatigue is not checked**, and the inner edge, where the disc is welded to its boss, is where it would start. The plate's tabs see 44 MPa.
+
+**Made, not bought.** The plate and the coupling do nothing but join bought parts to this body, so they are drawn here, for a shop to cut and weld. A first search found no bought coupling for 75 Nm that could be confirmed to fit 53 × 14.5 mm; one that does would take its place. **Open besides:** the material; the pins, which must carry most of the torque where the makers' M3 and M4 circles cannot hold it by friction; and the joint torque sensor that the bill of materials puts at every output, for which no room is drawn.
 
 ## What it shows
 

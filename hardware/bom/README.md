@@ -99,10 +99,10 @@ The summary at the top of each `EBOM.md` is the current count. At the time of wr
 
 | | GEMs-v0 | GEMs-v1 |
 |---|---|---|
-| Part numbers | 207 | 225 |
+| Part numbers | 210 | 228 |
 | of them software images, consumables | 8, 5 | 10, 5 |
 | Left open; on the upgrade path | 0; 0 | 2; 9 |
-| Operations, routings | 368, 59 | 377, 59 |
+| Operations, routings | 371, 59 | 380, 59 |
 | Parts with candidates only | 39 | 41 |
 | Mass from known figures | 48.2 of 82.9 kg | 56.7 of 102.3 kg |
 

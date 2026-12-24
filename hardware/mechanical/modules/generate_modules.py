@@ -626,18 +626,36 @@ def carrier_solids():
             rod = rod.fuse(Part.makeCylinder(EYE_D / 2, EYE_W, q + V(x - EYE_W / 2, 0, 0), axes[0]))
         left["hip_rod_" + n] = rod
     tube = lambda z0, z1, ro, ri: shape(br.CYL, (2, z0, z1, ro, (0, 0))).cut(shape(br.CYL, (2, z0 - 1, z1 + 1, ri, (0, 0))))
+    def coupling(ax, at):
+        """The two discs between an output and what it turns: "at" takes a distance
+        from the output face along the axis to a coordinate."""
+        b, a, t = br.DISC
+        cy = lambda z0, z1, r: shape(br.CYL, (ax, min(at(z0), at(z1)), max(at(z0), at(z1)), r, (0, 0)))
+        z0, z1 = br.DISC_AT
+        s = cy(0, z0 + 1.0, b).fuse(cy(z1 - 3.0, z1 + 0.5, b))
+        for z in br.DISC_AT:
+            s = s.fuse(cy(z - t / 2, z + t / 2, a + 0.5))
+        s = s.fuse(cy(z0 - t / 2, z1 + t / 2, br.DISC_RIM).cut(cy(z0 - 1, z1 + 1, a)))
+        return s, cy(z1 + 0.5, br.COUPLING, b)
+
     d, od, w = br.RINGS[br.YAW][:3]
     top, low = br.YAW_TOP, br.YAW_TOP - w
     ri, ro = br.SLEEVE
     sleeve = tube(br.YAW_OUT + 2.0, -br.R0, ro, ri).cut(shape(br.BOX, ((-40.0, -14.0, br.YAW_OUT + 12.0), (40.0, 14.0, -br.R0 - 24.0), 0.0)))      # open before and behind, to show the module
     flange = tube(low - 2.0, br.YAW_OUT + 2.0, br.YAW_RING_R, ri).cut(shape(br.CYL, (2, low - 3.0, top, od / 2, (0, 0))))
+    flange = flange.fuse(tube(br.YAW_OUT + 2.0, br.YAW_OUT + 5.0, ro, 18.0))      # under the housing's front face, on its six M3
     d, od, w = br.RINGS[br.PITCH][:3]
     link = link.fuse(hip["outer plate"][1]).fuse(hip["pitch ring"][1]).cut(shape(br.CYL, (1, br.RING[0] - 1, br.RING[1] + 1, od / 2, (0, 0))))
-    left["hip_link"] = link.fuse(bar(eyes[0], eyes[1], 0, -br.WEB[1], br.WEB[1] - br.WEB[0]))
+    t, wide, _ = br.TAB
+    hold = shape(br.CYL, (1, br.FRONT, br.FRONT + t, br.DRUM_R, (0, 0))).fuse(shape(br.BOX, ((-br.WEB[1], br.FRONT, -wide / 2), (br.WEB[1], br.FRONT + t, wide / 2), 0.0)))
+    left["hip_holding_plate"] = hold = hold.cut(shape(br.CYL, (1, br.FRONT - 1, br.FRONT + t + 1, 50.5, (0, 0))))
+    left["hip_link"] = link.fuse(bar(eyes[0], eyes[1], 0, -br.WEB[1], br.WEB[1] - br.WEB[0])).cut(hold)
     left["pitch_bearing_ring"] = shape(br.CYL, (1, br.RING[0], br.RING[1], od / 2, (0, 0))).cut(shape(br.CYL, (1, br.RING[0] - 1, br.RING[1] + 1, d / 2, (0, 0))))
     left["hip_arm"] = shape(br.CYL, (1, br.FACE, br.PITCH_ARM[0], d / 2, (0, 0))).fuse(hip["arm head"][1]).fuse(hip["arm"][1]).fuse(hip["bridge"][1].cut(shape(br.CYL, (2, -br.R0 - 21.0, -br.R0 + 1.0, ri, (0, 0))))).fuse(sleeve).fuse(flange)
+    d, od = br.RINGS[br.YAW][:2]
     left["yaw_bearing_ring"] = tube(low, top, od / 2, d / 2)
-    left["yaw_hub"] = shape(br.CYL, (2, low - 3.0, br.YAW_OUT, d / 2, (0, 0))).cut(shape(br.CYL, (2, low - 4.0, top - 3.0, d / 2 - 8.0, (0, 0)))).fuse(tube(low - 9.0, low - 3.0, 40.0, d / 2 - 8.0))
+    left["yaw_coupling"], turned = coupling(2, lambda z: br.YAW_OUT - z)
+    left["yaw_hub"] = tube(low - 3.0, top, d / 2, br.DISC_RIM + 0.5).fuse(shape(br.CYL, (2, br.YAW_OUT - br.COUPLING, br.YAW_OUT - br.DISC_AT[1] - 0.5, d / 2, (0, 0)))).fuse(turned).fuse(tube(low - 9.0, low - 3.0, 40.0, d / 2 - 8.0))
     out = {n: s.translated(V(*HIP)) for n, s in left.items()}
 
     r, w = br.ANKLE_R, br.ANKLE_B
@@ -659,11 +677,14 @@ def carrier_solids():
         hole = shape(br.CYL, (0, lo - 1, lo + w + 1, od / 2, (0, 0)))
         foot["foot_bearing_" + n] = ring(0, lo, br.FOOT)
         foot["ankle_link"] = foot["ankle_link"].fuse(shape(br.CYL, (0, lo, lo + w, br.FOOT_BR, (0, 0))).fuse(shape(br.BOX, ((lo, -i0, -12.0), (lo + w, br.CRANK_IN + 7.0, 12.0), 0.0)))).cut(hole)
+    face = br.YAW_L / 2 - 5.0          # the housing's front face, held there by its six M3
+    foot["ankle_link"] = foot["ankle_link"].fuse(shape(br.CYL, (0, face, face + 3.0, br.FOOT_R, (0, 0))).fuse(shape(br.BOX, ((face, -i0, -12.0), (face + 3.0, br.CRANK_IN + 7.0, 12.0), 0.0))).cut(shape(br.CYL, (0, face - 1, face + 4.0, 18.0, (0, 0)))))
+    foot["foot_coupling"], turned = coupling(0, lambda z: br.YAW_L / 2 + z)
     front, rear = x0 + w + br.RUN, -x1 - w - br.RUN
     yoke = shape(br.BOX, ((rear - 10.0, -20.0, -50.0), (front + 10.0, 20.0, -40.0), 0.0))
     for a, b in ((front, front + 10.0), (rear - 10.0, rear)):
         yoke = yoke.fuse(shape(br.BOX, ((a, -20.0, -50.0), (b, 20.0, 0.0), 0.0))).fuse(shape(br.CYL, (0, a, b, 20.0, (0, 0))))
-    foot["foot_yoke"] = yoke.fuse(shape(br.CYL, (0, br.YAW_L / 2, front, d / 2, (0, 0)))).fuse(shape(br.CYL, (0, rear, -x1, d / 2, (0, 0))))
+    foot["foot_yoke"] = yoke.fuse(turned).fuse(shape(br.CYL, (0, br.YAW_L / 2 + br.COUPLING - 1.0, front, d / 2, (0, 0)))).fuse(shape(br.CYL, (0, rear, -x1, d / 2, (0, 0))))
     out.update({n: s.translated(at) for n, s in foot.items()})
     res = []
     for n, s in out.items():

@@ -18,6 +18,7 @@ GEM-20106,A,"Joint torque sensor, hip pitch",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 05.
 GEM-20108,A,"Adapter, module to structure, 7075-T6, hip pitch",MFG,MAKE,EA,,,TM,L0,CONCEPT,hardware/mechanical 1,,
 GEM-20109,A,"Fastener set, hip pitch",OTS,BUY,SET,,,TM,L0,CONCEPT,plan M-3,,
 GEM-20113,A,"Bearing, joint axis, hip pitch",OTS,BUY,EA,0.35,datasheet: THK RB7013,TM,L0,CONCEPT,hardware/mechanical/modules,"crossed-roller ring at the module's output: 12.07 kN static equivalent, the ground's force and hip roll's peak torque",
+GEM-20114,A,"Holding plate, module housing, hip pitch",MFG,MAKE,EA,,,TM,L0,CONCEPT,hardware/mechanical/modules,"1.5 mm steel, on the housing's ten front M4, clamped in the joint's link by two tabs; 330 Nm; the module set within 0.015 mm of the joint's axis",
 GEM-20200,A,"Joint assembly, hip roll",ASSY,MAKE,EA,,,TM,L1,CONCEPT,hardware/kinematics.md 1,,
 GEM-20210,A,"Actuator module (motor, reducer, encoders, drive board), hip roll",OTS,BUY,EA,2.211,datasheet: ENCOS EC-A10020-P2-24,TM,L2,CONCEPT,plan D-2; hardware/electrical 2,102 Nm peak at 82.9 kg of body (spec 02.6),"D-2: ENCOS EC-A10020-P2-24 declared at this joint (spec 02.6), 330/100 Nm peak/continuous, 123 rpm at 48 V; alternates in avl.csv; not procured; reducer class per hardware/mechanical 2: cycloidal or planetary"
 GEM-20206,A,"Joint torque sensor, hip roll",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 05.3; spec 06.6,,
@@ -32,6 +33,7 @@ GEM-20306,A,"Joint torque sensor, hip yaw",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 05.3;
 GEM-20308,A,"Adapter, module to structure, 7075-T6, hip yaw",MFG,MAKE,EA,,,TM,L0,CONCEPT,hardware/mechanical 1,,
 GEM-20309,A,"Fastener set, hip yaw",OTS,BUY,SET,,,TM,L0,CONCEPT,plan M-3,,
 GEM-20313,A,"Bearing, joint axis, hip yaw",OTS,BUY,EA,0.3,datasheet: THK RB6013,TM,L0,CONCEPT,hardware/mechanical/modules,"crossed-roller ring under the module: 9.89 kN static equivalent, the ground's force and 330 Nm across the axis",
+GEM-20314,A,"Coupling, two steel discs, hip yaw",MFG,MAKE,EA,,,TM,L0,CONCEPT,hardware/mechanical/modules,"75 Nm; discs of 0.3 mm, 9 mm apart; 53 mm across, 14.5 long with the flange",
 GEM-20400,A,"Joint assembly, knee",ASSY,MAKE,EA,,,TM,L1,CONCEPT,hardware/kinematics.md 1,,
 GEM-20410,A,"Actuator module (motor, reducer, encoders, drive board), knee",OTS,BUY,EA,2.211,datasheet: ENCOS EC-A10020-P2-24,TM,L2,CONCEPT,plan D-2; hardware/electrical 2,147 Nm peak at 82.9 kg of body (spec 02.6),"D-2: ENCOS EC-A10020-P2-24 declared at this joint (spec 02.6), 330/100 Nm peak/continuous, 123 rpm at 48 V; alternates in avl.csv; not procured; reducer class per hardware/mechanical 2: cycloidal or planetary"
 GEM-20406,A,"Joint torque sensor, knee",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 05.3; spec 06.6,,
@@ -50,7 +52,8 @@ GEM-20610,A,"Actuator module (motor, reducer, encoders, drive board), ankle roll
 GEM-20606,A,"Joint torque sensor, ankle roll",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 05.3; spec 06.6,,
 GEM-20608,A,"Adapter, module to structure, 7075-T6, ankle roll",MFG,MAKE,EA,,,TM,L0,CONCEPT,hardware/mechanical 1,,
 GEM-20609,A,"Fastener set, ankle roll",OTS,BUY,SET,,,TM,L0,CONCEPT,plan M-3,,
-GEM-20613,A,"Bearing, joint axis, ankle roll",OTS,BUY,EA,0.13,datasheet: SKF 6205,TM,L0,CONCEPT,hardware/mechanical/modules,"4.75 kN static each, one before and one behind the module",
+GEM-20613,A,"Bearing, joint axis, ankle roll",OTS,BUY,EA,0.13,datasheet: SKF 6205,TM,L0,CONCEPT,hardware/mechanical/modules,"4.53 kN static each, one before and one behind the module",
+GEM-20614,A,"Coupling, two steel discs, ankle roll",MFG,MAKE,EA,,,TM,L0,CONCEPT,hardware/mechanical/modules,"75 Nm; discs of 0.3 mm, 9 mm apart; 53 mm across, 14.5 long with the flange",
 GEM-20700,A,"Joint assembly, trunk pitch",ASSY,MAKE,EA,,,TM,L1,CONCEPT,hardware/kinematics.md 1,,
 GEM-20710,A,"Actuator module (motor, reducer, encoders, drive board), trunk pitch",OTS,BUY,EA,2.211,datasheet: ENCOS EC-A10020-P2-24,TM,L2,CONCEPT,plan D-2; hardware/electrical 2,144 Nm peak at 82.9 kg of body (spec 02.6),"D-2: ENCOS EC-A10020-P2-24 declared at this joint (spec 02.6), 330/100 Nm peak/continuous, 123 rpm at 48 V; alternates in avl.csv; not procured; no reducer class assigned in hardware/mechanical 2; conflicts with the planetary module family of hardware/electrical 2"
 GEM-20706,A,"Joint torque sensor, trunk pitch",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 05.3; spec 06.6,,

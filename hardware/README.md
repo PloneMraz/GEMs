@@ -14,7 +14,7 @@ The body itself, as a design. The skeleton, the catalogue of joint modules and t
 | [`sim-model/`](sim-model/) | URDF generated from the kinematics, with an audit that holds it to the declaration | ✅ |
 | [`simulation/`](simulation/README.md) | GEMs-v0 declared, generated as a MuJoCo model and run through its tasks and falls | ◐ eleven tasks and three falls done; grasping, reading, writing and rising to come |
 | [`design/`](design/) | How the body looks and what it can express: concept art now; industrial design and expression to follow (plan ID) | ◐ concept art |
-| [`bom/`](bom/) | EBOM, MBOM and SBOM of GEMs-v0, generated from the kinematics and checked against each other; approved manufacturer list with source and price where verified | ◐ 207 parts, one priced |
+| [`bom/`](bom/) | EBOM, MBOM and SBOM of GEMs-v0, generated from the kinematics and checked against each other; approved manufacturer list with source and price where verified | ◐ 210 parts, one priced |
 
 ## Specification and design
 

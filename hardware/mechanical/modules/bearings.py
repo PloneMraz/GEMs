@@ -16,6 +16,11 @@ it: hip pitch and hip yaw have a crossed-roller ring at the module's output,
 ankle roll a bearing before the module and one behind it (Plone, 2026-12-24). The bearings are bought. The shapes round them are
 illustration: what they have to clear, not parts to make.
 
+So that a module's own bearing stays out of the load, hip yaw's and ankle roll's
+outputs turn the leg through two thin steel discs, stiff in turning and soft in
+everything else, and hip pitch's housing is held at its front only, by a thin
+plate beside the ring. `joins` reckons what is left for the module's bearing.
+
 Everything is in millimetres, left side, from the joint's centre: x forward, y
 outward, z up. generate_modules.py imports this file for the places, the shapes
 and the loads; the travel, which needs numpy, is checked only here.
@@ -43,6 +48,17 @@ OWN = {"EC-A10020-P2-24": (6.76, 300.0, 42.5), "EC-A13715-P1-12.67": (6.76, 300.
 # the mean of the 31 runners' own cycle-averaged peaks, and the highest runner's:
 # the same dataset as GRF_BW, the right leg, the larger of the two.
 FRONTAL = {"hip_pitch": (1.73, 2.13), "knee": (0.97, 1.70)}
+# The bearings' stiffness. Tilt, Nm per rad: the rings read off THK's diagrams at the
+# end of each line (catalogue A18-18); ENCOS names a 9008 and a 3005 inside its
+# modules, taken as THK's RA9008 and as the RA5008 scaled by the cube of the pitch
+# circle; second figure, the pitch circle, mm. The stiffness across the axis follows
+# from it over the pitch radius squared, an estimate. SOFT and HARD: the ring with a
+# seat that gives twice as much again, and the 3005, whose figure is a guess, twice as stiff.
+TILT = {"RB7013": (0.52e6, 84.0), "RB6013": (0.35e6, 74.0), "9008": (0.76e6, 97.0), "3005": (0.15e6 * (35.5 / 57.0) ** 3, 35.5)}
+SOFT, HARD = 1.0 / 3.0, 2.0
+INNER = {"EC-A10020-P2-24": ("9008", 6.76, 300.0), "EC-A4315-P2-36": ("3005", 1.89, 28.0)}   # what is inside; kN and Nm it is rated for (manual V3.13)
+OFF_AXIS = 0.015          # mm the module's axis may stand off the joint's as it turns, once its housing is bolted last
+E_STEEL, NU = 200e3, 0.3  # N/mm2
 HOUSING = 4.0             # mm of housing round a bearing, illustration
 RUN = 1.0                 # mm between a turning plate and the bearing beside it
 GAP = 3.0                 # mm between other parts, as in generate_modules.py
@@ -63,6 +79,11 @@ DRUM_BODY = (-27.0, 39.0)                   # a drum's full diameter, from its m
 RING = (FACE + 1.0, FACE + 1.0 + RINGS[PITCH][2])      # the ring at its output, y from, to
 RING_R = RINGS[PITCH][1] / 2 + HOUSING
 WEB = (DRUM_R + GAP, DRUM_R + GAP + 7.0)    # the roll link's plates, before and behind the drum
+# Hip pitch's housing is held by a thin plate on its front face, bolted to its ten
+# M4 and clamped in the roll link by a tab before and one behind; the rear is free.
+FRONT = FACE - 3.5                          # the housing's front face
+TAB = (1.5, 40.0, WEB[0] - DRUM_R)          # the plate: thickness, the tabs' width, their free length
+REAR_GAP = 1.0                              # between the housing's rear and the link
 LAYER = WEB[1] + RUN                        # where the bearings begin
 HIP_X = LAYER + BEARINGS[HIP][2]            # where they end
 HIP_R = BEARINGS[HIP][1] / 2 + HOUSING
@@ -96,11 +117,17 @@ YAW_R, YAW_L = 28.0, 69.5                   # its module, the same type as ankle
 YAW_OUT = -(R0 + YAW_L)                     # its output face, downward
 YAW_TOP = YAW_OUT - 3.0                     # the ring's upper face, under the hub's flange
 YAW_RING_R = RINGS[YAW][1] / 2 + HOUSING
+# The coupling on hip yaw's and ankle roll's output: two discs, joined at their
+# rims, the first bolted to the output, the second to what turns.
+DISC = (16.5, 24.5, 0.3)                    # inner and outer radius of a disc's free part, thickness
+DISC_RIM = 26.5
+DISC_AT = (2.0, 11.0)                       # the two discs' middles, from the output face
+COUPLING = 14.5                             # its length with the flange it turns
 SLEEVE = (28.5, 31.0)                       # the tube round the module, inner and outer radius
 
 # -- ankle roll, x along its axis, from the ankle's centre -------------------
 FOOT_B = BEARINGS[FOOT][2]
-FOOT_FRONT = YAW_L / 2 + 6.0 + RUN          # inner face of the bearing before the module, past the hub on its output
+FOOT_FRONT = YAW_L / 2 + COUPLING + RUN     # inner face of the bearing before the module, past the coupling on its output
 FOOT_REAR = YAW_L / 2 + RUN                 # of the one behind it, mirrored in x
 FOOT_BR = BEARINGS[FOOT][1] / 2 + HOUSING
 
@@ -127,8 +154,8 @@ def hip_parts():
         ("front plate", "roll link", BOX, ((WEB[0], y0 - 8.0, -35.0), (WEB[1], y1, 35.0), 0.0)),
         ("rear plate", "roll link", BOX, ((-WEB[1], y0 - 8.0, -35.0), (-WEB[0], y1, 35.0), 0.0)),
         ("crank plate", "roll link", BOX, ((-WEB[1], -ARM - EYE_D / 2, -EYE_D / 2), (-WEB[0], ARM + EYE_D / 2, EYE_D / 2), t - math.radians(ROLL_MID))),
-        ("inner plate", "roll link", BOX, ((-WEB[0], y0 - 8.0, -35.0), (WEB[0], y0, 35.0), 0.0)),
-        ("outer plate", "roll link", BOX, ((-WEB[0], RING[0], -35.0), (WEB[0], y1, 35.0), 0.0)),
+        ("inner plate", "roll link", BOX, ((-WEB[0], y0 - 8.0, -35.0), (WEB[0], y0 - REAR_GAP, 35.0), 0.0)),
+        ("outer plate", "roll link", BOX, ((-WEB[0], RING[0] + 1.5, -35.0), (WEB[0], y1, 35.0), 0.0)),      # past the heads of the front plate's screws
         ("pitch ring", "roll link", CYL, (1, RING[0], RING[1], RING_R, (0.0, 0.0))),
         ("arm head", "thigh", CYL, (1, PITCH_ARM[0], PITCH_ARM[1], 30.0, (0.0, 0.0))),
         ("arm", "thigh", BOX, ((PITCH_ARM_X[0], PITCH_ARM[0], -R0 - 20.0), (PITCH_ARM_X[1], PITCH_ARM[1], 0.0), 0.0)),
@@ -190,6 +217,103 @@ def own_load(joint, module, kg):
     distance from the leg's middle."""
     f = kg * G * GRF_BW / 1000.0
     return (f,) + tuple(m * kg + f * OWN[module][2] for m in FRONTAL[joint])
+
+
+# -- what is left for the module's own bearing -----------------------------------
+
+def disc(b, a, t):
+    """A thin disc fixed at radius a, its inner edge b held by a rigid boss: Nmm per
+    rad of tilt, N per mm along the axis, and the bending stress at the inner edge
+    per rad and per mm, MPa. The exact plate solutions."""
+    import numpy as np
+    d, ln = E_STEEL * t ** 3 / 12.0 / (1.0 - NU ** 2), math.log
+    f = lambda r: [r, r ** 3, 1.0 / r, r * ln(r)]
+    g = lambda r: [1.0, 3 * r * r, -1.0 / r ** 2, ln(r) + 1.0]
+    c = np.linalg.solve([f(a), g(a), f(b), g(b)], [0, 0, b, 1])
+    tilt_s = 6 * d / t ** 2 * abs(6 * b * c[1] + 2 * c[2] / b ** 3 + c[3] / b)
+    u = lambda r: [1.0, r * r, ln(r), r * r * ln(r)]
+    v = lambda r: [0.0, 2 * r, 1.0 / r, 2 * r * ln(r) + r]
+    k = np.linalg.solve([u(a), v(a), u(b), v(b)], [0, 0, 1, 0])
+    push_s = 6 * d / t ** 2 * abs(2 * k[1] - k[2] / b ** 2 + k[3] * (2 * ln(b) + 3))
+    return 4 * math.pi * d * abs(c[3]), 8 * math.pi * d * abs(k[3]), tilt_s, push_s
+
+
+def spring(z, across, along, tx, ty):
+    """5 x 5 stiffness about the joint's centre of a spring at z on the joint's axis:
+    across the axis both ways, along it, tilt about the two cross axes; N, mm, rad."""
+    import numpy as np
+    r = np.eye(5)
+    r[0, 4], r[1, 3] = z, -z
+    return r.T @ np.diag([across[0], across[1], along, tx, ty]) @ r
+
+
+def joined(name, kg, peak, soft, hard, off, how=True):
+    """The joint's load shared by its own bearings and, beside them, the module's:
+    the share of the module's rating used, force and moment added; kN and Nm on
+    it; the discs' bending stress, MPa; the joint's tilt, mrad. `peak` is the neighbouring module's torque, Nm, with the ground's force,
+    as in `loads`. `how` false: bolted fast at both ends."""
+    import numpy as np
+    f, m = kg * G * GRF_BW, peak * 1000.0
+    ring = lambda n, z, k: spring(z, (k * TILT[n][0] * 1e3 / (TILT[n][1] / 2) ** 2,) * 2, 2e3 * k * TILT[n][0] / (TILT[n][1] / 2) ** 2, k * TILT[n][0] * 1e3, k * TILT[n][0] * 1e3)
+    par = lambda p, q: p @ np.linalg.solve(p + q, q)
+    fast = spring(0.0, (1e12, 1e12), 1e12, 1e15, 1e15)
+    if name == "hip_pitch":                          # local axes: z outward, x up, y forward; the force at the leg's middle
+        own, zo = "9008", FACE - 8.0
+        main = ring(PITCH, sum(RING) / 2, soft)
+        t, w, l = TAB
+        shear, bend = 2 * E_STEEL / 2.6 * w * t / l, 2 * E_STEEL * w * (t / l) ** 3
+        tie = spring(FRONT, (shear, 2 * E_STEEL * w * t / l), bend, bend * DRUM_R ** 2, 2 * E_STEEL / 2.6 * w * t ** 3 / 3 / l)
+        cases = [(f, 0, 0, 0, s * m) for s in (1, -1)]
+    else:
+        own = "3005"
+        kt, ka, st, sa = disc(*DISC)
+        if name == "hip_yaw":
+            out, sgn = YAW_OUT, -1.0
+            main = ring(YAW, YAW_TOP - RINGS[YAW][2] / 2, soft)
+            cases = [(0, 0, f, m, 0)]
+        else:                                        # a 6205 gives 0.44e-3 (Q^2/D)^(1/3) mm at Q = 5 F / 9 balls of 7.9 mm, and 6 um of play
+            out, sgn = YAW_L / 2, 1.0
+            q = 1000.0 * sum(foot_load(kg, peak))
+            k = 3 * soft * q / (0.44e-3 * (5 * q / 9) ** (2 / 3.0) / 7.9 ** (1 / 3.0) + 0.006) if soft < 1 else q / (0.44e-3 * (5 * q / 9) ** (2 / 3.0) / 7.9 ** (1 / 3.0))
+            main = spring(FOOT_FRONT + FOOT_B / 2, (k, k), 1e4, 1.0, 1.0) + spring(-(FOOT_REAR + FOOT_B / 2), (k, k), 1e4, 1.0, 1.0)
+            cases = [(f, 0, 0, 0, s * m) for s in (1, -1)]
+        zo = out - sgn * 12.0
+        at = [out + sgn * z for z in DISC_AT]
+        one, two = (spring(z, (1e9, 1e9), ka, kt, kt) for z in at)
+        tie = par(one, two)
+    mine = ring(own, zo, hard)
+    path = par(mine, tie) if how else mine
+    worst, (_, fr, mr) = (0.0,) * 5, next(v for v in INNER.values() if v[0] == own)
+    for w in cases:
+        for way in ((1, 0), (-1, 0), (0, 1), (0, -1)):       # the module's axis off the joint's
+            e = np.array([way[0] * off, way[1] * off, 0, 0, 0])
+            x = np.linalg.solve(main + path, np.array(w, float) + path @ e)
+            r = path @ (x - e)
+            kn, nm = math.sqrt(r[0] ** 2 + r[1] ** 2 + r[2] ** 2) / 1000.0, math.hypot(r[3] + zo * r[1], r[4] - zo * r[0]) / 1000.0
+            mpa = 0.0
+            if name != "hip_pitch" and how:
+                mpa = max(math.hypot(r[3] + z * r[1], r[4] - z * r[0]) for z in at) / kt * st + abs(r[2]) / ka * sa
+            worst = max(worst, (kn / fr + nm / mr, kn, nm, mpa, 1000.0 * math.hypot(x[3], x[4])))
+    return worst
+
+
+def joins(asz):
+    """axis, module, how much of its own bearing's rating is used, kN and Nm added
+    as shares, bolted fast and as designed; and the discs' stress: the worst over
+    the stiffnesses that are not known."""
+    peak = lambda n: asz.MODULE_CATALOGUE[asz.JOINT_MODULE[n]][2]
+    out = []
+    for j, by in (("hip_pitch", "hip_roll"), ("hip_yaw", "hip_roll"), ("ankle_roll", "ankle_pitch")):
+        mod = asz.JOINT_MODULE[j]
+        stiff = (1.0, HARD) if INNER[mod][0] == "3005" else (1.0,)
+        res = []
+        for how in (False, True):
+            r = [joined(j, asz.REF_MASS, peak(by), s, h, OFF_AXIS, how) for s in (1.0, SOFT) for h in stiff]
+            res.append(max(r)[:3] + (max(x[3] for x in r), max(x[4] for x in r)))
+        t = asz.MODULE_CATALOGUE[mod][2] * 1000.0
+        shear = t / 2 / DRUM_R / (TAB[0] * TAB[1]) if j == "hip_pitch" else t / (2 * math.pi * DISC[0] ** 2 * DISC[2])
+        out.append((j, mod, res[0], res[1], shear))
+    return out
 
 
 def ankle_gaps(travel_deg):
@@ -382,6 +506,13 @@ def main():
              peak("hip_pitch") * 4000.0 * ro / (math.pi * (ro ** 4 - ri ** 4))))
     if bad:
         print("MISMATCH a bearing under its least margin")
+    print("  a module's own bearing, share of its rating, worst case:")
+    for j, mod, fast, now, shear in joins(asz):
+        print("    %-10s %-15s bolted fast %3.0f%%; as joined %3.0f%%, %.2f kN and %.0f Nm; %s %.0f MPa in shear%s; tilt %.1f mrad"
+              % (j.replace("_", " "), mod, 100 * fast[0], 100 * now[0], now[1], now[2], "tabs" if j == "hip_pitch" else "discs", shear, "" if j == "hip_pitch" else ", %.0f in bending" % now[3], now[4]))
+        if now[0] > 1.0:
+            bad = True
+            print("MISMATCH %s: its module's bearing is overloaded" % j)
     return max(int(bad), report())
 
 

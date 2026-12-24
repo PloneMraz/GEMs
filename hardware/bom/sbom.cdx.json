@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T08:27:52Z",
+    "timestamp": "2026-12-24T08:45:03Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -151,7 +151,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/modules/bearings.py",
       "name": "hardware/mechanical/modules/bearings.py",
-      "version": "sha256:f7149b755fcd",
+      "version": "sha256:53bc8da8cee5",
       "description": "Joint bearings: places, loads and clearances",
       "supplier": {
         "name": "Plone Mraz"
@@ -166,7 +166,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f7149b755fcded6ddaaad3069bd8598ab0fad6aaf94e733b5adf5c60bbf213f2"
+          "content": "53bc8da8cee5619f0edbf1f8c9dad24329376452900a9d3ed8103fc5d61f2850"
         }
       ],
       "scope": "excluded",
@@ -301,7 +301,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:30be62cf3c35",
+      "version": "sha256:7f16ba0f778c",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -316,7 +316,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "30be62cf3c3506cd3b02299b291ddf6dfd28b3c50b67705be6e22580d2d020fa"
+          "content": "7f16ba0f778c1c1e542b59916313811ab8ea30ee9a41b26e8d4c7e68c3411ec4"
         }
       ],
       "scope": "excluded",

@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T07:23:24Z",
+    "timestamp": "2026-12-24T08:27:52Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -121,7 +121,7 @@
       "type": "application",
       "bom-ref": "hardware/electrical/actuator_sizing.py",
       "name": "hardware/electrical/actuator_sizing.py",
-      "version": "sha256:1c35abb21e2b",
+      "version": "sha256:8b16dc5d4e75",
       "description": "Joint torque table and actuator sizing",
       "supplier": {
         "name": "Plone Mraz"
@@ -136,7 +136,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1c35abb21e2bd430568ea8bc015608674fc0e1a85b4f1c89253d57c43ac8e69b"
+          "content": "8b16dc5d4e75e70bdf62237d975f072647c65f7c638914384cf09b91289abb46"
         }
       ],
       "scope": "excluded",

@@ -16,7 +16,8 @@ declared one, while the body in the world weighs up to 5% more or less in every
 part. Every 2 ms it finds the joint accelerations and the sole forces that best
 meet the task, forces that can only push and stay inside the friction of the
 sole, and sends the torques; a module never gives more than its peak, less as
-it turns faster. When it finds itself falling it stops balancing and braces.
+it turns faster. Pushed off its feet it takes a step; when it finds itself
+falling it stops balancing and braces.
 
 Limbs, modules and held loads touch one another and the floor. A task in
 which anything but a sole has touched something is not done, falls apart.
@@ -146,8 +147,10 @@ class Body:
 
 POSE = {"l_shoulder_roll": 0.12, "r_shoulder_roll": -0.12, "l_elbow": -0.35, "r_elbow": -0.35}
 FOOT = pt.gu.SEG["foot"]
+SOLE = np.array([FOOT["d"], FOOT["w"]])
 # When a fall is taken as certain, and the posture it is met in. Found by trial in this simulation.
-LOST, LOST_WALKING, TILTED = 0.05, 0.16, 0.5
+LOST, LOST_WALKING, LOST_STEPPED, TILTED = 0.05, 0.16, 0.12, 0.5
+TIPPED = 0.02               # rad, a sole no longer flat
 BRACE_IN, BRACE_HOLD, BRACE_OUT = 0.30, 1.5, 1.0       # s: into the posture, held, let go
 MIRRORED = ("hip_roll", "hip_yaw", "ankle_roll", "shoulder_roll", "shoulder_yaw", "wrist_roll")
 BRACE = {                   # rad; what is not named goes to zero
@@ -194,6 +197,7 @@ class Run:
         self.omega = math.sqrt(G / self.com0[2])
         self.zmp_ref = None
         self.fallen = self.bracing = None
+        self.catch = None           # the recovery step, once one is taken
         self.floor = self.wm.geom("floor").id
         self.sole = np.isin(np.arange(self.wm.ngeom), [self.wm.geom(n).id for n in self.feet])
         self.touched, self.hits, self.touching = {}, {}, set()
@@ -241,7 +245,9 @@ class Run:
             xi = com[:2] + vcom[:2] / self.omega
             z = self.zmp_ref + 1.9 * (xi - r["dcm"])
             z = self.clip_support(z)
-            acc = np.append(self.omega**2 * (com[:2] - z), 60 * (r["com"][2] - com[2]) + 15 * (r["dcom"][2] - vcom[2]))
+            acc = np.append(self.omega**2 * (com[:2] - z), r["ddcom"][2] + 60 * (r["com"][2] - com[2]) + 15 * (r["dcom"][2] - vcom[2]))
+        if self.catch:
+            acc = acc - sum(m.body_mass[i] * self.turning(d.xipos[i], i)[0] for i in range(1, m.nbody)) / b.mass
         task(Jc, acc, np.array([10.0, 10.0, 10.0]))
         # pelvis and chest upright, facing the way the walk faces
         for link, kp, kd, w, lean in (("pelvis", 120, 22, 4.0, 0.0), ("torso", 100, 20, 3.0, r["lean"])):
@@ -258,8 +264,17 @@ class Run:
             Jp, Jr = jp @ S, jr @ S
             R = d.body(name).xmat.reshape(3, 3)
             if self.stance[name]:
-                task(np.vstack([Jp, Jr]), -25 * np.concatenate([Jp @ v, Jr @ v]), 30.0)
-                for c in self.corners:
+                corners, tilt = self.corners, log3(R)
+                if self.catch and np.linalg.norm(tilt[:2]) > TIPPED:    # up on an edge: it bears there, and comes back down
+                    z = (self.corners @ R.T)[:, 2]
+                    corners = self.corners[z < z.min() + 0.004]
+                    mujoco.mj_jac(m, d, jp, None, d.xpos[bid] + R @ corners.mean(axis=0), bid)
+                    Jp = jp @ S
+                    task(Jp, -25 * (Jp @ v), 30.0)
+                    task(Jr, -40 * np.append(tilt[:2], 0) - 12 * (Jr @ v), 3.0)
+                else:
+                    task(np.vstack([Jp, Jr]), -25 * np.concatenate([Jp @ v, Jr @ v]), 30.0)
+                for c in corners:
                     p = d.xpos[bid] + R @ (c * np.array([0.92, 0.92, 1]))
                     mujoco.mj_jac(m, d, jp, None, p, bid)
                     Jk = jp @ S
@@ -267,8 +282,9 @@ class Run:
                         cols.append(Jk.T @ (np.array(g) / math.sqrt(2)))
             else:
                 p, dp, ddp = r["swing"]
-                task(Jp, ddp + 400 * (p - d.body(name).xpos) + 40 * (dp - Jp @ v), 12.0)
-                task(Jr, -400 * log3(R) - 40 * (Jr @ v), 6.0)
+                cp, cr = self.turning(d.xpos[bid], bid) if self.catch else (0, 0)
+                task(Jp, ddp + 400 * (p - d.body(name).xpos) + 40 * (dp - Jp @ v) - cp, 12.0)
+                task(Jr, -400 * log3(R) - 40 * (Jr @ v) - cr, 6.0)
         # posture: everything else near its pose
         q = d.qpos[b.qadr]
         P = np.zeros((n - 6, n))
@@ -293,9 +309,20 @@ class Run:
         tau = b.limit(tau, w)
         return tau
 
+    def turning(self, point, body):
+        """Acceleration a point of the body has by turning alone, no joint speeding
+        up: some 10 m/s2 at the foot of a leg swung to catch a fall."""
+        jp, jr = np.zeros((3, self.m.nv)), np.zeros((3, self.m.nv))
+        mujoco.mj_jacDot(self.m, self.d, jp, jr, point, body)
+        return jp @ self.d.qvel, jr @ self.d.qvel
+
     def clip_support(self, z):
         """Keep a wanted centre of pressure inside the soles that stand."""
         pts = [self.d.body(n).xpos[:2] for n in self.feet if self.stance[n]]
+        if self.catch:                      # one foot far from the other: along the line between them, not the box round both
+            c = pts[0] + np.linspace(0, 1, 21)[:, None] * (pts[-1] - pts[0])
+            near = np.clip(z, c - 0.44 * SOLE, c + 0.44 * SOLE)
+            return near[np.argmin(np.linalg.norm(near - z, axis=1))]
         lo = np.min(pts, axis=0) - np.array([FOOT["d"] / 2, FOOT["w"] / 2]) * 0.88
         hi = np.max(pts, axis=0) + np.array([FOOT["d"] / 2, FOOT["w"] / 2]) * 0.88
         return np.clip(z, lo, hi)
@@ -306,10 +333,12 @@ class Run:
         walks, far from where the step wants it; or the chest is far from upright."""
         d = self.d
         xi = d.subtree_com[1][:2] + self.vcom()[:2] / self.omega
-        off = xi - (self.clip_support(xi) if self.zmp_ref is None else self.ref["dcm"])
+        off, most = xi - (self.clip_support(xi) if self.zmp_ref is None else self.ref["dcm"]), LOST if self.zmp_ref is None else LOST_WALKING
+        if self.catch:                      # the foot in the air is on its way there; once down, it has it or not
+            off, most = (xi - self.clip_support(xi)) * self.catch.down, LOST_STEPPED
         tilt = d.body("torso").xmat.reshape(3, 3)[:2, 2]
         self.off = max(getattr(self, "off", 0.0), float(np.linalg.norm(off)))
-        if np.linalg.norm(off) > (LOST if self.zmp_ref is None else LOST_WALKING) or np.linalg.norm(tilt) > TILTED:
+        if np.linalg.norm(off) > most or np.linalg.norm(tilt) > TILTED:
             return off + tilt
         return None
 
@@ -443,12 +472,19 @@ def stand(**k):
 
 
 def push(force=(0, 0, 0), **k):
-    return Run(6.0).go(lambda r, t: None, push=(1.0, 0.1, np.array(force, float)), **k)
+    return Run(6.0).go(Catch(), push=(1.0, 0.1, np.array(force, float)), **k)
+
+
+def kick(change, **k):
+    """A push on the chest for 0.1 s that would change the whole body's velocity by `change`, m/s."""
+    r = Run(5.0)
+    return r.go(Catch(), push=(1.0, 0.1, np.array(change, float) * r.b.mass / 0.1), **k)
 
 
 def fall(force=(0, 0, 0), brace=True, **k):
     """A push too strong to stand against, and what becomes of the body. With
-    `brace` false the motors go dead where the fall is noticed, to compare.
+    `brace` false the motors go dead where the fall is noticed, to compare. It
+    does not step: these are falls by themselves, not of a step that failed.
     Watched to 9 s: a body at rest on its arms may still slip off them."""
     return Run(9.0, brace=brace, falls=True).go(lambda r, t: None, push=(0.5, 0.1, np.array(force, float)), **k)
 
@@ -598,6 +634,121 @@ class Walk:
         ref["swing"] = (p, dp, ddp)
 
 
+class Catch:
+    """Stand, and step when standing will not do: when the point the body is
+    toppling over has left the soles. The foot goes where that point will be
+    when it lands, reckoned again every 2 ms on the way. Once the body is over
+    that foot, the other is drawn up beside it. `steps` counts the steps taken
+    to catch the body, not the drawing up."""
+    LEAVES = 0.03           # m outside the soles, when a step begins
+    # Of a step: s in the air; m the foot rises; m it lands further out than where
+    # the body heads, which drifts that way while the other foot is drawn up; m the
+    # body sinks to reach. Backward the foot rises more and the body sinks less:
+    # with the knee bent the ankle's travel leaves the toes hanging, and they
+    # strike first. Sinking less still, the knee turns faster.
+    AHEAD, BACK, ASIDE = (0.33, 0.04, 0.03, 0.04), (0.33, 0.06, 0.0, 0.02), (0.20, 0.04, 0.03, 0.04)
+    DRAW = (0.40, 0.04, 0.0, 0.0)
+    REACH, WIDE, NARROW = 0.60, 0.62, 0.16      # m from the standing foot: lengthwise; sideways, most and least
+    ARMS = 0.35             # rad, shoulder roll: hands clear of the thighs
+    OVER = 0.6              # of the sole's half: the body is over the foot
+    LATE, SINK = 0.08, 0.4  # s past its time a foot may still be on its way down, and m/s it then goes down at
+
+    def __init__(self, **k):
+        self.__dict__.update(k)
+        self.air = self.kind = None
+        self.steps, self.t0, self.log = 0, -9.0, []
+
+    @property
+    def down(self):
+        return self.air is None
+
+    def lift(self, r, t, foot, kind, how):
+        self.air, self.on = foot, r.feet[1 - r.feet.index(foot)]
+        self.kind, self.t0, (self.T, self.up, self.out, self.drop) = kind, t, how
+        self.a = r.d.body(foot).xpos.copy()
+        self.way = np.array([self.a[:2], np.zeros(2), np.zeros(2)])
+        self.z1 = r.ref["com"][2]
+        if r.catch is None:
+            self.z0, self.pose, self.width = self.z1, r.ref["pose"].copy(), abs(r.foot0["l_foot"][1] - r.foot0["r_foot"][1])
+            self.first = t
+            r.catch = self
+        self.steps += kind == "catch"
+        r.stance[foot] = False
+
+    def __call__(self, r, t):
+        d, w0, ref = r.d, r.omega, r.ref
+        xi = d.subtree_com[1][:2] + r.vcom()[:2] / w0
+        at = {n: d.body(n).xpos[:2].copy() for n in r.feet}
+        if self.air is None:
+            off = xi - r.clip_support(xi)
+            if np.linalg.norm(off) > self.LEAVES and t - self.t0 > (0.05 if r.catch else 0):
+                side = abs(off[1]) / np.linalg.norm(off)
+                lean = "l_foot" if xi[1] > np.mean([at[n][1] for n in r.feet]) else "r_foot"
+                far = max(r.feet, key=lambda n: abs(xi[0] - at[n][0]))
+                apart = abs(at["l_foot"][0] - at["r_foot"][0]) > 0.05
+                self.lift(r, t, far if apart and side < 0.7 else lean, "catch",
+                          np.array(self.AHEAD if off[0] > 0 else self.BACK) * (1 - side) + np.array(self.ASIDE) * side)
+            elif r.catch is None:
+                return
+            elif self.kind == "catch":
+                c = at[self.last]
+                r.zmp_ref = ref["dcm"] = c
+                if t - self.t0 > 0.05 and np.all(np.abs(xi - c) < self.OVER * SOLE / 2):
+                    self.lift(r, t, next(n for n in r.feet if n != self.last), "draw", self.DRAW)
+            else:
+                r.zmp_ref = ref["dcm"] = np.mean(list(at.values()), axis=0)
+        s = smooth((t - self.first) / 0.3)[0]
+        for k, g in (("l_shoulder_roll", 1), ("r_shoulder_roll", -1)):
+            i = r.b.names.index(k)
+            ref["pose"][i] = self.pose[i] + (g * self.ARMS - self.pose[i]) * s
+        if self.air is None:
+            return
+        ph = t - self.t0
+        if ph > 0.6 * self.T and r.est.on[r.feet.index(self.air)] or ph > self.T + self.LATE:
+            self.log.append((self.kind, self.air[0], t, d.body(self.air).xpos - self.a, xi - at[self.air]))
+            r.stance[self.air] = True
+            self.last, self.air, self.t0 = self.air, None, t
+            r.zmp_ref = ref["dcm"] = at[self.last]
+            return
+        left, s0 = max(self.T - ph, 0.0), min(ph / self.T, 1.0)
+        foot = d.body(self.on).xpos.copy()
+        foot[2] += FOOT["h"] + (r.corners @ d.body(self.on).xmat.reshape(3, 3).T)[:, 2].min()     # of a flat foot on the same floor
+        out = 1 if self.air[0] == "l" else -1
+        r.zmp_ref = ref["dcm"] = foot[:2]
+        z = r.clip_support(xi)
+        if self.kind == "draw" and np.linalg.norm(xi - z) > self.LEAVES:    # not over it after all
+            self.kind = "catch"
+            self.steps += 1
+        if left > 0.05:
+            if self.kind == "draw":
+                g = foot[:2] + [0, out * self.width]
+            else:                           # push from the edge of the standing sole till it lands
+                g = z + (xi - z) * math.exp(w0 * left) + [0, out * self.out]
+            self.goal = np.array([np.clip(g[0], foot[0] - self.REACH, foot[0] + self.REACH),
+                                  foot[1] + out * np.clip(out * (g[1] - foot[1]), self.NARROW, self.WIDE)])
+        # the smoothest way from where the foot is meant to be now to rest at the goal
+        x, v, a = self.way
+        left = max(left, CTRL_DT)
+        e, dv, da = self.goal - x - v * left - a * left**2 / 2, -v - a * left, -a
+        c3 = (10 * e - 4 * dv * left + da * left**2 / 2) / left**3
+        c4 = (-15 * e + 7 * dv * left - da * left**2) / left**4
+        c5 = (6 * e - 3 * dv * left + da * left**2 / 2) / left**5
+        h = min(CTRL_DT, left)
+        self.way = np.array([x + v * h + a * h**2 / 2 + c3 * h**3 + c4 * h**4 + c5 * h**5,
+                             v + a * h + 3 * c3 * h**2 + 4 * c4 * h**3 + 5 * c5 * h**4,
+                             a + 6 * c3 * h + 12 * c4 * h**2 + 20 * c5 * h**3])
+        up, k = math.sin(math.pi * s0), math.pi / self.T
+        z = foot[2] + (self.a[2] - foot[2]) * (1 - smooth(s0)[0]) + self.up * up * up - 0.004 * s0
+        ref["swing"] = (np.append(self.way[0], z),
+                        np.append(self.way[1], self.up * k * math.sin(2 * math.pi * s0)),
+                        np.append(self.way[2], 2 * self.up * k * k * math.cos(2 * math.pi * s0)))
+        if ph > self.T:                     # not there yet: on down till it is felt
+            ref["swing"] = (np.append(self.goal, foot[2] - 0.004 - self.SINK * (ph - self.T)), np.array([0, 0, -self.SINK]), np.zeros(3))
+        sink = self.z0 - self.drop - self.z1
+        s, ds, dds = smooth(s0)
+        ref["com"][2], ref["dcom"][2], ref["ddcom"][2] = self.z1 + sink * s, sink * ds / self.T, sink * dds / self.T**2
+
+
 def walk(length=0.30, period=0.70, double=0.12, count=16, push=None, drop=0.045, **k):
     r = Run(1.0 + period * count + 2.0, drop=drop)
     return r.go(Walk(length, period, double, count), push=push, **k)
@@ -609,6 +760,9 @@ TASKS = {
     "squat": (squat, "Squat 0.30 m with 10 kg at the chest, 3 s, and up"),
     "push_front": (lambda **k: push((200, 0, 0), **k), "Standing, 200 N forward on the chest for 0.1 s"),
     "push_side": (lambda **k: push((0, 250, 0), **k), "Standing, 250 N sideways on the chest for 0.1 s"),
+    "catch_front": (lambda **k: kick((0.6, 0, 0), **k), "Standing, a sudden 0.6 m/s forward, caught by a step"),
+    "catch_back": (lambda **k: kick((-0.6, 0, 0), **k), "Standing, a sudden 0.6 m/s backward, caught by a step"),
+    "catch_side": (lambda **k: kick((0, 0.5, 0), **k), "Standing, a sudden 0.5 m/s sideways, caught by a step"),
     "walk": (walk, "Walk 16 steps of 0.30 m, 0.7 s each, stop"),
     "walk_push": (lambda **k: walk(push=(4.0, 0.1, np.array([0.0, 80.0, 0.0])), **k), "The same walk, 80 N sideways for 0.1 s"),
     "walk_fast": (lambda **k: walk(0.40, 0.50, 0.10, 16, drop=0.07, **k), "Walk 16 steps of 0.40 m, two a second, stop"),
@@ -650,9 +804,14 @@ def report(name, r):
         if fast:
             out.append("  turned faster than their modules: " + ", ".join(fast))
     else:                                       # a joint turned faster than its module can is not a pass, nor is a knock
-        ok = r.fallen is None and not fast and not touched and r.bracing is None
+        steps = r.catch.steps if r.catch else 0
+        ok = r.fallen is None and not fast and not touched and r.bracing is None and steps == name.startswith("catch")
         out = ["\n%s: %s" % (name, "done" if ok else "FELL at %.2f s" % r.fallen if r.fallen else "GAVE UP at %.2f s" % r.bracing[0] if r.bracing
-                             else "FAILED, touched: " + ", ".join("/".join(x) for x in touched) if touched else "FAILED, faster than the module turns: " + ", ".join(fast))]
+                             else "FAILED, touched: " + ", ".join("/".join(x) for x in touched) if touched else "FAILED, faster than the module turns: " + ", ".join(fast) if fast
+                             else "FAILED, %d steps to catch itself" % steps)]
+        for kind, foot, t1, far, _ in r.catch.log if r.catch else ():
+            out.append("  %s: %s foot down %.2f s after the push began, %.2f m forward and %.2f m to the left of where it stood" % (
+                "caught itself" if kind == "catch" else "drew up the other", dict(l="left", r="right")[foot], t1 - 1.0, far[0], far[1]))
     out.append("  the estimate was off by at most %.2f deg in tilt and %.2f m/s, and by %.0f mm in place at the end" % (
         math.degrees(r.err[:, 0].max()), r.err[:, 1].max(), 1000 * r.err[-1, 2]))
     out.append("  centre of mass moved %.2f m forward, %+.2f m sideways; joint power, peak %.0f W, mean %.0f W" % (

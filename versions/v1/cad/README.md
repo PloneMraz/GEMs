@@ -38,10 +38,10 @@ The other modules, the linkages and the bearings are the same parts at the same 
 | Ankle pitch's bearings, on one | 1.98 kN | 2.25 | 4.30 |
 | Ankle roll's bearings, on one | 4.75 kN | 4.91 | 7.80 |
 | The knee module's own bearing, mean runner and highest | 174, 235 Nm | 199, 274 Nm | 300 Nm |
-| Hip pitch's own bearing, had it no ring | 237, 271 Nm | 293, 334 Nm | 300 Nm |
+| Hip pitch's own bearing, had it no ring | 237, 271 Nm; up to 324 in its recovery step | 293, 334 Nm | 300 Nm |
 | Hip roll's rods, each, at the joint's torque: mid-travel, ends | 1.13, 1.43 kN at 102 Nm | 1.97, 2.48 at 177 | |
 | The ankle's rods, the same | 1.29, 1.68 kN at 116 Nm | 2.35, 3.06 at 212 | |
-| The thigh's arm, sideways | 126 MPa at 257 Nm | 156 at 318 | |
+| The thigh's arm, sideways | 126 MPa at 257 Nm; 165 at 336 in its recovery step | 156 at 318 | |
 
 ## The pack, 2026-11-24
 

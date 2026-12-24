@@ -165,7 +165,7 @@ The hardware is sized for the heaviest row. How a motion is carried out is the c
 | 2 | Walking backward and sideways, turning in place | commanded | open | short | not simulated |
 | 3 | Stairs and slopes | commanded | open | open | torque covered; not simulated |
 | 4 | Squatting, kneeling, rising from a seat and from the floor | commanded | depth open | as [Static holds](#static-holds) | a 0.30 m squat simulated; rising not |
-| 5 | Balance recovery, by one recovery step | reflex | **a sudden change of velocity of 0.6 m/s forward or backward, 0.5 m/s sideways** (Plone, 2026-12-24), provisional until the step is simulated | momentary | **not reached**: in simulation the body takes 0.24 m/s forward, 0.36 backward and 0.30 sideways, without a step |
+| 5 | Balance recovery, by one recovery step | reflex | **a sudden change of velocity of 0.6 m/s forward or backward, 0.5 m/s sideways** (Plone, 2026-12-24) | momentary | **held in simulation**, standing with empty hands, by one step each time; while walking or carrying, not simulated |
 | 6 | Controlled fall, when recovery fails | reflex | knees, elbows, shoulders, hips and back protected ([04.1](04-shell.md#41-impact-padding)); fall height open | momentary | simulated forward, backward and sideways; the head still strikes forward |
 
 Running and jumping are not in GEMs-v0. **Commanded and reflex are different kinds**: rows 1–4 can be capped, confined to a space and refused; rows 5 and 6 are not chosen, and the body must be able to do them during any other row.
@@ -178,7 +178,9 @@ Running and jumping are not in GEMs-v0. **Commanded and reflex are different kin
 | **0.6 m/s** | 0.37–0.48 m | 0.31–0.38 m | — |
 | **0.5 m/s** | — | — | 0.26–0.32 m |
 
-The leg is 0.80 m long and the longest step walked in simulation is 0.40 m. The estimate leaves out the leg's own mass, the joints' speed and torque, and the time to notice the push. The simulated step decides whether 0.6 stands.
+The leg is 0.80 m long. The estimate leaves out the leg's own mass, the joints' speed and torque, and the time to notice the push.
+
+**The simulated step confirms it** (2026-12-24). In ten draws of the errors to each of the four sides, forty pushes, the body caught itself by one step every time: 0.50 to 0.55 m forward, 0.41 to 0.49 backward and 0.42 to 0.44 sideways, on the floor 0.26 to 0.41 s after the push began. There is little beyond: at 0.7 m/s forward it falls or needs more than one step. Forward the knee turns at up to 89 rpm, so the 89.8 its module is held to stands. That needs a pack above 35 V. The [simulation's page](../hardware/simulation/README.md#how-it-catches-itself) has the rest.
 
 What the simulation did, and what it rests on, is in [`hardware/simulation/`](../hardware/simulation/README.md).
 

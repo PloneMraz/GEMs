@@ -112,8 +112,8 @@ THIGH, SHANK, FOOT_HALF, UPPER_ABOVE_HIP, SHOULDER_ABOVE_HIP = 0.40, 0.40, 0.125
 PELVIS_FRAC, THIGH_FRAC, SHANK_FRAC = 0.142, 0.100, 0.0465
 # Speed a joint's module must reach, output rpm (README §6e): the knee's 9.4
 # rad/s in balance recovery, ankle pitch's 3.7 rad/s in walking. The 9.4 is of a
-# 1.0 m/s push, GEMs-v1's level; GEMs-v0 asks 0.6 (Plone, 2026-12-24), for which
-# there is no figure yet, so the higher one is kept until its step is simulated.
+# 1.0 m/s push on a lighter robot. GEMs-v0's own step against its 0.6 m/s turns
+# the knee at up to 89 rpm (hardware/simulation, 2026-12-24), so the figure stays.
 MIN_RPM = {"knee": 89.8, "ankle_pitch": 35.0}
 # The bus, decided 2026-11-24 (plan D-4; README §6n): 12 SA03 cells in series. The
 # sheets give a module's speed at 48 V; it is scaled with the bus voltage, an
@@ -597,7 +597,7 @@ def report(a):
 
     print()
     print("Speed on the bus (the sheet's at 48 V, scaled with the voltage, an estimate): empty %.1f, nominal %.1f, full %.1f V" % BUS_V)
-    for name, what, need in [(n, "walking" if n == "ankle_pitch" else "running" if RUN_RMS else "recovery at 1.0 m/s", v) for n, v in MIN_RPM.items()] + OTHER_RPM:
+    for name, what, need in [(n, "walking" if n == "ankle_pitch" else "running" if RUN_RMS else "balance recovery", v) for n, v in MIN_RPM.items()] + OTHER_RPM:
         rpm = module(name)[4]
         print("  %-12s %-20s needs %5.1f rpm: %5.1f at nominal; down to %.1f V%s"
               % (name, what, need, rpm * BUS_V[1] / SHEET_V, need / rpm * SHEET_V, "" if need / rpm * SHEET_V <= BUS_V[0] else ", above the empty pack"))

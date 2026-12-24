@@ -25,7 +25,7 @@ The link carries **processed data, not raw data**. The numbers ask for it, and [
 
 | | Consequence |
 |---|---|
-| (a) | The control station sits within a few kilometres, on a direct radio link |
+| (a) | The control station is on the site's own network, one radio hop from the body; the mobile network stands in for it when the hop is lost ([Link](#link)). A direct radio link of kilometres is [GEMs-v1](../versions/v1/README.md#what-is-raised)'s |
 | (b) | The uplink is a vital organ. The OBC is mandatory for when it lags or fails |
 | (c) | A unit is replaceable, and replacing one loses no memory. What goes with it is its own state and whatever of its record is not yet synchronised; the more processing sits on the unit, the more of that there is. How much processing sits there is `⟦CTRL⟧`, within the two hard ends of [05.6](05-sensing.md#56-the-on-body--off-body-compute-split) |
 | (d) | Several units may run against one Main Controller, as limbs of one body. Which units run, and when one takes over from another, is the Main Controller's decision: `⟦CTRL⟧` |
@@ -50,7 +50,7 @@ The body is a general-purpose one for a single operator, working **indoors, in o
 
 | Property | Choice | Maturity |
 |---|---|---|
-| Terminal body, intelligence wholly remote | Main Controller on an IPC within a few km, direct radio | **TM** |
+| Terminal body, intelligence wholly remote | Main Controller on an IPC on the site's network, reached by Wi-Fi | **TM** |
 | Replaceable unit | Continuous synchronisation with real latency | **TM** |
 | Fully solid-state | All-electric, no hydraulics | **TM** |
 | Humanoid, ~1650 mm | Real humanoids of this size exist | **TM** |
@@ -59,9 +59,13 @@ The body is a general-purpose one for a single operator, working **indoors, in o
 
 | Property | Envelope | Maturity |
 |---|---|---|
-| Uplink | mmWave / 60 GHz, up to **~8 Gbps**, **~1 ms** PHY latency at ideal short range. Kilometre range needs directional antennas and beam tracking | **TM/LAB** |
+| Uplink | Wi-Fi 6 to an access point of the site, through one bought router in the body (Plone, 2026-12-24, plan D-16). The radio's best is 2.4 Gbps at 5 GHz; the router's network ports are gigabit, so the link carries at most **~1 Gbps**, and less wherever the radio gives less | **TM** |
 | Latency tolerance | An operator adapts below **~170 ms** and can manage up to **~300 ms** | **TM** |
-| Fallback | LEO satellite, 5G/6G, VLF underwater | **TM** |
+| Fallback | 5G, in the same router: at best 0.55–0.9 Gbps up, on a real network less. It takes over by itself when the Wi-Fi is lost | **TM** |
 | Security | End-to-end encryption and authentication | **TM** |
 
-> **This is the architectural gate.** 8 Gbps carries many high-resolution sensor streams, and GEMs-v0's raw stream, 4.2 Gbps, takes about half of the link's best figure — see [05.4](05-sensing.md#54-aggregate-rate-against-the-link); a later version's does not fit at all. That is why each unit carries a DAQ: the unit extracts and compresses first, and the link carries what has already been processed to the Main Controller.
+> **This is the architectural gate.** GEMs-v0's raw stream, 4.2 Gbps, is four times what the link carries at its best — see [05.4](05-sensing.md#54-aggregate-rate-against-the-link). That is why each unit carries a DAQ: the unit extracts and compresses first, and the link carries what has already been processed to the Main Controller.
+
+**Why not 60 GHz.** Until 2026-12-24 this version named a 60 GHz link of 8 Gbps. No module on sale was found that gives it: the figure published for one on a humanoid is about 500 Mbps up and 100 down ([Peraso, 2026-10-21](https://www.roboticstomorrow.com/news/2026/10/21/peraso-demonstrates-60-ghz-wireless-connectivity-for-humanoid-robots/27276/)). It moves to [GEMs-v1](../versions/v1/README.md#what-is-raised), with the satellite link, which needs open sky.
+
+**What is not known.** The router's maker states the radio's rate, not what it carries inside a building, nor its delay. Both are to be measured on the site ([09](09-open-constants.md)).

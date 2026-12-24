@@ -21,7 +21,7 @@ Module by module, from [spec 07.4](../spec/07-firmware-and-software.md#74-what-s
 
 ## S-1 — Feature extraction and compression
 
-Guarantee 1: **≥ 2:1, realistically 8:1**, on 15.1 Gbps raw at the conservative configuration (spec 05.4).
+Guarantee 1: **8:1, never under 4.2:1**, on GEMs-v0's 4.2 Gbps raw (spec 05.4). GEMs-v1's raw stream, 15.1 Gbps at its conservative configuration, asks for ≥ 2:1 of its 60 GHz link, realistically 8:1.
 
 | Task | To | Waits for |
 |---|---|---|
@@ -69,7 +69,7 @@ Guarantee 5: **reduced fidelity before dropped streams.**
 | Degradation ladder: which channel loses resolution first, and the floor below which a channel is kept rather than dropped | L4 | — |
 | Bandwidth estimation and the controller that walks the ladder | L4 | — |
 | The IPC heartbeat, which renews the term of a hold, and passing command to the OBC and back (spec 07.5) | L4 | — |
-| End-to-end encryption and authentication | L4 | D-7 |
+| End-to-end encryption and authentication, the body's end held by its own key (D-7) and not by the router | L4 | — |
 | Verified against simulated bandwidth, latency and outage (V-8) | L5 | V-8 |
 
 ## S-6 — Self-motion model

@@ -74,7 +74,7 @@ Structure, actuation and energy sit on a single coupled loop — function raises
 | Sensing | sight, depth, hearing, its own motion, touch at the hands and soles: 4.2 Gbps raw | adds skin, sight in stereo 4K, thermal sight, smell, taste, radio: **16–67 Gbps** raw |
 | Actuation | a bought module declared at each joint, from its maker's sheet; peak power is limited by **the source, not the actuators** | the same, with stronger modules at the knee, ankle and trunk yaw |
 
-In both, the uplink is mmWave, up to ~8 Gbps at short range; the Main Controller is wholly off the body, on an IPC, and each unit only processes — balance ≥500 Hz and reflex ≤10 ms **must** be on it; and a signed sensor–actuator trace stays readable in every power state.
+GEMs-v0's uplink is Wi-Fi 6 with 5G as its fallback, about 1 Gbps at best, so its senses are compressed about 8 : 1 before they leave the body; GEMs-v1 asks for 60 GHz and up to ~8 Gbps, which no module found on sale gives. In both, the Main Controller is wholly off the body, on an IPC, and each unit only processes — balance ≥500 Hz and reflex ≤10 ms **must** be on it; and a signed sensor–actuator trace stays readable in every power state.
 
 The masses, torques, energies and data rates are reproducible — `python3 scripts/gems_budget.py --check` recomputes them against the chapters that state them.
 

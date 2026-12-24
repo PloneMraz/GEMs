@@ -97,4 +97,4 @@ A practical consequence for this layer: the log must not be trimmed to save spac
 | Permitted inter-channel skew | Bus topology |
 | Reflex stage split | Measurement on real parts |
 | Thermal envelope | Packaging |
-| Signing throughput, and therefore batch period | Secure element part |
+| Signing throughput, and therefore batch period | Measured on the real-time computer's TPM (D-7) |

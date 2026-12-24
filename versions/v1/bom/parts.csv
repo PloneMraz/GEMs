@@ -161,9 +161,9 @@ GEM-13261,A,Carrier board of the OBC,OTS,BUY,EA,,,TM,L0,CONCEPT,spec 07.5; plan 
 GEM-13300,A,Communications assembly,ASSY,MAKE,EA,,,TM,L1,CONCEPT,spec 01 Link,,
 GEM-13310,A,"mmWave uplink radio, 60 GHz",OTS,BUY,EA,,,TM,L1,CONCEPT,spec 01 Link,"~8 Gbps, ~1 ms PHY",
 GEM-13320,A,"Fallback link module, LEO / cellular",OTS,BUY,EA,,,TM,L1,CONCEPT,spec 01 Link,,
-GEM-13330,A,Low-power beacon radio,OTS,BUY,EA,,,TM,L0,CONCEPT,spec 06.5,quiescent power; RSIL C5,D-7 open
+GEM-13330,A,Low-power beacon radio,OTS,BUY,EA,,,TM,L0,CONCEPT,spec 06.5; plan D-7,quiescent power; RSIL C5,on the power connection board; signs with a key of its own
 GEM-13340,A,Spatial RF sensing front-end,OTS,BUY,EA,,,TM,L1,CONCEPT,spec 05.3,Wi-Fi / mmWave CSI,
-GEM-13350,A,Secure element,OTS,BUY,EA,,,TM,L0,CONCEPT,spec 06.2; spec 06.3,,D-7 open
+GEM-13350,A,Secure element,OTS,BUY,EA,,,TM,L0,CONCEPT,spec 06.2; spec 06.3,,open in GEMs-v1 (D-7)
 GEM-13400,A,Cardiac co-regulation module,OTS,BUY,EA,,,TM,L1,CONCEPT,spec 05.3,"vibration, warmth, rhythm; optional",
 GEM-14000,A,"Arm assembly, left",ASSY,MAKE,EA,,,TM,L1,CONCEPT,hardware/kinematics.md 1,,
 GEM-14010,A,"Upper arm structure, left",MFG,MAKE,EA,,,TM,L2,CONCEPT,hardware/mechanical 1,"CFRP long members, 7075-T6 at joints","Section sizing IMPL; structure allowance 30.7 kg in total (gems_budget, f_str 0.30)"

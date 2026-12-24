@@ -17,13 +17,17 @@ The four have different origins and demand the same thing: **a plane that is che
 
 A hardware root of trust: a secure element holding a non-exportable private key, measured boot hashing and signing the firmware of every sensor and actuator node, and a monotonic clock that cannot be wound back. Available technology: TPM 2.0, TrustZone-class trusted execution. **TM.**
 
+**In GEMs-v0** (Plone, 2026-12-24, plan D-7) the secure element is the TPM 2.0 already on the real-time computer's board, an Infineon SLB9670. It holds the body's identity key and signs the log's batches; that computer is also the one that keeps the record. The beacon, which runs while the computers are off, signs with a key of its own, held in its chip; at commissioning the body's key signs the beacon's public half, so that a reader can trace one to the other.
+
+**What the root of trust does not reach in GEMs-v0.** The joint modules, the hands, the battery management, the force sensors and the cameras are bought and run their makers' firmware, which GEMs neither writes nor signs; no way to measure it at boot was found. Tier 1 below therefore covers the real-time computer and the beacon; the edge module and the OBC join it by secure boots of their own, which have not been checked. The sensors and actuators themselves rest on tiers 2 and 3. [C-11](../protocol/conformance.md#73-c-11--integrity-attestation) asks for all three tiers on every node, so GEMs-v0 cannot pass it as it is written.
+
 > **The limit is stated here rather than buried at the end:** a signature proves **firmware**, not **physics**. A sensor swapped for a different sensor running valid firmware passes the signature check. The root of trust is necessary and **not sufficient** — 6.3 exists because of exactly this gap.
 
 ## 6.3 Three tiers of attestation
 
 | Tier | Mechanism | Catches | Maturity |
 |---|---|---|---|
-| **1. Signature** | Measured boot, per-node firmware signing | Modified firmware, foreign nodes | **TM** |
+| **1. Signature** | Measured boot, per-node firmware signing — in GEMs-v0 on its own computers and beacon only ([6.2](#62-root-of-trust-and-its-limit)) | Modified firmware, foreign nodes | **TM** |
 | **2. Physical fingerprint** | Every real sensor carries its own noise and offset signature — photosite noise floor, IMU zero bias, joint friction curve. Baselined at commissioning and held off the unit; deviation beyond tolerance raises a flag | Hardware swapped for hardware running valid firmware | **LAB/TM** — the same family as physically unclonable functions and sensor noise identification |
 | **3. Active challenge and redundant cross-check** | Emit a known stimulus and check the response: an actuator turns a known angle and the encoder must report that angle; IMU, joint encoders and vision must agree within tolerance | A channel that is lying, even one that passes tiers 1 and 2 | **TM** |
 
@@ -46,7 +50,7 @@ Two tiers, matching the on-board / off-board split of [01](01-architecture.md). 
 
 Budget:
 
-- **Full tier:** 43 joints ([declared configuration](../hardware/kinematics.md)) × 4 channels × 4 bytes × 500 Hz ≈ **344 kB/s ≈ 2.8 Mbps ≈ 1.24 GB/hour**. Against an 8 Gbps link: **0.03%**. On a 2 TB on-body SSD: ~1600 hours.
+- **Full tier:** 43 joints ([declared configuration](../hardware/kinematics.md)) × 4 channels × 4 bytes × 500 Hz ≈ **344 kB/s ≈ 2.8 Mbps ≈ 1.24 GB/hour**. Against a link of 1 Gbps: **0.28%**. On a 2 TB on-body SSD: ~1600 hours.
 - **Anchored tier:** orders of magnitude smaller. A compact context record costs microseconds and does not threaten a 10 ms budget.
 
 > **A signing constraint that is easy to specify wrongly.** A secure element signs on the order of tens to hundreds of signatures per second — it cannot sign 500 Hz × 40 channels. Therefore: **hash-chain at full rate** (hardware hashing runs at MB/s, with room to spare) and **sign a Merkle root per batch**. The batch period is `⟦IMPL⟧`; it trades trace granularity against signing load.
@@ -67,7 +71,7 @@ The beacon is the channel by which this body meets RSIL C5 (spec 08.1). It must 
 
 **What the beacon is not.** Its `alive` field says the *body* is transmitting. It does not say the loop is alive, and it cannot: a loop that has stopped outright sends no report, and silence is indistinguishable from a loop that never ran. RSIL places dead-loop detection in *"a stored behaviour-record outside the loop, read by a third party"*; here that is the audit log of 6.4, synchronised off-board, where a gap in the record is itself the evidence.
 
-Anchored on a common BLE SoC: **4.6 mA at 0 dBm** while transmitting for a few milliseconds, **~1.5 µA** between. At a 1-second advertising interval the average lands in the **tens of µA** — **under one milliwatt**. *Sourced.*
+**The radio of GEMs-v0** (Plone, 2026-12-24, plan D-7) is a Raytac AN54LQ-15, a certified Bluetooth module on Nordic's nRF54L15. Nordic gives **4.8 mA at 0 dBm** while transmitting, and from **0.8 µA** with its clock running and the rest off, at 3 V. The estimate below was made on a common BLE SoC and stands for it: **4.6 mA at 0 dBm** while transmitting for a few milliseconds, **~1.5 µA** between. At a 1-second advertising interval the average lands in the **tens of µA** — **under one milliwatt**. *Sourced.*
 
 > **This is effectively free in power terms.** Against hundreds to thousands of watts in motion, sub-milliwatt is rounding noise. **The low-power beacon is not an energy problem; it is a specification omission**, and this chapter closes it without touching the mass budget.
 >
@@ -96,6 +100,6 @@ Every contact event enters the anchored tier of 6.4 with its measured amplitude.
 | 1 | **Attestation does not prove physics** | The three tiers support *consistent with itself as commissioned*. An adversary with sufficient physical access and capability defeats it. This is a known limit of every attestation system, not a defect peculiar to this one |
 | 2 | **An unsynchronised trace dies with the body** | The full tier lives on the body. Losing the body loses whatever has not synchronised — exactly the trade declared in [01](01-architecture.md). Synchronisation frequency is `⟦CTRL⟧` |
 | 3 | **A trace is not a verdict** | This chapter supplies what is readable, not what is right |
-| 4 | **Cheap in power, not in discipline** | Under a milliwatt (6.5); 0.03% of the link (6.4). The expensive part is the **design constraint**: every sensor and actuator node must sit under the root of trust from the start. Retrofitting it to a finished body is close to impossible |
+| 4 | **Cheap in power, not in discipline** | Under a milliwatt (6.5); 0.28% of the link (6.4). The expensive part is the **design constraint**: every sensor and actuator node must sit under the root of trust from the start. Retrofitting it to a finished body is close to impossible. GEMs-v0, built of bought modules, does not meet it at tier 1 (6.2) |
 
 **Operating point: `⟦CTRL⟧`.** Signing period, synchronisation frequency, flag tolerances — the controller chooses.

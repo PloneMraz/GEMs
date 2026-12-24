@@ -12,7 +12,7 @@ Two classifications apply to every piece of code on the body, and they are indep
 
 | Layer | Runs on | Contents |
 |---|---|---|
-| **Firmware** | The MCU tier: joint drive boards, the battery management board, the secure element, the beacon radio | Current and position loops, battery management, secure boot and attestation, low-power beacon |
+| **Firmware** | The MCU tier: joint drive boards, the battery management board, the beacon radio, and a secure element where it is a part of its own | Current and position loops, battery management, secure boot and attestation, low-power beacon |
 | **Software** | The edge AI module, under Linux — the DAQ's computer | Camera, depth and audio drivers and capture, feature extraction and compression, sensor fusion, log assembly and synchronisation, link management. Prediction of other entities is not here: it is an expectation, and expectations are the Main Controller's (RSIL §6) |
 | **Software, by decision D-3** | The real-time computer, which carries the Real-time Control Layer: an embedded computer under Linux with a real-time kernel | State estimation, balance loop, reflex path including agency tagging, safety supervisor, power-state machine, full-tier log writing at loop rate |
 | **Software** | The OBC, a small computer of its own, under Linux | The kernel for a lagging or lost link: the loaded reflexes and field, and the four duties of [7.5](#75-link-loss-and-the-obc) |
@@ -50,7 +50,7 @@ Every task's layer, rate, deadline, stage budget and deadline class is held in [
 
 **Multi-stream timestamping.** Every sensor channel MUST carry timestamps on a common time base, established at the transport layer rather than inferred later. Channels arrive at rates differing by three orders of magnitude ([05](05-sensing.md)); without a shared clock, fusing them produces confident nonsense. The permitted skew between channels is `⟦IMPL⟧` and is bounded above by the reflex budget: skew that approaches 10 ms has already broken the reflex path.
 
-> Link round-trip is ~1 ms at ideal short range but cannot be relied on for ≤10 ms at kilometre range. The two rates above are therefore **on-body by necessity**, as [05.6](05-sensing.md#56-the-on-body--off-body-compute-split) establishes. They are not a partitioning preference.
+> The link's round trip cannot be relied on for ≤10 ms: no bound is stated for a Wi-Fi link's delay, nor for a mobile network's ([01](01-architecture.md#link)). The two rates above are therefore **on-body by necessity**, as [05.6](05-sensing.md#56-the-on-body--off-body-compute-split) establishes. They are not a partitioning preference.
 
 ## 7.3 What the real-time code must guarantee
 
@@ -61,7 +61,7 @@ These bind the firmware and the Real-time Control Layer together, although the l
 | 1 | **Determinism within the budgets of 7.2** | Watchdogs and deadline-miss reporting on every hard real-time task |
 | 2 | **A supported failure state** | On fault the body must reach a posture a passive structure can hold — the same requirement resting places on posture ([03.4](03-energy.md#34-power-states)). Collapsing is not a failure state; it is a second failure |
 | 3 | **Power-state transitions** | The four states of [03.4](03-energy.md#34-power-states), including wake latency appropriate to the state left |
-| 4 | **Measured boot and attestation** | Every sensor and actuator node under the root of trust ([06.2](06-audit-surface.md#62-root-of-trust-and-its-limit)) |
+| 4 | **Measured boot and attestation** | Every sensor and actuator node under the root of trust; in GEMs-v0 the signature tier stops at its own computers and beacon ([06.2](06-audit-surface.md#62-root-of-trust-and-its-limit)) |
 | 5 | **Beacon transmission at quiescent power** | In every power state, standby included ([06.5](06-audit-surface.md#65-low-power-beacon)) |
 | 6 | **Full-tier logging at loop rate** | Hash-chained, not signed per record ([06.4](06-audit-surface.md#64-audit-log)) |
 | 7 | **Agency tagging at acquisition** | Every change tagged `BODY_CAUSED`, `HOST_REACTED` (a declared faculty acted) or `ENV_PUSHED` where the commanded and measured values meet, within the 0.5 ms stage of the reflex budget ([firmware architecture §2](../firmware/ARCHITECTURE.md#2-the-reflex-budget); RSIL §3.3, R2) |
@@ -74,7 +74,7 @@ These bind the firmware and the Real-time Control Layer together, although the l
 
 | # | Guarantee | Source |
 |---|---|---|
-| 1 | **Compression of at least 2:1** | [05.4](05-sensing.md#54-aggregate-rate-against-the-link) — without it the body's senses fit only the link's best figure |
+| 1 | **Compression of 8:1, never under 4.2:1** | [05.4](05-sensing.md#54-aggregate-rate-against-the-link) — under 4.2:1 the body's senses do not fit the link at its best |
 | 2 | **Agency tag carried to interpretation** | Nothing interprets an untagged change, and no stage strips the tag that firmware attached (7.3 guarantee 7; [08.1](08-platform-contract.md#81-conformance-map)) |
 | 3 | **A context record for every output event** | Including reflexes — RSIL INV-8: anchored context on every emission. Each reflex's record also carries the version and the age of the field it ran under, so a third party sees how old the field was (RSIL §7.1). A fast action that leaves no context record is what the contract forbids ([08.2](08-platform-contract.md#82-traced-appraisal-not-mute-reflex)) |
 | 4 | **Log assembly and synchronisation** | Two tiers, Merkle-batched signing ([06.4](06-audit-surface.md#64-audit-log)) |
@@ -120,7 +120,7 @@ In command, the OBC MUST:
 | Compute power | Draws on the same `p` (W/kg) that enters `Σf < 1` | [02.1](02-structure-and-motion.md#21-the-mass-loop) — edge compute eats the convergence condition, not merely the battery |
 | Thermal | A body in human contact, under an insulating shell, dissipates worse than a rack; it is ventilated by forced air, at 20–40 °C ambient ([04.8](04-shell.md#48-ventilation-and-surface-temperature)) | `⟦IMPL⟧` |
 | Log storage | **1.24 GB/hour** full tier; ~1600 hours on a 2 TB device | [06.4](06-audit-surface.md#64-audit-log) |
-| Link share, full-tier log | **0.03%** of 8 Gbps | [06.4](06-audit-surface.md#64-audit-log) |
+| Link share, full-tier log | **0.28%** of 1 Gbps | [06.4](06-audit-surface.md#64-audit-log) |
 
 ## 7.7 Open constants
 

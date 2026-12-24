@@ -3,7 +3,6 @@ GEM-40010,A,"Firmware image, actuator module (the manufacturer's)",SW,BUY,EA,,,T
 GEM-40020,A,"Software image, real-time computer: Linux with a real-time kernel, Real-time Control Layer",SW,MAKE,EA,,,TM,L0,CONCEPT,"plan D-3, F-0 to F-11",,Virtual part: version recorded at programming. Nothing built yet.
 GEM-40030,A,"Firmware image, battery management (the manufacturer's)",SW,BUY,EA,,,TM,L0,CONCEPT,plan F-9,,Virtual part: version recorded at programming. Nothing built yet.
 GEM-40040,A,"Firmware image, beacon radio",SW,MAKE,EA,,,TM,L0,CONCEPT,plan F-12,,Virtual part: version recorded at programming. Nothing built yet.
-GEM-40050,A,"Firmware image, secure element",SW,MAKE,EA,,,TM,L0,CONCEPT,plan F-11,,Virtual part: version recorded at programming. Nothing built yet.
 GEM-40080,A,"OS image, edge AI module",SW,MAKE,EA,,,TM,L0,CONCEPT,spec 07.1,,Virtual part: version recorded at programming. Nothing built yet.
 GEM-40090,A,"GEMs software stack, edge AI module",SW,MAKE,EA,,,TM,L0,CONCEPT,plan S-0 to S-10,,Virtual part: version recorded at programming. Nothing built yet.
 GEM-40100,A,"Kernel image, on-board computer",SW,MAKE,EA,,,TM,L0,CONCEPT,spec 07.5; plan F-14,,Virtual part: version recorded at programming. Nothing built yet.
@@ -143,7 +142,7 @@ GEM-13153,A,Pre-charge resistor,OTS,BUY,EA,,,TM,L1,CONCEPT,"plan D-14, E-2",,"OP
 GEM-13154,A,"Fuse, pack",OTS,BUY,EA,,,TM,L1,CONCEPT,"plan D-14, E-2",50.4 V DC; carries 139 A for 30 s; breaks the pack's short circuit,"with its holder. The cells' maker gives at most 20 mOhm a cell: at least 0.84 kA, no upper bound known"
 GEM-13155,A,Coil driver,OTS,BUY,EA,,,TM,L1,CONCEPT,"plan D-14, E-2; plan F-9","24 V, 0.25 A to the contactor; both relays",OPEN: no part chosen. The BMS's outputs carry 0.175 A at most; closes only when both the BMS and the real-time computer allow
 GEM-13161,A,"DC-DC converter, 12 V",OTS,BUY,EA,0.114,"XP Power QSB300 datasheet: 114 g, without its heat sink",TM,L1,CONCEPT,"plan D-14, E-4",30.0-50.4 V in; about 230 W at most,"the three computers, the depth camera, the microphone board, the 5 V converter; cooled through its base plate"
-GEM-13162,A,"DC-DC converter, 24 V",OTS,BUY,EA,0.114,"XP Power QSB300 datasheet: 114 g, without its heat sink",TM,L1,CONCEPT,"plan D-14, E-4",30.0-50.4 V in; about 7 A at most,"two hands, 3 A each; two boards of the sole sensors, 0.25 A each; the coils; cooled through its base plate"
+GEM-13162,A,"DC-DC converter, 24 V",OTS,BUY,EA,0.114,"XP Power QSB300 datasheet: 114 g, without its heat sink",TM,L1,CONCEPT,"plan D-14, E-4",30.0-50.4 V in; about 8 A at most,"two hands, 3 A each; two boards of the sole sensors, 0.25 A each; the coils; the router, 20.2 W; cooled through its base plate"
 GEM-13163,A,"DC-DC converter, 5 V",OTS,BUY,EA,0.0023,"Pololu D24V22F5, maker's page as excerpted by search: 2.3 g",TM,L1,CONCEPT,"plan D-14, E-4",12 V in; 1.75 A,"five CAN bridges, 0.35 A each"
 GEM-13171,A,"Always-on rail regulator, 3.3 V",OTS,BUY,EA,,,TM,L1,CONCEPT,spec 03.4; spec 06.5,30.0-50.4 V in; about 0.1 mW with no load,the beacon and the wake-up receiver; on the power connection board
 GEM-13180,A,Power connection board,PCBA,MAKE,EA,,,TM,L1,CONCEPT,"plan D-14, E-4","carries the converters, the regulator, the capacitors their makers ask for and a fuse to each branch",does nothing but connect (CLAUDE.md 2); not drawn
@@ -159,10 +158,8 @@ GEM-13260,A,"On-board computer (OBC), link-loss kernel",OTS,BUY,EA,,,TM,L0,CONCE
 GEM-13280,A,Stop request button,OTS,BUY,EA,,,TM,L0,CONCEPT,spec 07.8; plan D-15,"two contacts, wired to the real-time computer apart from the microphones; cuts no power",its place on the body: IMPL; not an emergency stop device in the sense of ISO 13850
 GEM-13261,A,Carrier board of the OBC,OTS,BUY,EA,,,TM,L0,CONCEPT,spec 07.5; plan D-13,two network ports; 12 V,mass not found
 GEM-13300,A,Communications assembly,ASSY,MAKE,EA,,,TM,L1,CONCEPT,spec 01 Link,,
-GEM-13310,A,"mmWave uplink radio, 60 GHz",OTS,BUY,EA,,,TM,L1,CONCEPT,spec 01 Link,"~8 Gbps, ~1 ms PHY",
-GEM-13320,A,"Fallback link module, LEO / cellular",OTS,BUY,EA,,,TM,L1,CONCEPT,spec 01 Link,,
-GEM-13330,A,Low-power beacon radio,OTS,BUY,EA,,,TM,L0,CONCEPT,spec 06.5,quiescent power; RSIL C5,D-7 open
-GEM-13350,A,Secure element,OTS,BUY,EA,,,TM,L0,CONCEPT,spec 06.2; spec 06.3,,D-7 open
+GEM-13311,A,"Router, Wi-Fi 6 uplink and 5G fallback",OTS,BUY,EA,0.452,"Teltonika RUTC50 datasheet v1.33: 452 g, without its antennas",TM,L1,CONCEPT,spec 01 Link; plan D-16,"about 1 Gbps at best; 24 V, 20.2 W at most",also the switch that joins the three computers; the places of its eight antennas: IMPL
+GEM-13330,A,Low-power beacon radio,OTS,BUY,EA,,,TM,L0,CONCEPT,spec 06.5; plan D-7,quiescent power; RSIL C5,on the power connection board; signs with a key of its own
 GEM-14000,A,"Arm assembly, left",ASSY,MAKE,EA,,,TM,L1,CONCEPT,hardware/kinematics.md 1,,
 GEM-14010,A,"Upper arm structure, left",MFG,MAKE,EA,,,TM,L2,CONCEPT,hardware/mechanical 1,"CFRP long members, 7075-T6 at joints","Section sizing IMPL; structure allowance 24.9 kg in total (gems_budget, f_str 0.30)"
 GEM-14020,A,"Forearm structure, left",MFG,MAKE,EA,,,TM,L2,CONCEPT,hardware/mechanical 1,"CFRP long members, 7075-T6 at joints","Section sizing IMPL; structure allowance 24.9 kg in total (gems_budget, f_str 0.30)"

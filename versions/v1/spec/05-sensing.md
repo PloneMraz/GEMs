@@ -19,7 +19,7 @@ This is the primary axis: the body exists to acquire physical experience. Quanti
 **Density is blocked twice, independently:**
 
 1. **Fabrication.** The densest published e-skin array reaches **~347 elements/cm²** *(sourced)* — roughly **level with human skin**, not above it. A 100× density means 24,100/cm², about **69× beyond anything yet built**.
-2. **Bandwidth.** Even if it could be built: 24,100/cm² over 1.6 m² is **386 million points**. At 1 kHz and 12 bits that is **~4,600 Gbps of tactile data alone** — **580×** the 8 Gbps link of [01](../../../spec/01-architecture.md). No compression ratio rescues that.
+2. **Bandwidth.** Even if it could be built: 24,100/cm² over 1.6 m² is **386 million points**. At 1 kHz and 12 bits that is **~4,600 Gbps of tactile data alone** — **580×** the 8 Gbps link of [this version](../README.md#what-is-raised). No compression ratio rescues that.
 
 **Declared tactile capability:** density **level with human skin** in the fine regions (hands, face), thinning across the torso; **20–100× human in temporal bandwidth**; above human in sensitivity threshold, dynamic range, and number of simultaneously measured quantities.
 
@@ -65,7 +65,7 @@ At 1 kHz and 12 bits: **5.5 Gbps** raw — two thirds of the link, from one chan
 | **B — moderate** (8K60, 1M points, 4-ch SDR) | 47.8 | 12.0 | 7.17 | **67.2 Gbps** | **8 : 1** |
 | **C — 100× density** | 47.8 | 5,206 | 7.17 | **5,261 Gbps** | 658 : 1 — *excluded* |
 
-Available link: **8 Gbps**.
+Available link: **8 Gbps**, the 60 GHz one [this version asks for](../README.md#what-is-raised).
 
 > The on-board / off-board split of [01](../../../spec/01-architecture.md) is not a design preference. **It falls short by 2× in the most conservative configuration and by 8× in a sensible one.** On-body processing is arithmetic, not taste.
 
@@ -75,6 +75,6 @@ Unchanged from [GEMs-v0](../../../spec/05-sensing.md#55-proprioception-is-mandat
 
 ## 5.6 The on-body / off-body compute split
 
-Unchanged from [GEMs-v0](../../../spec/05-sensing.md#56-the-on-body--off-body-compute-split), but for the least compression the link asks: **2 : 1 → 8 : 1** (5.4). Wi-Fi and mmWave sensing (5.3) add the presence and motion of people to the space the unit reconstructs; its geometry does not rest on them.
+Unchanged from [GEMs-v0](../../../spec/05-sensing.md#56-the-on-body--off-body-compute-split), but for what the compression answers to: about 8 : 1 in both, there against a link of about 1 Gbps, here against the 60 GHz link of [GEMs-v1](../README.md#what-is-raised) (5.4). Wi-Fi and mmWave sensing (5.3) add the presence and motion of people to the space the unit reconstructs; its geometry does not rest on them.
 
 **Operating point: `⟦CTRL⟧`.**

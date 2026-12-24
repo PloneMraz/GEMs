@@ -2,7 +2,7 @@
 
 How the operating mechanism of [RSIL](../ref/RSIL.md) is realised by the algorithms a GEMs unit runs: which algorithm carries which construct, where it runs, which plan task owns it, and what rule RSIL lays on it. RSIL §10.1 asks every platform for such a document; this is GEMs’s.
 
-**How to read it.** This document is not normative. RSIL is the law, and the specification chapters are what GEMs requires of itself; where this binding differs from either, they govern and the difference is a defect here. Nothing in it has been built: every algorithm named is a candidate or a planned module, and where a choice waits for a decision (D-2 actuator modules, D-7 the secure element), it is left waiting. The rule of [`CLAUDE.md`](../CLAUDE.md) §2 holds for software as for hardware: what the market offers — a fieldbus master, a driver, a middleware, a filter — is chosen, not written; what GEMs writes is the integration.
+**How to read it.** This document is not normative. RSIL is the law, and the specification chapters are what GEMs requires of itself; where this binding differs from either, they govern and the difference is a defect here. Nothing in it has been built: every algorithm named is a candidate or a planned module, and where a choice waits for a decision (D-2 actuator modules), it is left waiting. The rule of [`CLAUDE.md`](../CLAUDE.md) §2 holds for software as for hardware: what the market offers — a fieldbus master, a driver, a middleware, a filter — is chosen, not written; what GEMs writes is the integration.
 
 ---
 
@@ -161,7 +161,7 @@ A unit’s cycle-0 — its first command matched against what it then senses —
 | Step recovery: a declared faculty or a loaded reflex | F-5 |
 | A faculty against external electrical stimulus | spec 06, E-2 |
 | The body-datum (§2.11): its representation, the stability threshold of the agency gate it rests on, and how often it is returned | RSIL `DECIDE@IMPL`-R1, R2, R8; S-10 |
-| Sealing of the cache and how the term is carried and renewed | D-7; RSIL `DECIDE@IMPL`-R5, R7 |
+| Sealing of the cache and how the term is carried and renewed | RSIL `DECIDE@IMPL`-R5, R7; the key can be held by the TPM chosen in D-7 |
 | The windows of the working state, and what of it is returned to the Main Controller | RSIL `DECIDE@IMPL`-R10; S-1, S-9 |
 | The local reconstruction of space that execution reads: S-3 plans it on the edge AI module; no path yet carries it to the real-time computer for balance and stepping (F-5) | How the computers are joined (E-5); firmware §4 |
 | The contact constraints a command carries — what may be touched, with what force, what is to be kept clear — and the default the Main Controller loads where a command gives none | S-0, firmware §4 |

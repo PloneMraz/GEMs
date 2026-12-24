@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T14:44:39Z",
+    "timestamp": "2026-12-24T14:55:48Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -211,7 +211,7 @@
       "type": "application",
       "bom-ref": "protocol/assess.py",
       "name": "protocol/assess.py",
-      "version": "sha256:56dc8f7d4cea",
+      "version": "sha256:b9a560cc1926",
       "description": "Conformance assessment of the simulated body",
       "supplier": {
         "name": "Plone Mraz"
@@ -226,7 +226,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "56dc8f7d4cea1b6fa44c0059b328719c9df730e1053ed180a5ebdde95a0cb9bf"
+          "content": "b9a560cc1926d597965946e832033a5fa747d368a5bfc977447a7e75566b0cc7"
         }
       ],
       "scope": "excluded",
@@ -301,7 +301,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:cca3acd7e6ac",
+      "version": "sha256:2ab7cc03a43e",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -316,7 +316,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "cca3acd7e6ac730a9776152fdd79745f9e4aa88d9f7edc4903eb434c473aa39e"
+          "content": "2ab7cc03a43eb455d595ae9a427bd1ab42baf64fc758041a6f9b0537f15c6e64"
         }
       ],
       "scope": "excluded",

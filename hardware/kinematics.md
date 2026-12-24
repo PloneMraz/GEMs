@@ -48,7 +48,7 @@ Budgets elsewhere in this repository use **43 joints**: the **core 31 plus GEMs-
 | **Core + GEMs-v0's hands** | **43** | **344 kB/s · 2.8 Mbps · 1.24 GB/h** |
 | Core + anthropomorphic hands | 73 | 584 kB/s · 4.7 Mbps · 2.10 GB/h |
 
-Even the largest configuration is **0.06%** of the 8 Gbps link. Joint count is not a bandwidth problem; it is a mass and reliability problem.
+Even the largest configuration is **0.5%** of GEMs-v0's link of about 1 Gbps ([spec 01](../spec/01-architecture.md#link)). Joint count is not a bandwidth problem; it is a mass and reliability problem.
 
 ### 1.4 The trunk is a spine, not a waist
 

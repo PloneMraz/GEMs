@@ -5,7 +5,7 @@ Code that runs under an operating system on the body's embedded computer — the
 | Module | What it is | Status |
 |---|---|---|
 | Capture drivers | Camera, thermal, LiDAR, microphone and SDR capture, timestamped on the shared time base (plan S-9) | 🔜 *waiting a target* |
-| Feature extraction and compression | The ≥2:1 the link requires ([spec 05.4](../spec/05-sensing.md#54-aggregate-rate-against-the-link)) | 🔜 *waiting update* |
+| Feature extraction and compression | The 8:1 the link asks for, never under 4.2:1 ([spec 05.4](../spec/05-sensing.md#54-aggregate-rate-against-the-link)) | 🔜 *waiting update* |
 | Sensor fusion | Multi-rate, on a shared time base | 🔜 *waiting update* |
 | Log assembly and synchronisation | Two tiers, synchronised off-board after an outage | 🔜 — port of [`../reference/audit_log.py`](../reference/audit_log.py) |
 | Link management | Graceful degradation before dropped streams | 🔜 *waiting update* |

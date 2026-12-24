@@ -37,7 +37,7 @@ The chain that keeps the body upright uses the inertial unit, the encoders and t
 
 ## 5.4 Aggregate rate against the link
 
-All channels together are **4.2 Gbps raw, nearly all of it sight**, against a link of 8 Gbps at ideal short range ([01](01-architecture.md#link)). The raw stream takes about half of the link's best figure, and the link does not always give its best, so the unit still compresses, **at least 2 : 1**, before it sends.
+All channels together are **4.2 Gbps raw, nearly all of it sight**, against a link that carries about 1 Gbps at its best ([01](01-architecture.md#link)). The least the unit must compress is therefore **4.2 : 1**, and that fills the link with nothing to spare. The working figure is **8 : 1**, about 0.5 Gbps: half of the link's best. When the link gives less, resolution goes down before any sense is dropped ([07.4](07-firmware-and-software.md#74-what-software-must-guarantee)). What 8 : 1 costs the reading picture is not measured.
 
 ## 5.5 Proprioception is mandatory
 
@@ -56,12 +56,12 @@ What is split here is **processing, not decision**. Deciding is the Main Control
 
 | Constraint | Figure |
 |---|---|
-| Minimum compression | **2 : 1** (5.4) |
+| Compression | **8 : 1**, never under 4.2 : 1 (5.4) |
 | Balance loop | **≥ 500 Hz** |
 | Fast reaction loop | **≤ 10 ms** |
 | Context record for every output event (RSIL INV-8) | per event ([08.2](08-platform-contract.md#82-traced-appraisal-not-mute-reflex)) |
 
-Link round-trip is ~1 ms at ideal short range, but at kilometre range with beam tracking it cannot be relied on for ≤10 ms. **Balance and reflex are therefore on-body because there is no alternative.**
+No bound is stated for the delay of a Wi-Fi link, and less for a mobile network's, so neither can be relied on for ≤10 ms. **Balance and reflex are therefore on-body because there is no alternative.**
 
 **What must not be on the body:**
 

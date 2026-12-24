@@ -230,7 +230,8 @@ STATIC = {
     "C-7":  (NEEDS_HW, "needs a structure to resist with"),
     "C-10": (NEEDS_HW, "needs a radio to transmit from, a loop to write loop_state, and "
                        "a meter to measure quiescent power with"),
-    "C-11": (NOT_IMPL, "tier 1 needs a secure element, tier 2 a commissioning "
+    "C-11": (NOT_IMPL, "tier 1 needs a secure element and, on the bought modules, "
+                       "firmware GEMs can sign, which it cannot; tier 2 a commissioning "
                        "baseline taken from real sensors, tier 3 actuators to "
                        "challenge; none exists"),
     "C-13": (NEEDS_HW, "needs firmware on a target board"),
@@ -302,7 +303,7 @@ def declaration():
         ("Actuator specific torque", "a bought module declared at each joint (spec 02.6): %.0f Nm/kg legs and trunk, %.0f Nm/kg arms, wrists and neck, peak over module mass — not procured" % (at["leg_density"], at["arm_density"])),
         ("Summed joint torque", "%.0f Nm across 31 joints" % total_nm),
         ("Peak power at the source", "%.1f kW at %.0fC" % (b["source_peak_kW"], at["c_rate"])),
-        ("Link bandwidth and latency", "8 Gbps, ~1 ms PHY — specified, no radio"),
+        ("Link bandwidth and latency", "about 1 Gbps at best by Wi-Fi 6, with 5G as fallback; delay not known — a router is chosen, none is in hand"),
         ("Sensor configuration", "43 logged joints; no sensor exists"),
         ("Aggregate raw rate", "4.2 Gbps (spec 05.4)"),
         ("Compression ratio achieved", "none — not implemented"),

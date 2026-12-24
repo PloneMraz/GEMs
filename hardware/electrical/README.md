@@ -123,7 +123,7 @@ The pack is 12 cells in series and 4 in parallel, 30.0 to 50.4 V, 46 A continuou
 ```
 pack ─ fuse ─┬─ BMS, always-on 3.3 V
              ├─ 12 V ─ computers, cameras, microphones ─ 5 V ─ CAN bridges
-             ├─ 24 V ─ hands, foot sensors, coils
+             ├─ 24 V ─ hands, foot sensors, coils, router
              ├─ contactor (pre-charge relay and resistor beside it) ─ 31 joint modules
              └─ charging relay ─ inlet ┄ cable ┄ charger
 ```
@@ -154,7 +154,7 @@ pack ─ fuse ─┬─ BMS, always-on 3.3 V
 | Memory | 128 GB | [9] |
 | Interconnect | PCIe Gen 5, Blackwell architecture | [9] |
 
-**Against the specification** (GEMs-v1's; GEMs-v0's raw stream is 4.2 Gbps, and asks for at least 2 : 1, [spec 05.4](../../spec/05-sensing.md#54-aggregate-rate-against-the-link)). At 130 W on a 130 kg body this is **1 W/kg** — between 4% and 10% of the 10–25 W/kg motion budget of [spec 02.2](../../versions/v1/spec/02-structure-and-motion.md#22-the-four-coefficients). Edge compute is affordable in the power budget; what it is not is free, and [spec 05.6](../../versions/v1/spec/05-sensing.md#56-the-on-body--off-body-compute-split) states why that matters.
+**Against the specification** (GEMs-v1's; GEMs-v0's raw stream is 4.2 Gbps, and asks for 8 : 1, never under 4.2 : 1, [spec 05.4](../../spec/05-sensing.md#54-aggregate-rate-against-the-link)). At 130 W on a 130 kg body this is **1 W/kg** — between 4% and 10% of the 10–25 W/kg motion budget of [spec 02.2](../../versions/v1/spec/02-structure-and-motion.md#22-the-four-coefficients). Edge compute is affordable in the power budget; what it is not is free, and [spec 05.6](../../versions/v1/spec/05-sensing.md#56-the-on-body--off-body-compute-split) states why that matters.
 
 The compression duty is **≥2:1 and realistically 8:1** of 15.8 Gbps raw ([spec 05.4](../../versions/v1/spec/05-sensing.md#54-aggregate-rate-against-the-link)) — about 2 GB/s of sensor data processed in real time. Whether this part meets it is a measurement, not a datasheet reading, and it stays open until measured.
 
@@ -189,7 +189,25 @@ The joint modules of ENCOS speak CAN at 1 Mbps, so ENCOS's own bridge joins them
 
 **Open.** Trunk roll's module is SEmotor's, and the pages read name no bus for it: that joint is not reached yet. The inertial unit can go to a serial port of the real-time computer; that it carries 1 kHz there is not checked. The hands take CAN or RS-485, and the carrier has four CAN ports; which computer commands them is not decided.
 
-**Power.** The real-time computer draws 26–35 W typically and the OBC about 5: together up to about 0.5 W per kilogram of body, which the estimate of `p` ([§6m](#6m-specific-power-the-cell-and-the-modules-margin--2026-11-24)) did not count.
+**Power.** The real-time computer draws 26–35 W typically, the OBC about 5 and the router at most 20: together up to about 0.7 W per kilogram of body, which the estimate of `p` ([§6m](#6m-specific-power-the-cell-and-the-modules-margin--2026-11-24)) did not count.
+
+### GEMs-v0's links and keys (2026-12-24, plan D-7 and D-16)
+
+| Part | Chosen | What decided it |
+|---|---|---|
+| Uplink and fallback | Teltonika RUTC50, order code RUTC50 21****: Wi-Fi 6, 2402 Mbps at 5 GHz, and 5G, 550–900 Mbps up at best, in one box | It changes from Wi-Fi to the mobile network by itself; five gigabit ports; 452 g, 130 × 43 × 103 mm; −40 to 75 °C; at most 20.2 W [51] |
+| Secure element | The TPM 2.0 on the real-time computer's board | Already there, on the computer that keeps the log [52] |
+| Beacon | Raytac AN54LQ-15, chip antenna | nRF54L15: keys kept in a unit of their own, a clock that runs while the rest is off; certified, 13.7 × 9.5 mm, with a demo board to measure on [53][54] |
+
+**Its supply.** The router takes 9–50 V and the full pack is 50.4, so it is not fed from the pack. It takes the 24 V rail, which has the more room: about 8 A of 12.5 with it.
+
+**How the computers are joined.** The edge module, the real-time computer and the OBC each take a port of the router's switch. The real-time computer's other port is the joints' EtherCAT. The OBC so reaches the real-time computer when the edge module fails. When the router itself fails, the real-time computer is cut from both sources of commands, and its supervisor brings the body to a supported posture ([spec 07.3](../../spec/07-firmware-and-software.md#73-what-the-real-time-code-must-guarantee)); a second way, by a serial port or a network adapter on USB, is open.
+
+**The tunnel ends at the body's computers, not at the router.** The router can make encrypted tunnels of its own, but its firmware is its maker's; what crosses it is already encrypted under the body's key.
+
+**Left.** 60 GHz: no module found gives the 8 Gbps this version named before; it is GEMs-v1's. A radio card inside a computer is lighter, but it gives no switch, and the link would fall with that computer.
+
+**Open.** What the Wi-Fi carries inside a building and its delay; the places of the router and its eight antennas, whose cables add mass not counted here; whether the router's own processor, two cores at 1.3 GHz, passes 1 Gbps.
 
 ## 6. The decision
 
@@ -874,3 +892,7 @@ Joint torque requirements used by the sizing script: ankle peak 1.4 Nm/kg at pus
 | 48 | Texas Instruments, [TPSM365R3 datasheet](https://www.ti.com/lit/ds/symlink/tpsm365r3.pdf), read on 2026-12-24 |
 | 49 | Delta-Q Technologies, [IC650 specification sheet](https://fullriverbattery.b-cdn.net/wp-content/uploads/deltaq-ic650-english.pdf), document 720-0011, 2015-11-24, a seller's copy |
 | 50 | Rosenberger, [C003-B1](https://products.rosenberger.com/_ocassets/db/C003-B1-XXX-Y_DB.pdf) and [C003-03](https://products.rosenberger.com/_ocassets/db/C003-03-XXX-Y_DB.pdf) datasheets, read on 2026-12-24 |
+| 51 | Teltonika Networks, [RUTC50](https://www.teltonika-networks.com/products/routers/rutc50), datasheet v1.33, 2026-03-02 |
+| 52 | AAEON, [UP Squared Pro 7000 datasheet](https://up-board.org/images/UP-Squared-Pro-7000/UP-Squared-Pro-7000-datasheet.pdf), 2024-12-31 |
+| 53 | Raytac, [AN54LQ and AN54LV series](https://www.raytac.com/product/ins.php?index_id=160), read on 2026-12-24; the module's size as excerpted by search |
+| 54 | Nordic Semiconductor, [nRF54L15](https://www.nordicsemi.com/products/nrf54l15) and [KMU keys](https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/app_dev/device_guides/kmu_guides/kmu_psa_crypto_api_prog_model.html), read as search excerpts on 2026-12-24: the pages refuse automated reading |

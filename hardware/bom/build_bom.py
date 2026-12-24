@@ -96,6 +96,7 @@ SOURCED_MASS = {
     "GEM-13161": ("0.114", "XP Power QSB300 datasheet: 114 g, without its heat sink"),
     "GEM-13162": ("0.114", "XP Power QSB300 datasheet: 114 g, without its heat sink"),
     "GEM-13163": ("0.0023", "Pololu D24V22F5, maker's page as excerpted by search: 2.3 g"),
+    "GEM-13311": ("0.452", "Teltonika RUTC50 datasheet v1.33: 452 g, without its antennas"),
     "GEM-13190": ("0.015", "Rosenberger C003-B1 datasheet: 15 g, connector only, without its wires"),
     "GEM-31010": ("2.4", "Delta-Q IC650 specification sheet 720-0011: 2.4 kg"),
     "GEM-13210": ("0.31", "NVIDIA Jetson T5000: a retailer's listed item weight; NVIDIA's datasheet DS-11945 states none"),
@@ -185,9 +186,9 @@ UPG_PARENTS = {"GEM-18080", "GEM-18090"}
 
 
 # Parts only one version has, among those listed in tables below.
-ONLY_V1 = {"GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13340"}
+ONLY_V1 = {"GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13310", "GEM-13320", "GEM-13340", "GEM-13350", "GEM-40050"}
 ONLY_V0 = {"GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155",
-           "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13171", "GEM-13180", "GEM-13190"}
+           "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13171", "GEM-13180", "GEM-13190", "GEM-13311"}
 
 
 def bearing_loads(sz):
@@ -235,7 +236,7 @@ def build(version="v0"):
     raises = [n for n in sz.JOINT_MODULE if sz.JOINT_MODULE[n] != root.JOINT_MODULE[n]]
     for pn, d, parent, ref, mb in SOFTWARE:
         upg = parent in UPG_PARENTS
-        if upg and not v1:
+        if not v1 and (upg or pn in ONLY_V1):
             continue
         b.part(pn, d, "SW", mb, uom="EA", level="L0", ref=ref,
                notes=("Upgrade path: the board it runs on is UPG (versions/upgrades.md)" if upg else
@@ -381,8 +382,8 @@ def build(version="v0"):
          "bought modules, one per rail: rails and count IMPL (plan E-4)"),
         ("GEM-13161", "DC-DC converter, 12 V", "OTS", "plan D-14, E-4", "30.0-50.4 V in; about 230 W at most",
          "the three computers, the depth camera, the microphone board, the 5 V converter; cooled through its base plate"),
-        ("GEM-13162", "DC-DC converter, 24 V", "OTS", "plan D-14, E-4", "30.0-50.4 V in; about 7 A at most",
-         "two hands, 3 A each; two boards of the sole sensors, 0.25 A each; the coils; cooled through its base plate"),
+        ("GEM-13162", "DC-DC converter, 24 V", "OTS", "plan D-14, E-4", "30.0-50.4 V in; about 8 A at most",
+         "two hands, 3 A each; two boards of the sole sensors, 0.25 A each; the coils; the router, 20.2 W; cooled through its base plate"),
         ("GEM-13163", "DC-DC converter, 5 V", "OTS", "plan D-14, E-4", "12 V in; 1.75 A",
          "five CAN bridges, 0.35 A each"),
         ("GEM-13170", "Always-on rail regulator", "OTS", "spec 03.6", "tens of microwatts",
@@ -434,17 +435,20 @@ def build(version="v0"):
     b.use(torso, comms)
     for pn, d, ref, req, lvl, n in [
         ("GEM-13310", "mmWave uplink radio, 60 GHz", "spec 01 Link", "~8 Gbps, ~1 ms PHY", "L1", ""),
+        ("GEM-13311", "Router, Wi-Fi 6 uplink and 5G fallback", "spec 01 Link; plan D-16", "about 1 Gbps at best; 24 V, 20.2 W at most", "L1",
+         "also the switch that joins the three computers; the places of its eight antennas: IMPL"),
         ("GEM-13320", "Fallback link module, LEO / cellular", "spec 01 Link", "", "L1", ""),
-        ("GEM-13330", "Low-power beacon radio", "spec 06.5", "quiescent power; RSIL C5", "L0", "D-7 open"),
+        ("GEM-13330", "Low-power beacon radio", "spec 06.5; plan D-7", "quiescent power; RSIL C5", "L0", "on the power connection board; signs with a key of its own"),
         ("GEM-13340", "Spatial RF sensing front-end", "spec 05.3", "Wi-Fi / mmWave CSI", "L1", ""),
     ]:
-        if pn in ONLY_V1 and not v1:
+        if pn in (ONLY_V0 if v1 else ONLY_V1):
             continue
-        b.use(comms, b.part(pn, d, "OTS", "BUY", level=lvl, ref=ref, req=req, notes=n))
-    b.use(comms, b.part("GEM-13350", "Secure element", "OTS", "BUY", level="L0",
-                        ref="spec 06.2; spec 06.3", notes="D-7 open"),
-          "", "per node or per bus segment, IMPL")
-    if v1:
+        m, mb_ = SOURCED_MASS.get(pn, ("", ""))
+        b.use(comms, b.part(pn, d, "OTS", "BUY", level=lvl, mass=m, basis=mb_, ref=ref, req=req, notes=n))
+    if v1:      # GEMs-v0 uses the TPM on its real-time computer, GEM-13230 (D-7)
+        b.use(comms, b.part("GEM-13350", "Secure element", "OTS", "BUY", level="L0",
+                            ref="spec 06.2; spec 06.3", notes="open in GEMs-v1 (D-7)"),
+              "", "per node or per bus segment, IMPL")
         b.use(torso, b.part("GEM-13400", "Cardiac co-regulation module", "OTS", "BUY", level="L1",
                             ref="spec 05.3", req="vibration, warmth, rhythm; optional"),
               "1", "optional, not always-on")

@@ -14,7 +14,10 @@ An upgrade of [GEMs-v0](../../spec/README.md), made by raising its specification
 | Balance recovery, forward or backward | a sudden 0.6 m/s | a sudden 1.0 m/s | [02.6](spec/02-structure-and-motion.md#motion-envelope) |
 | Touch | hands, soles, and pushes felt through the joints | a bought tactile skin over the body | [04.3](spec/04-shell.md#43-outer-layer-tactile-skin-and-textile) |
 | Senses | sight, depth, a camera to read with, four microphones, touch at the hands | sight in stereo 4K, sixteen microphones, thermal sight, smell, taste, radio sensing, and a moving face with them | [05.3](spec/05-sensing.md#53-channels) |
-| Raw data | 4.2 Gbps | 16 Gbps and more, so at least 8 : 1 compression | [05.4](spec/05-sensing.md#54-aggregate-rate-against-the-link) |
+| Uplink | Wi-Fi 6, about 1 Gbps at best | 60 GHz, up to ~8 Gbps and ~1 ms PHY latency at ideal short range; a few kilometres with directional antennas and beam tracking | [01](../../spec/01-architecture.md#link) |
+| Fallback link | 5G | 5G/6G and LEO satellite; VLF underwater belongs with the [water upgrade](../upgrades.md#civil-rescue-in-fires-and-water) | [01](../../spec/01-architecture.md#link) |
+| Root of trust | the TPM of the real-time computer | a secure element per node or per bus segment, `⟦IMPL⟧` | [06.2](../../spec/06-audit-surface.md#62-root-of-trust-and-its-limit) |
+| Raw data | 4.2 Gbps | 16 Gbps and more, against the 60 GHz link, so 8 : 1 compression in the moderate configuration | [05.4](spec/05-sensing.md#54-aggregate-rate-against-the-link) |
 | Pack | 48 cells, 1.93 kWh | 60 cells, 2.42 kWh | [03.1](spec/03-energy.md#31-source) |
 | Charging | by cable | by dock | [03.5](spec/03-energy.md#35-dock) |
 | Rest | motors off on a support | sleep in tiers, for months or years | [03.3](spec/03-energy.md#33-tiered-sleep) |
@@ -33,7 +36,7 @@ An upgrade of [GEMs-v0](../../spec/README.md), made by raising its specification
 
 The other joints have the same modules in both.
 
-**In the shared chapters** the raise adds little: the beacon has to survive sleep as well ([06.5](../../spec/06-audit-surface.md#65-low-power-beacon)); contact force is measured at the skin and not only estimated at the joints, and the vibration of the cardiac co-regulation module is logged as a contact with a person ([06.6](../../spec/06-audit-surface.md#66-contact-amplitude)); the software captures the radio, smell and thermal channels too, and compresses at 8 : 1 ([07.4](../../spec/07-firmware-and-software.md#74-what-software-must-guarantee)); a fall is of 102 kg.
+**In the shared chapters** the raise adds little: the beacon has to survive sleep as well ([06.5](../../spec/06-audit-surface.md#65-low-power-beacon)); contact force is measured at the skin and not only estimated at the joints, and the vibration of the cardiac co-regulation module is logged as a contact with a person ([06.6](../../spec/06-audit-surface.md#66-contact-amplitude)); the software captures the radio, smell and thermal channels too, and compresses about as much as GEMs-v0, 8 : 1, on four times the data or more ([07.4](../../spec/07-firmware-and-software.md#74-what-software-must-guarantee)); a fall is of 102 kg.
 
 ## Chapters
 
@@ -77,6 +80,7 @@ Those only this version needs; the rest are in [09](../../spec/09-open-constants
 
 | Value | Where | Bounded by, or why not filled |
 |---|---|---|
+| The 60 GHz radio: no module found gives 8 Gbps; the figure published for one on a humanoid is about 500 Mbps up | [01](../../spec/01-architecture.md#link) | The market, as read on 2026-12-24 |
 | Protection level and coverage | [02.4](spec/02-structure-and-motion.md#24-protection) | The mass loop; each kilogram costs `γ` kg |
 | Supercapacitor fitted or not | [03.1](spec/03-energy.md#31-source) | Determines whether peak power is actuator-limited or source-limited |
 | Sleep depth and schedule | [03.3](spec/03-energy.md#33-tiered-sleep) | Depth against wake latency |

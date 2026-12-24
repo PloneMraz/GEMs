@@ -21,7 +21,7 @@ Module by module, from [`../firmware/ARCHITECTURE.md`](../firmware/ARCHITECTURE.
 | Deadline monitor and miss reporting, shared by every timed module | L4 | — |
 | Watchdogs: per task and per board | L4 | — |
 | Build system, host and target, reproducible | L4 | — |
-| Bootloader and signed update, with rollback | L4 | D-7 |
+| Bootloader and signed update, with rollback | L4 | — |
 
 ## F-1 — Sensor drivers
 
@@ -87,7 +87,7 @@ The drive board is inside each bought actuator module, and the firmware on it is
 |---|---|---|
 | Stage pipeline with the budget of architecture §2 — acquisition 1.0, agency tagging 0.5, state assembly 2.0, reflex decision 1.0, command 4.0, log 0.05 ms | L4 | — |
 | Per-stage timing instrumentation, so the split can be measured and moved | L4 | — |
-| Loadable reflex set: format, signing, loading at runtime | L4 | D-7 |
+| Loadable reflex set: format, signing, loading at runtime | L4 | — |
 | Reflex decision: lookup against the loaded reflex set | L4 | — |
 | The term of a hold, loaded with the reflex set and renewed by each heartbeat; reflexes stop when it passes (spec 07.5) | L4 | F-14 |
 | Field version and age recorded in every reflex's anchored context (spec 07.4 guarantee 3; RSIL §7.1) | L4 | F-10 |
@@ -131,7 +131,7 @@ The drive board is inside each bought actuator module, and the firmware on it is
 | Task | To | Waits for |
 |---|---|---|
 | Port the record format and hash chain of [`reference/audit_log.py`](../reference/audit_log.py) to firmware at loop rate | L4 | — |
-| Batch signing through the secure element; batch period from measured signing throughput | L4 | D-7 |
+| Batch signing through the secure element, in GEMs-v0 the real-time computer's TPM; batch period from measured signing throughput | L4 | E-5 |
 | Storage layout on the log device, which is a buffer: every record kept until the Main Controller has appended it and acknowledged it, never trimmed while records wait (architecture §5; RSIL §8.3) | L4 | E-5 |
 | Behaviour when the buffer fills: the loaded reflexes stop, the declared faculties remain (RSIL §8.3) | L4 | F-6 |
 | Byte-for-byte verification against the Python verifier | L5 | — |
@@ -140,7 +140,7 @@ The drive board is inside each bought actuator module, and the firmware on it is
 
 | Task | To | Waits for |
 |---|---|---|
-| Tier 1: measured boot and per-node signatures | L4 | D-7 |
+| Tier 1: measured boot and per-node signatures; in GEMs-v0 of its own computers and the beacon, since the bought modules run their makers' firmware (spec 06.2) | L4 | E-5 |
 | Tier 2: physical fingerprint measurement on the unit, returned as records; the baseline and the comparison are off the unit (S-8; spec 06.3) | L4 | F-1 |
 | Tier 3: active challenge — commanded motion checked against encoder, IMU and vision agreement | L4 | F-3, F-4 |
 | **Closes C-11** in simulated form for tiers 2 and 3 | L5 | V-5 |
@@ -151,7 +151,8 @@ The drive board is inside each bought actuator module, and the firmware on it is
 |---|---|---|
 | Signed summary format at quiescent power: `loop_state`, `loop_state_age`, `body_state`, `log_root`, `alive` (spec 06.5) | L4 | — |
 | Hold the loop's latest `loop_state` in always-on memory so it survives into sleep, carried byte for byte | L4 | E-4 |
-| Duty cycle against the quiescent-power budget of spec 03.6 | L4 | D-7 |
+| The beacon's own key, made in its chip and signed at commissioning by the body's (spec 06.2) | L4 | E-8 |
+| Duty cycle against the quiescent-power budget of spec 03.6 | L4 | E-8 |
 | Radio driver | L4 | E-8 |
 
 ## F-13 — Shell controllers
@@ -167,8 +168,9 @@ The drive board is inside each bought actuator module, and the firmware on it is
 
 | Task | To | Waits for |
 |---|---|---|
-| mmWave radio bring-up and beam tracking interface | L4 | E-8 |
-| Fallback link handover | L4 | E-8 |
+| The router's configuration and its version recorded: Wi-Fi uplink, 5G fallback, handover between them, the tunnel to the Main Controller (D-16) | L4 | E-8 |
+| The delay and the loss of a handover, measured, against the heartbeat threshold (spec 07.5) | L5 | E-8 |
+| 60 GHz radio bring-up and beam tracking interface — GEMs-v1 | L4 | E-8 |
 | OBC: stand-by while the IPC is online, the two triggers (heartbeat missed, Main Controller hands over), and command given back only when the Main Controller takes it; in command, maintain, preserve, continue, attempt; never decide; at the end of the term, hand to the safe-state supervisor (spec 07.5) | L4 | F-8 |
 
 ## F-15 — Expressive actuators

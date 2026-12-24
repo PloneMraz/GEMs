@@ -37,7 +37,7 @@ import gems_budget as gb  # noqa: E402
 import generate_urdf as gu  # noqa: E402
 
 AT = gb.point("v0")
-PAYLOAD_KG, HUG_KG = asz.PAYLOAD_KG, asz.HUG_KG
+PAYLOAD_KG, HUG_KG, BAG_KG = asz.PAYLOAD_KG, asz.HUG_KG, asz.BAG_KG
 F_STR, FIXED_KG, P_W_PER_KG = gb.F_STR, AT["fixed"], gb.P_REF
 COVER_KG = gb.armour_mass(AT["coverage"], AT["areal"])      # a 2 mm plastic cover
 CELLS_S, CELLS_P = gb.PACK_SERIES, AT["parallel"]

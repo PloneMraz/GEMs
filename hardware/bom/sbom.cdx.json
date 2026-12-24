@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T09:36:36Z",
+    "timestamp": "2026-12-24T10:43:28Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -91,7 +91,7 @@
       "type": "library",
       "bom-ref": "versions/v1/raised.py",
       "name": "versions/v1/raised.py",
-      "version": "sha256:3780b0f0fa2e",
+      "version": "sha256:60d6539ccfc2",
       "description": "What GEMs-v1 raises over GEMs-v0, as the tools read it",
       "supplier": {
         "name": "Plone Mraz"
@@ -106,7 +106,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3780b0f0fa2e72b8a33a01776e9f46e2befffd9e3f3c99705772cbefc4632143"
+          "content": "60d6539ccfc29a53b5d580895640959a22cc752e2e9a1f5bc13b58b32cd1018b"
         }
       ],
       "scope": "excluded",
@@ -121,7 +121,7 @@
       "type": "application",
       "bom-ref": "hardware/electrical/actuator_sizing.py",
       "name": "hardware/electrical/actuator_sizing.py",
-      "version": "sha256:e864057140df",
+      "version": "sha256:f24fa460304a",
       "description": "Joint torque table and actuator sizing",
       "supplier": {
         "name": "Plone Mraz"
@@ -136,7 +136,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e864057140dfca92e477debddd99cfc0354f51f6044db4ba698e88b0e0a885df"
+          "content": "f24fa460304a74156c0e6feefd1a393bca7365ce3cb17dd8d1cde8198e87ce2f"
         }
       ],
       "scope": "excluded",
@@ -181,7 +181,7 @@
       "type": "application",
       "bom-ref": "scripts/gems_budget.py",
       "name": "scripts/gems_budget.py",
-      "version": "sha256:c37196c50110",
+      "version": "sha256:099bfd278811",
       "description": "Mass-energy-power budget model and spec check",
       "supplier": {
         "name": "Plone Mraz"
@@ -196,7 +196,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c37196c501106f6f425be66694870d0b06fa5598b23735db91544c7a6757f0f1"
+          "content": "099bfd2788118cad88ace3df5abdf6aa75b7e823351ce8d7a8b2b5716850eec0"
         }
       ],
       "scope": "excluded",

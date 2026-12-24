@@ -102,7 +102,7 @@ GEMs-v0 is protected against **its own falls and everyday knocks**, and nothing 
 
 The leg figures are per kilogram of body: walking, stairs and rising ([electrical §6c](../hardware/electrical/README.md#6c-knee-torque--d-1-2026-11-21)); the trunk's are measured human strength ([§6a](../hardware/electrical/README.md#6a-trunk-lateral-bend-torque--research-2026-09-26)); the RMS is the larger of people's walking and a simulated robot's at 1.0 m/s ([§6j](../hardware/electrical/README.md#6j-walking-like-a-person--d-2-and-f-5-2026-11-24)). The modules meet their joints at 82.9 kg and at 5% more.
 
-**The arm modules are stronger than this version asks.** The shoulder takes 51 of 150 Nm and the elbow 24 of 130. They came from GEMs-v1's 15 kg. None of the 13 modules read is a lighter one that would do: each misses its joint's speed, torque or reducer class, or its maker gives no time for the holds below. A search for lighter modules among makers not yet read is open, and would take mass off this body.
+**The arm modules are stronger than this version asks.** The shoulder takes 58 of 150 Nm and the elbow 27 of 130. They came from GEMs-v1's 15 kg. None of the 13 modules read is a lighter one that would do: each misses its joint's speed, torque or reducer class, or its maker gives no time for the holds below. A search for lighter modules among makers not yet read is open, and would take mass off this body.
 
 ### The basis matters as much as the number
 
@@ -110,28 +110,30 @@ Torque density is quoted on two incompatible bases, differing by a factor of fou
 
 ### Arm torque
 
-**5 kg in one hand, arm straight and horizontal, load at the grip centre** — the posture of maximum gravitational moment. The lever is 0.66 m from the shoulder and 0.36 m from the elbow, with the hand chosen below ([kinematics](../hardware/kinematics.md#2-reach-and-segment-lengths)); abducted, 3.7 kg.
+**6 kg in one hand, arm straight and horizontal, load at the grip centre** — the posture of maximum gravitational moment. The lever is 0.66 m from the shoulder and 0.36 m from the elbow, with the hand chosen below ([kinematics](../hardware/kinematics.md#2-reach-and-segment-lengths)); abducted, 4.4 kg.
 
 | Joint | Payload | Self-weight | Peak |
 |---|---|---|---|
-| Shoulder pitch | 32 | 19 | **51 Nm** |
-| Shoulder roll | 24 | 19 | **43 Nm** |
-| Elbow | 18 | 6 | **24 Nm** |
+| Shoulder pitch | 39 | 19 | **58 Nm** |
+| Shoulder roll | 28 | 19 | **47 Nm** |
+| Elbow | 21 | 6 | **27 Nm** |
 
 ### Load cases
+
+**At most 6 kg in one hand and 12 kg in two** (Plone, 2026-12-24).
 
 **The declared loads are static objects.** Lifting, carrying or dragging a person is out of every version so far declared. Safe contact with people is not a load case and stays in: touching, steadying, walking beside.
 
 | Case | kg | Shoulder | Elbow | Hip | Trunk pitch |
 |---|---|---|---|---|---|
-| One hand, arm straight and horizontal | 5 | 51 | 24 | 156 | 153 |
-| Bag hanging from one hand, arm down | 10 | 19 | 6 | 164 | 162 |
-| Object hugged to the chest, two hands | 10 | 34 | 16 | 164 | 162 |
-| Stairs with a load held close, two hands | 10 | 26 | 11 | 164 | 162 |
+| One hand, arm straight and horizontal | 6 | 58 | 27 | 157 | 155 |
+| Bag hanging from one hand, arm down | 6 | 19 | 6 | 157 | 155 |
+| Object hugged to the chest, two hands | 12 | 36 | 18 | 168 | 165 |
+| Stairs with a load held close, two hands | 12 | 28 | 12 | 168 | 165 |
 
-The 5 kg and the 10 kg against the chest are declared (2026-12-24); the bag and the stairs take the same 10 kg and are proposed.
+All are declared but the stairs, which are proposed: climbing them with a load is not simulated.
 
-**Open: the bag and trunk roll** (2026-12-24). Hanging at one side, 10 kg asks trunk roll for 33.5 Nm with the trunk upright, and its module gives 16 continuously. Leaning 9° away brings it to about 20, still 1.3 times; leaning further brings the bag against the thigh ([simulation](../hardware/simulation/README.md#how-it-holds-things)). So the bag can be carried a short way and not for long. It would take a lighter bag, one in each hand, a limit on time, or a stronger module: not decided.
+**Why 6 kg in one hand.** A load hanging at one side bends the trunk sideways, and trunk roll's module gives 16 Nm continuously. 6 kg asks 21 Nm with the trunk upright, and about 10 with the trunk leaning 9° away, which is how it is to be carried; 10 kg would ask about 20 even so ([simulation](../hardware/simulation/README.md#how-it-holds-things)). Held in front in two hands, a load asks trunk roll for almost nothing.
 
 ### Hands and fine work
 
@@ -149,8 +151,8 @@ GEMs-v0 has to **grasp, carry, read and write** (Plone, 2026-12-24).
 |---|---|---|
 | Joints | 6 actuated, 5 that follow | at least 5 actuated |
 | Mass, one hand | 0.37 kg, without what its touch sensors add | 0.6 kg allowed in the arm's sizing, its mount included |
-| Load | 50 kg; [RobotShop](https://www.robotshop.com/products/robx-linker-hand-o6) lists 30 | 5 kg in one hand, 10 hanging |
-| Grip | 70 N; fingertips 25 N, thumb 20 N | 5 kg weighs 49 N. Held by friction alone, at an assumed coefficient of 0.5, that is 1.4 times what it takes. In simulation, closed round 32 mm handles at no more than those 70 N, it [holds and carries](../hardware/simulation/README.md#how-it-holds-things) the loads above, the stairs aside |
+| Load | 50 kg; [RobotShop](https://www.robotshop.com/products/robx-linker-hand-o6) lists 30 | 6 kg in one hand |
+| Grip | 70 N; fingertips 25 N, thumb 20 N | 6 kg weighs 59 N. Held by friction alone, at an assumed coefficient of 0.5, that is 1.2 times what it takes. In simulation, closed round 32 mm handles at no more than those 70 N, it [holds and carries](../hardware/simulation/README.md#how-it-holds-things) the loads above, the stairs aside |
 | Gear | worm: it holds with its motors off | the bag |
 | Supply | 24–48 V | the bus reaches 50.4 V, so it needs a converter (plan E-4) |
 
@@ -162,13 +164,13 @@ A load is held as briefly as possible, and the body works low in two postures.
 
 | Level | Posture | Held for |
 |---|---|---|
-| Pass through | 5 kg in one hand at full reach | **2 s at most**, then drawn in close to the body |
-| Pick up, set down | the load close to the body, the trunk leaning at most 30° with 5 kg in the hands, lower than that by the knees | **10 s at most** |
+| Pass through | 6 kg in one hand at full reach | **2 s at most**, then drawn in close to the body |
+| Pick up, set down | the load close to the body, the trunk leaning at most 30° with 6 kg in the hands, lower than that by the knees | **10 s at most** |
 | Hold | hugged, carried, standing at work | no declared limit; measured temperature ends it |
-| Squat to work | both feet flat, the trunk leaning at most 30° with no load, 10° with 10 kg hugged | **at least 5 min with no load, 30 s with 10 kg** |
+| Squat to work | both feet flat, the trunk leaning at most 30° with no load, 10° with 12 kg hugged | **at least 5 min with no load, 30 s with 12 kg** |
 | Kneel to work | **on one knee, always preferred**; both only where one is not possible | no declared limit |
 
-The times are design choices with no source. Each is held by its module on its maker's stall table; the nearest to its limit is the knee in the squat with 10 kg, 110 Nm, which the table allows for about 145 s. The tables are a bench's, not a body's under its cover.
+The times are design choices with no source. Each is held by its module on its maker's stall table; the nearest to its limit is the knee in the squat with 12 kg, 110 Nm, which the table allows for about 144 s. The tables are a bench's, not a body's under its cover.
 
 ### Motion envelope
 

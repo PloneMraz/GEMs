@@ -529,7 +529,7 @@ def collect_v0_claims():
     add("pack", S3, "**%.2f kWh**, %.1f kg of cells" % (kwh, v0.PACK_KG), "pack energy and mass")
     add("endurance", S3, "runs the %.1f kg body **%.2f h**" % (m, v0.ENDURANCE_H), "free-running time")
     add("charge", S3, "about %.1f kW" % (0.3 * kwh), "charging power at 0.3C")
-    add("kneel", S4, "%.2f kN, %.2f with 10 kg" % (m * G / 1000, (m + v0.HUG_KG) * G / 1000), "whole body on one knee")
+    add("kneel", S4, "%.2f kN, %.2f with %g kg" % (m * G / 1000, (m + v0.HUG_KG) * G / 1000, v0.HUG_KG), "whole body on one knee")
     raw = 2 * 3840 * 2160 * 30 * 12 / 1e9
     add("vision", S5, "**%.2f Gbps**" % raw, "stereo vision raw rate")
     add("raw", S5, "**%.1f Gbps raw" % (raw + 300e3 * 128 / 1e9 + 16 * 48e3 * 24 / 1e9 + 0.006), "aggregate raw rate")

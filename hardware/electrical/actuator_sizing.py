@@ -100,7 +100,14 @@ PASS_S, LIFT_S = 2.0, 10.0
 # that axis, and the shoulders above that axis, m.
 UPPER_FRAC, UPPER_COM, SHOULDER_HEIGHT = 0.536, 0.2857, 0.335
 LIFT_LEAN_DEG = 30.0       # trunk lean allowed with PAYLOAD_KG in the hands
-HUG_KG, HUG_SHOULDER, HUG_ELBOW = 10.0, 0.30, 0.20   # LOAD_CASES, two hands; 10 kg is GEMs-v0's (Plone, 2026-12-24)
+HUG_KG, HUG_SHOULDER, HUG_ELBOW = 12.0, 0.30, 0.20   # LOAD_CASES, two hands; 12 kg is GEMs-v0's most (Plone, 2026-12-24)
+# A load hanging from one hand bends the trunk sideways, and it is carried, so
+# trunk roll is held to its continuous torque. It hangs BAG_OUT from the trunk's
+# middle to clear the thigh; the trunk leans BAG_LEAN_DEG away from it. The four
+# lengths and the arms' part are read off hardware/simulation walking with 6 and
+# 10 kg at leans of 0 to 9 deg, and give its mean torque within 0.5 Nm.
+BAG_KG, BAG_LEAN_DEG, BAG_STATUS = 6.0, 9.0, "declared"
+BAG_OUT, BAG_UP, BAG_ARMS, ROLL_ARM = 0.31, 0.23, 0.33, 0.079   # m, m, kg m, m
 # Squatting to work, decided 2026-11-24 (Plone; README §6l): how long is the
 # situation's, and what the hardware must hold at least is (load kg, trunk lean
 # limit deg, seconds): SQUATS, set in derive(). Kneeling, on one knee by
@@ -158,12 +165,12 @@ HAND_MOUNT = 0.032
 WRIST_TO_GRIP = HAND_MOUNT + 0.078      # 0.110 m
 SHOULDER_TO_GRIP = ELBOW_TO_GRIP = 0.0  # 0.66 and 0.36 m, set in derive()
 
-# Arm payload, decided 2026-12-24 for GEMs-v0 (spec 02.6): 5 kg in one hand,
-# arm horizontal, load at the grip centre. Shoulder roll carries the same
-# posture abducted, at 3.7 kg, the ratio of 15 to 11 that README §6b set.
-PAYLOAD_KG = 5.0
-PAYLOAD_ROLL_KG = 3.7
-SHOULDER_YAW_NM = 30.0     # the forearm level and turned out with PAYLOAD_KG asks 21; a choice
+# Arm payload, decided 2026-12-24 for GEMs-v0 (spec 02.6): 6 kg in one hand
+# at most, arm horizontal, load at the grip centre. Shoulder roll carries the same
+# posture abducted, at 4.4 kg, the ratio of 15 to 11 that README §6b set.
+PAYLOAD_KG = 6.0
+PAYLOAD_ROLL_KG = 4.4
+SHOULDER_YAW_NM = 30.0     # the forearm level and turned out with PAYLOAD_KG asks 27; a choice
 
 # Arm self-weight. Joint modules are the bought ones of JOINT_MODULE;
 # structure and hand are allowances until CAD exists (⟦IMPL⟧). Positions are along the straight arm from the shoulder.
@@ -181,7 +188,7 @@ WRIST_POS = UPPER_ARM + FOREARM      # three wrist modules at the wrist
 # load's centre of mass; a load on the legs adds its mass to every per-kg
 # leg and trunk row. Masses marked "proposed" await the author's figures.
 # The list, LOAD_CASES, is set in derive().
-SHELF_KG = 5.0             # light object to a high shelf; the same case as the first where PAYLOAD_KG is 5
+SHELF_KG = 6.0             # light object to a high shelf; the same case as the first where PAYLOAD_KG is as much
 
 # The carry capacity is reported against the bought modules of hip pitch and
 # knee, the lower of the two. Carrying is a stand-up or a step, so the demand
@@ -234,7 +241,7 @@ def derive():
     LOAD_CASES = [
         # (name, mass kg, hands, lever from shoulder m, lever from elbow m, status)
         ("one hand, arm straight and horizontal",   PAYLOAD_KG, 1, SHOULDER_TO_GRIP, ELBOW_TO_GRIP, "declared"),
-        ("bag hanging from one hand, arm down",     HUG_KG, 1, 0.0,  0.0,  "proposed"),
+        ("bag hanging from one hand, arm down",     BAG_KG, 1, 0.0,  0.0,  BAG_STATUS),
         ("object hugged to the chest, two hands",   HUG_KG, 2, HUG_SHOULDER, HUG_ELBOW, "declared"),
     ] + ([("light object to a high shelf, one hand", SHELF_KG, 1, SHOULDER_TO_GRIP, ELBOW_TO_GRIP, "proposed")]
          if SHELF_KG != PAYLOAD_KG else []) + [
@@ -414,7 +421,8 @@ def densities(body_mass=None):
 
 def module_check(body_mass):
     """Each joint's module against its joint at `body_mass`: peak, reducer
-    class, speed, running RMS, walking RMS and static holds. Returns (failures, body mass up
+    class, speed, running RMS, walking RMS, static holds and a declared load
+    hanging from one hand. Returns (failures, body mass up
     to which every module still meets its joint's peak and RMS)."""
     rows = {name: t for name, _, t, _ in torque_table(body_mass)}
     bad, limit = [], float("inf")
@@ -422,6 +430,9 @@ def module_check(body_mass):
         if level in ("lift", "squat") and (held is None or held < need):
             bad.append("%s: %s holds %.0f Nm (%s) %s < %.0f s" % (
                 joint, module(joint)[1], t, what, "no figure" if held is None else "%.0f s" % held, need))
+    bag = bag_roll(body_mass, BAG_KG, BAG_LEAN_DEG)
+    if BAG_STATUS == "declared" and module("trunk_roll")[3] < bag:
+        bad.append("trunk_roll: %s continuous %.0f Nm < %.0f Nm, %.0f kg hanging from one hand" % (module("trunk_roll")[1], module("trunk_roll")[3], bag, BAG_KG))
     for name, n, basis, val in JOINTS:
         mk, model, peak, cont, rpm, kg, size, red, ratio = module(name)
         t = rows[name]
@@ -485,6 +496,13 @@ def stall_hold(model, torque):
                 return float(s1)
             f = (log(torque) - log(t0)) / (log(t1) - log(t0))
             return exp(log(s0) + f * (log(s1) - log(s0)))
+
+
+def bag_roll(body_mass, load_kg, deg):
+    """Mean torque of trunk roll, Nm, with `load_kg` hanging from one hand and
+    the trunk leaning `deg` away from it."""
+    from math import radians, sin
+    return G * (load_kg * (BAG_OUT - BAG_UP * sin(radians(deg))) + BAG_ARMS - ROLL_ARM * body_mass * sin(radians(deg)))
 
 
 def trunk_lean(body_mass, deg, load_kg):
@@ -617,6 +635,11 @@ def report(a):
             joint, level, what, t, module(joint)[1],
             "not in the table" if held is None else "sustainable" if held == float("inf") else "%.0f s" % held
             + (" or more" if t <= STALL_HOLD[module(joint)[1]][0 if STALL_HOLD[module(joint)[1]][0][1] else 1][0] else "")))
+
+    mod = module("trunk_roll")
+    print()
+    print("%.0f kg hanging from one hand (%s), on trunk roll, %s, %.0f Nm continuous: %.0f Nm upright, %.0f leaning %.0f deg away"
+          % (BAG_KG, BAG_STATUS, mod[1], mod[3], bag_roll(a.mass, BAG_KG, 0.0), bag_roll(a.mass, BAG_KG, BAG_LEAN_DEG), BAG_LEAN_DEG))
 
     per_kg, fixed = split(a.mass)
     d_legs, d_fixed = densities(a.mass)

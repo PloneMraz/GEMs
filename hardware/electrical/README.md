@@ -10,7 +10,7 @@ Component selection against the specification. Every figure below is sourced; §
 
 ## GEMs-v0's modules — 2026-12-24
 
-The joints, their torques and their modules are in [spec 02.6](../../spec/02-structure-and-motion.md#26-actuation-and-manipulation). They come from the same per-kilogram figures as GEMs-v1's, less running: the knee asks 1.77 Nm/kg (§6c), hip roll 1.23 and ankle pitch 1.40, the figures held before running entered on 2026-11-23. The body is 82.9 kg, and the load 5 kg in one hand and 10 kg against the chest. The knee and ankle pitch then take the hip's EC-A10020-P2-24, and trunk yaw hip yaw's EC-A4315-P2-36: six models of module in all, against nine.
+The joints, their torques and their modules are in [spec 02.6](../../spec/02-structure-and-motion.md#26-actuation-and-manipulation). They come from the same per-kilogram figures as GEMs-v1's, less running: the knee asks 1.77 Nm/kg (§6c), hip roll 1.23 and ankle pitch 1.40, the figures held before running entered on 2026-11-23. The body is 82.9 kg, and the load at most 6 kg in one hand and 12 kg in two. The knee and ankle pitch then take the hip's EC-A10020-P2-24, and trunk yaw hip yaw's EC-A4315-P2-36: six models of module in all, against nine.
 
 **What decides each module**, run against the 13 modules of the catalogue, the lighter ones first:
 
@@ -22,7 +22,7 @@ The joints, their torques and their modules are in [spec 02.6](../../spec/02-str
 | Shoulders, elbow | The reducer class, 6:1 to 15:1 (18:1 at the elbow and shoulder yaw), and the holds: SEmotor gives no time for any |
 | Hip yaw, ankle roll, trunk yaw, wrists, neck | They already have the lightest that fits their reducer class or torque |
 
-The set holds up to 101.4 kg of body. **The nearest limit is the squat with 10 kg**: the knee holds its 110 Nm for about 145 s on the maker's bench, against 30 s asked. The knee is held to 89.8 rpm, the speed a simulated robot used against a 1.0 m/s push (§6e); GEMs-v0's own [recovery step](../simulation/README.md#how-it-catches-itself) against 0.6 m/s takes up to 85. It needs at least 35.0 V, so in the last part of the discharge, down to 30 V, it is not reached. The level does not choose the leg modules: walking's RMS does, as the table says.
+The set holds up to 101.4 kg of body. **The nearest limit is the squat with 12 kg**: the knee holds its 110 Nm for about 144 s on the maker's bench, against 30 s asked. The knee is held to 89.8 rpm, the speed a simulated robot used against a 1.0 m/s push (§6e); GEMs-v0's own [recovery step](../simulation/README.md#how-it-catches-itself) against 0.6 m/s takes up to 85. It needs at least 35.0 V, so in the last part of the discharge, down to 30 V, it is not reached. The level does not choose the leg modules: walking's RMS does, as the table says.
 
 **Not computed for GEMs-v0:** the heat and the airflow of §6h to §6j, whose bodies weigh 98 to 107 kg, and any lighter arm module from makers not read yet.
 

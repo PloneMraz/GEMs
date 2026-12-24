@@ -40,7 +40,7 @@ The body is a general-purpose one for a single operator, working **indoors, in o
 |---|---|---|
 | **Moving** | Stands, walks, squats, kneels, rises, keeps its balance, falls safely ([02.6](02-structure-and-motion.md#motion-envelope)) | Running, jumping |
 | **Interacting** | Sees, hears, speaks; touches with its hands and feels itself pushed; is safe to touch ([05](05-sensing.md), [04.8](04-shell.md#48-ventilation-and-surface-temperature)) | Skin over the body, a moving face, smell, taste, radio sensing |
-| **Basic activities** | Grasps, carries up to 5 kg in one hand and 10 kg against the chest, reads, writes ([02.6](02-structure-and-motion.md#hands-and-fine-work)) | Heavier loads, industrial force |
+| **Basic activities** | Grasps, carries up to 6 kg in one hand and 12 kg in two, reads, writes ([02.6](02-structure-and-motion.md#hands-and-fine-work)) | Heavier loads, industrial force |
 
 **Protection** is against its own falls and everyday knocks. Blades, bullets, fire, rain and water are outside it. Lifting, carrying or dragging a person is outside every version so far declared.
 

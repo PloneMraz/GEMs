@@ -17,7 +17,7 @@ Moving, interacting and a few basic activities ([spec 01](../../spec/01-architec
 | **Move** | Stands, squats, takes a push, catches itself by a step, walks at 0.43 and 0.75 m/s, falls and ends lying still | Catching itself while walking or carrying, turning, stairs, rising from the floor |
 | **Interact** | Takes a push; senses its joints, its chest's motion and its soles | Sight, hearing, speech, touch at the hands: none is in the model |
 | **Grasp** | Closes the fingers of its [Linker Hand O6](../../spec/02-structure-and-motion.md#hands-and-fine-work) round a handle and [holds it by them alone](#how-it-holds-things) | Reaching for a thing and picking it up: the handle is put in the open hand. Anything without a handle. Feeling what it holds |
-| **Carry** | Lifts 5 kg to arm's length in one hand; squats, and walks at 0.43 m/s, with a 10 kg crate in both; walks with a 10 kg bag in one, which [trunk roll's module cannot bear for long](#how-it-holds-things) | Catching itself with a load; setting it down |
+| **Carry** | Its most, [6 kg in one hand and 12 in two](../../spec/02-structure-and-motion.md#load-cases): lifts 6 kg to arm's length; walks at 0.43 m/s with a 6 kg bag in one hand; squats, and walks, with a 12 kg crate in both | Catching itself with a load; setting it down |
 | **Read** | No: the model has no camera | A camera and lens that resolve print at reading distance, light, and holding the page or the gaze still. The body brings the image; the Main Controller reads it |
 | **Write** | No | Holding a pen, the pen's force on the paper, and how finely the arm places its tip, the modules' backlash included |
 
@@ -57,8 +57,8 @@ All thirteen tasks are done, and all three falls end lying still (MuJoCo 4.0.1, 
 | Task | Peak torque | RMS over continuous torque | Speed |
 |---|---|---|---|
 | Stand still | knee 21% | knee 43% | — |
-| 5 kg in one hand, raised to arm's length, held, lowered | shoulder pitch 38% | shoulder pitch 67% | wrist yaw 35% |
-| Squat 0.30 m with a 10 kg crate, and up | knee 49% | knee 91% | hip pitch 10% |
+| 6 kg in one hand, raised to arm's length, held, lowered | shoulder pitch 43% | shoulder pitch 76% | wrist yaw 35% |
+| Squat 0.30 m with a 12 kg crate, and up | knee 47% | knee 90% | hip pitch 10% |
 | Standing, 200 N forward on the chest for 0.1 s | ankle roll 27% | knee 40% | neck pitch 37% |
 | Standing, 250 N sideways for 0.1 s | ankle roll 44% | knee 49% | ankle roll 27% |
 | Standing, a sudden 0.6 m/s forward | hip yaw 94% | knee 50% | neck pitch 91% |
@@ -67,8 +67,8 @@ All thirteen tasks are done, and all three falls end lying still (MuJoCo 4.0.1, 
 | Walk 16 steps at 0.43 m/s, stop | hip yaw 70% | knee 63% | knee 38% |
 | The same walk, 80 N sideways for 0.1 s | hip yaw 70% | knee 63% | knee 38% |
 | Walk 16 steps at 0.75 m/s, stop | hip yaw 100% | knee 80% | knee 84% |
-| Walk at 0.43 m/s, a 10 kg bag in the left hand | hip yaw 86% | trunk roll **129%** | knee 36% |
-| Walk at 0.43 m/s, a 10 kg crate in both hands | hip yaw 77% | knee 60% | knee 38% |
+| Walk at 0.43 m/s, a 6 kg bag in the left hand | hip yaw 78% | knee 68% | knee 37% |
+| Walk at 0.43 m/s, a 12 kg crate in both hands | hip yaw 77% | elbow 65% | knee 39% |
 
 The errors of the sensors, the masses and the torques are drawn from a seed. `results.csv` is one draw. The three that ask for a recovery step were also done with nine others, the four with a load with five, and the pushes and walks without one with two.
 
@@ -114,16 +114,16 @@ The hands are the maker's own model of the Linker Hand O6, with its six motors t
 
 | Held | How | Moved in the hand, over six draws |
 |---|---|---|
-| 5 kg dumbbell, raised to arm's length | one hand; the forearm turns the palm down on the way | 4.5–5.7 mm |
-| 10 kg crate, squatting | both palms under its two level handles, forearms level | 1.1–1.6 mm |
-| 10 kg crate, walking | the same | 1.2–1.9 mm |
-| 10 kg bag, walking | hanging in the bent fingers of one hand | 0.5–0.7 mm |
+| 6 kg dumbbell, raised to arm's length | one hand; the forearm turns the palm down on the way | 5.8–9.8 mm |
+| 12 kg crate, squatting | both palms under its two level handles, forearms level | 0.7–2.1 mm |
+| 12 kg crate, walking | the same | 0.9–2.7 mm |
+| 6 kg bag, walking | hanging in the bent fingers of one hand | 0.5–1.2 mm |
 
-- **How hard it grips is the weakest figure here.** The hand's manual gives 25 N at a fingertip, and 70 for the five fingers together. In this model the first would press a bar with 312 to 492 N, so the two do not agree, and the lower is taken: 63 N round the 32 mm handles used here. A bar held so slides along itself at 79 N, 1.6 times the weight of 5 kg, and is pulled out of the bent fingers at 186, 1.9 times that of 10.
-- **Friction is taken as 0.5**, between hand and handle; the maker's model has 4, and nothing measured was found. At 0.4 every task is still done, the 5 kg sliding 17 mm of the 20 allowed. At 0.3 the crate still holds; the 5 kg slides 24 mm, which counts as dropped, and the bag stays in the hand but swings against the shank.
-- **A handle that stands upright is held by friction alone, and that is not enough to count on.** The crate was first given upright handles, between palms that faced each other: walking, it slid more than 20 mm in three draws of six, and at a friction of 0.4 always. The dumbbell held with the thumb up slid 17 mm of the 20 allowed. So the palms go under the load, or the fingers hang it.
+- **How hard it grips is the weakest figure here.** The hand's manual gives 25 N at a fingertip, and 70 for the five fingers together. In this model the first would press a bar with 312 to 492 N, so the two do not agree, and the lower is taken: 63 N round the 32 mm handles used here. A bar held so slides along itself at 79 N, 1.3 times the weight of 6 kg, and is pulled out of the bent fingers at 186, 3.2 times.
+- **Friction is taken as 0.5**, between hand and handle; the maker's model has 4, and nothing measured was found. At 0.4 every task is still done, but the 6 kg dumbbell slides 18 mm of the 20 allowed. At 0.3 the crate still holds, while the dumbbell slides 27 mm and the bag 21, which count as dropped: 6 kg leaves little to spare in one hand.
+- **A handle that stands upright is held by friction alone, and that is not enough to count on.** The crate was first given upright handles, between palms that faced each other: walking, it slid more than 20 mm in three draws of six, and at a friction of 0.4 always. A 5 kg dumbbell held with the thumb up slid 17 mm of the 20 allowed. The crate was then of 10 kg. So the palms go under the load, or the fingers hang it.
 - **The thumb goes across before the hand closes.** Swung in from the side afterwards, it struck what stood beside the handle and pushed the load out of the palm.
-- **Open: a 10 kg bag in one hand is more than trunk roll's module bears for long.** With the trunk upright the bag asks 33.5 Nm of it on average, against 16 continuous. Leaning 9° away from the bag, as in the task, brings that to about 20, 1.3 times; leaning 11° would bring it to 16, but there the bag or the hand strikes the thigh. The peak, 29 Nm, is far below the module's 104, so for a short way it holds. How long is not known: its maker gives no loss data.
+- **A bag in one hand is limited by the trunk, not by the hand.** It bends the trunk sideways, and trunk roll's module gives 16 Nm continuously. With 10 kg, the load first tried, it was asked for 33.5 Nm upright and 20 leaning 9° away; leaning 11° the bag or the hand struck the thigh. So the most is 6 kg (Plone, 2026-12-24): 21 Nm upright, and leaning 9°, as in the task, 9.4 to 11.5 RMS over the six draws. It takes a lean of about 5° to come under 16.
 - **Not shown:** reaching for a thing, finding it, and picking it up from a table or the floor; anything without a 32 mm handle; what the touch sensors would tell. A slow creep of the load, up to about 0.7 mm/s, is the solver's and not the hand's.
 
 ## How it catches itself

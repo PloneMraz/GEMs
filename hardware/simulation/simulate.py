@@ -610,7 +610,7 @@ def held(kg, by):
 
 
 def lift(**k):
-    """5 kg in the left hand: raised to arm's length, level, held 2 s, lowered.
+    """6 kg in the left hand: raised to arm's length, level, held 2 s, lowered.
     The forearm turns the palm down on the way, so that the handle does not
     stand upright, where friction alone would hold it."""
     r = Run(9.0, payload=held(pt.PAYLOAD_KG, "l"), thing=("dumbbell", pt.PAYLOAD_KG))
@@ -628,7 +628,7 @@ def lift(**k):
 
 
 def squat(**k):
-    """10 kg held to the chest, 5 in each hand; down 0.30 m, 3 s there, up."""
+    """12 kg held in front, 6 on each hand; down 0.30 m, 3 s there, up."""
     r = Run(11.0, payload=held(pt.HUG_KG, "lr"), thing=("crate", pt.HUG_KG), pose=HUG)
     r.ref["com"][:2] = r.foot0["l_foot"][0], 0.0
     r.ref["com"][0] += 0.01
@@ -878,8 +878,8 @@ def walk(length=0.30, period=0.70, double=0.12, count=16, push=None, drop=0.045,
 
 TASKS = {
     "stand": (stand, "Stand still, 6 s"),
-    "lift": (lift, "5 kg in one hand, raised to arm's length, held, lowered"),
-    "squat": (squat, "Squat 0.30 m with 10 kg at the chest, 3 s, and up"),
+    "lift": (lift, "6 kg in one hand, raised to arm's length, held, lowered"),
+    "squat": (squat, "Squat 0.30 m with a 12 kg crate, 3 s, and up"),
     "push_front": (lambda **k: push((200, 0, 0), **k), "Standing, 200 N forward on the chest for 0.1 s"),
     "push_side": (lambda **k: push((0, 250, 0), **k), "Standing, 250 N sideways on the chest for 0.1 s"),
     "catch_front": (lambda **k: kick((0.6, 0, 0), **k), "Standing, a sudden 0.6 m/s forward, caught by a step"),
@@ -888,8 +888,8 @@ TASKS = {
     "walk": (walk, "Walk 16 steps of 0.30 m, 0.7 s each, stop"),
     "walk_push": (lambda **k: walk(push=(4.0, 0.1, np.array([0.0, 80.0, 0.0])), **k), "The same walk, 80 N sideways for 0.1 s"),
     "walk_fast": (lambda **k: walk(0.40, 0.50, 0.10, 16, drop=0.07, **k), "Walk 16 steps of 0.40 m, two a second, stop"),
-    "walk_bag": (lambda **k: walk(load=("bag", pt.HUG_KG, "l"), pose=HANG, side=SIDE, **k), "The slow walk, a 10 kg bag hanging from the left hand"),
-    "walk_crate": (lambda **k: walk(load=("crate", pt.HUG_KG, "lr"), pose=HUG, **k), "The slow walk, a 10 kg crate held by its two handles"),
+    "walk_bag": (lambda **k: walk(load=("bag", pt.BAG_KG, "l"), pose=HANG, side=SIDE, **k), "The slow walk, a 6 kg bag hanging from the left hand"),
+    "walk_crate": (lambda **k: walk(load=("crate", pt.HUG_KG, "lr"), pose=HUG, **k), "The slow walk, a 12 kg crate held by its two handles"),
     "fall_front": (lambda **k: fall((350, 0, 0), **k), "Pushed over forward, 350 N for 0.1 s"),
     "fall_back": (lambda **k: fall((-400, 0, 0), **k), "Pushed over backward, 400 N for 0.1 s"),
     "fall_side": (lambda **k: fall((0, 450, 0), **k), "Pushed over sideways, 450 N for 0.1 s"),

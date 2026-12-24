@@ -30,6 +30,9 @@ SIZING = {
     # With GEMs-v0's hand, 0.110 m, 15 kg would ask wrist pitch more than its 20 Nm.
     "WRIST_TO_GRIP": 0.06,
     "HUG_KG": 20.0,
+    "SHELF_KG": 5.0,
+    "BAG_KG": 20.0,             # hanging from one hand; proposed, and more than trunk roll's module holds for long
+    "BAG_STATUS": "proposed",
 
     # Peak torque, Nm per kg of body: running at 2.5 m/s (Fukuchi et al.).
     "PER_KG": {

@@ -18,7 +18,7 @@ Sources are numbered as in [`hardware/mechanical`](../hardware/mechanical/README
 
 EN 1621-1 drops 5 kg onto the protector at no more than 50 J and passes Level 2 at a mean transmitted force under 20 kN [38][39] — read from a test house's summary, not from the standard. **Whether that stands for a fall of an 82.9 kg body is not shown.** In simulation the hands meet the floor at up to 4.8 m/s, 6.1 after a recovery step that was not enough, and the head at up to 1.6 falling straight forward, 2.6 with an earlier layout, and 2.8 diagonally ([falls](../hardware/simulation/README.md#how-it-falls)); no force has been computed. **The head has no protector declared**, and falling forward it still strikes: open.
 
-**Kneeling.** The body works on one knee by preference ([02.6](02-structure-and-motion.md#static-holds)), so a knee's pad also carries a static load: up to the whole body's 0.81 kN, 0.91 with 10 kg. What carries it — the protector, a pad of its own or a cap on the structure — is `⟦IMPL⟧`, plan M-8.
+**Kneeling.** The body works on one knee by preference ([02.6](02-structure-and-motion.md#static-holds)), so a knee's pad also carries a static load: up to the whole body's 0.81 kN, 0.93 with 12 kg. What carries it — the protector, a pad of its own or a cap on the structure — is `⟦IMPL⟧`, plan M-8.
 
 **At pinch points, and between the cover and hot modules: foam.** A bought candidate, Rogers PORON XRD, 0.14–0.40 kg/m² per millimetre of thickness [14]. Thickness and area are `⟦IMPL⟧`.
 

@@ -8,8 +8,8 @@ An upgrade of [GEMs-v0](../../spec/README.md), made by raising its specification
 |---|---|---|---|
 | Protection | impact protectors under a 2 mm plastic cover | impact protectors under an armour shell: stab, spike and handgun rounds, everyday impact | [02.4](spec/02-structure-and-motion.md#24-protection), [04.2](spec/04-shell.md#42-armour-shell) |
 | Fire | no requirement | a flame-resistant textile and a declared limit at the shell | [04.4](spec/04-shell.md#44-fire-resistance) |
-| One hand, arm level | 5 kg | 15 kg | [02.6](spec/02-structure-and-motion.md#load-cases) |
-| Two hands, against the chest | 10 kg | 20 kg | [02.6](spec/02-structure-and-motion.md#load-cases) |
+| One hand, arm level | 6 kg | 15 kg | [02.6](spec/02-structure-and-motion.md#load-cases) |
+| Two hands, against the chest | 12 kg | 20 kg | [02.6](spec/02-structure-and-motion.md#load-cases) |
 | Fastest gait | walking, 1.0 m/s | running, 2.5 m/s for 60 s | [02.6](spec/02-structure-and-motion.md#motion-envelope) |
 | Balance recovery, forward or backward | a sudden 0.6 m/s | a sudden 1.0 m/s | [02.6](spec/02-structure-and-motion.md#motion-envelope) |
 | Touch | hands, soles, and pushes felt through the joints | a bought tactile skin over the body | [04.3](spec/04-shell.md#43-outer-layer-tactile-skin-and-textile) |

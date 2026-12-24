@@ -106,16 +106,18 @@ MODULE_CHILDREN = [
 ]
 # Joints whose module stands off its axis and drives it by a 1:1 parallelogram
 # (hardware/mechanical/modules): what the linkage adds, and the load it carries;
-# and the two bearings the axis then needs of its own (bearings.py): their load,
-# and the mass of the bearing it was checked with.
-LINKED = {"hip_roll": "2.06 kN each at 185 Nm on 45 mm cranks, 2.59 at the ends of the travel, 4.62 at the module's 330 Nm",
+# and the bearings an axis needs of its own (bearings.py), there and where the
+# module's bearing is rated below the leg's load: how many, their load, and the
+# mass of the one it was checked with.
+LINKED = {"hip_roll": "1.97 kN each at 177 Nm on 45 mm cranks, 2.48 at the ends of the travel, 4.62 at the module's 330 Nm",
           "ankle_pitch": "2.35 kN each at 212 Nm on 45 mm cranks, 3.06 at the ends of the travel, 4.63 at the module's 320 Nm"}
-AXIS_BEARING = {"hip_roll": ("3.45 kN static each, one before and one behind the hip", "0.078", "SKF 6005"),
-                "ankle_pitch": ("2.25 kN static each, one on either side of the ankle", "0.045", "SKF 61905")}
+AXIS_BEARING = {"hip_roll": ("2", "3.45 kN static each, one before and one behind the hip", "0.078", "SKF 6005"),
+                "hip_yaw": ("1", "crossed-roller ring under the module: 10.12 kN static equivalent, of 2.73 kN along the axis and 330 Nm across it", "0.3", "THK RB6013"),
+                "ankle_pitch": ("2", "2.25 kN static each, one on either side of the ankle", "0.045", "SKF 61905"),
+                "ankle_roll": ("2", "4.91 kN static each, one before and one behind the module", "0.13", "SKF 6205")}
 LINK_CHILDREN = [
     (11, "Crank set, 1:1 linkage", "MFG", "MAKE", "1"),
     (12, "Rod with two rod ends, 1:1 linkage", "OTS", "BUY", "2"),
-    (13, "Bearing, joint axis", "OTS", "BUY", "2"),
 ]
 
 # Software carried as virtual part numbers: each image is a child of the board
@@ -218,11 +220,13 @@ def build():
             if off == 10:
                 b.use(cpn, "GEM-40010")
         for off, desc, cat, mb, q in LINK_CHILDREN if name in LINKED else ():
-            load, kg, model = AXIS_BEARING[name]
-            kw = {11: dict(req="arm 45 mm, a choice"), 12: dict(req="rods: " + LINKED[name]),
-                  13: dict(req=load, mass=kg, basis="datasheet: " + model)}[off]
+            kw = dict(req="rods: " + LINKED[name] if off == 12 else "arm 45 mm, a choice")
             b.use(pn, b.part("GEM-2%02d%02d" % (idx, off), "%s, %s" % (desc, name.replace("_", " ")), cat, mb,
                              uom="SET" if off == 11 else "EA", ref="hardware/mechanical/modules", **kw), q)
+        if name in AXIS_BEARING:
+            q, load, kg, model = AXIS_BEARING[name]
+            b.use(pn, b.part("GEM-2%02d13" % idx, "Bearing, joint axis, %s" % name.replace("_", " "), "OTS", "BUY",
+                             ref="hardware/mechanical/modules", req=load, mass=kg, basis="datasheet: " + model), q)
 
     # -- structure and sub-assemblies --------------------------------------
     S = lambda pn, d: b.part(pn, d, "MFG", "MAKE", level="L2",
@@ -553,8 +557,8 @@ def build_mbom(b, roots):
                      ("Crank set", "Fit cranks to the output and to the joint", None),
                      ("Rod with", "Fit rods between the cranks; set both to one length", None),
                      ("Fastener set", "Fasten and torque to drawing", "GEM-50010")]
-            if not any(b.parts[l["child"]]["description"].startswith("Crank set") for l in children[asm]):
-                steps = [x for x in steps if x[0] not in ("Bearing, joint axis", "Crank set", "Rod with")]
+            have = [b.parts[l["child"]]["description"] for l in children[asm]]
+            steps = [x for x in steps if x[0] not in ("Bearing, joint axis", "Crank set", "Rod with") or any(d.startswith(x[0]) for d in have)]
             for key, text, cons in steps:
                 l = line(asm, key)
                 op(asm, "WC-JNT", text, l["child"], l["qty"], l["qty_basis"])

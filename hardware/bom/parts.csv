@@ -25,13 +25,14 @@ GEM-20206,A,"Joint torque sensor, hip roll",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 05.3
 GEM-20208,A,"Adapter, module to structure, 7075-T6, hip roll",MFG,MAKE,EA,,,TM,L0,CONCEPT,hardware/mechanical 1,,
 GEM-20209,A,"Fastener set, hip roll",OTS,BUY,SET,,,TM,L0,CONCEPT,plan M-3,,
 GEM-20211,A,"Crank set, 1:1 linkage, hip roll",MFG,MAKE,SET,,,TM,L0,CONCEPT,hardware/mechanical/modules,"arm 45 mm, a choice",
-GEM-20212,A,"Rod with two rod ends, 1:1 linkage, hip roll",OTS,BUY,EA,,,TM,L0,CONCEPT,hardware/mechanical/modules,"rods: 2.06 kN each at 185 Nm on 45 mm cranks, 2.59 at the ends of the travel, 4.62 at the module's 330 Nm",
+GEM-20212,A,"Rod with two rod ends, 1:1 linkage, hip roll",OTS,BUY,EA,,,TM,L0,CONCEPT,hardware/mechanical/modules,"rods: 1.97 kN each at 177 Nm on 45 mm cranks, 2.48 at the ends of the travel, 4.62 at the module's 330 Nm",
 GEM-20213,A,"Bearing, joint axis, hip roll",OTS,BUY,EA,0.078,datasheet: SKF 6005,TM,L0,CONCEPT,hardware/mechanical/modules,"3.45 kN static each, one before and one behind the hip",
 GEM-20300,A,"Joint assembly, hip yaw",ASSY,MAKE,EA,,,TM,L1,CONCEPT,hardware/kinematics.md 1,,
 GEM-20310,A,"Actuator module (motor, reducer, encoders, drive board), hip yaw",OTS,BUY,EA,0.485,datasheet: ENCOS EC-A4315-P2-36,TM,L2,CONCEPT,plan D-2; hardware/electrical 2,63 Nm peak at 102.3 kg of body (spec 02.6),"D-2: ENCOS EC-A4315-P2-36 declared at this joint (spec 02.6), 75/25 Nm peak/continuous, 117 rpm at 48 V; alternates in avl.csv; not procured; reducer class per hardware/mechanical 2: cycloidal or planetary"
 GEM-20306,A,"Joint torque sensor, hip yaw",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 05.3; spec 06.6,,
 GEM-20308,A,"Adapter, module to structure, 7075-T6, hip yaw",MFG,MAKE,EA,,,TM,L0,CONCEPT,hardware/mechanical 1,,
 GEM-20309,A,"Fastener set, hip yaw",OTS,BUY,SET,,,TM,L0,CONCEPT,plan M-3,,
+GEM-20313,A,"Bearing, joint axis, hip yaw",OTS,BUY,EA,0.3,datasheet: THK RB6013,TM,L0,CONCEPT,hardware/mechanical/modules,"crossed-roller ring under the module: 10.12 kN static equivalent, of 2.73 kN along the axis and 330 Nm across it",
 GEM-20400,A,"Joint assembly, knee",ASSY,MAKE,EA,,,TM,L1,CONCEPT,hardware/kinematics.md 1,,
 GEM-20410,A,"Actuator module (motor, reducer, encoders, drive board), knee",OTS,BUY,EA,2.695,datasheet: ENCOS EC-A13715-P1-12.67,TM,L2,CONCEPT,plan D-2; hardware/electrical 2,285 Nm peak at 102.3 kg of body (spec 02.6),"D-2: ENCOS EC-A13715-P1-12.67 declared at this joint (spec 02.6), 320/110 Nm peak/continuous, 135 rpm at 48 V; alternates in avl.csv; not procured; reducer class per hardware/mechanical 2: cycloidal or planetary"
 GEM-20406,A,"Joint torque sensor, knee",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 05.3; spec 06.6,,
@@ -50,6 +51,7 @@ GEM-20610,A,"Actuator module (motor, reducer, encoders, drive board), ankle roll
 GEM-20606,A,"Joint torque sensor, ankle roll",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 05.3; spec 06.6,,
 GEM-20608,A,"Adapter, module to structure, 7075-T6, ankle roll",MFG,MAKE,EA,,,TM,L0,CONCEPT,hardware/mechanical 1,,
 GEM-20609,A,"Fastener set, ankle roll",OTS,BUY,SET,,,TM,L0,CONCEPT,plan M-3,,
+GEM-20613,A,"Bearing, joint axis, ankle roll",OTS,BUY,EA,0.13,datasheet: SKF 6205,TM,L0,CONCEPT,hardware/mechanical/modules,"4.91 kN static each, one before and one behind the module",
 GEM-20700,A,"Joint assembly, trunk pitch",ASSY,MAKE,EA,,,TM,L1,CONCEPT,hardware/kinematics.md 1,,
 GEM-20710,A,"Actuator module (motor, reducer, encoders, drive board), trunk pitch",OTS,BUY,EA,2.211,datasheet: ENCOS EC-A10020-P2-24,TM,L2,CONCEPT,plan D-2; hardware/electrical 2,178 Nm peak at 102.3 kg of body (spec 02.6),"D-2: ENCOS EC-A10020-P2-24 declared at this joint (spec 02.6), 330/100 Nm peak/continuous, 123 rpm at 48 V; alternates in avl.csv; not procured; no reducer class assigned in hardware/mechanical 2; conflicts with the planetary module family of hardware/electrical 2"
 GEM-20706,A,"Joint torque sensor, trunk pitch",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 05.3; spec 06.6,,

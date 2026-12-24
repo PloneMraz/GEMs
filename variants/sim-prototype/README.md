@@ -23,7 +23,7 @@ Decided by Plone, 2026-12-24: no heavy lifting, no fire, no stab protection; a d
 | Pack | 60 cells, 2.42 kWh, 1.97 h | 48 cells, 1.93 kWh, 1.94 h, at the same 12 W/kg |
 | Fixed mass | 20 kg | 15 kg, the bottom of [spec 02.5](../../spec/02-structure-and-motion.md#25-mass-envelope)'s band; no whole-body tactile skin |
 
-The modules are the reference's, all from its catalogue, but at three joints: the knee and ankle pitch take the hip's EC-A10020-P2-24, and trunk yaw the EC-A4315-P2-36. They hold every check of [`actuator_sizing.py`](../../hardware/electrical/actuator_sizing.py) with the variant's demands, and still hold at 5% over the body's mass. The hip is the reference's, and so are its [bearings](../../hardware/mechanical/modules/README.md#bearings-2026-12-24) and what is open there. The hip's limits in the model are the declared ones, 120° of flexion and 90 of extension, of which the bearings leave 120 and 52; no task or fall goes past 97 and 17.
+The modules are the reference's, all from its catalogue, but at three joints: the knee and ankle pitch take the hip's EC-A10020-P2-24, and trunk yaw the EC-A4315-P2-36. They hold every check of [`actuator_sizing.py`](../../hardware/electrical/actuator_sizing.py) with the variant's demands, and still hold at 5% over the body's mass. The hip is the reference's, and so are its [bearings](../../hardware/mechanical/modules/README.md#bearings-2026-12-24) and what is open there. The hip's limits in the model are the declared ones, 120° of flexion and 50 of extension; no task or fall goes past 97 and 17.
 
 ## Files
 

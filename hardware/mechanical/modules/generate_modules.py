@@ -564,7 +564,7 @@ def linkage_solids(joints, rows):
 
 
 def carrier_solids():
-    """Hip roll's linkage, the bearings of hip roll and ankle pitch and what holds
+    """Hip roll's linkage, the bearings of the hip and the ankle and what holds
     them, both sides, illustration: (name, shape)."""
     import FreeCAD as App
     import Part
@@ -614,7 +614,15 @@ def carrier_solids():
         for q in (e, e + up):
             rod = rod.fuse(Part.makeCylinder(EYE_D / 2, EYE_W, q + V(x - EYE_W / 2, 0, 0), axes[0]))
         left["hip_rod_" + n] = rod
-    left["hip_arm"] = hip["arm head"][1].fuse(hip["arm"][1]).fuse(hip["bridge"][1])
+    tube = lambda z0, z1, ro, ri: shape(br.CYL, (2, z0, z1, ro, (0, 0))).cut(shape(br.CYL, (2, z0 - 1, z1 + 1, ri, (0, 0))))
+    d, od, w = br.RINGS[br.YAW][:3]
+    top, low = br.YAW_TOP, br.YAW_TOP - w
+    ri, ro = br.SLEEVE
+    sleeve = tube(br.YAW_OUT + 2.0, -br.R0, ro, ri).cut(shape(br.BOX, ((-40.0, -14.0, br.YAW_OUT + 12.0), (40.0, 14.0, -br.R0 - 24.0), 0.0)))      # open before and behind, to show the module
+    flange = tube(low - 2.0, br.YAW_OUT + 2.0, br.YAW_RING_R, ri).cut(shape(br.CYL, (2, low - 3.0, top, od / 2, (0, 0))))
+    left["hip_arm"] = hip["arm head"][1].fuse(hip["arm"][1]).fuse(hip["bridge"][1].cut(shape(br.CYL, (2, -br.R0 - 21.0, -br.R0 + 1.0, ri, (0, 0))))).fuse(sleeve).fuse(flange)
+    left["yaw_bearing_ring"] = tube(low, top, od / 2, d / 2)
+    left["yaw_hub"] = shape(br.CYL, (2, low - 3.0, br.YAW_OUT, d / 2, (0, 0))).cut(shape(br.CYL, (2, low - 4.0, top - 3.0, d / 2 - 8.0, (0, 0)))).fuse(tube(low - 9.0, low - 3.0, 40.0, d / 2 - 8.0))
     out = {n: s.translated(V(*HIP)) for n, s in left.items()}
 
     r, w = br.ANKLE_R, br.ANKLE_B
@@ -628,6 +636,19 @@ def carrier_solids():
     bore = br.BEARINGS[br.ANKLE][0] / 2
     foot["ankle_link"] = shape(br.CYL, (1, -i0, -i0 + 7.0, r, (0, 0))).fuse(shape(br.CYL, (1, -br.ANKLE_IN - w, -i0, bore, (0, 0)))).fuse(
         shape(br.CYL, (1, br.CRANK_IN, br.ANKLE_OUT + w, bore, (0, 0))))
+    d, od, w = br.BEARINGS[br.FOOT][:3]
+    x0, x1 = br.FOOT_FRONT, br.FOOT_REAR
+    for y0, y1 in ((-i0, -i0 + 7.0), (br.CRANK_IN, br.CRANK_IN + 7.0)):
+        foot["ankle_link"] = foot["ankle_link"].fuse(shape(br.BOX, ((-x1 - w, y0, -12.0), (x0 + w, y1, 12.0), 0.0)))
+    for n, lo in (("front", x0), ("rear", -x1 - w)):
+        hole = shape(br.CYL, (0, lo - 1, lo + w + 1, od / 2, (0, 0)))
+        foot["foot_bearing_" + n] = ring(0, lo, br.FOOT)
+        foot["ankle_link"] = foot["ankle_link"].fuse(shape(br.CYL, (0, lo, lo + w, br.FOOT_BR, (0, 0))).fuse(shape(br.BOX, ((lo, -i0, -12.0), (lo + w, br.CRANK_IN + 7.0, 12.0), 0.0)))).cut(hole)
+    front, rear = x0 + w + br.RUN, -x1 - w - br.RUN
+    yoke = shape(br.BOX, ((rear - 10.0, -20.0, -50.0), (front + 10.0, 20.0, -40.0), 0.0))
+    for a, b in ((front, front + 10.0), (rear - 10.0, rear)):
+        yoke = yoke.fuse(shape(br.BOX, ((a, -20.0, -50.0), (b, 20.0, 0.0), 0.0))).fuse(shape(br.CYL, (0, a, b, 20.0, (0, 0))))
+    foot["foot_yoke"] = yoke.fuse(shape(br.CYL, (0, br.YAW_L / 2, front, d / 2, (0, 0)))).fuse(shape(br.CYL, (0, rear, -x1, d / 2, (0, 0))))
     out.update({n: s.translated(at) for n, s in foot.items()})
     res = []
     for n, s in out.items():
@@ -679,9 +700,14 @@ def build(mode, out, mesh):
     ok("thigh's arm off the wrist", "%.1f" % hang, ">= %.0f mm" % GAP, hang >= GAP)
     gaps = br.ankle_gaps(math.degrees(ankle_travel()[1] - ankle_travel()[0]) / 2)
     ok("ankle bearing off the rods", "%.1f" % min(gaps), ">= %.0f mm" % GAP, min(gaps) >= GAP)
-    peak = lambda n: asz.MODULE_CATALOGUE[asz.JOINT_MODULE[n]][2]
-    for what, b, (f1, f2) in (("hip roll", br.HIP, br.hip_load(asz.REF_MASS, peak("hip_pitch"))), ("ankle", br.ANKLE, br.ankle_load(asz.REF_MASS, peak("ankle_roll")))):
-        ok("%s bearing, kN" % what, "%.2f" % (f1 + f2), "<= %.2f" % br.BEARINGS[b][3], f1 + f2 <= br.BEARINGS[b][3])
+    for what, _, rated, kn, least in br.loads(asz):
+        ok("%s bearing, kN" % what, "%.2f" % kn, "<= %.2f" % (rated / least), kn * least <= rated)
+    lim = [math.degrees(v) for v in gu.MECH["hip_pitch"]]
+    ok("hip travel = bearings.py's", "%.0f..%.0f" % tuple(lim), "-%.0f..%.0f" % br.HIP_TRAVEL, max(abs(lim[0] + br.HIP_TRAVEL[0]), abs(lim[1] - br.HIP_TRAVEL[1])) < 0.5)
+    sole = gu.SEG["foot"]["h"] * 1000 - br.FOOT_BR
+    ok("ankle roll's off the sole", "%.1f" % sole, ">= %.0f mm" % SOLE_MIN, sole >= SOLE_MIN)
+    m = MODULES[asz.JOINT_MODULE["hip_yaw"]]
+    ok("yaw, foot modules = its", (m["od"] / 2, m["length"]), (br.YAW_R, br.YAW_L), (m["od"] / 2, m["length"]) == (br.YAW_R, br.YAW_L) and asz.JOINT_MODULE["hip_yaw"] == asz.JOINT_MODULE["ankle_roll"])
 
     # 2. the solids, against the data
     parts = {n: solids(n) for n in sorted(MODULES)}

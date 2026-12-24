@@ -158,7 +158,7 @@
         <inertial pos="0 0 0" mass="2.321" fullinertia="0.00362792 0.00446096 0.00362792 0 0 0"/>
         <geom name="module_l_hip_pitch" type="cylinder" size="0.062" fromto="0 -0.0425 0 0 0.0425 0" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
         <body name="l_hip_pitch_link" pos="0 0 0">
-          <joint name="l_hip_pitch" type="hinge" axis="0 1 0" range="-2.09 1.57" damping="0.5" armature="0.274752"/>
+          <joint name="l_hip_pitch" type="hinge" axis="0 1 0" range="-2.09 0.87" damping="0.5" armature="0.274752"/>
           <inertial pos="0 0 -0.13375" mass="0.595" fullinertia="0.00035612 0.00035612 0.00023324 0 0 0"/>
           <geom name="module_l_hip_yaw" type="cylinder" size="0.028" fromto="0 0 -0.1685 0 0 -0.099" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
           <body name="l_thigh" pos="0 0 0">
@@ -192,7 +192,7 @@
         <inertial pos="0 0 0" mass="2.321" fullinertia="0.00362792 0.00446096 0.00362792 0 0 0"/>
         <geom name="module_r_hip_pitch" type="cylinder" size="0.062" fromto="0 -0.0425 0 0 0.0425 0" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
         <body name="r_hip_pitch_link" pos="0 0 0">
-          <joint name="r_hip_pitch" type="hinge" axis="0 1 0" range="-2.09 1.57" damping="0.5" armature="0.274752"/>
+          <joint name="r_hip_pitch" type="hinge" axis="0 1 0" range="-2.09 0.87" damping="0.5" armature="0.274752"/>
           <inertial pos="0 0 -0.13375" mass="0.595" fullinertia="0.00035612 0.00035612 0.00023324 0 0 0"/>
           <geom name="module_r_hip_yaw" type="cylinder" size="0.028" fromto="0 0 -0.1685 0 0 -0.099" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
           <body name="r_thigh" pos="0 0 0">

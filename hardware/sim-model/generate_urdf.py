@@ -105,7 +105,7 @@ MECH = {
     "shoulder_pitch": (-3.14, 1.22),    # 250 deg
     "shoulder_roll": (-0.70, 3.14),     # 220 deg
     "elbow": (-2.62, 0.87),             # 200 deg: 50 deg past straight
-    "hip_pitch": (-2.09, 1.57),         # 210 deg: 90 deg of extension
+    "hip_pitch": (-2.09, 0.87),         # 170 deg: 50 deg of extension
     "knee": (-1.05, 2.44),              # 200 deg: 60 deg past straight; lock at 0
     "trunk_yaw": (-1.57, 1.57),         # 180 deg, spread over three segments
     "trunk_roll": (-0.79, 0.79),        # 90 deg, provisional

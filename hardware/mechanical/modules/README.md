@@ -7,14 +7,14 @@ The nine joint modules [spec 02.6](../../../spec/02-structure-and-motion.md#the-
 | File | Contents |
 |---|---|
 | [`generate_modules.py`](generate_modules.py) | The modules' dimensions, the layout, the generator in FreeCAD, and the audit |
-| [`bearings.py`](bearings.py) | The bearings of hip roll and ankle pitch: places, loads, the shapes round them, and how far the hip turns past them; the last needs numpy |
+| [`bearings.py`](bearings.py) | The leg's bearings, at hip roll, hip yaw, ankle pitch and ankle roll: places, loads, the shapes round them, and how far the hip turns past them; the last needs numpy |
 | `gems-modules.step` | Generated — the nine modules, each as its body, cover and output, in millimetres |
-| `gems-module-layout.step` | Generated — the 31 module envelopes in place, with the linkages and bearings of hip roll and ankle pitch, illustration, facing FreeCAD's *Front* as the [skeleton](../skeleton/README.md#two-frames-one-rotation) does |
+| `gems-module-layout.step` | Generated — the 31 module envelopes in place, with the leg's linkages and bearings, illustration, facing FreeCAD's *Front* as the [skeleton](../skeleton/README.md#two-frames-one-rotation) does |
 | [`layout.csv`](layout.csv) | Generated — where each module sits, how far it stands outside the segment envelopes, how far its joint turns before two modules touch |
 | [`render_modules.py`](render_modules.py) | The Blender scene behind the files of `media/` |
 | [`pack_fit.py`](pack_fit.py), [`pack.csv`](pack.csv) | How many pouch cells fit in each part of the trunk around the modules, and the reference pack cell by cell; needs numpy |
 | `gems-pack.step` | Generated — the 60 cells of the reference pack in place, and 3 mm walls round their blocks, illustration |
-| `media/` | `gems-module-layout.glb`, for a viewer on the web; a turntable in WEBM; seven stills in WebP |
+| `media/` | `gems-module-layout.glb`, for a viewer on the web; a turntable in WEBM; eight stills in WebP |
 
 ```bash
 python3 hardware/mechanical/modules/generate_modules.py          # build, audit, write
@@ -28,14 +28,14 @@ Needs FreeCAD 1.1, as the skeleton does. `gems-modules.step` is a drawing of bou
 
 Diameters, lengths, bolt counts, pitch circles and thread depths are read off the installation drawings: the ENCOS manual V3.13 and MyActuator's XV4 sheet, [electrical refs 35 and 34](../../electrical/README.md#7-references). What the drawings do not print is scaled from them and is illustration: the cooling fins, the angles of the bolt circles, and what each entry of `MODULES` names under `scaled`. SEmotor's sheet prints only the envelope, Φ78 × 65 mm, so everything else of the trunk roll module is illustration. The connectors, the cables and the screws are not drawn.
 
-**The layout is not a design.** Each module lies on its joint's own axis and slides along it until it clears its neighbours, but for hip roll and ankle pitch, which stand above theirs and drive them by a parallelogram of rods. The trunk's three sit on the axes of different coupled segments. The two linkages, the bearings of the axes they drive and what holds those are drawn as illustration; there is no other structure. What a layout this plain is good for is showing what fits.
+**The layout is not a design.** Each module lies on its joint's own axis and slides along it until it clears its neighbours, but for hip roll and ankle pitch, which stand above theirs and drive them by a parallelogram of rods. The trunk's three sit on the axes of different coupled segments. The two linkages, the leg's bearings and what holds them are drawn as illustration; there is no other structure. What a layout this plain is good for is showing what fits.
 
 ## Wrist, hip and shoulder, 2026-11-24
 
 The first layout of the day, every module driving its own axis directly, did not fit at three places. Each is changed (Plone):
 
 - **Wrist.** Three Φ53 × 78.5 mm modules cannot share one point: wrist roll stood 69 mm out in front and left 6° of bend toward it. **The pitch axis is now 56 mm above the roll axis** ([kinematics §2](../../kinematics.md#2-reach-and-segment-lengths)), one diameter and the gap, so each axis carries its module, pitch and roll across the limb, yaw along it. The price is that the three axes no longer meet: the arm's inverse kinematics loses the closed form a spherical wrist gives and is solved numerically. Wrist pitch's lever to the grip grows from 60 to 116 mm: 15 kg held level asks it 18.0 Nm, hand and roll module included, within the 20 Nm it is declared at and the 7′00″ its stall table holds that for.
-- **Hip roll.** Behind the hip, it stood 90 mm out of the pelvis, and the URDF's thigh, 116 mm across, would have touched it at 7° of extension, against a declared target of 90; the module check alone had said 28, because it does not move the segments. **It is now in the pelvis, above the hip pitch module**, and drives the roll axis, 136 mm below, by a parallelogram whose ratio is 1: for 185 Nm, two rods on 45 mm cranks carry 2.06 kN each at the middle of the travel and 2.59 at its ends; at the module's 330 Nm peak, 3.67 and 4.62. The rods and rod ends are to be bought, the cranks are GEMs' own integration. Since 2026-12-24 the rods run behind the hip, and the module stands 22.5 mm further back, its output to the rear ([bearings](#bearings-2026-12-24)).
+- **Hip roll.** Behind the hip, it stood 90 mm out of the pelvis, and the URDF's thigh, 116 mm across, would have touched it at 7° of extension, against a declared target of 90 (50 since 2026-12-24); the module check alone had said 28, because it does not move the segments. **It is now in the pelvis, above the hip pitch module**, and drives the roll axis, 136 mm below, by a parallelogram whose ratio is 1: for 177 Nm, two rods on 45 mm cranks carry 1.97 kN each at the middle of the travel and 2.48 at its ends; at the module's 330 Nm peak, 3.67 and 4.62. The rods and rod ends are to be bought, the cranks are GEMs' own integration. Since 2026-12-24 the rods run behind the hip, and the module stands 22.5 mm further back, its output to the rear ([bearings](#bearings-2026-12-24)).
 - **Shoulder.** The joint stood level with the base of the neck, 1.446 m up, and its modules 62 mm above the torso. Women of 1.63–1.67 m in [ANSUR II](https://www.openlab.psu.edu/ansur2/) have the acromion at 1.353 m (442 of 1986; the female file). **The shoulders are now at 1.35 m** ([kinematics §2](../../kinematics.md#2-reach-and-segment-lengths)); nothing stands above the torso or beside the head, and the wrist hangs at 0.80 m, where the same file has 0.805. Reach overhead drops by 95 mm.
 
 The trunk's modules were rearranged to make room: pitch on the middle segment's axis, yaw and roll on the upper's.
@@ -56,44 +56,52 @@ What it costs, and what is open: play in four rod ends on top of the reducer's; 
 
 ## Bearings, 2026-12-24
 
-A module on its own axis brings a bearing with it. Hip roll and ankle pitch are driven from a distance, so their axes need bearings of their own, and **each has one on both sides** (Plone, 2026-12-24).
+A module on its own axis brings a bearing with it. Hip roll and ankle pitch are driven from a distance, so their axes need bearings of their own, and **each has one on both sides**. Hip yaw's and ankle roll's modules sit on their axes, but ENCOS rates the bearing inside them, an EC-A4315-P2-36, for 1.89 kN and 28 Nm (manual V3.13), and running puts 2.73 kN and some 180 to 210 Nm through it. **They have bearings of their own as well** (Plone, 2026-12-24).
 
 ![The hips from behind: hip roll's modules, rods, rear bearings and the keel between the legs](media/gems-modules-hipback.webp)
 
-| Axis | Where | Load on one, static | Comparable, not a choice | Rated | Margin |
-|---|---|---|---|---|---|
-| Hip roll | 79 mm before and behind the hip | 3.45 kN | SKF 6005, 25 × 47 × 12 mm | 6.55 kN | 1.9 |
-| Ankle pitch | 43.5 mm inside and 48 mm outside the ankle | 2.25 kN | SKF 61905, 25 × 42 × 9 mm | 4.30 kN | 1.9 |
+![The ankles: a bearing on either side of the ankle, one before and one behind the roll module](media/gems-modules-ankle.webp)
 
-**The load** is the ground's force at its highest, 2.72 body weights, 2.73 kN, shared between the two bearings, plus the moment the neighbouring module puts across them at its peak: 330 Nm from hip pitch, 75 from ankle roll. The 2.72 is the hardest single step in the 31 trials at 2.5 m/s of Fukuchi et al.'s [running dataset](https://doi.org/10.7717/peerj.3298), counted from the treadmill's vertical force; the runners' own medians reach 2.61. The two peaks need not fall together. The ratings are SKF's: the [6005's sheet](https://cdn.shopify.com/s/files/1/0749/0302/8007/files/SKF_6005_specification.pdf) and a [page of its catalogue](https://baa.vn/document/type-6-skf-bac-dan-cau-ranh-sau-don-day-d25-30mm-12079-catalog.pdf). A fall, and fatigue under a small swing that reverses at every step, are not checked.
+| Axis | Where | Load, static | Comparable, not a choice | Rated | Margin, least asked |
+|---|---|---|---|---|---|
+| Hip roll | 79 mm before and behind the hip | 3.45 kN on one | SKF 6005, 25 × 47 × 12 mm | 6.55 kN | 1.9, 1.5 |
+| Hip yaw | one ring under the module, 178 mm below the hip | 10.12 kN equivalent | THK RB6013, crossed rollers, 60 × 90 × 13 mm | 24.3 kN | 2.4, 2.0 |
+| Ankle pitch | 43.5 mm inside and 48 mm outside the ankle | 2.25 kN on one | SKF 61905, 25 × 42 × 9 mm | 4.30 kN | 1.9, 1.5 |
+| Ankle roll | 49 mm before and 43 mm behind the ankle | 4.91 kN on one | SKF 6205, 25 × 52 × 15 mm | 7.80 kN | 1.6, 1.5 |
+
+**The load** is the ground's force at its highest, 2.72 body weights, 2.73 kN, together with the peak torque of the neighbouring module that crosses the axis: 330 Nm at the hip, 75 Nm from ankle roll at ankle pitch, 320 from ankle pitch at ankle roll. The two peaks need not fall together. The 2.72 is the hardest single step in the 31 trials at 2.5 m/s of Fukuchi et al.'s [running dataset](https://doi.org/10.7717/peerj.3298), counted from the treadmill's vertical force; the runners' own medians reach 2.61. The ground's horizontal force is left out.
+
+**The ratings and margins.** The 6005 is from [its sheet](https://cdn.shopify.com/s/files/1/0749/0302/8007/files/SKF_6005_specification.pdf), the 61905 and 6205 from a [page of SKF's catalogue](https://baa.vn/document/type-6-skf-bac-dan-cau-ranh-sau-don-day-d25-30mm-12079-catalog.pdf), the ring and its formula, `P0 = Fr + 2M/dp + 0.44 Fa`, from [THK's catalogue](https://cdn.shopify.com/s/files/1/1148/4670/files/Cross_Roller_Ring_-_Catalog.pdf). THK asks at least 2 to 3 under impact, and recommends 7 for long life, which this is far from. The 1.5 for ball bearings under peak loads, some permanent deformation accepted, is a [distributor's table](https://coolenbearings.com/tech/rolling-bearings/bearing-size/bearing-size-selection-based-static-load); it asks 2 where none is accepted, which none of the three would meet. A fall, life, and wear under a small swing that reverses at every step are not checked.
 
 **Around the hip:**
 
-- **The rear bearing hangs between the two rods.** The front one is held by a bracket from the middle, off a keel 24 mm thick between the legs: a bracket from above would stand in the way of the thigh.
-- **The thigh starts lower.** So that it passes in front of and behind the bearings, nothing of it but its arm comes within 99 mm of the hip, and down to 170 mm it is no wider than 80. Hip yaw's module sits 34 mm lower for it.
+- **Hip roll's rear bearing hangs between the two rods.** The front one is held by a bracket from the middle, off a keel 24 mm thick between the legs: a bracket from above would stand in the way of the thigh.
+- **The thigh starts lower.** So that it passes in front of and behind the bearings, nothing of it but its arm comes within 99 mm of the hip, and down to 166 mm it is no wider than 80. Hip yaw's module sits 34 mm lower for it, in a sleeve that carries the ring at its lower end; the ring's housing is 98 mm across, inside the thigh's envelope of 116.
 - **The thigh hangs from the pitch module's output by an arm on the outer side**, 6 mm from the wrist of an arm hanging straight down. The hips are 289 mm across there, against 356 in ANSUR II.
-- **In bending**, as solid bars under the static load, the front bracket sees 70 MPa and the thigh's arm 66. No material is chosen.
+
+**Around the ankle**, the width does not change. The foot is a yoke, hung on a bearing before the roll module and one behind it; their housings reach 30 mm below the ankle and leave 36 for the foot and its sole.
+
+**In bending**, as solid sections under the static load: the front bracket sees 70 MPa, hip yaw's sleeve 49, and **the thigh's arm 152**, 85 × 12 mm carrying 309 Nm sideways. The figure of 66 first given here on the same day counted the arm's fore-and-aft bending only, on a narrower arm. No material is chosen and fatigue is not checked.
 
 **How far the hip turns**, with 3 mm kept to the bearings, their brackets, the keel, the link and the rods, in steps of 2.5°:
 
-| Leg out (+) or in (−) | Flexion, of 120° | Extension, of 90° |
+| Leg out (+) or in (−) | Flexion, of 120° | Extension, of 50° |
 |---|---|---|
 | −30° | 50° | 52° |
 | −20° to +20° | 120° | 52° |
 | +30° | 110° | 52° |
 | +45° | 102° | 52° |
 
-**Extension stops at 52°**, where the thigh's arm meets hip roll's outer crank. The declared target is 90, and is not met; flexion and extension together come to 172°, against about 150 in a person and 210 declared ([kinematics](../../kinematics.md)). An arm outside the rods would reach it, and cut 12 mm into the hanging wrist. In the prototype's tasks and falls the hip never extends past 17°.
+**Extension stops at 52°**, where the thigh's arm meets hip roll's outer crank. The declared target was 90 and is 50 since (Plone, 2026-12-24): with flexion 170° in all, against about 150 in a person ([kinematics](../../kinematics.md)). An arm outside the rods would reach 90, and cut 12 mm into the hanging wrist. In the prototype's tasks and falls the hip never extends past 17°.
 
-**What the modules' own bearings are asked, and this is open.** ENCOS rates each module for an axial or radial load and for a bending moment (manual V3.13). Where the leg hangs on a module's output alone, running asks:
+**The modules that still carry the leg on their own bearing**, asked at their output face for the ground's force and the frontal moment of running, 1.73 Nm/kg at the hip and 0.97 at the knee as the runners' mean, 2.13 and 1.70 the highest:
 
-| Module | Rated | Asked, peaks together |
-|---|---|---|
-| Hip yaw, EC-A4315-P2-36 | 1.89 kN, 28 Nm | 2.73 kN, and hip roll's 185 Nm as bending |
-| Ankle roll, EC-A4315-P2-36 | 1.89 kN, 28 Nm | 2.73 kN, and ankle pitch's 212 Nm as bending |
-| Hip pitch, EC-A10020-P2-24 | 6.76 kN, 300 Nm | 2.73 kN, and about 301 Nm: hip roll's 185 and the ground's force 42.5 mm off |
+| Module | Rated | Asked, mean runner | Highest runner |
+|---|---|---|---|
+| Knee, EC-A13715-P1-12.67 | 6.76 kN, 300 Nm | 2.73 kN, 199 Nm | 274 Nm |
+| Hip pitch, EC-A10020-P2-24 | 6.76 kN, 300 Nm | 2.73 kN, **293 Nm** | **334 Nm** |
 
-**So hip yaw and ankle roll need bearings of their own as well**, though their modules sit on their axes; none is placed. The knee is not worked out.
+**The knee holds. Hip pitch has no margin, and this is open.** A second arm on the inner side would take the load off it, but the front bracket of hip roll stands in its way once the thigh is flexed. Also open: a joint between the outputs of hip yaw and ankle roll and what they turn, stiff in torsion and soft in bending, without which the module's small bearing shares the load the new ones are there to carry.
 
 ## What it shows
 

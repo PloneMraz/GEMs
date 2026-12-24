@@ -26,6 +26,9 @@ SIZING = {
     "PAYLOAD_KG": 15.0,
     "PAYLOAD_ROLL_KG": 11.0,
     "SHOULDER_YAW_NM": 60.0,
+    # GEMs-v1's hand is not chosen (plan D-6) and its lever stays the assumed one.
+    # With GEMs-v0's hand, 0.110 m, 15 kg would ask wrist pitch more than its 20 Nm.
+    "WRIST_TO_GRIP": 0.06,
     "HUG_KG": 20.0,
 
     # Peak torque, Nm per kg of body: running at 2.5 m/s (Fukuchi et al.).

@@ -151,7 +151,7 @@ def actuator_split(density, density_fixed, version="v0"):
     return per_kg / density, fixed / density_fixed
 
 
-def log_bytes_per_s(dof=41, channels=4, bytes_per_sample=4, hz=500):
+def log_bytes_per_s(dof=43, channels=4, bytes_per_sample=4, hz=500):
     return dof * channels * bytes_per_sample * hz
 
 
@@ -458,6 +458,7 @@ def collect_v1_claims():
 
     # hardware/kinematics.md — the three joint-count configurations
     for dof, label in ((31, "core only"), (41, "core + minimum hands"),
+                       (43, "core + GEMs-v0's hands"),
                        (73, "core + anthropomorphic hands")):
         b = log_bytes_per_s(dof=dof)
         c.append(("log %d DOF" % dof, "hardware/kinematics.md",

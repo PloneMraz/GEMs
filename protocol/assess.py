@@ -303,7 +303,7 @@ def declaration():
         ("Summed joint torque", "%.0f Nm across 31 joints" % total_nm),
         ("Peak power at the source", "%.1f kW at %.0fC" % (b["source_peak_kW"], at["c_rate"])),
         ("Link bandwidth and latency", "8 Gbps, ~1 ms PHY — specified, no radio"),
-        ("Sensor configuration", "41 logged joints; no sensor exists"),
+        ("Sensor configuration", "43 logged joints; no sensor exists"),
         ("Aggregate raw rate", "6.0 Gbps (spec 05.4)"),
         ("Compression ratio achieved", "none — not implemented"),
         ("Compute split", "specified; nothing running"),

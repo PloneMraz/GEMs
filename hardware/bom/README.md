@@ -99,14 +99,14 @@ The summary at the top of each `EBOM.md` is the current count. At the time of wr
 
 | | GEMs-v0 | GEMs-v1 |
 |---|---|---|
-| Part numbers | 210 | 228 |
+| Part numbers | 208 | 228 |
 | of them software images, consumables | 8, 5 | 10, 5 |
 | Left open; on the upgrade path | 0; 0 | 2; 9 |
-| Operations, routings | 371, 59 | 380, 59 |
-| Parts with candidates only | 39 | 41 |
-| Mass from known figures | 48.2 of 82.9 kg | 56.7 of 102.3 kg |
+| Operations, routings | 369, 59 | 380, 59 |
+| Parts with candidates only | 37 | 41 |
+| Mass from known figures | 48.9 of 82.9 kg | 56.7 of 102.3 kg |
 
-In both, one manufacturer part is selected (the Jetson T5000 module) and **one price is verified** (the AKH70-16, on eight candidate lines). The rest is blank rather than guessed.
+In both, the Jetson T5000 module is selected and the price of the AKH70-16, on eight candidate lines, is verified. GEMs-v0 adds its hand, the Linker Hand O6, selected and priced on 2026-12-24. The rest is blank rather than guessed.
 
 The notes in `avl.csv` on what a joint needs were mostly written for GEMs-v1; where a row is GEMs-v0's own, its note says so.
 
@@ -114,7 +114,7 @@ Prices were looked for on 2026-09-26. Most supplier pages were unreachable from 
 
 ## The fixed mass, bottom-up (2026-11-23)
 
-**GEMs-v0** holds 15 kg of fixed mass and **GEMs-v1** 20. The count below was made for GEMs-v1. Its parts with a figure that GEMs-v0 also has — all but the thermal camera — take 7.6–11.1 kg, which leaves 3.9–7.4 kg of the 15 for everything without a figure: the harness, the foam, the slot filters, the ducts, the boards, the enclosure, the microphones and speaker, the contact sensing and the fasteners. Whether 15 kg is enough is not shown either. GEMs-v0's module set keeps its 5% margin up to about 23.7 kg of fixed mass at the same endurance, a body of 96.5 kg, so a shortfall there costs mass and not a new set.
+**GEMs-v0** holds 15 kg of fixed mass and **GEMs-v1** 20. The count below was made for GEMs-v1. Its parts with a figure that GEMs-v0 also has — all but the thermal camera, with GEMs-v0's own hands at 0.74 kg the pair and a second converter to feed them — take 7.5–10.4 kg, which leaves 4.6–7.5 kg of the 15 for everything without a figure: the harness, the foam, the slot filters, the ducts, the boards, the enclosure, the microphones and speaker, the contact sensing, the hands' mounts and touch sensors, and the fasteners. Whether 15 kg is enough is not shown either. GEMs-v0's module set keeps its 5% margin up to about 23.7 kg of fixed mass at the same endurance, a body of 96.5 kg, so a shortfall there costs mass and not a new set.
 
 GEMs-v1's mass loop holds **20 kg** of fixed mass — compute, sensors, hands, the shell's padding, tactile skin and textile, the harness ([spec 02.5](../../versions/v1/spec/02-structure-and-motion.md#25-mass-envelope): 15–25 kg, `⟦IMPL⟧`). It is an allowance, not a sum. Built up here from the EBOM, part by part, each with one of three bases: a figure the maker or a seller states for the part's rank-1 candidate, which the EBOM carries; a figure for a comparable bought part, where the part has no candidate, kept here and not in the EBOM; or none.
 
@@ -128,7 +128,7 @@ GEMs-v1's mass loop holds **20 kg** of fixed mass — compute, sensors, hands, t
 | Battery management system (`GEM-13120`) | 1 | 0.21 | candidate Orion Jr 2, 1–16 cells, 7.6 oz, BMS only, maker's specification (the Orion BMS 2, 1.13 kg, until D-4 put 12 cells in series) |
 | DC-DC converter (`GEM-13160`) | one per rail | 0.111 each | candidate Vicor V48B12M250BN3, 110.6 g (distributor listing, the family's weight table); the rail count is `⟦IMPL⟧` (plan E-4), so one is counted |
 | Joint torque sensor (`GEM-2xx06`) | 31 | 3.4–6.2 | comparable, no candidate: Hangkai HKVN-70, 110 g at 100 Nm and 120 g at 200 Nm (a reseller's listing); TE Connectivity's custom safety sensor under 200 g at 100 Nm. The knee's 274 Nm and the ankle's 203 Nm lie above that range, the wrists' 20 Nm and the neck's 15 below it; neither end was read |
-| Hand assembly (`GEM-14900`, `GEM-15900`) | 2 | 0.94–1.58 | comparable, the hand not chosen (D-6): Inspire RH56 hands, six actuators, 470 g (RH56H1, tactile) to 790 g (RH56E2), retailers' figures |
+| Hand assembly (`GEM-14900`, `GEM-15900`) | 2 | 0.94–1.58 | comparable, GEMs-v1's hand not chosen (D-6): Inspire RH56 hands, six actuators, 470 g (RH56H1, tactile) to 790 g (RH56E2), retailers' figures |
 | Impact protector set (`GEM-18120`) | 1 | 1.10 | candidate D3O, maker's data sheets: eight Diablo L2 limb protectors and a BP4 L1 back protector, size M (EBOM; spec 04.1). The alternate Ghost L2 makes it 1.26 |
 | Outer textile (`GEM-18130`) | 1 | 0.32 | fabric only, 200 g/m² over 1.6 m² (EBOM) |
 | Cooling fan (`GEM-18510`) | 7 | 0.90 | candidate Delta FFB0948VH-F00, 128 g each, maker's specification (EBOM; spec 04.8) |

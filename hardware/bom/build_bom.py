@@ -80,6 +80,7 @@ RAISED_OFFSET = 20
 # seller states for that part; comparables stay in the README, not here.
 SOURCED_MASS = {
     "GEM-11100": ("0.045", "Connect Tech JCB022 datasheet: 45 g, board only"),
+    "GEM-14940": ("0.37", "Linker Hand O6 manual V1.2: 370 g; what its touch sensors add is not stated"),
     "GEM-13120": ("0.21", "Orion Jr 2 specification: 7.6 oz, BMS only"),
     "GEM-13210": ("0.31", "NVIDIA Jetson T5000: a retailer's listed item weight; NVIDIA's datasheet DS-11945 states none"),
 }
@@ -337,7 +338,8 @@ def build(version="v0"):
         ("GEM-13130", "Pack enclosure", "MFG", "plan M-2", "", ""),
         ("GEM-13140", "Supercapacitor bank", "OTS", "spec 03.2 measure 3", "burst power", ""),
         ("GEM-13150", "Pre-charge, contactor and fuse set", "OTS", "plan E-2", "30.0-50.4 V; %.0f A continuous, %.0f A for 30 s (D-4)" % (CELL_AH * at["parallel"], 3 * CELL_AH * at["parallel"]), ""),
-        ("GEM-13160", "DC-DC converter set, HV to logic rails", "OTS", "plan E-4", "HV to logic rails",
+        ("GEM-13160", "DC-DC converter set, HV to logic rails", "OTS", "plan E-4",
+         "HV to logic rails" + ("" if v1 else "; and a rail of 24 to 48 V for the two hands, 3 A each at 24 V, from the bus's 30.0-50.4 V"),
          "bought modules, one per rail: rails and count IMPL (plan E-4)"),
         ("GEM-13170", "Always-on rail regulator", "OTS", "spec 03.6" if v1 else "spec 03.4; spec 06.5", "tens of microwatts",
          "no bought part checked against the quiescent budget yet (2026-11-05)"),
@@ -361,7 +363,7 @@ def build(version="v0"):
          "balance 500 Hz, reflex 10 ms", "D-3 open: which bought board; not the edge module"),
         ("GEM-13270", "CAN to EtherCAT bridge", "OTS", "L0", "plan E-3; hardware/electrical 5", "",
          "only while D-2's module speaks CAN; its latency counts in the 4.0 ms command stage"),
-        ("GEM-13240", "Audit log storage, 2 TB", "OTS", "L1", "spec 07.6", "~1700 h full tier", ""),
+        ("GEM-13240", "Audit log storage, 2 TB", "OTS", "L1", "spec 07.6", "~1600 h full tier", ""),
         ("GEM-13250", "SDR front-end, 2 ch x 56 MHz", "OTS", "L1", "spec 05.3", "16 bit I/Q", ""),
         ("GEM-13260", "On-board computer (OBC), link-loss kernel", "OTS", "L0", "spec 07.5", "",
          "a small computer of its own, bought; stands by while the IPC is online"),
@@ -406,18 +408,26 @@ def build(version="v0"):
         b.use(arm, S("GEM-%d" % (14020 + o), "Forearm structure, %s" % side))
         for idx in (13, 14, 15):
             b.use(arm, module_pn(idx))
-        hand = b.part(hand_pn, "Hand assembly, %s, 5 DOF" % side, "ASSY", "MAKE", level="L1",
-                      ref="hardware/kinematics.md 1.2", notes="minimum configuration, D-6")
+        hand = b.part(hand_pn, "Hand assembly, %s, %s" % (side, "5 DOF" if v1 else "6 actuated joints"), "ASSY", "MAKE", level="L1",
+                      ref="hardware/kinematics.md 1.2", notes="minimum configuration; the hand not chosen (D-6)" if v1 else "D-6, 2026-12-24")
         b.use(arm, hand)
-        b.use(hand, S("GEM-%d" % (14910 + o), "Hand structure, %s" % side))
-        b.use(hand, b.part("GEM-%d" % (14920 + o), "Finger actuator, %s" % side, "OTS", "BUY",
-                           level="L0", ref="hardware/kinematics.md 1.2",
-                           req="" if v1 else "%g kg in one hand, %g in two (spec 02.6)" % (sz.PAYLOAD_KG, sz.HUG_KG),
-                           notes="torque not derived"), "5")
-        b.use(hand, b.part("GEM-%d" % (14930 + o), "Hand tactile sensor set, %s" % side, "OTS",
-                           "BUY", uom="SET", level="L1", ref="spec 04.6; spec 05.2" if v1 else "spec 04.6",
-                           req="~300/cm2 at 1 kHz (spec 05.2): OPEN against it" if v1 else "three-axis force at the fingertips and palm",
-                           notes="bought 3-axis taxel modules, ~2-4.5/cm2 at 71-133 Hz; count with D-6"))
+        if not v1:                              # a whole hand is bought: its fingers and touch sensors come in it
+            m, mb_ = SOURCED_MASS["GEM-14940"]
+            b.use(hand, b.part("GEM-%d" % (14940 + o), "Robot hand with touch sensors, %s" % side, "OTS", "BUY", mass=m, basis=mb_,
+                               level="L2", ref="spec 02.6; spec 04.6; plan D-6",
+                               req="%g kg in one hand, %g in two, walking too; three-axis force at the fingertips and palm" % (sz.PAYLOAD_KG, sz.HUG_KG),
+                               notes="OPEN: which way and how finely its touch sensors measure; whether it survives a fall on it"))
+            b.use(hand, b.part("GEM-%d" % (14950 + o), "Hand mount, wrist roll to hand, %s" % side, "MFG", "MAKE", level="L1",
+                               ref="hardware/kinematics.md 2", req="holds the hand's face %g mm below the wrist roll axis" % (1000 * sz.HAND_MOUNT),
+                               notes="the hand's face takes M3 screws; not drawn"))
+        else:
+            b.use(hand, S("GEM-%d" % (14910 + o), "Hand structure, %s" % side))
+            b.use(hand, b.part("GEM-%d" % (14920 + o), "Finger actuator, %s" % side, "OTS", "BUY",
+                               level="L0", ref="hardware/kinematics.md 1.2", notes="torque not derived"), "5")
+            b.use(hand, b.part("GEM-%d" % (14930 + o), "Hand tactile sensor set, %s" % side, "OTS",
+                               "BUY", uom="SET", level="L1", ref="spec 04.6; spec 05.2",
+                               req="~300/cm2 at 1 kHz (spec 05.2): OPEN against it",
+                               notes="bought 3-axis taxel modules, ~2-4.5/cm2 at 71-133 Hz; count with D-6"))
 
         leg = b.part(leg_pn, "Leg assembly, %s" % side, "ASSY", "MAKE", level="L1",
                      ref="hardware/kinematics.md 1")

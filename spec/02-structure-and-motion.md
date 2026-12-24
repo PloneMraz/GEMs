@@ -95,14 +95,14 @@ GEMs-v0 is protected against **its own falls and everyday knocks**, and nothing 
 | Trunk pitch | 144 Nm | 11 Nm | ENCOS EC-A10020-P2-24 | 330 / 100 Nm | 123 rpm | 2.211 kg |
 | Trunk roll | 79 Nm | 12 Nm | SEmotor SEAF70A16NG02 | 104 / 16 Nm | 175 rpm | 0.80 kg |
 | Trunk yaw | 61 Nm | 19 Nm | ENCOS EC-A4315-P2-36 | 75 / 25 Nm | 117 rpm | 0.485 kg |
-| Shoulder pitch, roll ×2 | 48, 41 Nm | — | ENCOS EC-A10020-P1-12 | 150 / 50 Nm | 140 rpm | 1.373 kg |
+| Shoulder pitch, roll ×2 | 51, 43 Nm | — | ENCOS EC-A10020-P1-12 | 150 / 50 Nm | 140 rpm | 1.373 kg |
 | Shoulder yaw ×2 | 30 Nm | — | ENCOS EC-A8116-P1-18 | 130 / 40 Nm | 140 rpm | 0.961 kg |
-| Elbow ×2 | 21 Nm | — | ENCOS EC-A8116-P1-18 | 130 / 40 Nm | 140 rpm | 0.961 kg |
+| Elbow ×2 | 24 Nm | — | ENCOS EC-A8116-P1-18 | 130 / 40 Nm | 140 rpm | 0.961 kg |
 | Wrist ×6, neck ×2 | 20, 15 Nm | — | ENCOS EC-A3814-H14-107 | 60 / 20 Nm | 52 rpm | 0.434 kg |
 
 The leg figures are per kilogram of body: walking, stairs and rising ([electrical §6c](../hardware/electrical/README.md#6c-knee-torque--d-1-2026-11-21)); the trunk's are measured human strength ([§6a](../hardware/electrical/README.md#6a-trunk-lateral-bend-torque--research-2026-09-26)); the RMS is the larger of people's walking and a simulated robot's at 1.0 m/s ([§6j](../hardware/electrical/README.md#6j-walking-like-a-person--d-2-and-f-5-2026-11-24)). The modules meet their joints at 82.9 kg and at 5% more.
 
-**The arm modules are stronger than this version asks.** The shoulder takes 48 of 150 Nm and the elbow 21 of 130. They came from GEMs-v1's 15 kg. None of the 13 modules read is a lighter one that would do: each misses its joint's speed, torque or reducer class, or its maker gives no time for the holds below. A search for lighter modules among makers not yet read is open, and would take mass off this body.
+**The arm modules are stronger than this version asks.** The shoulder takes 51 of 150 Nm and the elbow 24 of 130. They came from GEMs-v1's 15 kg. None of the 13 modules read is a lighter one that would do: each misses its joint's speed, torque or reducer class, or its maker gives no time for the holds below. A search for lighter modules among makers not yet read is open, and would take mass off this body.
 
 ### The basis matters as much as the number
 
@@ -110,13 +110,13 @@ Torque density is quoted on two incompatible bases, differing by a factor of fou
 
 ### Arm torque
 
-**5 kg in one hand, arm straight and horizontal, load at the grip centre** — the posture of maximum gravitational moment. The lever is 0.61 m from the shoulder and 0.31 m from the elbow ([kinematics](../hardware/kinematics.md#2-reach-and-segment-lengths)); abducted, 3.7 kg.
+**5 kg in one hand, arm straight and horizontal, load at the grip centre** — the posture of maximum gravitational moment. The lever is 0.66 m from the shoulder and 0.36 m from the elbow, with the hand chosen below ([kinematics](../hardware/kinematics.md#2-reach-and-segment-lengths)); abducted, 3.7 kg.
 
 | Joint | Payload | Self-weight | Peak |
 |---|---|---|---|
-| Shoulder pitch | 30 | 19 | **48 Nm** |
-| Shoulder roll | 22 | 19 | **41 Nm** |
-| Elbow | 15 | 6 | **21 Nm** |
+| Shoulder pitch | 32 | 19 | **51 Nm** |
+| Shoulder roll | 24 | 19 | **43 Nm** |
+| Elbow | 18 | 6 | **24 Nm** |
 
 ### Load cases
 
@@ -124,9 +124,9 @@ Torque density is quoted on two incompatible bases, differing by a factor of fou
 
 | Case | kg | Shoulder | Elbow | Hip | Trunk pitch |
 |---|---|---|---|---|---|
-| One hand, arm straight and horizontal | 5 | 48 | 21 | 156 | 153 |
+| One hand, arm straight and horizontal | 5 | 51 | 24 | 156 | 153 |
 | Bag hanging from one hand, arm down | 10 | 19 | 6 | 164 | 162 |
-| Object hugged to the chest, two hands | 10 | 33 | 16 | 164 | 162 |
+| Object hugged to the chest, two hands | 10 | 34 | 16 | 164 | 162 |
 | Stairs with a load held close, two hands | 10 | 26 | 11 | 164 | 162 |
 
 The 5 kg and the 10 kg against the chest are declared (2026-12-24); the bag and the stairs take the same 10 kg and are proposed.
@@ -137,9 +137,22 @@ GEMs-v0 has to **grasp, carry, read and write** (Plone, 2026-12-24).
 
 | Task | What it asks of the body | Figure |
 |---|---|---|
-| Grasp, carry | A bought hand of at least five actuated degrees of freedom, holding the loads above, walking too | The hand is not chosen (plan D-6); the mass allowance is of the Inspire RH56 class |
-| Write | A pen held in the hand, its tip placed on paper with a known force | Letter size, tip error and force: open. The reducers' backlash is 10–20 arcmin in the ENCOS manual: at a lever of 0.61 m, one joint alone gives 1.8–3.5 mm at the grip, so writing needs the hand rested on the table or the backlash taken out |
+| Grasp, carry | A bought hand of at least five actuated degrees of freedom, holding the loads above, walking too | **Linker Hand O6 with touch sensors** (Plone, 2026-12-24; plan D-6), below |
+| Write | A pen held in the hand, its tip placed on paper with a known force | Letter size, tip error and force: open. The reducers' backlash is 10–20 arcmin in the ENCOS manual: at a lever of 0.66 m, one joint alone gives 1.9–3.8 mm at the grip, so writing needs the hand rested on the table or the backlash taken out. The hand only holds the pen; the arm moves it |
 | Read | A camera that resolves the print, and the head and hand held still enough | [05.3](05-sensing.md#53-channels) |
+
+**The hand.** One of five read, all on sale: BrainCo Revo2 Touch is the alternate; Linker Hand L6, Inspire RH56E2 and Unitree Dex5-1 were left out for their mass, their price or their load. From the [maker's manual V1.2](https://a.storyblok.com/f/298593/x/95fd9dee45/linker-hand-o6-20260409.pdf), unless said otherwise:
+
+| | Linker Hand O6 | Against what is asked |
+|---|---|---|
+| Joints | 6 actuated, 5 that follow | at least 5 actuated |
+| Mass, one hand | 0.37 kg, without what its touch sensors add | 0.6 kg allowed in the arm's sizing, its mount included |
+| Load | 50 kg; [RobotShop](https://www.robotshop.com/products/robx-linker-hand-o6) lists 30 | 5 kg in one hand, 10 hanging |
+| Grip | 70 N; fingertips 25 N, thumb 20 N | 5 kg weighs 49 N. Held by friction alone, at an assumed coefficient of 0.5, that is 1.4 times what it takes |
+| Gear | worm: it holds with its motors off | the bag |
+| Supply | 24–48 V | the bus reaches 50.4 V, so it needs a converter (plan E-4) |
+
+Open: which way and how finely its touch sensors measure, and their mass ([04.6](04-shell.md#46-touch)); its life and its protection against dust and water; whether it survives a fall, since the hands meet the floor first and a worm gear does not give way; and writing, of which no example with this hand was found. On its maker's model the thumb, index and middle finger do close round a 9 mm pen, which is geometry and not writing.
 
 ### Static holds
 
@@ -180,7 +193,7 @@ Running and jumping are not in GEMs-v0. **Commanded and reflex are different kin
 
 The leg is 0.80 m long. The estimate leaves out the leg's own mass, the joints' speed and torque, and the time to notice the push.
 
-**The simulated step confirms it** (2026-12-24). In ten draws of the errors to each of the four sides, forty pushes, the body caught itself by one step every time: 0.50 to 0.55 m forward, 0.41 to 0.49 backward and 0.42 to 0.44 sideways, on the floor 0.26 to 0.41 s after the push began. There is little beyond: at 0.7 m/s forward it falls or needs more than one step. Forward the knee turns at up to 89 rpm, so the 89.8 its module is held to stands. That needs a pack above 35 V. The [simulation's page](../hardware/simulation/README.md#how-it-catches-itself) has the rest.
+**The simulated step confirms it** (2026-12-24). In ten draws of the errors to each of the four sides, forty pushes, the body caught itself by one step every time: 0.49 to 0.54 m forward, 0.40 to 0.48 backward and 0.42 to 0.44 sideways, on the floor 0.26 to 0.42 s after the push began. There is little beyond: at 0.7 m/s forward it falls or needs more than one step. The knee turns at up to 86 rpm, so the 89.8 its module is held to stands. That needs a pack above 35 V. The [simulation's page](../hardware/simulation/README.md#how-it-catches-itself) has the rest.
 
 What the simulation did, and what it rests on, is in [`hardware/simulation/`](../hardware/simulation/README.md).
 

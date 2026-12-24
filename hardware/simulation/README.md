@@ -16,7 +16,7 @@ Moving, interacting and a few basic activities ([spec 01](../../spec/01-architec
 |---|---|---|
 | **Move** | Stands, squats, takes a push, catches itself by a step, walks at 0.43 and 0.75 m/s, falls and ends lying still | Catching itself while walking or carrying, turning, stairs, rising from the floor |
 | **Interact** | Takes a push; senses its joints, its chest's motion and its soles | Sight, hearing, speech, touch at the hands: none is in the model |
-| **Grasp** | No: each hand is one rigid piece | A hand chosen, its fingers and their grip in the model |
+| **Grasp** | No: each hand is one rigid piece, of the length and mass of the hand chosen on 2026-12-24, the [Linker Hand O6](../../spec/02-structure-and-motion.md#hands-and-fine-work) | Its fingers and their grip in the model |
 | **Carry** | Standing, lifts 5 kg to arm's length in one hand; squats with 10 kg at the chest. The loads are fixed to the hands | Loads held by grip, and walking with them |
 | **Read** | No: the model has no camera | A camera and lens that resolve print at reading distance, light, and holding the page or the gaze still. The body brings the image; the Main Controller reads it |
 | **Write** | No | Holding a pen, the pen's force on the paper, and how finely the arm places its tip, the modules' backlash included |
@@ -53,19 +53,21 @@ All eleven tasks are done, and all three falls end lying still (MuJoCo 4.0.1, 20
 
 | Task | Peak torque | RMS over continuous torque | Speed |
 |---|---|---|---|
-| Stand still | knee 21% | knee 42% | — |
+| Stand still | knee 21% | knee 43% | — |
 | 5 kg in one hand, raised to arm's length, held, lowered | shoulder pitch 38% | shoulder pitch 68% | shoulder pitch 12% |
-| Squat 0.30 m with 10 kg at the chest, and up | knee 36% | knee 74% | knee 9% |
+| Squat 0.30 m with 10 kg at the chest, and up | knee 36% | trunk pitch 74% | knee 9% |
 | Standing, 200 N forward on the chest for 0.1 s | ankle roll 27% | knee 40% | neck pitch 37% |
 | Standing, 250 N sideways for 0.1 s | ankle roll 44% | knee 49% | ankle roll 27% |
-| Standing, a sudden 0.6 m/s forward | hip yaw 96% | knee 49% | neck pitch 91% |
-| Standing, a sudden 0.6 m/s backward | hip pitch 99% | knee 64% | neck pitch 89% |
-| Standing, a sudden 0.5 m/s sideways | hip yaw 100% | knee 74% | ankle roll 78% |
-| Walk 16 steps at 0.43 m/s, stop | hip yaw 70% | knee 62% | knee 38% |
-| The same walk, 80 N sideways for 0.1 s | hip yaw 70% | knee 62% | knee 38% |
-| Walk 16 steps at 0.75 m/s, stop | hip yaw 100% | knee 80% | knee 84% |
+| Standing, a sudden 0.6 m/s forward | hip yaw 95% | knee 50% | neck pitch 91% |
+| Standing, a sudden 0.6 m/s backward | hip pitch 99% | knee 65% | neck pitch 89% |
+| Standing, a sudden 0.5 m/s sideways | hip yaw 100% | knee 85% | ankle roll 78% |
+| Walk 16 steps at 0.43 m/s, stop | hip yaw 70% | knee 63% | knee 38% |
+| The same walk, 80 N sideways for 0.1 s | hip yaw 70% | knee 63% | knee 38% |
+| Walk 16 steps at 0.75 m/s, stop | hip yaw 100% | knee 80% | knee 85% |
 
 The errors of the sensors, the masses and the torques are drawn from a seed. `results.csv` is one draw. The three that ask for a recovery step were also done with nine others, and the seven besides them and standing still with two.
+
+**What was run with the new hands.** On 2026-12-24 the hands became those of the Linker Hand O6: 0.37 kg each where 0.79 had been allowed, and 209 mm from the wrist to the fingertips where 110 had been. The tables of tasks, of recovery steps and of falls on this page, with their other draws, were run again. The sweeps for where it stops, the limits beyond one step, the further draws of the falls, the loads a landing puts on the sole and on hip pitch's bearing, and the film were made with the shorter, heavier hands, and have not been.
 
 **Where it stops without a step**, from sweeps on the same day, not in `results.csv`. Each push lasts 0.1 s, on the chest:
 
@@ -105,12 +107,12 @@ Segments, module drums and held loads collide with one another and with the floo
 
 ## How it catches itself
 
-[Spec 02.6](../../spec/02-structure-and-motion.md#motion-envelope) asks that one step catch a sudden change of velocity of 0.6 m/s forward or backward, or 0.5 sideways. The body steps when the point it is toppling over has left its soles by 30 mm. The foot on that side goes where the point will be when the foot lands, reckoned again every 2 ms on the way. The arms move out from the thighs. After a step forward or backward the other foot is drawn up beside the first; after one sideways the body stays standing wide.
+[Spec 02.6](../../spec/02-structure-and-motion.md#motion-envelope) asks that one step catch a sudden change of velocity of 0.6 m/s forward or backward, or 0.5 sideways. The body steps when the point it is toppling over has left its soles by 30 mm. The foot on that side goes where the point will be when the foot lands, reckoned again every 2 ms on the way. The arms move out from the thighs, by 32° within 0.15 s: slower than that, the longer hand is struck by the thigh of a leg stepping sideways. After a step forward or backward the other foot is drawn up beside the first; after one sideways the body stays standing wide.
 
 | Sudden change of velocity, 0.1 s on the chest | Caught by one step | Step | Foot down, from the push | Knee, fastest |
 |---|---|---|---|---|
-| 0.6 m/s forward, 497 N | 10 of 10 draws | 0.50–0.55 m | 0.36–0.41 s | 89 rpm |
-| 0.6 m/s backward | 10 of 10 | 0.41–0.49 m | 0.33–0.35 s | 88 rpm |
+| 0.6 m/s forward, 497 N | 10 of 10 draws | 0.49–0.54 m | 0.37–0.42 s | 85 rpm |
+| 0.6 m/s backward | 10 of 10 | 0.40–0.48 m | 0.33–0.34 s | 86 rpm |
 | 0.5 m/s to the left, to the right, 414 N | 10 of 10 each | 0.42–0.44 m | 0.26–0.27 s | 78 rpm |
 
 - **Below that** it stayed up at every level tried, from 0.2 m/s in steps of 0.1, four draws each.
@@ -133,17 +135,17 @@ How fast each part met the floor, m/s, against the same push with the motors dea
 
 | Pushed over | Head | Trunk | Hands |
 |---|---|---|---|
-| Forward, 350 N | **1.57** against 2.94 | 0.77 against 0.00 | 2.66 against 1.63 |
-| Backward, 400 N | **0.00** against 1.54 | 0.59 against 1.91 | 3.16 against 1.86 |
-| Sideways, 450 N | **0.15** against 0.73 | 0.00 against 0.23 | 2.31 against 2.25 |
+| Forward, 350 N | **0.48** against 3.32 | 0.16 against 0.00 | 2.16 against 1.17 |
+| Backward, 400 N | **0.00** against 1.89 | 0.58 against 1.94 | 2.83 against 1.52 |
+| Sideways, 450 N | **0.26** against 1.68 | 0.00 against 1.09 | 2.17 against 2.12 |
 
 Four further draws, with pushes from 0.9 to 1.15 of these, held up when pushed straight forward, backward or to either side: the head struck at 0.85–1.67 against 2.42–3.21 forward, 0 against 1.86–2.14 backward, and 0.10–0.43 against 0.22–1.24 to either side, where the braced trunk never struck. In one of the sixteen, to the left, a joint still turned at 0.58 rad/s at the end. The postures were searched on the first layout of 2026-12-24, before the ankle and hip modules, the trunk roll module and the pack moved, and not again. The rest is not solved:
 
-- **Forward, the head still strikes**, and how hard depends on small things: at about half of the limp fall's speed in the table. Moving the hip's modules by 12 mm took the tabled run from 1.62 to 0.62, and moving trunk roll's by 16 and the pack by 11 to 17 took it to 1.57; before that last move the worst draw was 2.60. No one of these figures stands for the design.
+- **Forward, the head still strikes**, and how hard depends on small things. Moving the hip's modules by 12 mm took the tabled run from 1.62 to 0.62, and moving trunk roll's by 16 and the pack by 11 to 17 took it to 1.57; the hands' new length and mass took it to 0.48. Before trunk roll's module and the pack moved, the worst draw was 2.60. No one of these figures stands for the design.
 - **Forward, the body can come to rest on its arms and slip off them later.** Before the pack moved, the tabled run lay nearly still from the fourth second, and just after the sixth the right arm slipped and the pelvis shifted by 3 cm. The falls were watched to 6.5 s until this showed.
 - **Diagonally forward** bracing does not protect it: 1.0–2.9 over eight falls, against 0.9–3.6 limp.
 - **Pushed over while walking**, sideways, bracing did no better than going limp. Forward it did: over four pushes the head struck at 0.8, 1.6, 0.2 and 0 m/s against 2.2, 5.3, 1.7 and 0. In the last, neither head, trunk nor hands met the floor, braced or limp.
-- **The hands take the blow**, at 2.3 to 3.2 m/s in these three falls and up to 5.0 in the others. Nothing here says that an RH56 class hand survives it.
+- **The hands take the blow**, at 2.2 to 2.8 m/s in these three falls and up to 5.0 in the others. Nothing read says that the Linker Hand O6 survives it, and its worm gears do not give way.
 
 These are speeds and not forces: the simulated bodies are rigid, without the impact protectors, so its forces would mean nothing. The floor also spins the wrists and the neck past their modules' speed.
 
@@ -159,7 +161,7 @@ These are speeds and not forces: the simulated bodies are rigid, without the imp
 | Friction in the joints, friction of the sole | Assumed | Reducer losses and heat are not modelled |
 | The parallelograms of hip roll and ankle pitch, the coupling of the trunk | Taken as ideal | None is designed; both linkages and their bearings are laid out |
 
-The hands are one rigid piece each, and a load is fixed to them. The encoders read the joint itself: the backlash of the reducers, 10 to 20 arcmin in the ENCOS manual, is not modelled.
+The hands are one rigid piece each, a box without its thumb, and a load is fixed to them. The encoders read the joint itself: the backlash of the reducers, 10 to 20 arcmin in the ENCOS manual, is not modelled.
 
 **The controller is a test driver, not GEMs' controller.** It knows the declared masses, the held load included, and when each foot is meant to land. The Main Controller is out of this repository's scope ([spec 00](../../spec/00-scope-and-criteria.md)), and the balance loop of [`firmware/`](../../firmware/ARCHITECTURE.md) is still to be written.
 
@@ -168,6 +170,6 @@ The hands are one rigid piece each, and a load is fixed to them. The encoders re
 Senses, contact between limbs and falls were added on 2026-12-24.
 
 1. Catching itself while walking or carrying, turning, stairs and uneven floor, rising from the floor. Falls diagonally, while walking, and after a step that was not enough.
-2. Hands that grip, a camera that reads, a pen that writes, and a simulated room with things in it.
+2. The fingers of the hands, and grip; a camera that reads, a pen that writes, and a simulated room with things in it.
 3. Heat and charge: the modules' losses, and the pack running down.
 4. The outer form, from the [concept](../design/concept/README.md).

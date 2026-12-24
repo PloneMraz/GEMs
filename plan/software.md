@@ -58,7 +58,7 @@ Guarantee 1: **≥ 2:1, realistically 8:1**, on 15.1 Gbps raw at the conservativ
 | Audit log: format, hash chain, Merkle batches, verifier | ✅ L4 | done — [`audit_log.py`](../reference/audit_log.py) |
 | Two tiers — full and anchored — assembled from firmware records | L4 | F-10 |
 | Synchronisation to the Main Controller, oldest first, nothing dropped; a record leaves the buffer only once the Main Controller has verified, appended and acknowledged it (RSIL §8.3) | L4 | S-5 |
-| Storage accounting: 1.18 GB/h full tier against the log device | L4 | E-5 |
+| Storage accounting: 1.24 GB/h full tier against the log device | L4 | E-5 |
 
 ## S-5 — Link management
 

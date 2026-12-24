@@ -46,7 +46,7 @@ Two tiers, matching the on-board / off-board split of [01](01-architecture.md). 
 
 Budget:
 
-- **Full tier:** 41 DOF ([declared configuration](../hardware/kinematics.md)) × 4 channels × 4 bytes × 500 Hz ≈ **328 kB/s ≈ 2.6 Mbps ≈ 1.18 GB/hour**. Against an 8 Gbps link: **0.03%**. On a 2 TB on-body SSD: ~1700 hours.
+- **Full tier:** 43 joints ([declared configuration](../hardware/kinematics.md)) × 4 channels × 4 bytes × 500 Hz ≈ **344 kB/s ≈ 2.8 Mbps ≈ 1.24 GB/hour**. Against an 8 Gbps link: **0.03%**. On a 2 TB on-body SSD: ~1600 hours.
 - **Anchored tier:** orders of magnitude smaller. A compact context record costs microseconds and does not threaten a 10 ms budget.
 
 > **A signing constraint that is easy to specify wrongly.** A secure element signs on the order of tens to hundreds of signatures per second — it cannot sign 500 Hz × 40 channels. Therefore: **hash-chain at full rate** (hardware hashing runs at MB/s, with room to spare) and **sign a Merkle root per batch**. The batch period is `⟦IMPL⟧`; it trades trace granularity against signing load.

@@ -67,7 +67,7 @@ The skin lies under the textile and on the hard shell because the alternatives e
 
 ## 4.6 Touch at the hands and face
 
-**Hands.** Bought three-axis taxel modules, with the hand chosen under D-6. XELA's uSkin [21]: a curved fingertip, uSCu, of 30 taxels at ~6.5 mm, 71 Hz, screwed to the finger; flat patches, uSPa44, 16 taxels at 4.7 mm, 133 Hz; uSPa46, 24 taxels at 7.25 mm, 83 Hz — **~2–4.5 points/cm²**. The fine region of [05.2](05-sensing.md#52-tactile-layout) asks ~300/cm² at 1 kHz: **OPEN** against it. Ensuring Technology claims 361 sensels per cm² at 1000 Hz for its Tacta hand sensor in a press release [22]; with a data sheet it would close the gap.
+**Hands.** Bought three-axis taxel modules, with this version's hand, still to be chosen (D-6). XELA's uSkin [21]: a curved fingertip, uSCu, of 30 taxels at ~6.5 mm, 71 Hz, screwed to the finger; flat patches, uSPa44, 16 taxels at 4.7 mm, 133 Hz; uSPa46, 24 taxels at 7.25 mm, 83 Hz — **~2–4.5 points/cm²**. The fine region of [05.2](05-sensing.md#52-tactile-layout) asks ~300/cm² at 1 kHz: **OPEN** against it. Ensuring Technology claims 361 sensels per cm² at 1000 Hz for its Tacta hand sensor in a press release [22]; with a data sheet it would close the gap.
 
 **Face.** On the [upgrade path](../../upgrades.md).
 

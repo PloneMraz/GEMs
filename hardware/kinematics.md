@@ -33,16 +33,19 @@ A human hand carries roughly 21 DOF. Two of them would nearly double the whole b
 | **Moderate** | 10–12 | Group 2 — daily manipulation and moderate precision |
 | **Anthropomorphic** | up to 21 | Full human dexterity |
 
-Which one is fitted is `⟦CTRL⟧`. The hands are the single largest lever on total joint count, and a specification that folded them into one number would hide that.
+**GEMs-v0's hands are the minimum tier, bought: two Linker Hand O6** (Plone, 2026-12-24; plan D-6). Each has six actuated joints — two for the thumb, one for each finger — and five more that follow them by linkage. The fingers do not spread. What it was chosen for, and what about it is open, is in [spec 02.6](../spec/02-structure-and-motion.md#hands-and-fine-work).
+
+For later versions, which one is fitted is `⟦CTRL⟧`. The hands are the single largest lever on total joint count, and a specification that folded them into one number would hide that.
 
 ### 1.3 The working figure
 
-Budgets elsewhere in this repository use **41 DOF**. That is this configuration's **core 31 plus minimum hands (2 × 5)** — the low end, chosen so that budgets derived from it are not flattered.
+Budgets elsewhere in this repository use **43 joints**: the **core 31 plus GEMs-v0's hands (2 × 6)**, since 2026-12-24. Before the hand was chosen they used 41, with the least a hand can have (2 × 5).
 
 | Configuration | Logged joints | Full-tier log rate |
 |---|---|---|
 | Core only | 31 | 248 kB/s · 2.0 Mbps · 0.89 GB/h |
-| **Core + minimum hands** | **41** | **328 kB/s · 2.6 Mbps · 1.18 GB/h** |
+| Core + minimum hands | 41 | 328 kB/s · 2.6 Mbps · 1.18 GB/h |
+| **Core + GEMs-v0's hands** | **43** | **344 kB/s · 2.8 Mbps · 1.24 GB/h** |
 | Core + anthropomorphic hands | 73 | 584 kB/s · 4.7 Mbps · 2.10 GB/h |
 
 Even the largest configuration is **0.06%** of the 8 Gbps link. Joint count is not a bandwidth problem; it is a mass and reliability problem.
@@ -101,12 +104,13 @@ For a ~1.65 m body (D-8, 2026-09-26; 1.75 m before), taken from ordinary human p
 
 | Measure | Declared |
 |---|---|
-| Shoulder to fingertip | **~0.66 m** |
+| Shoulder to fingertip | **~0.76 m** — with GEMs-v0's hand, 177 mm long |
 | Shoulder to elbow | ~0.30 m |
 | Elbow to wrist | ~0.25 m |
-| Wrist to grip centre | ~0.06 m — assumed, `⟦IMPL⟧` |
-| Shoulder to grip centre | **~0.61 m** — the lever a held object acts on |
-| Elbow to grip centre | ~0.31 m |
+| Wrist roll to the hand's face | 0.032 m — the wrist roll module's radius of 26.5 mm and a plate, `⟦IMPL⟧` |
+| Wrist roll to grip centre | **0.110 m** — a handle of 25 to 40 mm settles 74 to 79 mm past the hand's face |
+| Shoulder to grip centre | **0.66 m** — the lever a held object acts on |
+| Elbow to grip centre | 0.36 m |
 | Shoulder width | ~0.38 m |
 | Shoulder height | **~1.35 m** above the ground, 0.095 m below the top of the torso — since 2026-11-24: women of 1.63–1.67 m in ANSUR II have the acromion at 1.353 m, the mean of 442 ([data](https://www.openlab.psu.edu/ansur2/)); it stood at 1.446 m before, level with the base of the neck, and the wrist at 0.90 m against the 0.805 m measured there, now 0.80 |
 | Wrist pitch to wrist roll | **0.056 m** along the forearm, pitch above roll — since 2026-11-24, so that each axis has room for its own module ([modules](mechanical/modules/README.md#wrist-hip-and-shoulder-2026-11-24)); the three wrist axes no longer meet at one point, and the elbow-to-wrist 0.25 m is to the roll axis |
@@ -114,16 +118,18 @@ For a ~1.65 m body (D-8, 2026-09-26; 1.75 m before), taken from ordinary human p
 | Hip to knee | ~0.40 m |
 | Knee to ankle | ~0.40 m |
 
-The **0.66 m** figure is full reach. The arm-torque sizing of [spec 02.6](../spec/02-structure-and-motion.md#26-actuation-and-manipulation) uses the **0.61 m** grip-centre lever, since 2026-09-26; before that it used the fingertip, which overstated the shoulder lever by a tenth.
+The **0.76 m** figure is full reach. The arm-torque sizing of [spec 02.6](../spec/02-structure-and-motion.md#26-actuation-and-manipulation) uses the **0.66 m** grip-centre lever.
+
+**The hand is longer than was assumed** (2026-12-24). Until the hand was chosen, the grip was put 0.06 m from the wrist and the fingertips 0.11, which made the lever 0.61 m and the reach 0.66. The Linker Hand O6 is 177 mm long, and it hangs below the wrist roll module, not at its centre. Where a handle settles was found by closing the hand on cylinders in [its maker's simulation model](https://github.com/linker-bot/linker-sim-assets); it was not measured on a hand. GEMs-v0's arm modules hold the longer lever with room to spare. GEMs-v1's wrist pitch would not: with 15 kg in this hand it would be asked about 26 Nm, and it holds 20. That version keeps the old 0.06 m, as an assumption, until its own hand is chosen.
 
 ## 3. What this configuration commits elsewhere
 
 | Declared here | Consumed by |
 |---|---|
-| 41 logged joints | Full-tier log rate, [spec 06.4](../spec/06-audit-surface.md#64-audit-log) |
-| 41 joints × 4 channels | Proprioception channel, [spec 05.3](../spec/05-sensing.md#53-channels) |
+| 43 logged joints | Full-tier log rate, [spec 06.4](../spec/06-audit-surface.md#64-audit-log) |
+| 43 joints × 4 channels | Proprioception channel, [spec 05.3](../spec/05-sensing.md#53-channels) |
 | Joint count and gearing | `f_act`, [spec 02.2](../spec/02-structure-and-motion.md#22-the-four-coefficients) — still `⟦IMPL⟧`, because count alone does not fix mass |
-| 0.61 m shoulder-to-grip, 0.31 m elbow-to-grip | Arm torque, [spec 02.6](../spec/02-structure-and-motion.md#26-actuation-and-manipulation) |
+| 0.66 m shoulder-to-grip, 0.36 m elbow-to-grip | Arm torque, [spec 02.6](../spec/02-structure-and-motion.md#26-actuation-and-manipulation) |
 | Joint count | Module count in [firmware](../firmware/ARCHITECTURE.md) |
 
 > **Joint count does not fix `f_act`.** More joints means more actuators, but a joint's actuator is sized by the torque it carries, and an ankle carries nothing like a wrist. The actuator mass fraction stays `⟦IMPL⟧` until parts are chosen; what this document fixes is how many there are, not what they weigh.

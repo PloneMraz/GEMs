@@ -141,7 +141,7 @@ The declared kinematics need **3057 Nm** summed across 31 joints at the 102.3 kg
 
 **Declared group 2 capability:** daily manipulation and moderate precision, with **15 kg in one hand, arm straight and horizontal, load at the grip centre** — the posture of maximum gravitational moment. Shoulder roll carries the same posture abducted, at 11 kg. Decided 2026-09-26; the reasoning is at [electrical §6b](../../../hardware/electrical/README.md#6b-arm-payload-and-the-two-parts-of-f_act--2026-09-26).
 
-The lever is to the grip centre, not the fingertip: 0.61 m from the shoulder and 0.31 m from the elbow ([`hardware/kinematics.md`](../../../hardware/kinematics.md#2-reach-and-segment-lengths)). The arm's own weight is added — its bought joint modules, above, plus structure and hand allowances that are `⟦IMPL⟧` until CAD exists:
+The lever is to the grip centre, not the fingertip: 0.61 m from the shoulder and 0.31 m from the elbow, with the grip assumed 0.06 m from the wrist. **This version's hand is not chosen**, and on GEMs-v0's, whose grip is 0.110 m away, 15 kg would ask wrist pitch about 26 Nm of the 20 it holds ([`hardware/kinematics.md`](../../../hardware/kinematics.md#2-reach-and-segment-lengths)). The arm's own weight is added — its bought joint modules, above, plus structure and hand allowances that are `⟦IMPL⟧` until CAD exists:
 
 | Joint | Payload | Self-weight | Peak |
 |---|---|---|---|

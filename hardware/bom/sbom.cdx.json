@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T08:45:03Z",
+    "timestamp": "2026-12-24T09:36:36Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -91,7 +91,7 @@
       "type": "library",
       "bom-ref": "versions/v1/raised.py",
       "name": "versions/v1/raised.py",
-      "version": "sha256:34e6ec4194cf",
+      "version": "sha256:3780b0f0fa2e",
       "description": "What GEMs-v1 raises over GEMs-v0, as the tools read it",
       "supplier": {
         "name": "Plone Mraz"
@@ -106,7 +106,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "34e6ec4194cf48437bb6f82c7e26d65387984f20b61ace7bdc267c60cad80a31"
+          "content": "3780b0f0fa2e72b8a33a01776e9f46e2befffd9e3f3c99705772cbefc4632143"
         }
       ],
       "scope": "excluded",
@@ -121,7 +121,7 @@
       "type": "application",
       "bom-ref": "hardware/electrical/actuator_sizing.py",
       "name": "hardware/electrical/actuator_sizing.py",
-      "version": "sha256:8b16dc5d4e75",
+      "version": "sha256:e864057140df",
       "description": "Joint torque table and actuator sizing",
       "supplier": {
         "name": "Plone Mraz"
@@ -136,7 +136,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8b16dc5d4e75e70bdf62237d975f072647c65f7c638914384cf09b91289abb46"
+          "content": "e864057140dfca92e477debddd99cfc0354f51f6044db4ba698e88b0e0a885df"
         }
       ],
       "scope": "excluded",
@@ -181,7 +181,7 @@
       "type": "application",
       "bom-ref": "scripts/gems_budget.py",
       "name": "scripts/gems_budget.py",
-      "version": "sha256:89518fabed84",
+      "version": "sha256:c37196c50110",
       "description": "Mass-energy-power budget model and spec check",
       "supplier": {
         "name": "Plone Mraz"
@@ -196,7 +196,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "89518fabed845e8921b6a402eae0605297a25ab026e6cf1c1476052898a9eae6"
+          "content": "c37196c501106f6f425be66694870d0b06fa5598b23735db91544c7a6757f0f1"
         }
       ],
       "scope": "excluded",
@@ -211,7 +211,7 @@
       "type": "application",
       "bom-ref": "protocol/assess.py",
       "name": "protocol/assess.py",
-      "version": "sha256:d41134fa2a58",
+      "version": "sha256:196540b99e84",
       "description": "Conformance assessment of the simulated body",
       "supplier": {
         "name": "Plone Mraz"
@@ -226,7 +226,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "d41134fa2a585a49488bedd96cd3ff2261fa6086975d2c659c32f8864d818f2c"
+          "content": "196540b99e84e585e841df952eb7f1d3cf09a543427e111f9f9fc9dfd2dca98b"
         }
       ],
       "scope": "excluded",
@@ -241,7 +241,7 @@
       "type": "application",
       "bom-ref": "hardware/sim-model/generate_urdf.py",
       "name": "hardware/sim-model/generate_urdf.py",
-      "version": "sha256:f1cbcc6dba55",
+      "version": "sha256:e945c668fe38",
       "description": "URDF generator and audit",
       "supplier": {
         "name": "Plone Mraz"
@@ -256,7 +256,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f1cbcc6dba55b5e4595c44d775ce9ecac6e2b10379b7ac97042fb2cc9b5879ec"
+          "content": "e945c668fe388576c4363a20c5a838fe231cc3ba1c4d0cade65cde0240b57260"
         }
       ],
       "scope": "excluded",
@@ -301,7 +301,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:7f16ba0f778c",
+      "version": "sha256:aee16259c014",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -316,7 +316,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7f16ba0f778c1c1e542b59916313811ab8ea30ee9a41b26e8d4c7e68c3411ec4"
+          "content": "aee16259c01410c1d1d6ba2ab2d3f0790cf0086fe6f97772275e9c6a45e6b22d"
         }
       ],
       "scope": "excluded",

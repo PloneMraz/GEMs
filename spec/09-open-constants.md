@@ -21,7 +21,7 @@ Two kinds of blank, and they are not the same:
 | Value | Where | Why not filled |
 |---|---|---|
 | `f_str` — structural mass fraction | [02.2](02-structure-and-motion.md#22-the-four-coefficients) | Depends on material choices not yet made; no structure is designed |
-| Hands: the hand itself, the grip, letter size, pen-tip error and force; print size, distance and lens for reading | [02.6](02-structure-and-motion.md#hands-and-fine-work), [05.3](05-sensing.md#53-channels) | Declared on 2026-12-24 as things GEMs-v0 does; no source read yet (plan D-6) |
+| Hands: what their touch sensors measure and weigh, their life, whether they survive a fall; letter size, pen-tip error and force; print size, distance and lens for reading | [02.6](02-structure-and-motion.md#hands-and-fine-work), [05.3](05-sensing.md#53-channels) | Declared on 2026-12-24 as things GEMs-v0 does. The hand was chosen the same day (plan D-6); its maker's manual does not say |
 | Ventilation: GEMs-v0's own heat and flow; the fans' operating points; protection against splashes | [04.8](04-shell.md#48-ventilation-and-surface-temperature) | Computed only for GEMs-v1's heavier body |
 | The cover's plastic, its flammability class and service temperature; the foam's thickness; a protector for the head | [04.1](04-shell.md#41-impact-padding), [04.2](04-shell.md#42-cover) | Wait for the drawing of the shell (plan M-7, M-8) |
 | How light a touch on the arms and trunk the joints can feel | [04.6](04-shell.md#46-touch) | Needs the modules' friction, which no maker publishes |

@@ -376,23 +376,23 @@
   </joint>
   <link name="l_hand">
     <inertial>
-      <origin xyz="0 0 -0.0550" rpy="0 0 0"/>
+      <origin xyz="0 0 -0.1045" rpy="0 0 0"/>
       <mass value="0.4974"/>
-      <inertia ixx="0.000568" iyy="0.000801" izz="0.000366" ixy="0" ixz="0" iyz="0"/>
+      <inertia ixx="0.001877" iyy="0.002053" izz="0.000309" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
-      <origin xyz="0 0 -0.0550" rpy="0 0 0"/>
+      <origin xyz="0 0 -0.1045" rpy="0 0 0"/>
       <geometry>
-        <box size="0.0850 0.0400 0.1100"/>
+        <box size="0.0765 0.0400 0.2090"/>
       </geometry>
       <material name="l_hand">
         <color rgba="0.65 0.33 0.10 1"/>
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0 -0.0550" rpy="0 0 0"/>
+      <origin xyz="0 0 -0.1045" rpy="0 0 0"/>
       <geometry>
-        <box size="0.0850 0.0400 0.1100"/>
+        <box size="0.0765 0.0400 0.2090"/>
       </geometry>
     </collision>
   </link>
@@ -661,23 +661,23 @@
   </joint>
   <link name="r_hand">
     <inertial>
-      <origin xyz="0 0 -0.0550" rpy="0 0 0"/>
+      <origin xyz="0 0 -0.1045" rpy="0 0 0"/>
       <mass value="0.4974"/>
-      <inertia ixx="0.000568" iyy="0.000801" izz="0.000366" ixy="0" ixz="0" iyz="0"/>
+      <inertia ixx="0.001877" iyy="0.002053" izz="0.000309" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
-      <origin xyz="0 0 -0.0550" rpy="0 0 0"/>
+      <origin xyz="0 0 -0.1045" rpy="0 0 0"/>
       <geometry>
-        <box size="0.0850 0.0400 0.1100"/>
+        <box size="0.0765 0.0400 0.2090"/>
       </geometry>
       <material name="r_hand">
         <color rgba="0.10 0.38 0.55 1"/>
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0 -0.0550" rpy="0 0 0"/>
+      <origin xyz="0 0 -0.1045" rpy="0 0 0"/>
       <geometry>
-        <box size="0.0850 0.0400 0.1100"/>
+        <box size="0.0765 0.0400 0.2090"/>
       </geometry>
     </collision>
   </link>

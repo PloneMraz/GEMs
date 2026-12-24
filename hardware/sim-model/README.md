@@ -17,7 +17,7 @@ Python 3, standard library only.
 
 ## Generated, not written
 
-The model is produced from [`../kinematics.md`](../kinematics.md) rather than authored beside it. A hand-written URDF is a second declaration of the same facts, and two declarations drift: the file says 0.66 m reach, the document says something else, and nobody notices until a controller is tuned against the wrong one.
+The model is produced from [`../kinematics.md`](../kinematics.md) rather than authored beside it. A hand-written URDF is a second declaration of the same facts, and two declarations drift: the file says 0.76 m reach, the document says something else, and nobody notices until a controller is tuned against the wrong one.
 
 The audit closes that loop. It recomputes the model's own properties and compares them to the declaration:
 
@@ -26,7 +26,7 @@ The audit closes that loop. It recomputes the model's own properties and compare
   trunk spread 3 segs  True       expected True       ok
   mech covers soft     True       expected True       ok
   total mass kg        82.9       expected 82.9       ok
-  reach m              0.66       expected 0.66       ok
+  reach m              0.759      expected 0.76       ok
   standing height m    1.656      expected 1.65       ok
   drawn height m       1.656      expected 1.65       ok
   drawn segments       17         expected 17         ok
@@ -72,4 +72,4 @@ Impact, precise torque prediction, energy per step, or any claim about stability
 
 **The root is `pelvis`,** floating. Attach it to a world frame in whatever simulator you use; the model does not assume one.
 
-**Hands are one rigid link each.** The declaration puts hands at 2 × 5 to 2 × 21 DOF and leaves the choice to the operator ([kinematics §1.2](../kinematics.md)). Modelling a specific hand here would fix a choice the declaration deliberately leaves open, so the sim carries the core 31 DOF and a hand-shaped mass.
+**Hands are one rigid link each**, a box of the length and width of GEMs-v0's hand held open, without its thumb ([kinematics §1.2](../kinematics.md#12-hands-and-why-they-are-counted-apart)). The fingers are left to the [maker's own model](https://github.com/linker-bot/linker-sim-assets), so the file carries the core 31 DOF.

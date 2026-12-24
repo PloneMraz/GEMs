@@ -18,8 +18,8 @@ GEMs-v0 senses what moving, interacting and doing basic work need: it sees, hear
 | Depth | 300k points/s | 0.04 Gbps | LiDAR or depth camera; not chosen |
 | Microphone array | 16 ch, 48 kHz, 24 bit | 0.02 Gbps | |
 | Voice | loudspeaker | — | Synthesis is the Main Controller's |
-| Proprioception | 41 joints × 4 channels + inertial unit, 1 kHz | 0.006 Gbps | **Must not be cut**: 5.5 |
-| Touch at the hands | bought three-axis taxel modules ([04.6](04-shell.md#46-touch)) | negligible | |
+| Proprioception | 43 joints × 4 channels + inertial unit, 1 kHz | 0.006 Gbps | **Must not be cut**: 5.5 |
+| Touch at the hands | the bought hand's own sensors ([04.6](04-shell.md#46-touch)) | negligible | |
 | Force under each sole | — | negligible | No sensor looked up: open |
 | Temperature of modules and contact surfaces | — | negligible | |
 

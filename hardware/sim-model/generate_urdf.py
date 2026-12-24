@@ -60,7 +60,10 @@ SEG = {
     "head":      dict(kind="box", w=0.15, d=0.18, h=0.21),
     "upper_arm": dict(kind="cyl", r=0.045, h=0.30),   # declared 0.30
     "forearm":   dict(kind="cyl", r=0.038, h=0.25),   # declared 0.25
-    "hand":      dict(kind="box", w=0.04, d=0.085, h=0.11),   # palm faces the thigh
+    # GEMs-v0's hand, the Linker Hand O6 held open (kinematics §2, 2026-12-24): 177 mm
+    # long and 76.5 wide, its face 32 mm below the wrist roll axis. Without its thumb.
+    # Palm faces the thigh.
+    "hand":      dict(kind="box", w=0.04, d=0.0765, h=0.209),
     "thigh":     dict(kind="cyl", r=0.058, h=0.40),   # declared 0.40
     "shank":     dict(kind="cyl", r=0.047, h=0.40),   # declared 0.40
     "foot":      dict(kind="box", w=0.095, d=0.25, h=0.066),
@@ -72,7 +75,7 @@ SHOULDER_WIDTH = 0.38       # declared
 SHOULDER_DROP = 0.095      # declared: shoulder below the top of the torso, 1.35 m above the ground (kinematics §2, 2026-11-24)
 WRIST_OFFSET = 0.056       # declared: wrist pitch above wrist roll (kinematics §2, 2026-11-24)
 HIP_WIDTH = 0.18           # declared: hip joint spacing, held since 2026-11-24 (kinematics §2)
-DECLARED_REACH = 0.66       # declared: shoulder to fingertip, 1.65 m body
+DECLARED_REACH = 0.76       # declared: shoulder to fingertip, 1.65 m body
 DECLARED_HEIGHT = 1.65
 
 # Winter's anthropometric segment mass fractions. Sum to 1.0 over the body.

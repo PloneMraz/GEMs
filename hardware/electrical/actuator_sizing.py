@@ -113,7 +113,7 @@ PELVIS_FRAC, THIGH_FRAC, SHANK_FRAC = 0.142, 0.100, 0.0465
 # Speed a joint's module must reach, output rpm (README §6e): the knee's 9.4
 # rad/s in balance recovery, ankle pitch's 3.7 rad/s in walking. The 9.4 is of a
 # 1.0 m/s push on a lighter robot. GEMs-v0's own step against its 0.6 m/s turns
-# the knee at up to 89 rpm (hardware/simulation, 2026-12-24), so the figure stays.
+# the knee at up to 86 rpm (hardware/simulation, 2026-12-24), so the figure stays.
 MIN_RPM = {"knee": 89.8, "ankle_pitch": 35.0}
 # The bus, decided 2026-11-24 (plan D-4; README §6n): 12 SA03 cells in series. The
 # sheets give a module's speed at 48 V; it is scaled with the bus voltage, an
@@ -150,9 +150,13 @@ def module(name):
 # gravitational moment.
 UPPER_ARM = 0.30          # shoulder to elbow, 1.65 m body
 FOREARM = 0.25            # elbow to wrist
-WRIST_TO_GRIP = 0.06      # wrist to the centre of a held object, assumed ⟦IMPL⟧
-SHOULDER_TO_GRIP = UPPER_ARM + FOREARM + WRIST_TO_GRIP   # 0.61 m
-ELBOW_TO_GRIP = FOREARM + WRIST_TO_GRIP                  # 0.31 m
+# Wrist roll axis to the centre of a held object (plan D-6, 2026-12-24): 32 mm to
+# the hand's mounting face - the roll module's radius of 26.5 and a plate, ⟦IMPL⟧ -
+# and 78 to where a handle of 25-40 mm settles in the closed Linker Hand O6, 74-79
+# on its maker's simulation model.
+HAND_MOUNT = 0.032
+WRIST_TO_GRIP = HAND_MOUNT + 0.078      # 0.110 m
+SHOULDER_TO_GRIP = ELBOW_TO_GRIP = 0.0  # 0.66 and 0.36 m, set in derive()
 
 # Arm payload, decided 2026-12-24 for GEMs-v0 (spec 02.6): 5 kg in one hand,
 # arm horizontal, load at the grip centre. Shoulder roll carries the same
@@ -163,12 +167,10 @@ SHOULDER_YAW_NM = 30.0     # the forearm level and turned out with PAYLOAD_KG as
 
 # Arm self-weight. Joint modules are the bought ones of JOINT_MODULE;
 # structure and hand are allowances until CAD exists (⟦IMPL⟧). Positions are along the straight arm from the shoulder.
-ARM_STRUCTURE = [
-    # (name, mass kg, distance from shoulder m)
-    ("upper arm structure", 0.8, UPPER_ARM / 2),
-    ("forearm structure",   0.6, UPPER_ARM + FOREARM / 2),
-    ("hand",                0.6, SHOULDER_TO_GRIP),
-]
+# The hand is 0.37 kg on its maker's sheet; the rest of the 0.6 is for its mount
+# and its touch sensors, whose mass no source states.
+HAND_KG = 0.6
+ARM_STRUCTURE = []         # (name, mass kg, distance from shoulder m), set in derive()
 SHOULDER_YAW_POS = UPPER_ARM / 2     # yaw module sits in the upper arm
 WRIST_POS = UPPER_ARM + FOREARM      # three wrist modules at the wrist
 
@@ -208,7 +210,14 @@ PER_KG = {
 
 def derive():
     """The tables that follow from the figures above: JOINTS, LOAD_CASES, SQUATS."""
-    global JOINTS, LOAD_CASES, SQUATS
+    global JOINTS, LOAD_CASES, SQUATS, SHOULDER_TO_GRIP, ELBOW_TO_GRIP, ARM_STRUCTURE
+    ELBOW_TO_GRIP = FOREARM + WRIST_TO_GRIP
+    SHOULDER_TO_GRIP = UPPER_ARM + ELBOW_TO_GRIP
+    ARM_STRUCTURE = [
+        ("upper arm structure", 0.8, UPPER_ARM / 2),
+        ("forearm structure",   0.6, UPPER_ARM + FOREARM / 2),
+        ("hand",                HAND_KG, SHOULDER_TO_GRIP),
+    ]
     single = ("trunk_pitch", "trunk_roll", "trunk_yaw")
     JOINTS = [(n, 1 if n in single else 2, "per_kg", v) for n, v in PER_KG.items()] + [
         # (name, count, basis, value)

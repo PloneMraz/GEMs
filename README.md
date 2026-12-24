@@ -64,7 +64,7 @@ Structure, actuation and energy sit on a single coupled loop — function raises
 
 | Property | GEMs-v0 | GEMs-v1 |
 |---|---|---|
-| Height, joints | 1.65 m, 31 and the hands | the same |
+| Height, joints | 1.65 m, 31 and 6 in each hand | 1.65 m, 31 and the hands |
 | Mass | **82.9 kg** | **~102 kg**; 83–151 across endurance and armour |
 | Free-running endurance | 1.9 h, charged by cable | 2 h, with a dock |
 | Rest | motors off, on a support | asleep for **~years**, bounded by the cells' self-discharge |
@@ -107,7 +107,7 @@ One directory per group, and the body's three design disciplines nest under `har
 | [`hardware/sim-model/`](hardware/sim-model/) | URDF generated from the kinematics, audited against it | ✅ |
 | [`hardware/simulation/`](hardware/simulation/README.md) | GEMs-v0 declared, generated as a MuJoCo model and run through its tasks | ◐ eleven tasks and three falls; grasping, reading, writing and rising to come |
 | [`hardware/design/`](hardware/design/) | Concept art, then industrial design and expressive capability (plan ID) | ◐ concept art |
-| [`hardware/bom/`](hardware/bom/) | EBOM, MBOM and SBOM from one definition, checked against each other; approved manufacturer list, blanks where not yet verified | ◐ 210 parts, one priced |
+| [`hardware/bom/`](hardware/bom/) | EBOM, MBOM and SBOM from one definition, checked against each other; approved manufacturer list, blanks where not yet verified | ◐ 208 parts, two priced |
 | [`versions/`](versions/README.md) | How the versions relate; GEMs-v1, as what it raises over `spec/`, with its own bill of materials and CAD; the ideas for upgrades | ✅ |
 | [`firmware/`](firmware/) | Code that runs directly on the microcontrollers, bare metal or RTOS: joint control, battery management, secure boot and attestation, low-power beacon — and the Real-time Control Layer's balance, reflex and supervisor modules if D-3 makes its computer a microcontroller | ◐ architecture; source awaits a target |
 | [`software/`](software/) | Code that runs under Linux on the embedded computers: capture drivers, feature extraction and compression, sensor fusion, log synchronisation, link management | 🔜 described, no source yet |

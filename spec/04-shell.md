@@ -32,7 +32,7 @@ The outermost layer, removable, over the padding at the joints and over the cove
 
 ## 4.6 Touch
 
-**Hands.** Bought three-axis taxel modules, with the hand chosen under D-6. XELA's uSkin [21]: fingertips of 30 taxels at ~6.5 mm, 71 Hz; flat patches of 16 taxels at 4.7 mm, 133 Hz. **TM.**
+**Hands.** Asked: force in three axes at the fingertips and the palm. The hand chosen, the Linker Hand O6 ([02.6](02-structure-and-motion.md#hands-and-fine-work)), is bought with its maker's touch sensors at both. Neither the manual nor the seller says how many points they have, how fast they read, or whether they feel sideways force and not only pressure: **open**, to be asked of the maker. If they feel pressure only, XELA's uSkin [21] is the part read that feels three axes — fingertips of 30 taxels at ~6.5 mm, 71 Hz; flat patches of 16 at 4.7 mm, 133 Hz — and whether it fits this hand is not known. **TM.**
 
 **Everywhere else GEMs-v0 has no skin.** A touch on the arm, the trunk or the leg is known only through the torque it puts on the joints: that says something pushed and roughly how hard, not where, and a light touch is lost in friction. How light is open.
 

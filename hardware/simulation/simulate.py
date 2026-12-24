@@ -649,7 +649,7 @@ class Catch:
     AHEAD, BACK, ASIDE = (0.33, 0.04, 0.03, 0.04), (0.33, 0.06, 0.0, 0.02), (0.20, 0.04, 0.03, 0.04)
     DRAW = (0.40, 0.04, 0.0, 0.0)
     REACH, WIDE, NARROW = 0.60, 0.62, 0.16      # m from the standing foot: lengthwise; sideways, most and least
-    ARMS = 0.35             # rad, shoulder roll: hands clear of the thighs
+    ARMS, ARMS_IN = 0.55, 0.15      # rad, shoulder roll, and s to get there: hands clear of the thighs
     OVER = 0.6              # of the sole's half: the body is over the foot
     LATE, SINK = 0.08, 0.4  # s past its time a foot may still be on its way down, and m/s it then goes down at
 
@@ -697,7 +697,7 @@ class Catch:
                     self.lift(r, t, next(n for n in r.feet if n != self.last), "draw", self.DRAW)
             else:
                 r.zmp_ref = ref["dcm"] = np.mean(list(at.values()), axis=0)
-        s = smooth((t - self.first) / 0.3)[0]
+        s = smooth((t - self.first) / self.ARMS_IN)[0]
         for k, g in (("l_shoulder_roll", 1), ("r_shoulder_roll", -1)):
             i = r.b.names.index(k)
             ref["pose"][i] = self.pose[i] + (g * self.ARMS - self.pose[i]) * s

@@ -47,13 +47,13 @@ CELLS_S, CELLS_P = gb.PACK_SERIES, AT["parallel"]
 FIXED = [
     # (what, kg, where: link or rule)
     ("cameras, depth sensor, interface; (a) the rest of the head", 1.20, "head"),
-    ("hands, Inspire RH56E2 class", 1.58, "hands"),
+    ("hands, two Linker Hand O6 without what their touch sensors add", 0.74, "hands"),
     ("joint torque sensors, 31 x 110 g", 3.41, "modules"),
     ("impact protectors", 1.10, "segments"),
     ("textile", 0.32, "segments"),
     ("fans 0.90, (a) ducts and heat sinks", 1.50, "torso"),
-    ("compute 0.31, BMS 0.21, one DC-DC 0.11, (a) boards, radios, IMU, storage", 2.50, "torso"),
-    ("(a) harness, foam, fasteners", 3.39, "segments"),
+    ("compute 0.31, BMS 0.21, two DC-DC 0.22, (a) boards, radios, IMU, storage", 2.61, "torso"),
+    ("(a) harness, foam, hand mounts, fasteners", 4.12, "segments"),
 ]
 
 # Rotor inertia, kg mm2: ENCOS manual V3.13. SEmotor's sheet gives none, so

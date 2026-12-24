@@ -38,7 +38,9 @@ The outermost layer, removable, over the padding at the joints and over the cove
 
 ## 4.8 Ventilation and surface temperature
 
-The body is ventilated: forced air enters through slots at the flanks of the pelvis, passes the hot modules, and leaves at the upper back beside the spine, away from the head; the legs have local loops; the pack and the computer have a cool branch of their own. No liquid. The path and the parts were worked out for the heavier body ([GEMs-v1 04.8](../versions/v1/spec/04-shell.md#48-ventilation-and-surface-temperature)), at 98 CFM on people's gait at 1.0 m/s and seven bought fans, 0.9 kg. **GEMs-v0's own heat has not been computed**; its mass allowance holds the same seven fans.
+The body is ventilated: forced air enters through slots at the flanks of the pelvis, passes the hot modules, and leaves at the upper back beside the spine, away from the head; the legs have local loops; the pack and the computer have a cool branch of their own. No liquid. The path was worked out for the heavier body ([GEMs-v1 04.8](../versions/v1/spec/04-shell.md#48-ventilation-and-surface-temperature)); the heat, the flow and the fans below are GEMs-v0's own ([electrical §6p](../hardware/electrical/README.md#6p-gems-v0s-heat-and-its-fans--d-18-2026-12-25)).
+
+**Seven fans of one kind, and none of the modules' own** (Plone, 2026-12-25, [plan D-18](../plan/PLAN.md#3-decisions-that-block-everything-else)). Two draw in at the flanks of the pelvis, two blow out at the upper back, one serves each lower leg and one the computers. Ducts lead the air straight onto the hot modules. The joints shed 457 W walking like people at 1.0 m/s and 701 on a robot's gait, the stress case, which asks 1.37 m³/min through the hips and trunk and 0.47 through a lower leg for air that warms by 15 K; the computers' branch asks 1.08 for 10 K. The fans run from the regulated 24 V rail, before the main contactor, so they keep their speed as the pack empties and go on cooling after the motors are cut.
 
 **Operating environment.** Ambient **20–40 °C**, indoors. No rain, no standing in water, no direct contact with strong heat. Protection against splashes is open. A replaceable filter behind each slot, checked before use.
 
@@ -51,6 +53,6 @@ The body is ventilated: forced air enters through slots at the flanks of the pel
 | Palms and the front of the trunk | **≤ 36 °C**, or no more than 2 K above ambient when ambient is above 34 °C — a comfort target | Plone, 2026-11-24 |
 | Any surface above its limit | Marked with ISO 7010 W017 [42] | — |
 
-**Noise: at most 57 dB(A) at 1 m** from all the fans together (Plone, 2026-11-24).
+**Noise: at most 57 dB(A) at 1 m** from all the fans together (Plone, 2026-11-24). The seven chosen give 53.5 at full speed in free air, before ducts and louvres change it, and less when they run slower.
 
 **Operating point: `⟦CTRL⟧`.**

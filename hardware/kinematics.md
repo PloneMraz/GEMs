@@ -107,7 +107,7 @@ For a ~1.65 m body (D-8, 2026-09-26; 1.75 m before), taken from ordinary human p
 | Shoulder to fingertip | **~0.76 m** — with GEMs-v0's hand, 177 mm long |
 | Shoulder to elbow | ~0.30 m |
 | Elbow to wrist | ~0.25 m |
-| Wrist roll to the hand's face | 0.032 m — the wrist roll module's radius of 26.5 mm and a plate, `⟦IMPL⟧` |
+| Wrist roll to the hand's face | 0.032 m — the wrist roll module's radius of 26.5 mm and a plate, `⟦IMPL⟧`, drawn here and made by a service, no bought one being found (plan D-18): four M3 on a 20 mm square at the hand, by its manual |
 | Wrist roll to grip centre | **0.110 m** — a handle of 25 to 40 mm settles 74 to 79 mm past the hand's face |
 | Shoulder to grip centre | **0.66 m** — the lever a held object acts on |
 | Elbow to grip centre | 0.36 m |

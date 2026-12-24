@@ -8,6 +8,7 @@ The joint modules of GEMs-v0, six models that [spec 02.6](../../../spec/02-struc
 |---|---|
 | [`generate_modules.py`](generate_modules.py) | The modules' dimensions, the layout, the generator in FreeCAD, and the audit |
 | [`bearings.py`](bearings.py) | The leg's bearings, at the three axes of the hip and the two of the ankle: places, loads, the shapes round them, and how far the hip turns past them; the last needs numpy |
+| [`fasteners.py`](fasteners.py) | The screws and pins at each module's faces against its peak torque |
 | `gems-modules.step` | Generated — the six modules, each as its body, cover and output, in millimetres |
 | `gems-module-layout.step` | Generated — the 31 module envelopes in place, with the leg's linkages and bearings, illustration, facing FreeCAD's *Front* as the [skeleton](../skeleton/README.md#two-frames-one-rotation) does |
 | [`layout.csv`](layout.csv) | Generated — where each module sits, how far it stands outside the segment envelopes, how far its joint turns before two modules touch |
@@ -20,8 +21,9 @@ The joint modules of GEMs-v0, six models that [spec 02.6](../../../spec/02-struc
 python3 hardware/mechanical/modules/generate_modules.py          # build, audit, write
 python3 hardware/mechanical/modules/generate_modules.py --check  # build and audit, write nothing
 python3 hardware/mechanical/modules/bearings.py                  # the bearings' loads and the hip's travel; needs numpy
+python3 hardware/mechanical/modules/fasteners.py                 # screws and pins; GEMs-v0 only
 python3 hardware/mechanical/modules/pack_fit.py --turn           # the joints turned, the pack against the modules; needs numpy
-# each takes --version v1
+# the others take --version v1
 ```
 
 Needs FreeCAD 1.1, as the skeleton does. `gems-modules.step` is a drawing of bought parts for layout, not a manufacturing file, and not the makers' own CAD, which was not obtained.
@@ -131,7 +133,27 @@ The share is the force over its rating plus the bending over its own, under the 
 
 **In the discs**, at the module's 75 Nm peak and the worst tilt: 146 MPa in shear and up to 386 in bending, at the inner edge. They add about 3.5 arc minutes of twist at that peak, against the 10 of play ENCOS gives the reducer. Spring steel stands that once. **Fatigue is not checked**, and the inner edge, where the disc is welded to its boss, is where it would start. The plate's tabs see 44 MPa.
 
-**Made, not bought.** The plate and the coupling do nothing but join bought parts to this body, so they are drawn here, for a shop to cut and weld. A first search found no bought coupling for 75 Nm that could be confirmed to fit 53 × 14.5 mm; one that does would take its place. **Open besides:** the material; the pins, which must carry most of the torque where the makers' M3 and M4 circles cannot hold it by friction; and the joint torque sensor that the bill of materials puts at every output, for which no room is drawn.
+**Made, not bought.** The plate and the coupling do nothing but join bought parts to this body, so they are drawn here, for a shop to cut and weld. A first search found no bought coupling for 75 Nm that could be confirmed to fit 53 × 14.5 mm; one that does would take its place. **Open besides:** the material; and in GEMs-v1 the joint torque sensor that its bill of materials puts at every output, for which no room is drawn.
+
+## Screws and pins, 2026-12-25
+
+A bolted face passes torque by the friction its screws press out of it. [`fasteners.py`](fasteners.py) sets that against each module's peak torque, with the holes of the makers' drawings (Plone, [plan D-18](../../../plan/PLAN.md#3-decisions-that-block-everything-else)). The screws are ISO 4762 socket head cap screws of class 12.9.
+
+| Module | Peak | Screws at the output | Friction holds | Pins at the output | All the torque on the pins |
+|---|---|---|---|---|---|
+| EC-A10020-P2-24 | 330 Nm | 6 × M5 on 50 mm | 84% | 3 × 6 mm on 35 | 222 MPa in shear, 210 on the hole |
+| EC-A4315-P2-36 | 75 Nm | 6 × M3 on 26 mm | 68% | 3 × 4 mm on 26 | 153 and 160 |
+| EC-A3814-H14-107 | 60 Nm | 6 × M4 on 17 mm | 97% | 6 × 4 mm on 24 | 66 and 48 |
+| EC-A8116-P1-18 | 130 Nm | 6 × M4 on 50 mm | 132% | none printed | — |
+| EC-A10020-P1-12 | 150 Nm | 3 × M4 on 38 mm | **43%** | **none printed** | — |
+
+**The first three get dowel pins**, ISO 8734, hardened. Their holes are held to 0.01 mm, and the manual names the like holes in the EC-A3814's front face pin holes. The last column is the worst case, the screws carrying nothing. What the module's output is made of, and so what its holes stand, is not published. **At the fixed faces**, front and rear, friction holds at least 129% at every module.
+
+**Open: shoulder pitch and roll.** The EC-A10020-P1-12's drawing shows three slots of 7 mm in the output and no pin holes. Whether the slots are meant to take the torque is not said; its 38 mm circle is scaled, not printed. Shoulder pitch and roll themselves ask 58 Nm or less in the declared load cases, under the 65 that friction holds; a fall is not counted. SEmotor's sheet for trunk roll prints no holes at all.
+
+**No thermal pad or grease goes between these faces.** It would lower the friction that the table counts on. The heat leaves by the air instead ([spec 04.8](../../../spec/04-shell.md#48-ventilation-and-surface-temperature)).
+
+**What the figures rest on.** The preload is VDI 2230's, 90% of yield with a friction of 0.12 in the thread, by our own code: 4.4 kN for M3, 7.6 for M4, 12.4 for M5. The 0.15 between the faces is assumed. Nothing is taken off for settling or for the spread of a torque wrench, and ENCOS states no tightening torque: the EC-A8116's front thread, 5.5 mm deep, may ask for less than class 12.9 allows, and has more than three times the friction it needs.
 
 ## What it shows
 

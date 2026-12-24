@@ -144,10 +144,10 @@ One directory per group, and the body's three design disciplines nest under `har
 | ◐ | GEMs-v0 in simulation — thirteen tasks and three falls done; reaching, reading, writing and rising to come ([`hardware/simulation/`](hardware/simulation/README.md)) |
 | 🔜 | Firmware source, and the real-time control code (the board is chosen, not bought) |
 | 🔜 | Feature extraction, fusion, link management |
-| ✅ | Component selection, sourced — actuators, power, compute, bus, materials, reducers, GEMs-v0's hand, sensors and computers |
+| ✅ | Component selection, sourced — actuators, power, compute, bus, materials, reducers, GEMs-v0's hand, sensors, computers and fans |
 | ✅ | Actuator torque density reconciled with `f_act` — peak over module mass, a bought module declared at each joint since 2026-11-23, the basis declared, the trunk sized from measured human strength, the arms from a declared 15 kg payload; `f_act` split into its scaling and fixed parts |
 | ✅ | Work plan to a complete design — decisions, packages, firmware and software task lists ([`plan/`](plan/PLAN.md)) |
-| ◐ | EBOM, MBOM and SBOM — 223 part numbers for GEMs-v0 and 235 for GEMs-v1, 59 routings each, CycloneDX SBOM; sources and prices filled only where verified ([`hardware/bom/`](hardware/bom/)) |
+| ◐ | EBOM, MBOM and SBOM — 214 part numbers for GEMs-v0 and 235 for GEMs-v1, 58 and 59 routings, CycloneDX SBOM; sources and prices filled only where verified ([`hardware/bom/`](hardware/bom/)) |
 | ◐ | Mechanical CAD — the skeleton, the joint modules and the pack laid out, the leg's linkages, bearings and joinings as illustration; no structure, no part drawings ([`hardware/mechanical/`](hardware/mechanical/)) |
 | 🔜 | Electrical schematics |
 

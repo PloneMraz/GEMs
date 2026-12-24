@@ -76,7 +76,7 @@ GEMs-v0 is protected against **its own falls and everyday knocks**, and nothing 
 | Plastic cover | 2.2 kg |
 | **Body** | **82.9 kg** |
 
-**The fixed mass is an allowance.** It is listed part by part in [`body.py`](../hardware/simulation/body.py); about 9.5 kg of it rests on no part's figure — the joint locks, the harness, the foam, the boards, the ducts — so whether 15 kg is enough is not shown ([BOM](../hardware/bom/README.md#the-fixed-mass-bottom-up-2026-11-23)).
+**The fixed mass is an allowance.** It is listed part by part in [`body.py`](../hardware/simulation/body.py); about 9.6 kg of it rests on no part's figure — the joint locks, the harness, the foam, the boards, the ducts — so whether 15 kg is enough is not shown ([BOM](../hardware/bom/README.md#the-fixed-mass-bottom-up-2026-11-23)).
 
 **Cross-check.** A real 1.2 m, 35 kg, 25-DOF humanoid scaled by the cube of height, `(1.65/1.2)³ = 2.60`, gives **~91 kg** at 1.65 m: the same order, by another road.
 

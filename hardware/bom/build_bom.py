@@ -149,6 +149,10 @@ AXIS_BEARING = {"hip_roll": ("2", "%s kN static each, one before and one behind 
 JOINED = {"hip_pitch": ("Holding plate, module housing", "1.5 mm steel, on the housing's ten front M4, clamped in the joint's link by two tabs; 330 Nm; the module set within 0.015 mm of the joint's axis"),
           "hip_yaw": ("Coupling, two steel discs", "75 Nm; discs of 0.3 mm, 9 mm apart; 53 mm across, 14.5 long with the flange"),
           "ankle_roll": ("Coupling, two steel discs", "75 Nm; discs of 0.3 mm, 9 mm apart; 53 mm across, 14.5 long with the flange")}
+# Pins that carry what friction under the output's screws does not (fasteners.py,
+# plan D-18): GEMs-v0's, by the module at the joint. GEMs-v1's joints are not
+# checked yet.
+SCREW_NOTE = "ISO 4762 socket head cap screws, class 12.9 (plan D-18); lengths from the CAD; the module makers state no tightening torque"
 LINK_CHILDREN = [
     (11, "Crank set, 1:1 linkage", "MFG", "MAKE", "1"),
     (12, "Rod with two rod ends, 1:1 linkage", "OTS", "BUY", "2"),
@@ -173,6 +177,9 @@ SOFTWARE = [
 
 # Manufacturing-only items: in the MBOM, never in the EBOM. GEM-50020, reducer
 # grease, left with the in-house module: a bought module comes sealed.
+# GEMs-v0's cover has no layers to bond, so it has no GEM-50040; its thermal pad
+# lies under the converters only, not in a bolted face that carries torque by
+# friction (plan D-18).
 CONSUMABLES = [
     ("GEM-50010", "Threadlocker, medium strength", "ML"),
     ("GEM-50030", "Thermal interface material", "G"),
@@ -186,9 +193,23 @@ UPG_PARENTS = {"GEM-18080", "GEM-18090"}
 
 
 # Parts only one version has, among those listed in tables below.
-ONLY_V1 = {"GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13310", "GEM-13320", "GEM-13340", "GEM-13350", "GEM-40050"}
+ONLY_V1 = {"GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13310", "GEM-13320", "GEM-13340", "GEM-13350", "GEM-40050", "GEM-50040"}
 ONLY_V0 = {"GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155",
            "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13171", "GEM-13180", "GEM-13190", "GEM-13311"}
+
+
+def fasteners():
+    """hardware/mechanical/modules/fasteners.py: screws and pins at the modules' faces."""
+    sys.path.insert(0, str(HERE.parent / "mechanical" / "modules"))
+    import fasteners as f
+    return f
+
+
+def screw_text(fast, model):
+    """The screws that a module's threaded holes take."""
+    faces = {"front": "front", "out": "output", "rear": "rear"}
+    got = ["%s %d x M%d" % (faces[f], n, d) for f, n, d, _ in fast.screws(model)]
+    return "the module's holes: " + "; ".join(got) if got else "the maker's sheet prints no holes"
 
 
 def bearing_loads(sz):
@@ -232,6 +253,7 @@ def build(version="v0"):
     root, sz, at = sizing("v0"), sizing(version), point(version)
     mass = sz.REF_MASS
     torque = {name: t for name, _, t, _ in sz.torque_table(mass)}
+    fast = fasteners()
     bearing = {what.replace(" ", "_"): "%.2f" % kn for what, _, _, kn, _ in bearing_loads(sz)}
     raises = [n for n in sz.JOINT_MODULE if sz.JOINT_MODULE[n] != root.JOINT_MODULE[n]]
     for pn, d, parent, ref, mb in SOFTWARE:
@@ -243,6 +265,8 @@ def build(version="v0"):
                       "Virtual part: version recorded at programming. Nothing built yet."),
                life="UPG" if upg else "CONCEPT")
     for pn, d, uom in CONSUMABLES:
+        if not v1 and pn in ONLY_V1:
+            continue
         b.part(pn, d, "CONS", "BUY", uom=uom, level="L0", ref="MBOM only")
 
     # -- joints: one part number per joint type, shared left/right ---------
@@ -267,11 +291,20 @@ def build(version="v0"):
                           level="L2", req="%.0f Nm peak at %.1f kg of body (spec 02.6)" % (nm, mass),
                           notes=("D-2: %s %s declared at this joint (spec 02.6), %g/%g Nm peak/continuous, "
                                  "%g rpm at 48 V; alternates in avl.csv; not procured; " % (mk, model, peak, cont, rpm)) + n)
+            if off == 9 and not v1:
+                kw = dict(req=screw_text(fast, sz.module(name)[1]), notes=SCREW_NOTE)
             b.part(cpn, "%s, %s%s" % (desc, name.replace("_", " "), ", for GEMs-v1's loads" if off == 10 and name in raises else ""), cat, mb,
                    uom="SET" if off == 9 else "EA", ref=ref, **kw)
             b.use(pn, cpn)
             if off == 10:
                 b.use(cpn, "GEM-40010")
+        pins = None if v1 else fast.pins(sz.module(name)[1])
+        if pins:
+            n, d, depth, pcd = pins
+            b.use(pn, b.part("GEM-2%02d15" % idx, "Dowel pin, output, %s" % name.replace("_", " "), "OTS", "BUY",
+                             ref="plan D-18; hardware/mechanical/modules", level="L1",
+                             req="ISO 8734, hardened steel, %g mm; %g mm deep in the module's output, on %g mm; carries what the screws' friction does not at %g Nm" % (d, depth, pcd, sz.module(name)[2]),
+                             notes="length and fit from the CAD"), str(n))
         for off, desc, cat, mb, q in LINK_CHILDREN if name in LINKED[version] else ():
             kw = dict(req="rods: " + LINKED[version][name] if off == 12 else "arm 45 mm, a choice")
             b.use(pn, b.part("GEM-2%02d%02d" % (idx, off), "%s, %s" % (desc, name.replace("_", " ")), cat, mb,
@@ -479,7 +512,8 @@ def build(version="v0"):
                                notes="OPEN: which way and how finely its touch sensors measure; whether it survives a fall on it"))
             b.use(hand, b.part("GEM-%d" % (14950 + o), "Hand mount, wrist roll to hand, %s" % side, "MFG", "MAKE", level="L1",
                                ref="hardware/kinematics.md 2", req="holds the hand's face %g mm below the wrist roll axis" % (1000 * sz.HAND_MOUNT),
-                               notes="the hand's face takes M3 screws; not drawn"))
+                               notes="to the hand: four M3 on a 20 mm square; to the module: EC-A3814's output, six M4 on 17 mm and six pins on 24 "
+                                     "(plan D-18); no bought adapter found; made by a service; not drawn"))
         else:
             b.use(hand, S("GEM-%d" % (14910 + o), "Hand structure, %s" % side))
             b.use(hand, b.part("GEM-%d" % (14920 + o), "Finger actuator, %s" % side, "OTS", "BUY",
@@ -571,11 +605,17 @@ def build(version="v0"):
     b.use(vent, b.part("GEM-18510", "Cooling fan, axial, 48 V", "OTS", "BUY", mass="0.128",
                        basis="candidate Delta FFB0948VH-F00, 128 g, maker's specification",
                        level="L1", ref="spec 04.8; hardware/electrical 6i",
-                       req=("~142 CFM in all at 1.0 m/s, ~87 at 0.5 m/s, against filters, louvres and ducts; " if v1 else
-                            "flow not computed for GEMs-v0: GEMs-v1's fans, held until it is; ") +
+                       req="~142 CFM in all at 1.0 m/s, ~87 at 0.5 m/s, against filters, louvres and ducts; "
                            "-10 to +60 C; all fans together <= 57 dB(A) at 1 m at full flow (spec 04.8)",
                        notes="count from the zones of spec 04.8, a first figure; module fans at the shrouds "
-                             "not yet chosen; candidates in avl.csv"),
+                             "not yet chosen; candidates in avl.csv") if v1 else
+                b.part("GEM-18511", "Cooling fan, axial, 24 V, speed set by PWM", "OTS", "BUY", mass="0.110",
+                       basis="Sanyo Denki 9GA0824P4G001, 110 g, maker's page",
+                       level="L1", ref="spec 04.8; plan D-18; hardware/electrical 6p",
+                       req="1.37 m3/min through the hips and trunk, 0.47 through a lower leg, 1.08 through the computers' branch; "
+                           "all seven together <= 57 dB(A) at 1 m at full speed (spec 04.8)",
+                       notes="D-18, 2026-12-25. No fans of the modules' own: ducts blow on them. OPEN: what sets the speed; "
+                             "the ducts' and louvres' pressure drop; room for 80 mm in the shank"),
           "7", "2 intake, 2 exhaust, 1 per lower leg, 1 for the compute branch")
     b.use(vent, b.part("GEM-18520", "Air filter media, slot filters", "MATL", "BUY", uom="M2",
                        level="L1", ref="spec 04.8",
@@ -585,7 +625,8 @@ def build(version="v0"):
           "0.14", "intake and exhaust of each branch at 1 m/s face velocity, 1.0 m/s walking")
     b.use(vent, b.part("GEM-18530", "Duct and module shroud set", "MFG", "MAKE", uom="SET",
                        level="L0", ref="spec 04.8; plan M-11",
-                       req="spine duct along the coupled trunk segments; shrouds at the hip, knee and ankle modules",
+                       req="spine duct along the coupled trunk segments; " + ("shrouds at the hip, knee and ankle modules" if v1 else
+                           "the flow led straight onto the hip, knee and ankle modules, which have no fans of their own (plan D-18)"),
                        notes="geometry from plan M-2 and M-11; drawn by GEMs, made by a bought service"))
 
     # Upgrades (versions/upgrades.md): in GEMs-v1's item master, not in the structure.
@@ -695,12 +736,15 @@ def build_mbom(b, roots):
         op(asm, "WC-PROG", "%s %s" % (verb, c["description"].lower()),
            l["child"], l["qty"], l["qty_basis"])
 
+    v0 = "GEM-18511" in b.parts
     for asm in sorted(children):
         p = b.parts[asm]
         if asm.startswith("GEM-2") and p["category"] == "ASSY":          # joint
             name = p["description"].split(", ", 1)[1]
             steps = [("Adapter", "Prepare adapter", None),
-                     ("Actuator module", "Mount actuator module to adapter; thermal interface", "GEM-50030"),
+                     ("Actuator module", "Mount actuator module to adapter, faces clean and dry" if v0 else
+                      "Mount actuator module to adapter; thermal interface", None if v0 else "GEM-50030"),
+                     ("Dowel pin", "Fit the pins into the output and what it turns", None),
                      ("Joint torque sensor", "Install joint torque sensor at the output", None),
                      ("Bearing, joint axis", "Press the axis's bearings into their brackets; fit the joint's link between them", None),
                      ("Holding plate", "Bolt the holding plate to the housing's front; set the module to the joint's axis, then clamp the tabs", None),
@@ -709,7 +753,7 @@ def build_mbom(b, roots):
                      ("Rod with", "Fit rods between the cranks; set both to one length", None),
                      ("Fastener set", "Fasten and torque to drawing", "GEM-50010")]
             have = [b.parts[l["child"]]["description"] for l in children[asm]]
-            steps = [x for x in steps if x[0] not in ("Bearing, joint axis", "Holding plate", "Coupling", "Crank set", "Rod with", "Joint torque sensor") or any(d.startswith(x[0]) for d in have)]
+            steps = [x for x in steps if x[0] not in ("Dowel pin", "Bearing, joint axis", "Holding plate", "Coupling", "Crank set", "Rod with", "Joint torque sensor") or any(d.startswith(x[0]) for d in have)]
             for key, text, cons in steps:
                 l = line(asm, key)
                 op(asm, "WC-JNT", text, l["child"], l["qty"], l["qty_basis"])
@@ -751,7 +795,10 @@ def build_mbom(b, roots):
             else:
                 op(asm, wc, "Install %s" % c["description"][0].lower() + c["description"][1:],
                    l["child"], l["qty"], l["qty_basis"])
-        if asm == "GEM-18000":
+        if asm == "GEM-13100" and v0:
+            op(asm, wc, "(consumable) %s, under the converters" % b.parts["GEM-50030"]["description"],
+               "GEM-50030", "", AS_CONSUMED)
+        if asm == "GEM-18000" and not v0:
             op(asm, wc, "(consumable) %s" % b.parts["GEM-50040"]["description"],
                "GEM-50040", "", AS_CONSUMED)
         if asm == "GEM-19000":
@@ -805,11 +852,13 @@ SBOM_SOURCES = [
     ("versions/v1/raised.py", "library", TOOL, "What GEMs-v1 raises over GEMs-v0, as the tools read it", []),
     ("hardware/electrical/actuator_sizing.py", "application", TOOL, "Joint torque table and actuator sizing", ["versions/v1/raised.py"]),
     ("hardware/mechanical/modules/bearings.py", "application", TOOL, "Joint bearings: places, loads and clearances", ["hardware/electrical/actuator_sizing.py"]),
+    ("hardware/mechanical/modules/generate_modules.py", "application", TOOL, "Joint modules, layout and generator in CAD (FreeCAD)", ["hardware/mechanical/modules/bearings.py", "scripts/gems_budget.py", "hardware/mechanical/skeleton/generate_skeleton.py", "hardware/sim-model/generate_urdf.py"]),
+    ("hardware/mechanical/modules/fasteners.py", "application", TOOL, "Screws and pins at the modules' faces against their peak torque", ["hardware/mechanical/modules/generate_modules.py", "hardware/electrical/actuator_sizing.py"]),
     ("scripts/gems_budget.py", "application", TOOL, "Mass-energy-power budget model and spec check", ["hardware/electrical/actuator_sizing.py"]),
     ("protocol/assess.py", "application", TOOL, "Conformance assessment of the simulated body", ["reference/audit_log.py", "reference/agency.py", "scripts/gems_budget.py"]),
     ("hardware/sim-model/generate_urdf.py", "application", TOOL, "URDF generator and audit", ["hardware/electrical/actuator_sizing.py"]),
     ("hardware/mechanical/skeleton/generate_skeleton.py", "application", TOOL, "CAD skeleton generator (FreeCAD) and audit against the URDF", ["hardware/sim-model/generate_urdf.py"]),
-    ("hardware/bom/build_bom.py", "application", TOOL, "EBOM, MBOM and SBOM generator and check", ["hardware/electrical/actuator_sizing.py", "scripts/gems_budget.py", "hardware/mechanical/modules/bearings.py"]),
+    ("hardware/bom/build_bom.py", "application", TOOL, "EBOM, MBOM and SBOM generator and check", ["hardware/electrical/actuator_sizing.py", "scripts/gems_budget.py", "hardware/mechanical/modules/bearings.py", "hardware/mechanical/modules/fasteners.py"]),
     ("realtime_config/check_timing.py", "application", TOOL, "Timing table check against the specification and the firmware architecture", []),
 ]
 

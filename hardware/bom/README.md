@@ -99,14 +99,14 @@ The summary at the top of each `EBOM.md` is the current count. At the time of wr
 
 | | GEMs-v0 | GEMs-v1 |
 |---|---|---|
-| Part numbers | 202 | 235 |
-| of them software images, consumables | 7, 5 | 10, 5 |
+| Part numbers | 214 | 235 |
+| of them software images, consumables | 7, 4 | 10, 5 |
 | Left open; on the upgrade path | 0; 0 | 2; 9 |
-| Operations, routings | 362, 58 | 387, 59 |
-| Parts with candidates only | 34 | 40 |
-| Mass from known figures | 50.9 of 82.9 kg | 57.4 of 102.3 kg |
+| Operations, routings | 357, 58 | 387, 59 |
+| Parts with candidates only | 33 | 40 |
+| Mass from known figures | 50.7 of 82.9 kg | 57.4 of 102.3 kg |
 
-In both, the Jetson T5000 module is selected and the price of the AKH70-16, on eight candidate lines, is verified. GEMs-v0 adds its hand, the Linker Hand O6, selected and priced on 2026-12-24, and its sensors, selected the same day: two of the seven kinds priced, the two cameras (plan D-12). Its computers followed the same day (plan D-3, D-13), of which the OBC's module has a verified price, and its power parts (plan D-14), of which the contactor, the 12 V converter and the 5 V regulator have one; its router and its beacon radio (plan D-16, D-7) have none. The rest is blank rather than guessed.
+In both, the Jetson T5000 module is selected and the price of the AKH70-16, on eight candidate lines, is verified. GEMs-v0 adds its hand, the Linker Hand O6, selected and priced on 2026-12-24, and its sensors, selected the same day: two of the seven kinds priced, the two cameras (plan D-12). Its computers followed the same day (plan D-3, D-13), of which the OBC's module has a verified price, and its power parts (plan D-14), of which the contactor, the 12 V converter and the 5 V regulator have one; its router and its beacon radio (plan D-16, D-7) have none, nor have its fans, threadlocker, thermal pad and cable ties (plan D-18). The rest is blank rather than guessed.
 
 The notes in `avl.csv` on what a joint needs were mostly written for GEMs-v1; where a row is GEMs-v0's own, its note says so.
 
@@ -114,7 +114,7 @@ Prices were looked for on 2026-09-26. Most supplier pages were unreachable from 
 
 ## The fixed mass, bottom-up (2026-11-23)
 
-**GEMs-v0** holds 15 kg of fixed mass and **GEMs-v1** 20. The count below was made for GEMs-v1. Its parts with a figure that GEMs-v0 also has — with GEMs-v0's own sensors (0.61 kg: depth camera 0.164, reading camera 0.007, loudspeaker 0.045, inertial unit 0.009, two force sensors in the feet 0.38) and computers (0.42 kg: carrier 0.136, real-time computer 0.20, five bridges 0.075, log storage 0.009), its router (0.45 kg, without antennas) in place of the cameras and the LiDAR, its own hands at 0.74 kg the pair and its own power parts (0.44 kg: contactor 0.19, two converters 0.228, 5 V regulator 0.002, charging inlet 0.015) in place of the converter — take about 5.5 kg, GEMs-v0 having no joint torque sensors since 2026-12-24 (plan D-17), which leaves about 9.5 kg of the 15 for everything without a figure: the twelve joint locks, estimated at 2 to 8 kg, the harness, the foam, the slot filters, the ducts, the boards, the enclosure, the relays, the fuse and its holder, the converters' heat sinks, the microphones' board, the boards of the force sensors, the router's antennas and their cables, the OBC, the edge module's heat sink, the hands' mounts and touch sensors, and the fasteners. Whether 15 kg is enough is not shown either. GEMs-v0's module set keeps its 5% margin up to about 23.7 kg of fixed mass at the same endurance, a body of 96.5 kg, so a shortfall there costs mass and not a new set.
+**GEMs-v0** holds 15 kg of fixed mass and **GEMs-v1** 20. The count below was made for GEMs-v1. Its parts with a figure that GEMs-v0 also has — with GEMs-v0's own sensors (0.61 kg: depth camera 0.164, reading camera 0.007, loudspeaker 0.045, inertial unit 0.009, two force sensors in the feet 0.38) and computers (0.42 kg: carrier 0.136, real-time computer 0.20, five bridges 0.075, log storage 0.009), its router (0.45 kg, without antennas) in place of the cameras and the LiDAR, its own hands at 0.74 kg the pair, its own fans (0.77 kg, seven of 0.110) and its own power parts (0.44 kg: contactor 0.19, two converters 0.228, 5 V regulator 0.002, charging inlet 0.015) in place of the converter — take about 5.4 kg, GEMs-v0 having no joint torque sensors since 2026-12-24 (plan D-17), which leaves about 9.6 kg of the 15 for everything without a figure: the twelve joint locks, estimated at 2 to 8 kg, the harness, the foam, the slot filters, the ducts, the boards, the enclosure, the relays, the fuse and its holder, the converters' heat sinks, the microphones' board, the boards of the force sensors, the router's antennas and their cables, the OBC, the edge module's heat sink, the hands' mounts and touch sensors, and the fasteners, of which the screws and pins at the joint modules' faces come to about 0.9 kg by our own reckoning. Whether 15 kg is enough is not shown either. GEMs-v0's module set keeps its 5% margin up to about 23.7 kg of fixed mass at the same endurance, a body of 96.5 kg, so a shortfall there costs mass and not a new set.
 
 GEMs-v1's mass loop holds **20 kg** of fixed mass — compute, sensors, hands, the shell's padding, tactile skin and textile, the harness ([spec 02.5](../../versions/v1/spec/02-structure-and-motion.md#25-mass-envelope): 15–25 kg, `⟦IMPL⟧`). It is an allowance, not a sum. Built up here from the EBOM, part by part, each with one of three bases: a figure the maker or a seller states for the part's rank-1 candidate, which the EBOM carries; a figure for a comparable bought part, where the part has no candidate, kept here and not in the EBOM; or none.
 

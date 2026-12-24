@@ -52,7 +52,7 @@ FIXED = [
     ("(a) joint locks, 12", 2.40, "locks"),
     ("impact protectors", 1.10, "segments"),
     ("textile", 0.32, "segments"),
-    ("fans 0.90, (a) ducts and heat sinks", 1.50, "torso"),
+    ("fans 0.77, (a) ducts and heat sinks", 1.50, "torso"),
     ("computers 0.73, power 0.65, router 0.45, IMU 0.01, (a) OBC, boards, relays, fuse, heat sinks", 3.24, "torso"),
     ("(a) harness, foam, hand mounts, fasteners", 4.12, "segments"),
 ]

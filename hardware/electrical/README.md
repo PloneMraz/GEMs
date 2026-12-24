@@ -24,7 +24,7 @@ The joints, their torques and their modules are in [spec 02.6](../../spec/02-str
 
 The set holds up to 101.4 kg of body. **The nearest limit is the squat with 12 kg**: the knee holds its 110 Nm for about 144 s on the maker's bench, against 30 s asked. The knee is held to 89.8 rpm, the speed a simulated robot used against a 1.0 m/s push (§6e); GEMs-v0's own [recovery step](../simulation/README.md#how-it-catches-itself) against 0.6 m/s takes up to 88 forward and sideways; backward, in the draws where one step is not enough, up to 118, more than the module's 104.6. It needs at least 35.0 V, so in the last part of the discharge, down to 30 V, it is not reached. The level does not choose the leg modules: walking's RMS does, as the table says.
 
-**Not computed for GEMs-v0:** the heat and the airflow of §6h to §6j, whose bodies weigh 98 to 107 kg, and any lighter arm module from makers not read yet.
+**The heat and the airflow** of §6h to §6j are for bodies of 98 to 107 kg; GEMs-v0's are in [§6p](#6p-gems-v0s-heat-and-its-fans--d-18-2026-12-25). **Not looked for:** a lighter arm module from makers not read yet.
 
 ---
 
@@ -123,7 +123,7 @@ The pack is 12 cells in series and 4 in parallel, 30.0 to 50.4 V, 46 A continuou
 ```
 pack ─ fuse ─┬─ BMS, always-on 3.3 V
              ├─ 12 V ─ computers, cameras, microphones ─ 5 V ─ CAN bridges
-             ├─ 24 V ─ hands, foot sensors, coils, router
+             ├─ 24 V ─ hands, foot sensors, coils, router, fans
              ├─ contactor (pre-charge relay and resistor beside it) ─ 31 joint modules
              └─ charging relay ─ inlet ┄ cable ┄ charger
 ```
@@ -142,7 +142,7 @@ pack ─ fuse ─┬─ BMS, always-on 3.3 V
 
 **Looked at and left.** Enepaq's Tiny BMS switches 50 A continuously and 150 A for under 10 s, and its maker's pages could not be read. RoboteQ's BMS1060 does the BMS's, contactor's and charging relay's work in 0.25 kg, but a seller marks its current version as not for new designs.
 
-**Open.** What drives the coils: the BMS's outputs carry 0.175 A and the contactor's coil takes 0.25. The pre-charge resistor. How the contactor is measured open, which the last step but one of [the stop command](../../spec/07-firmware-and-software.md#78-the-stop-command) needs: its maker sells it with an auxiliary contact too, rated from 100 mA at 8 V [46]; the version chosen has none. Where braking energy goes when the pack is full. Whether the fuse carries 139 A, 1.11 times its rating, for 30 s. The converters' heat, about 28 W at 230 W of 12 V, is not in the flow of the compute branch.
+**Open.** What drives the coils: the BMS's outputs carry 0.175 A and the contactor's coil takes 0.25. The pre-charge resistor. How the contactor is measured open, which the last step but one of [the stop command](../../spec/07-firmware-and-software.md#78-the-stop-command) needs: its maker sells it with an auxiliary contact too, rated from 100 mA at 8 V [46]; the version chosen has none. Where braking energy goes when the pack is full. Whether the fuse carries 139 A, 1.11 times its rating, for 30 s. The converters' heat, about 28 W at 230 W of 12 V, is in the flow of the compute branch since 2026-12-25 (§6p).
 
 ## 4. Compute
 
@@ -199,7 +199,7 @@ The joint modules of ENCOS speak CAN at 1 Mbps, so ENCOS's own bridge joins them
 | Secure element | The TPM 2.0 on the real-time computer's board | Already there, on the computer that keeps the log [52] |
 | Beacon | Raytac AN54LQ-15, chip antenna | nRF54L15: keys kept in a unit of their own, a clock that runs while the rest is off; certified, 13.7 × 9.5 mm, with a demo board to measure on [53][54] |
 
-**Its supply.** The router takes 9–50 V and the full pack is 50.4, so it is not fed from the pack. It takes the 24 V rail, which has the more room: about 8 A of 12.5 with it.
+**Its supply.** The router takes 9–50 V and the full pack is 50.4, so it is not fed from the pack. It takes the 24 V rail, which has the more room: about 8 A of 12.5 with it, 9.5 with the fans since 2026-12-25.
 
 **How the computers are joined.** The edge module, the real-time computer and the OBC each take a port of the router's switch. The real-time computer's other port is the joints' EtherCAT. The OBC so reaches the real-time computer when the edge module fails. When the router itself fails, the real-time computer is cut from both sources of commands, and its supervisor brings the body to a supported posture ([spec 07.3](../../spec/07-firmware-and-software.md#73-what-the-real-time-code-must-guarantee)); a second way, by a serial port or a network adapter on USB, is open.
 
@@ -854,6 +854,47 @@ GEMs-v0 has no torque sensor at its joints (Plone, [plan D-17](../../plan/PLAN.m
 
 **Others do so too.** AthenaZero, a two-armed robot with low reduction, has no torque or force sensor and reckons torque from current [55]. A study of compliance at Stanford says the Unitree G1 has no force or joint torque sensors either; on an arm of about 10:1 it found the contact force from current with a mean error of 1.05 N [56]. GEMs-v0's reducers, 12:1 to 107:1, keep more than that arm's.
 
+## 6p. GEMs-v0's heat and its fans — D-18, 2026-12-25
+
+**The heat**, by the method of §6h to §6j at 82.9 kg, on ENCOS's tables [35]. Trunk roll is not in it: SEmotor publishes no loss.
+
+| Gait | All joints | Hips, trunk, shoulders | The hotter lower leg |
+|---|---|---|---|
+| People's, 0.5 m/s | 359 W | 172 W, 0.57 m³/min | 83 W, 0.27 m³/min |
+| People's, 1.0 m/s | 457 W | 243 W, 0.81 | 92 W, 0.30 |
+| Oli's, 0.5 m/s | 410 W | 245 W, 0.81 | 84 W, 0.28 |
+| **Oli's, 1.0 m/s, the stress case** | 701 W | 412 W, **1.37** | 140 W, **0.47** |
+| Our own simulated walk | 402 W | 180 W, 0.60 | 104 W, 0.35 |
+| Our own fast walk | 743 W | 383 W, 1.27 | 183 W, 0.61 |
+
+The flow is for air that warms by 15 K. The computers' branch has about 218 W — the edge module 130, the real-time computer 35, the converters 28, the rest 25 — and asks **1.08 m³/min** at 10 K, where 23 CFM, 0.65, was counted before for the edge module alone.
+
+**Do the modules need fans of their own?** The test is §6i's: how much better than its maker's bench the body must cool each module, with the air at 35 °C, for the lower of 0.5 m/s held and 10 minutes at 1.0.
+
+| Module | People's gait | Oli's gait | Oli's, at 40 °C |
+|---|---|---|---|
+| Hip pitch | 0.43× | 1.13× | 1.24× |
+| Hip roll | 0.56× | 1.01× | 1.11× |
+| Knee | 0.41× | 1.06× | 1.16× |
+| Ankle pitch | 1.04×, 1.14 at 40 °C | 0.69× | 0.76× |
+| Trunk yaw | 0.92× | 0.92× | 1.01× |
+| Hip yaw, ankle roll | 0.35×, 0.33× | 0.72×, 0.64× | 0.79×, 0.70× |
+
+The housings would need 7 to 34 W/m²K, the low end of forced convection in gases. **So there are none** (Plone, 2026-12-25): the branch fans blow on the modules through ducts. It is a reckoning, not a measurement, and rests on benches whose mounting and ambient are not stated.
+
+**The fan** is Sanyo Denki's 9GA0824P4G001 [57], all seven: 80 × 80 × 25 mm, 24 V, 5.04 W, 110 g. Against the Delta that GEMs-v1 holds [mechanical ref 45](../mechanical/README.md#6-references) it gives 150 Pa and not 80, 45 dB(A) and not 48.2, and its maker prints its curve [58]:
+
+| Flow through one fan, m³/min | 0.25 | 0.5 | 0.75 | 1.0 | 1.25 | 1.5 | 1.75 | 1.91 |
+|---|---|---|---|---|---|---|---|---|
+| Pressure at full speed, Pa, read off the graph | 127 | 105 | 85 | 82 | 70 | 53 | 25 | 0 |
+
+- **Main path**: two fans side by side at each end, 0.69 m³/min each in the stress case, where one gives about 90 Pa. A clean filter takes about 8.5 at 0.71 m/s; a full one 65 more.
+- **Lower leg**: about 109 Pa at 0.46. **Computers**: about 78 at 1.09.
+- **Noise**: 45 + 10·log₁₀ 7 = **53.5 dB(A)** at full speed, under the 57 of spec 04.8.
+- **Supply**: 35 W, 1.5 A, on the regulated 24 V rail before the contactor. A fan on the pack would slow down as it empties, and stop with the motors.
+
+**What it does not settle.** The pressure that ducts and louvres take. What makes the PWM that sets the speed. Room for 80 mm in the shank. **Bent knees**: our own test driver walks with them, and its knees need 1.23 to 1.42 times the bench's cooling, 2.42 in the fast walk; that is the controller's to better. **Holding a 12 kg crate** heats the elbow by 28 W against the 25 its bench sustains, 1.38 times what the bench cools at 35 °C, so it cannot be held without end.
+
 ## 7. References
 
 | # | Source |
@@ -919,3 +960,5 @@ Joint torque requirements used by the sizing script: ankle peak 1.4 Nm/kg at pus
 | 54 | Nordic Semiconductor, [nRF54L15](https://www.nordicsemi.com/products/nrf54l15) and [KMU keys](https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/app_dev/device_guides/kmu_guides/kmu_psa_crypto_api_prog_model.html), read as search excerpts on 2026-12-24: the pages refuse automated reading |
 | 55 | Morgan et al., [AthenaZero: a low-inertia, bimanual robot for dynamic manipulation](https://arxiv.org/abs/2609.19194), 2026 |
 | 56 | Shi et al., [Minimalist Compliance Control](https://www.roboticsproceedings.org/rss22/p123.pdf), RSS 2026 |
+| 57 | Sanyo Denki, [San Ace 80, 9GA0824P4G001](https://products.sanyodenki.com/en/sanace/dc/dc-fan/9GA0824P4G001/), as read 2026-12-25: 21.6–26.4 V, 5.04 W, 1.91 m³/min = 67.4 CFM free, 150 Pa at no flow, 45 dB(A) at 1 m, 110 g, 60,000 h at 60 °C, −20 to +70 °C, speed by PWM |
+| 58 | Sanyo Denki, *DC fan, 80 × 80 × 25 mm, San Ace 80 9GA type*, catalogue pages, [as kept by CERN](https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20%28converters%29/9GA0824P4J001-24VDC%20Axial%20Fan%2080x25-Sanyo%20Denki.pdf): pressure against flow, a graph for each model |

@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T16:04:50Z",
+    "timestamp": "2026-12-24T23:14:38Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -179,6 +179,66 @@
     },
     {
       "type": "application",
+      "bom-ref": "hardware/mechanical/modules/generate_modules.py",
+      "name": "hardware/mechanical/modules/generate_modules.py",
+      "version": "sha256:9051edecdb6e",
+      "description": "Joint modules, layout and generator in CAD (FreeCAD)",
+      "supplier": {
+        "name": "Plone Mraz"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9051edecdb6ea9b381ca1a2eb0a2ac2e9b97c2cb0212688d9db29f4380eb0dc6"
+        }
+      ],
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "gems:role",
+          "value": "design-tool"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "hardware/mechanical/modules/fasteners.py",
+      "name": "hardware/mechanical/modules/fasteners.py",
+      "version": "sha256:6e58402f2bcf",
+      "description": "Screws and pins at the modules' faces against their peak torque",
+      "supplier": {
+        "name": "Plone Mraz"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6e58402f2bcf844dd21a1d6abb0587a340573eefb5123ffe6141cbf1d9534ebe"
+        }
+      ],
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "gems:role",
+          "value": "design-tool"
+        }
+      ]
+    },
+    {
+      "type": "application",
       "bom-ref": "scripts/gems_budget.py",
       "name": "scripts/gems_budget.py",
       "version": "sha256:87892ecbeb8c",
@@ -301,7 +361,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:2d7bb3f6d087",
+      "version": "sha256:fc9fb4b97b55",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -316,7 +376,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2d7bb3f6d0871e4934d630d8a39930fd8bedbb5714f81f3876a609d8ad19403b"
+          "content": "fc9fb4b97b5554ef746e2f3663da4d2b824d564ff3396eabff8e069faf981998"
         }
       ],
       "scope": "excluded",
@@ -381,6 +441,8 @@
         "versions/v1/raised.py",
         "hardware/electrical/actuator_sizing.py",
         "hardware/mechanical/modules/bearings.py",
+        "hardware/mechanical/modules/generate_modules.py",
+        "hardware/mechanical/modules/fasteners.py",
         "scripts/gems_budget.py",
         "protocol/assess.py",
         "hardware/sim-model/generate_urdf.py",
@@ -423,6 +485,24 @@
       ]
     },
     {
+      "ref": "hardware/mechanical/modules/generate_modules.py",
+      "dependsOn": [
+        "hardware/mechanical/modules/bearings.py",
+        "scripts/gems_budget.py",
+        "hardware/mechanical/skeleton/generate_skeleton.py",
+        "hardware/sim-model/generate_urdf.py",
+        "cpython"
+      ]
+    },
+    {
+      "ref": "hardware/mechanical/modules/fasteners.py",
+      "dependsOn": [
+        "hardware/mechanical/modules/generate_modules.py",
+        "hardware/electrical/actuator_sizing.py",
+        "cpython"
+      ]
+    },
+    {
       "ref": "scripts/gems_budget.py",
       "dependsOn": [
         "hardware/electrical/actuator_sizing.py",
@@ -458,6 +538,7 @@
         "hardware/electrical/actuator_sizing.py",
         "scripts/gems_budget.py",
         "hardware/mechanical/modules/bearings.py",
+        "hardware/mechanical/modules/fasteners.py",
         "cpython"
       ]
     },

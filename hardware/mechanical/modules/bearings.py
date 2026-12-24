@@ -9,10 +9,10 @@ turns round them.
 
 A module on its own axis brings a bearing with it; a module that stands off its
 axis, as hip roll's and ankle pitch's do, does not, and each of these two axes
-is carried on both sides. Hip yaw's and ankle roll's modules sit on their axes,
-but their own bearing is rated below what the leg puts through it: hip yaw has a
-crossed-roller ring under the module, ankle roll a bearing before and one behind
-it (Plone, 2026-12-24). The bearings are bought. The shapes round them are
+is carried on both sides. The modules of hip pitch, hip yaw and ankle roll sit on
+their axes, but their own bearing is rated at or below what the leg puts through
+it: hip pitch and hip yaw have a crossed-roller ring at the module's output,
+ankle roll a bearing before the module and one behind it (Plone, 2026-12-24). The bearings are bought. The shapes round them are
 illustration: what they have to clear, not parts to make.
 
 Everything is in millimetres, left side, from the joint's centre: x forward, y
@@ -30,12 +30,13 @@ BEARINGS = {"6005": (25.0, 47.0, 12.0, 6.55), "61905": (25.0, 42.0, 9.0, 4.3), "
 HIP, ANKLE, FOOT = "6005", "61905", "6205"
 # Crossed-roller ring, THK: the same, and the rollers' pitch circle, mm. One ring
 # takes thrust, radial load and moment together.
-RINGS = {"RB6013": (60.0, 90.0, 13.0, 24.3, 74.0)}
-YAW = "RB6013"
+RINGS = {"RB6013": (60.0, 90.0, 13.0, 24.3, 74.0), "RB7013": (70.0, 100.0, 13.0, 27.7, 84.0)}
+YAW, PITCH = "RB6013", "RB7013"
 MARGIN, RING_MARGIN = 1.5, 2.0      # least rating over load: ball bearings under peak loads; THK's lower limit under impact
-# What ENCOS rates its modules' own bearings for: radial or axial load, kN, and
-# bending, Nm (manual V3.13); and the output face from the module's middle, mm.
-OWN = {"EC-A10020-P2-24": (6.76, 300.0, 42.5), "EC-A13715-P1-12.67": (6.76, 300.0, 36.5), "EC-A4315-P2-36": (1.89, 28.0, 34.75)}
+# What ENCOS rates the bearing inside a module for, where the leg still hangs on
+# it: radial or axial load, kN, and bending, Nm (manual V3.13); and the output
+# face from the module's middle, mm.
+OWN = {"EC-A13715-P1-12.67": (6.76, 300.0, 36.5)}
 # Peak moment about the fore-and-aft axis running at 2.5 m/s, Nm per kg of body,
 # the mean of the 31 runners' own cycle-averaged peaks, and the highest runner's:
 # the same dataset as GRF_BW, the right leg, the larger of the two.
@@ -54,7 +55,11 @@ G = 9.81
 
 # -- the hip, x along the roll axis ------------------------------------------
 DRUM_R, DRUM_L = 62.0, 85.0                 # the hip pitch module, along y; hip roll's is the same type
-DRUM_BODY = (-27.0, 39.0)                   # its full diameter, from the middle toward the output; the ends are slimmer
+PITCH_IN = -12.0                            # its middle, inward of the hip's, to make room for the ring at its output
+FACE = PITCH_IN + DRUM_L / 2                # its output face
+DRUM_BODY = (-27.0, 39.0)                   # a drum's full diameter, from its middle toward the output; the ends are slimmer
+RING = (FACE + 1.0, FACE + 1.0 + RINGS[PITCH][2])      # the ring at its output, y from, to
+RING_R = RINGS[PITCH][1] / 2 + HOUSING
 WEB = (DRUM_R + GAP, DRUM_R + GAP + 7.0)    # the roll link's plates, before and behind the drum
 LAYER = WEB[1] + RUN                        # where the bearings begin
 HIP_X = LAYER + BEARINGS[HIP][2]            # where they end
@@ -65,11 +70,11 @@ NECK_R, NECK_Z = 40.0, 170.0                # the thigh's half-width down to thi
 # the bearings, forward and back, so that they fit inside its sweep, up to the
 # end of hip roll's travel, 45 deg, where the front bracket stands tilted in it.
 R0 = math.ceil((math.hypot(HIP_X, max(HIP_R, (HALF + NECK_R) * math.sqrt(0.5))) + GAP) * 2) / 2
-ROLL_MODULE = (-(WEB[1] - 7.0 - DRUM_L / 2), -16.0, 136.0)       # hip roll's module from the hip's centre, output to the rear
-# The thigh's arm lies on the pitch module's output. It meets hip roll's outer
+ROLL_MODULE = (-(WEB[1] - 7.0 - DRUM_L / 2), -12.0, 138.0)       # hip roll's module from the hip's centre, output to the rear
+# The thigh's arm lies on the ring at the pitch module's output. It meets hip roll's outer
 # crank and rod before the end of the extension; outside the rods it would clear
 # them and cut 12 mm into the wrist of an arm hanging straight down.
-PITCH_ARM, PITCH_ARM_X = (DRUM_L / 2, DRUM_L / 2 + 12.0), (-25.0, 60.0)      # y from, to; x from, to: wider forward, where nothing stops it
+PITCH_ARM, PITCH_ARM_X = (RING[1] + RUN, RING[1] + RUN + 12.0), (-25.0, 60.0)      # y from, to; x from, to: wider forward, where nothing stops it
 HIP_TRAVEL = (120.0, 50.0)                  # deg of flexion and extension declared, the URDF's
 KEEL = (78.0, 102.0)                        # y inward from the hip: a plate between the two hips, 24 thick
 PELVIS_Z = 75.0                             # the pelvis envelope's underside
@@ -110,16 +115,19 @@ def hip_parts():
     (axis 0..2, from, to, radius, centre in the other two)."""
     x0, x1 = LAYER, HIP_X
     t = tilt()
+    y0, y1 = PITCH_IN - DRUM_L / 2, RING[1] - 2.0          # the link: inner plate on the module's rear, outer plate round the ring
     return [
         ("rear bearing", "pelvis", CYL, (0, -x1, -x0, HIP_R, (0.0, 0.0))),
         ("front bearing", "pelvis", CYL, (0, x0, x1, HIP_R, (0.0, 0.0))),
         ("rear bracket", "pelvis", BOX, ((-x1, -19.0, 0.0), (-x0, 19.0, PELVIS_Z), t)),
         ("front bracket", "pelvis", BOX, ((x0, -KEEL[0], -HALF), (x1, 0.0, HALF), 0.0)),
         ("keel", "pelvis", BOX, ((-x1, -KEEL[1], -HIP_R), (x1, -KEEL[0], PELVIS_Z), 0.0)),
-        ("front plate", "roll link", BOX, ((WEB[0], -53.5, -35.0), (WEB[1], 39.0, 35.0), 0.0)),
-        ("rear plate", "roll link", BOX, ((-WEB[1], -53.5, -35.0), (-WEB[0], 39.0, 35.0), 0.0)),
+        ("front plate", "roll link", BOX, ((WEB[0], y0 - 8.0, -35.0), (WEB[1], y1, 35.0), 0.0)),
+        ("rear plate", "roll link", BOX, ((-WEB[1], y0 - 8.0, -35.0), (-WEB[0], y1, 35.0), 0.0)),
         ("crank plate", "roll link", BOX, ((-WEB[1], -ARM - EYE_D / 2, -EYE_D / 2), (-WEB[0], ARM + EYE_D / 2, EYE_D / 2), t - math.radians(ROLL_MID))),
-        ("inner plate", "roll link", BOX, ((-WEB[0], -53.5, -45.0), (WEB[0], -45.5, 45.0), 0.0)),
+        ("inner plate", "roll link", BOX, ((-WEB[0], y0 - 8.0, -35.0), (WEB[0], y0, 35.0), 0.0)),
+        ("outer plate", "roll link", BOX, ((-WEB[0], RING[0], -35.0), (WEB[0], y1, 35.0), 0.0)),
+        ("pitch ring", "roll link", CYL, (1, RING[0], RING[1], RING_R, (0.0, 0.0))),
         ("arm head", "thigh", CYL, (1, PITCH_ARM[0], PITCH_ARM[1], 30.0, (0.0, 0.0))),
         ("arm", "thigh", BOX, ((PITCH_ARM_X[0], PITCH_ARM[0], -R0 - 20.0), (PITCH_ARM_X[1], PITCH_ARM[1], 0.0), 0.0)),
         ("bridge", "thigh", BOX, ((-SLEEVE[1], 0.0, -R0 - 20.0), (SLEEVE[1], PITCH_ARM[0], -R0), 0.0)),
@@ -163,6 +171,14 @@ def yaw_load(kg, nm):
     P0 = Fr + 2 M / dp + 0.44 Fa: the ground's force along the axis, and `nm`
     across it. The ground's horizontal force is left out."""
     return 0.44 * kg * G * GRF_BW / 1000.0, 2.0 * nm / RINGS[YAW][4]
+
+
+def pitch_load(kg, nm):
+    """Hip pitch's ring, by the same formula: the ground's force across the axis,
+    and as bending hip roll's torque `nm` with that force times the ring's
+    distance from the leg's middle, on the inner side of which it passes."""
+    f = kg * G * GRF_BW / 1000.0
+    return f, 2.0 * (nm + f * sum(RING) / 2) / RINGS[PITCH][4]
 
 
 def own_load(joint, module, kg):
@@ -250,16 +266,16 @@ def roll_gap(rolls=range(-30, 46, 5)):
     module, the link, the rods — and what stands in the pelvis, the bearings' own
     running faces, RUN apart, left out: of the two modules, and of all else."""
     import numpy as np
-    a, b = DRUM_BODY
+    (a, b), c = DRUM_BODY, PITCH_IN
     fixed = [(n, k, d) for n, by, k, d in hip_parts() if by == "pelvis"]
     fixed += [("roll module", CYL, (0, ROLL_MODULE[0] - b, ROLL_MODULE[0] - a, DRUM_R, ROLL_MODULE[1:]))]
-    moving = [(n, k, d) for n, by, k, d in hip_parts() if by == "roll link"] + [("pitch module", CYL, (1, a, b, DRUM_R, (0.0, 0.0)))]
+    moving = [(n, k, d) for n, by, k, d in hip_parts() if by == "roll link"] + [("pitch module", CYL, (1, c + a, c + b, DRUM_R, (0.0, 0.0))), ("pitch module's cover", CYL, (1, c - DRUM_L / 2, c + a, 50.0, (0.0, 0.0)))]
     best, two = (1e9, ""), (1e9, "")
     for rho in rolls:
         for n, k, d in moving:
             p = _surface(np, k, d) @ _roll(np, rho).T
             for m, kk, dd in fixed:
-                if n.endswith("plate") and n != "inner plate" and m in ("rear bearing", "front bearing", "rear bracket", "front bracket"):
+                if n in ("front plate", "rear plate", "crank plate") and m in ("rear bearing", "front bearing", "rear bracket", "front bracket"):
                     continue
                 v = (float(_sd(np, p, kk, dd).min()), "%s / %s at %d" % (n, m, rho))
                 if n == "pitch module" and m == "roll module":
@@ -289,6 +305,8 @@ def hip_travel(rolls=(-30, -20, -10, 0, 10, 20, 30, 45), flex=120.0, ext=60.0, s
                 p = own @ m.T
                 for q, kinds in ((p, fixed), (own, link)):
                     for b, k, d in kinds:
+                        if b == "pitch ring" and n in ("arm", "arm head"):      # RUN apart, face to face
+                            continue
                         if _sd(np, q, k, d).min() < GAP - 0.05:
                             return "%s / %s" % (n, b)
                 if _rods(np, p, rho) < GAP - 0.05:
@@ -315,7 +333,7 @@ def report():
     t = hip_travel()
     for r, (f, e) in t.items():
         print("    hip roll %4d deg: flexion %5.1f, extension %4.1f   %s" % (r, f[0], e[0], "; ".join(x for x in (f[1], e[1]) if x)))
-    good = gap >= GAP - 0.05 and two[0] > 0 and t[0][0][0] >= HIP_TRAVEL[0] and t[0][1][0] >= HIP_TRAVEL[1]
+    good = min(gap, two[0]) >= GAP - 0.05 and t[0][0][0] >= HIP_TRAVEL[0] and t[0][1][0] >= HIP_TRAVEL[1]
     if not good:
         print("MISMATCH hip roll's bearings: a gap under %.0f mm, or the hip stopped at zero roll" % GAP)
     return 0 if good else 1
@@ -327,6 +345,7 @@ def loads(asz):
     kg = asz.REF_MASS
     peak = lambda n: asz.MODULE_CATALOGUE[asz.JOINT_MODULE[n]][2]
     return [("hip roll", "SKF " + HIP, BEARINGS[HIP][3], sum(hip_load(kg, peak("hip_pitch"))), MARGIN),
+            ("hip pitch", "THK " + PITCH, RINGS[PITCH][3], sum(pitch_load(kg, peak("hip_roll"))), RING_MARGIN),
             ("hip yaw", "THK " + YAW, RINGS[YAW][3], sum(yaw_load(kg, max(peak("hip_pitch"), peak("hip_roll")))), RING_MARGIN),
             ("ankle pitch", "SKF " + ANKLE, BEARINGS[ANKLE][3], sum(ankle_load(kg, peak("ankle_roll"))), MARGIN),
             ("ankle roll", "SKF " + FOOT, BEARINGS[FOOT][3], sum(foot_load(kg, peak("ankle_pitch"))), MARGIN)]
@@ -342,7 +361,7 @@ def main():
     for what, name, rated, kn, least in loads(asz):
         bad |= rated < least * kn
         print("  %-12s %-10s %5.2f kN, rated %5.2f static, %.1f times, at least %.1f" % (what, name, kn, rated, rated / kn, least))
-    for j in ("hip_pitch", "knee"):
+    for j in ("knee",):
         m = asz.JOINT_MODULE[j]
         f, mean, high = own_load(j, m, kg)
         print("  %-12s %s's own bearing: %.2f of %.2f kN; bending %.0f of %.0f Nm, %.0f for the highest runner" % (j.replace("_", " "), m, f, OWN[m][0], mean, OWN[m][1], high))

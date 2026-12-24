@@ -448,8 +448,9 @@ def push(force=(0, 0, 0), **k):
 
 def fall(force=(0, 0, 0), brace=True, **k):
     """A push too strong to stand against, and what becomes of the body. With
-    `brace` false the motors go dead where the fall is noticed, to compare."""
-    return Run(6.5, brace=brace, falls=True).go(lambda r, t: None, push=(0.5, 0.1, np.array(force, float)), **k)
+    `brace` false the motors go dead where the fall is noticed, to compare.
+    Watched to 9 s: a body at rest on its arms may still slip off them."""
+    return Run(9.0, brace=brace, falls=True).go(lambda r, t: None, push=(0.5, 0.1, np.array(force, float)), **k)
 
 
 def move_pose(r, start, targets, t, t0, dt):
@@ -626,6 +627,12 @@ def strikes(r):
     return top("head"), top(*TRUNK), top("l_hand", "r_hand"), float(np.abs(r.wd.qvel).max()) < STILL
 
 
+def at_rest(r):
+    """When the last joint slowed below STILL for good, s."""
+    fast = np.flatnonzero(np.abs(r.log[:, 7 + len(r.b.names):]).max(axis=1) >= STILL)
+    return r.log[fast[-1], 0] if len(fast) else 0.0
+
+
 def report(name, r):
     b, L = r.b, r.log
     n = len(b.names)
@@ -637,7 +644,9 @@ def report(name, r):
     if name in FALLS:                           # the floor may spin a joint faster than its motor could
         ok = r.bracing is not None and strikes(r)[3]
         out = ["\n%s: %s" % (name, "down and still, no torque" if ok else "FAILED, not down and still")]
-        out.append("  known as a fall %.2f s after the push began; down %.2f s later" % (r.bracing[0] - 0.5, r.fallen - r.bracing[0]) if ok and r.fallen else "  never down")
+        if r.bracing is not None:
+            out.append("  known as a fall %.2f s after the push began; %s; no joint faster than %.1f rad/s from %.2f s after it" % (
+                r.bracing[0] - 0.5, "down %.2f s later" % (r.fallen - r.bracing[0]) if r.fallen else "never down", STILL, at_rest(r) - r.bracing[0]))
         if fast:
             out.append("  turned faster than their modules: " + ", ".join(fast))
     else:                                       # a joint turned faster than its module can is not a pass, nor is a knock

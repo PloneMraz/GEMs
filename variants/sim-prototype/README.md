@@ -54,8 +54,8 @@ All eight tasks are done, and all three falls end lying still (MuJoCo 4.0.1, 202
 | Squat 0.30 m with 10 kg at the chest, and up | knee 36% | knee 74% | knee 9% |
 | Standing, 200 N forward on the chest for 0.1 s | ankle roll 27% | knee 40% | neck pitch 37% |
 | Standing, 250 N sideways for 0.1 s | ankle roll 44% | knee 49% | ankle roll 27% |
-| Walk 16 steps at 0.43 m/s, stop | hip yaw 70% | knee 63% | knee 38% |
-| The same walk, 80 N sideways for 0.1 s | hip yaw 70% | knee 63% | knee 38% |
+| Walk 16 steps at 0.43 m/s, stop | hip yaw 69% | knee 63% | knee 38% |
+| The same walk, 80 N sideways for 0.1 s | hip yaw 69% | knee 63% | knee 38% |
 | Walk 16 steps at 0.75 m/s, stop | hip yaw 100% | knee 80% | knee 84% |
 
 The errors of the sensors, the masses and the torques are drawn from a seed. `results.csv` is one draw; the seven tasks beyond standing still were also done with two others.
@@ -98,22 +98,23 @@ Segments, module drums and held loads collide with one another and with the floo
 
 ## How it falls
 
-The body takes a fall as certain when the point it is toppling over leaves the soles by 50 mm while it stands, or its plan by 160 mm while it walks, or when the chest leans 30°. It then folds into a posture for the side it falls to, holds it 1.5 s and lets go over 1 s, so that it ends lying with no torque at all: a posture that holds itself, as [spec 07.3](../../spec/07-firmware-and-software.md) asks. The postures were found by trial in this simulation.
+The body takes a fall as certain when the point it is toppling over leaves the soles by 50 mm while it stands, or its plan by 160 mm while it walks, or when the chest leans 30°. It then folds into a posture for the side it falls to, holds it 1.5 s and lets go over 1 s, so that it ends lying with no torque at all, as [spec 07.3](../../spec/07-firmware-and-software.md) asks. Each fall is watched to 9 s, 8.5 from the push. The postures were found by trial in this simulation.
 
 How fast each part met the floor, m/s, against the same push with the motors dead from the moment the fall was noticed:
 
 | Pushed over | Head | Trunk | Hands |
 |---|---|---|---|
-| Forward, 350 N | **1.62** against 3.00 | 0.80 against 0.00 | 2.58 against 1.52 |
-| Backward, 400 N | **0.00** against 1.24 | 0.49 against 2.08 | 3.23 against 1.86 |
-| Sideways, 450 N | **0.00** against 1.17 | 0.00 against 0.98 | 3.01 against 2.68 |
+| Forward, 350 N | **0.62** against 3.03 | 0.00 against 0.00 | 2.63 against 1.49 |
+| Backward, 400 N | **0.00** against 1.47 | 0.57 against 2.08 | 3.23 against 1.86 |
+| Sideways, 450 N | **0.00** against 1.15 | 0.00 against 0.65 | 2.89 against 2.24 |
 
-Four further draws, with pushes from 0.9 to 1.15 of these, held up when pushed straight forward, backward or to either side: the head struck at 0.65–2.07 against 2.69–3.25 forward, 0 against 1.87–2.52 backward, and 0–0.14 against 0.44–1.51 to either side, where the braced trunk never struck. The postures were searched on the first layout of 2026-12-24, before the ankle and hip modules moved, and not again. The rest is not solved:
+Four further draws, with pushes from 0.9 to 1.15 of these, held up when pushed straight forward, backward or to either side: the head struck at 0.71–2.60 against 2.69–3.21 forward, 0 against 1.70–2.52 backward, and 0–0.15 against 0.12–1.04 to either side, where the braced trunk never struck. The postures were searched on the first layout of 2026-12-24, before the ankle and hip modules moved, and not again. The rest is not solved:
 
-- **Forward, the head still strikes**, at about half the speed of a limp fall.
-- **Diagonally forward** bracing does not protect it: 0.6–2.9 over eight falls, against 0–3.6 limp.
+- **Forward, the head still strikes**, and how hard depends on small things: at a fifth of the limp fall's speed in the table, at 2.60 against 2.73 in the worst draw. Moving the hip's modules by 12 mm took the tabled run from 1.62 to 0.62, so neither figure stands for the design.
+- **Forward, the body can come to rest on its arms and slip off them later.** In the tabled run it lies nearly still, without torque, from the fourth second; just after the sixth the right arm slips and the pelvis shifts by 3 cm, and then it lies still. Nothing strikes faster than before. The falls were watched to 6.5 s until this showed.
+- **Diagonally forward** bracing does not protect it: 1.1–3.1 over eight falls, against 0–3.6 limp.
 - **Pushed over while walking**, sideways or forward, bracing did no better than going limp.
-- **The hands take the blow**, at 2.6 to 3.2 m/s in these three falls and up to 3.9 in the others. Nothing here says that an RH56 class hand survives it.
+- **The hands take the blow**, at 2.6 to 3.2 m/s in these three falls and up to 3.8 in the others. Nothing here says that an RH56 class hand survives it.
 
 These are speeds and not forces: the simulated bodies are rigid, without the impact protectors, so its forces would mean nothing. The floor also spins the wrists and the neck past their modules' speed.
 

@@ -112,6 +112,7 @@ MODULE_CHILDREN = [
 LINKED = {"hip_roll": "1.97 kN each at 177 Nm on 45 mm cranks, 2.48 at the ends of the travel, 4.62 at the module's 330 Nm",
           "ankle_pitch": "2.35 kN each at 212 Nm on 45 mm cranks, 3.06 at the ends of the travel, 4.63 at the module's 320 Nm"}
 AXIS_BEARING = {"hip_roll": ("2", "3.45 kN static each, one before and one behind the hip", "0.078", "SKF 6005"),
+                "hip_pitch": ("1", "crossed-roller ring at the module's output: 13.06 kN static equivalent, of 2.73 kN across the axis and 434 Nm of bending", "0.35", "THK RB7013"),
                 "hip_yaw": ("1", "crossed-roller ring under the module: 10.12 kN static equivalent, of 2.73 kN along the axis and 330 Nm across it", "0.3", "THK RB6013"),
                 "ankle_pitch": ("2", "2.25 kN static each, one on either side of the ankle", "0.045", "SKF 61905"),
                 "ankle_roll": ("2", "4.91 kN static each, one before and one behind the module", "0.13", "SKF 6205")}

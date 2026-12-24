@@ -129,7 +129,7 @@ R = lambda n: MODULES[asz.JOINT_MODULE[n]]["od"] / 2.0
 
 def layout_rules():
     return {
-        "hip_pitch": (0.0, "out", "hip_roll_link", "centred on the hip"),
+        "hip_pitch": (br.PITCH_IN, "out", "hip_roll_link", "on the hip, 12 mm inward for the bearing at its output"),
         "hip_roll": (0.0, -1, "pelvis", "above the hip pitch module, in the pelvis, by a parallelogram behind the hip"),
         "hip_yaw": (-(br.R0 + L("hip_yaw")), -1, "hip_pitch_link", "in the thigh, below the sweep past hip roll's bearings"),
         "knee": (0.0, "out", "thigh", "centred on the knee"),
@@ -606,7 +606,6 @@ def carrier_solids():
         link = link.fuse(shape(br.CYL, (0, min(s * br.WEB[1], s * br.HIP_X), max(s * br.WEB[1], s * br.HIP_X), br.BEARINGS[br.HIP][0] / 2, (0, 0))))
     eyes = [V(0, y, z) for y, z in br.rod_eyes(0.0)]
     up = V(0, *br.ROLL_MODULE[1:])
-    left["hip_link"] = link.fuse(bar(eyes[0], eyes[1], 0, -br.WEB[1], br.WEB[1] - br.WEB[0]))
     left["hip_crank_module"] = bar(eyes[0] + up, eyes[1] + up, 0, -br.WEB[1], br.WEB[1] - br.WEB[0])
     x = -(b + EYE_W / 2)
     for n, e in zip(("outer", "inner"), eyes):
@@ -620,7 +619,11 @@ def carrier_solids():
     ri, ro = br.SLEEVE
     sleeve = tube(br.YAW_OUT + 2.0, -br.R0, ro, ri).cut(shape(br.BOX, ((-40.0, -14.0, br.YAW_OUT + 12.0), (40.0, 14.0, -br.R0 - 24.0), 0.0)))      # open before and behind, to show the module
     flange = tube(low - 2.0, br.YAW_OUT + 2.0, br.YAW_RING_R, ri).cut(shape(br.CYL, (2, low - 3.0, top, od / 2, (0, 0))))
-    left["hip_arm"] = hip["arm head"][1].fuse(hip["arm"][1]).fuse(hip["bridge"][1].cut(shape(br.CYL, (2, -br.R0 - 21.0, -br.R0 + 1.0, ri, (0, 0))))).fuse(sleeve).fuse(flange)
+    d, od, w = br.RINGS[br.PITCH][:3]
+    link = link.fuse(hip["outer plate"][1]).fuse(hip["pitch ring"][1]).cut(shape(br.CYL, (1, br.RING[0] - 1, br.RING[1] + 1, od / 2, (0, 0))))
+    left["hip_link"] = link.fuse(bar(eyes[0], eyes[1], 0, -br.WEB[1], br.WEB[1] - br.WEB[0]))
+    left["pitch_bearing_ring"] = shape(br.CYL, (1, br.RING[0], br.RING[1], od / 2, (0, 0))).cut(shape(br.CYL, (1, br.RING[0] - 1, br.RING[1] + 1, d / 2, (0, 0))))
+    left["hip_arm"] = shape(br.CYL, (1, br.FACE, br.PITCH_ARM[0], d / 2, (0, 0))).fuse(hip["arm head"][1]).fuse(hip["arm"][1]).fuse(hip["bridge"][1].cut(shape(br.CYL, (2, -br.R0 - 21.0, -br.R0 + 1.0, ri, (0, 0))))).fuse(sleeve).fuse(flange)
     left["yaw_bearing_ring"] = tube(low, top, od / 2, d / 2)
     left["yaw_hub"] = shape(br.CYL, (2, low - 3.0, br.YAW_OUT, d / 2, (0, 0))).cut(shape(br.CYL, (2, low - 4.0, top - 3.0, d / 2 - 8.0, (0, 0)))).fuse(tube(low - 9.0, low - 3.0, 40.0, d / 2 - 8.0))
     out = {n: s.translated(V(*HIP)) for n, s in left.items()}

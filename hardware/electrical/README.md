@@ -208,6 +208,8 @@ The joint modules of ENCOS speak CAN at 1 Mbps, so ENCOS's own bridge joins them
 | Part | Chosen | What decided it |
 |---|---|---|
 | Uplink and fallback | Teltonika RUTC50, order code RUTC50 21****: Wi-Fi 6, 2402 Mbps at 5 GHz, and 5G, 550–900 Mbps up at best, in one box | It changes from Wi-Fi to the mobile network by itself; five gigabit ports; 452 g, 130 × 43 × 103 mm; −40 to 75 °C; at most 20.2 W [51] |
+| Mobile antennas, two | Taoglas FXUB85, 500 mm cable, SMA (Plone, 2026-12-25) | 617–5925 MHz in one flexible strip, 164 × 21 mm; mean efficiency 69% at 617–960 MHz, 62–65% to 2690, 80% at 3300–5000; the cable reaches from the chest to the head without a joint [64] |
+| Wi-Fi antennas, three on one strip | Taoglas FXP523, with three short adapters from U.FL to RP-SMA (Plone, 2026-12-25) | One strip of 80 × 20 mm for all three sockets; mean efficiency 33–45% at 2.4 GHz, 53–60% at 5 [65] |
 | Secure element | The TPM 2.0 on the real-time computer's board | Already there, on the computer that keeps the log [52] |
 | Beacon | Raytac AN54LQ-15, chip antenna | nRF54L15: keys kept in a unit of their own, a clock that runs while the rest is off; certified, 13.7 × 9.5 mm, with a demo board to measure on [53][54] |
 
@@ -219,7 +221,9 @@ The joint modules of ENCOS speak CAN at 1 Mbps, so ENCOS's own bridge joins them
 
 **Left.** 60 GHz: no module found gives the 8 Gbps this version named before; it is GEMs-v1's. A radio card inside a computer is lighter, but it gives no switch, and the link would fall with that computer.
 
-**Open.** What the Wi-Fi carries inside a building and its delay; which eight antennas, whose [places](../mechanical/frame/README.md#the-parts-placed-last) are drawn and whose cables add mass not counted here; whether the router's own processor, two cores at 1.3 GHz, passes 1 Gbps.
+**Five of the router's eight antenna sockets are used** (Plone, 2026-12-25): three for Wi-Fi and two for the mobile network. Four mobile strips do not all keep the 20 mm from metal that their maker asks. The satellite socket is empty because GEMs-v0 works indoors. Two mobile antennas in place of four lower what the fallback can carry; by how much is not known.
+
+**Open.** What the Wi-Fi carries inside a building and its delay; which two of the four mobile sockets to use: on the RUTX50 a post on the maker's forum names the first and the last for sending on every band [66], and for the RUTC50 nothing was found; what the antennas give inside the body, and what 500 mm of thin cable loses; the cables' mass; whether the router's own processor, two cores at 1.3 GHz, passes 1 Gbps.
 
 ## 6. The decision
 
@@ -986,3 +990,6 @@ Joint torque requirements used by the sizing script: ankle peak 1.4 Nm/kg at pus
 | 61 | Mean Well, [NGE12 datasheet](https://www.meanwell.com/Upload/PDF/NGE12/NGE12-SPEC.PDF) |
 | 62 | Fraunhofer IIS, [RFicient FH101RF factsheet](https://iis.fraunhofer.de/content/dam/iis/de/doc/sse/factsheets/factsheet-rficient-fh101rf.pdf): 433, 868/915 MHz and 2.4 GHz, under 3.5 µA, typically −75 dBm. Nordic states −96 dBm and 3.4 mA in reception for the beacon's nRF54L15 [54] |
 | 63 | ODrive Community, [DC bus capacitance of the ODrive S1](https://discourse.odriverobotics.com/t/dc-bus-dc-link-capacitance-value-for-odrive-s1-needed-for-external-precharge-design/14449): a forum answer, not a data sheet, read as a search excerpt on 2026-12-25 |
+| 64 | Taoglas, [FXUB85 datasheet](https://www.taoglas.com/datasheets/FXUB85.07.0150C.pdf), of the version with a 150 mm cable; the 500 mm one with SMA at [a seller](https://5gstore.com/product/21039_pylon_fxub85_600mhz-8ghz_flexible_pcb_antenna_500mm_137_micro_coax_black_smam.html), read on 2026-12-25 |
+| 65 | Taoglas, [FXP523 datasheet](https://www.taoglas.com/datasheets/FXP523.A.07.A.001.pdf); Data Alliance, [U.FL to RP-SMA adapter](https://data-alliance.net/u-fl-male-to-rp-sma-male-right-angle-or-straight-1-inch-2-in-3-in-cable-adapter), read on 2026-12-25 |
+| 66 | Teltonika Networks community, [RUTX50 antenna port](https://community.teltonika.lt/t/rutx50-antenna-port/7500): a forum answer, not a data sheet, read on 2026-12-25 |

@@ -98,6 +98,8 @@ SOURCED_MASS = {
     "GEM-13162": ("0.114", "XP Power QSB300 datasheet: 114 g, without its heat sink"),
     "GEM-13163": ("0.0023", "Pololu D24V22F5, maker's page as excerpted by search: 2.3 g"),
     "GEM-13311": ("0.452", "Teltonika RUTC50 datasheet v1.33: 452 g, without its antennas"),
+    "GEM-13312": ("0.0019", "Taoglas FXUB85 datasheet: 1.9 g, without its cable"),
+    "GEM-13313": ("0.008", "Taoglas FXP523 datasheet: 8 g"),
     "GEM-13190": ("0.015", "Rosenberger C003-B1 datasheet: 15 g, connector only, without its wires"),
     "GEM-31010": ("2.4", "Delta-Q IC650 specification sheet 720-0011: 2.4 kg"),
     "GEM-13210": ("0.31", "NVIDIA Jetson T5000: a retailer's listed item weight; NVIDIA's datasheet DS-11945 states none"),
@@ -211,7 +213,8 @@ UPG_PARENTS = {"GEM-18080", "GEM-18090"}
 # Parts only one version has, among those listed in tables below.
 ONLY_V1 = {"GEM-13020", "GEM-13021", "GEM-13022", "GEM-13023", "GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13310", "GEM-13320", "GEM-13340", "GEM-13350", "GEM-40050", "GEM-50040"}
 ONLY_V0 = {"GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155", "GEM-13156",
-           "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13171", "GEM-13180", "GEM-13190", "GEM-13311"}
+           "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13171", "GEM-13180", "GEM-13190", "GEM-13311",
+           "GEM-13312", "GEM-13313", "GEM-13314"}
 
 
 def fasteners():
@@ -414,7 +417,7 @@ def build(version="v0"):
           *(("", "count IMPL; at least 1") if v1 else ("1",)))
 
     b.use(torso, b.part("GEM-13040", "Joint lock", "OTS", "BUY", level="L0", ref="spec 03.2; spec 07.8; hardware/mechanical 2",
-                        req="closed without power" + ("" if v1 else "; at the joint, kneeling with each joint 1 deg off, up to 104 Nm (knee), 56 (hip pitch), 50 (trunk pitch), 39 or less elsewhere"),
+                        req="closed without power" + ("" if v1 else "; at the joint, kneeling with each joint 1 deg off, up to 104 Nm (knee), 56 (hip pitch), 53 (trunk pitch), 39 or less elsewhere"),
                         notes="OPEN: no part chosen; it belongs inside the joint module, and the modules declared are not sold with one; three modules that are, as candidates in avl.csv; GEMs-v0's frame keeps 20 mm of length for each, assumed, and 12 at hip yaw"),
           *(("", "which joints: IMPL") if v1 else ("14", "trunk pitch and roll; hip pitch, roll and yaw, knee, ankle pitch and roll of each leg")))
 
@@ -507,7 +510,11 @@ def build(version="v0"):
     for pn, d, ref, req, lvl, n in [
         ("GEM-13310", "mmWave uplink radio, 60 GHz", "spec 01 Link", "~8 Gbps, ~1 ms PHY", "L1", ""),
         ("GEM-13311", "Router, Wi-Fi 6 uplink and 5G fallback", "spec 01 Link; plan D-16", "about 1 Gbps at best; 24 V, 20.2 W at most", "L1",
-         "also the switch that joins the three computers; in the head; its eight antennas are not chosen, their places are in hardware/mechanical/frame"),
+         "also the switch that joins the three computers; in the head; five of its eight antenna sockets are used"),
+        ("GEM-13312", "Mobile antenna, flexible strip, 500 mm cable", "plan D-16; hardware/mechanical/frame", "617 to 5925 MHz; about 20 mm from metal; under plastic without metal in it or on it", "L1",
+         "one inside the cover before the chest and one behind; two of the router's four mobile sockets stay empty"),
+        ("GEM-13313", "Wi-Fi antenna, three on one flexible strip", "plan D-16; hardware/mechanical/frame", "2.4 and 5 GHz", "L1", "behind the head"),
+        ("GEM-13314", "Coaxial adapter, U.FL male to RP-SMA male", "plan D-16", "", "L1", "from the Wi-Fi strip's three cables to the router's sockets"),
         ("GEM-13320", "Fallback link module, LEO / cellular", "spec 01 Link", "", "L1", ""),
         ("GEM-13330", "Low-power beacon radio", "spec 06.5; plan D-7", "quiescent power; RSIL C5", "L0", "on the power connection board; signs with a key of its own"),
         ("GEM-13340", "Spatial RF sensing front-end", "spec 05.3", "Wi-Fi / mmWave CSI", "L1", ""),
@@ -515,7 +522,8 @@ def build(version="v0"):
         if pn in (ONLY_V0 if v1 else ONLY_V1):
             continue
         m, mb_ = SOURCED_MASS.get(pn, ("", ""))
-        b.use(comms, b.part(pn, d, "OTS", "BUY", level=lvl, mass=m, basis=mb_, ref=ref, req=req, notes=n))
+        b.use(comms, b.part(pn, d, "OTS", "BUY", level=lvl, mass=m, basis=mb_, ref=ref, req=req, notes=n),
+              {"GEM-13312": "2", "GEM-13314": "3"}.get(pn, "1"))
     if v1:      # GEMs-v0 uses the TPM on its real-time computer, GEM-13230 (D-7)
         b.use(comms, b.part("GEM-13350", "Secure element", "OTS", "BUY", level="L0",
                             ref="spec 06.2; spec 06.3", notes="open in GEMs-v1 (D-7)"),

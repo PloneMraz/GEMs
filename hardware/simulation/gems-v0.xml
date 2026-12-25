@@ -45,7 +45,7 @@
               <geom name="module_neck_pitch" type="cylinder" size="0.0265" fromto="0 -0.03925 0.114 0 0.03925 0.114" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
               <body name="head" pos="0 0 0.114">
                 <joint name="neck_pitch" type="hinge" axis="0 1 0" range="-0.7 0.7" damping="0.5" armature="0.034347" frictionloss="4.4"/>
-                <inertial pos="0.0292411 0 0.0578521" mass="4.44031" fullinertia="0.0245374 0.0284483 0.0210301 0 0.000145408 0"/>
+                <inertial pos="0.0301329 0 0.0581561" mass="4.44031" fullinertia="0.0249058 0.0282802 0.0209669 0 -4.7706e-05 0"/>
                 <geom name="head" pos="0.031 0 0.052" rgba="0.8 0.8 0.82 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="box" size="0.0955 0.0795 0.108"/>
               </body>
             </body>

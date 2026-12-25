@@ -436,7 +436,7 @@ def harness_loops():
     return out
 
 
-def strip(name, link, length, w, z, a, b, cx, front, p=2.4):
+def strip(name, link, length, w, z, a, b, cx, front, typ, p=2.4):
     """A flat antenna lying along the inside of a cover, its middle at the front or the back: chords of
     20 mm round an oval of half-axes a, b about (cx, 0), its width up."""
     def at(deg):
@@ -454,18 +454,17 @@ def strip(name, link, length, w, z, a, b, cx, front, p=2.4):
                 got.append(at(k))
         run = got[::-1] if s > 0 else run + got[1:]
     for q, (u, v) in enumerate(zip(run, run[1:])):
-        add("antenna, %s %d" % (name, q + 1), link, "antenna", BAR, (*u, z), (*v, z), w, 0.4, upright=True, note="none chosen")
+        add("antenna, %s %d" % (name, q + 1), link, "antenna", BAR, (*u, z), (*v, z), w, 0.4, upright=True, typ=typ)
 
 
 def antennas():
-    """The router's eight ports. None is chosen: the strips are the sizes of Taoglas's FXUB71.A.07.C.001, 240 x 21 mm with
-    two mobile antennas, and FXP523.A.07.A.001, 80 x 20 with three for Wi-Fi. The first asks for 10 mm from metal,
-    better 20. The head is full of metal at the router's height, so the mobile ones lie in the
-    chest's cover, above the shoulders' axis, one before and one behind."""
-    strip("mobile, front", "torso", 240.0, 21.0, 1465.0, 88.0, 138.0, 0.0, True, 4.0)
-    strip("mobile, back", "torso", 240.0, 21.0, 1465.0, 88.0, 138.0, 0.0, False, 4.0)
-    strip("Wi-Fi", "head", 80.0, 20.0, 1598.0, 78.0, 70.0, 31.0, False)
-    box("antenna, GNSS", "head", "antenna", (-40, -16, 1718), (-12, 16, 1731), note="none chosen, assumed size")
+    """The router's (Plone, 2026-12-25): two of Taoglas's FXUB85, one mobile antenna each, and its FXP523, three for
+    Wi-Fi on one strip. The first asks for about 20 mm from metal. The head is full of metal at the router's height, so
+    they lie in the chest's cover, above the shoulders' axis, one before and one behind. Two mobile sockets and the
+    one for satellites stay empty."""
+    strip("mobile, front", "torso", 163.8, 21.0, 1470.0, 88.0, 138.0, 0.0, True, "FXUB85")
+    strip("mobile, back", "torso", 163.8, 21.0, 1470.0, 88.0, 138.0, 0.0, False, "FXUB85")
+    strip("Wi-Fi", "head", 80.0, 20.0, 1598.0, 78.0, 70.0, 31.0, False, "FXP523")
 
 
 def boxes():
@@ -486,10 +485,12 @@ def boxes():
     box("contactor and relays", V, "box", (50, 27, 1014), (104, 97, 1062), note=A)
     box("CAN bridges", V, "box", (41, -118, 1010), (97, -18, 1045), note=A)
     box("real-time PC", H, "box", (-46, -51, 1632), (56, 51, 1672), note=A)
-    box("router", H, "box", (-40, -51.7, 1674), (90.4, 51.7, 1716.6), typ="RUTC50")
+    # its sockets are on the two long faces: the network's to the front, the antennas' to the back; 5 mm under it for flat cables
+    box("router", H, "box", (-13.5, -65.2, 1677), (81.5, 65.2, 1719.6), typ="RUTC50")
+    box("router, antenna sockets", H, "box", (-21.9, -56, 1683), (-13.5, 56, 1715), typ="RUTC50")
     box("depth camera", H, "sensor", (60, -62, 1632), (89, 62, 1668), typ="Gemini 335Lg")
     box("reading camera", H, "sensor", (76, -40, 1612), (91, 40, 1622), note=A)
-    cyl("microphones", H, "sensor", 2, 1720, 1732, 35, (30, 0), note=A)
+    cyl("microphones", H, "sensor", 2, 1723, 1735, 35, (30, 0), note=A)
     box("loudspeaker", H, "sensor", (55, -20, 1580), (80, 20, 1604), note=A)
     box("IMU", T, "sensor", (32, -15.75, 1477), (60, 15.75, 1490), typ="MTi-630")
     cyl("stop request button", T, "sensor", 0, 52, 85.5, 11, (0, 1425), typ="82-5153.1124")

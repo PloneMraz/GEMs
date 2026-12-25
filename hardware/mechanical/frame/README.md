@@ -10,7 +10,7 @@ Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plon
 |---|---|
 | [`frame.py`](frame.py) | The list of parts, the joints, the checks: `python3 frame.py`, `--loads`, `--outline`, `--harness`, `--air`. Needs numpy |
 | [`generate_frame.py`](generate_frame.py) | Builds the list in FreeCAD, checks the solids against each other again, writes the two files below |
-| [`gems-frame.step`](gems-frame.step) | The frame in CAD, 366 solids, modules as their envelopes |
+| [`gems-frame.step`](gems-frame.step) | The frame in CAD, 362 solids, modules as their envelopes |
 | [`frame.csv`](frame.csv) | Where each part stands, millimetres above the floor, and its size |
 | [`render_frame.py`](render_frame.py) | The pictures, in Blender |
 
@@ -67,7 +67,8 @@ Placed on 2026-12-25 at Plone's word, so that the shell is drawn round everythin
 | Inertial unit | On the chest's top plate, before the neck | Xsens' |
 | Force sensor of the foot, and its board | The sensor between two plates, 30 mm before the ankle, so that all the foot carries goes through it; the board in the heel. Before, a layer 4.5 mm thick stood for both | Sunrise Instruments' |
 | Current sensor of the BMS | In the pelvis, beside the contactor | *assumed*: its maker says only that a 4/0 AWG cable passes through it |
-| Antennas, eight ports | Four for mobile on two strips of 240 × 21 mm across the top of the chest, before and behind, 19 and 14 mm from the nearest metal; three for Wi-Fi on one of 80 × 20 behind the head, 12 mm; the GNSS puck on the router | **None chosen.** The strips are the size of Taoglas's [FXUB71.A.07.C.001](https://www.taoglas.com/datasheets/FXUB71.A.07.C.001.pdf), which asks for 10 mm from metal and better 20, and [FXP523.A.07.A.001](https://www.taoglas.com/datasheets/FXP523.A.07.A.001.pdf). In the head, at the router's height, there is no such distance |
+| Antennas | Two for mobile, one across the top of the chest before and one behind, 1.47 m up, 17 and 19 mm from the nearest metal; three for Wi-Fi on one strip behind the head, 12 mm from neck pitch's module and 6 from the harness (Plone, 2026-12-25) | Taoglas's [FXUB85](https://www.taoglas.com/datasheets/FXUB85.07.0150C.pdf), 164 × 21 mm, which asks for typically 20 mm from a ground, and [FXP523](https://www.taoglas.com/datasheets/FXP523.A.07.A.001.pdf), 80 × 20. In the head, at the router's height, there is no such distance |
+| Router | In the head, above the real-time PC, its network sockets to the front and its antenna sockets to the back since 2026-12-25; before, they faced the head's sides, 25 mm from the cover | Teltonika's drawing: 130.4 mm across, 42.6 high, 95 deep and 103.4 with the sockets |
 | Harness | A clamped run on each link, 8 to 16 mm thick | *assumed*: no wire is sized |
 
 **Between two links the harness hangs in a loop**, not drawn. `frame.py --harness` says how far apart its ends get: at the knee 88 to 201 mm, at the hip 15 to 192, at the ankle 96 to 151, elsewhere up to 127. The loop has to be longer than the most and find room at the least; that room is not checked.
@@ -182,8 +183,10 @@ H1's sole touches the floor from 53 mm behind the ankle, 23%, its heel being rou
 - **Trunk roll reaches 25° one way and 20° the other**, where the URDF allows 30 and the posture for falling backward goes to 28 in simulation: the limit is to be lowered and that posture searched again, or the room found.
 - The calf's fan: what holds it, and the slots in front of the shin and below the knee, which are the shell's.
 - The joint locks' part, and with it their real length; hip yaw's has 12 mm.
-- Antennas not chosen; the current sensor's size; the wires' gauge, and the room for their loops at the joints.
+- **The room at the router's sockets.** Inside an oval as wide and deep as drawn, with a cover of 5 mm, 38 to 42 mm are free behind the middle antenna sockets and 20 behind the outer ones; 30 to 36 before the network sockets and about 15 before the power socket. Its maker keeps 45 and 30. The outer ones need angled plugs, and the power plug's fit is not shown.
+- What the antennas give so close to metal. The mobile antennas' cables, 500 mm, need 370 to 430 from the chest to the router with the neck at its furthest, so 70 at least are left; how they lie in the neck's loop is not drawn.
+- The current sensor's size; the wires' gauge, and the room for their loops at the joints.
 - Not placed: the slots and their filters, which are the shell's.
-- **The head's boxes have square corners.** Inside an oval as wide and deep as drawn, the router's would stand out by about 4% of its width and the real-time PC's, whose size is assumed, by 8; the plate under them by a third, and it can be cut round.
+- **The head's boxes have square corners.** Inside an oval as wide and deep as drawn, the router's would stand out by about 3% of its width and the real-time PC's, whose size is assumed, by 8; the plate under them by a third, and it can be cut round.
 - Bolted joints, screws and pins of the new modules; the structure itself.
 - A pack in three places: its wiring through the hip's joints, its fuses, how the BMS sees it, and what a fall on the thigh does to the cells.

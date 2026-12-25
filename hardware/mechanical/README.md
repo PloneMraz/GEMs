@@ -56,10 +56,10 @@ Cycloidal reducers are heavier and bulkier with more parts [5], which is accepta
 
 | Locks | Kept | Knee | Hip pitch | Hip roll | Hip yaw | Ankle pitch | Trunk pitch | Trunk roll | Ankle roll |
 |---|---|---|---|---|---|---|---|---|---|
-| 12 | 41 of 45 | 242 Nm | 82 | 133 | 127 | 72 | 54 | 41 | free |
-| **14** | **45 of 45** | **101 Nm** | 56 | 39 | 33 | 32 | 50 | 17 | 20 |
+| 12 | 41 or 42 of 45 | 246 Nm | 83 | 133 | 128 | 73 | 54 | 42 | free |
+| **14** | **45 of 45** | **104 Nm** | 56 | 39 | 33 | 32 | 53 | 23 | 21 |
 
-In 48 draws besides, on other floors, a knee was asked up to 124 Nm. With the locks' masses in [their places](frame/README.md#the-parts-placed-last) the 45 draws give a knee 96 Nm at most and hip pitch 47, and with the calves' fans 104 and 46, and all are kept; the larger figures of each joint stay as what a lock has to hold. The figure given here before, 76 Nm at the most, was for a posture met exactly.
+In 48 draws besides, on other floors, a knee was asked up to 124 Nm. The row for fourteen holds the largest figure of each joint over the bodies run while the [last parts](frame/README.md#the-parts-placed-last) were placed, as what a lock has to hold; between them a knee was asked 96 to 104 Nm, and all 45 draws were kept on each. The figure given here before, 76 Nm at the most, was for a posture met exactly.
 
 **It has to sit inside the module.** Slim holding brakes made for robot joints give up to about 11 Nm spring-applied and 17 by permanent magnet [47], so they stand on the motor's shaft, ahead of the reducer: at the knee, 104 Nm behind 24:1 is 4.3 Nm there, before losses. A brake at the joint's own side would have to give the whole torque. What is bought is then a module with its brake, not a brake.
 
@@ -78,7 +78,7 @@ In 48 draws besides, on other floors, a knee was asked up to 124 Nm. With the lo
 |---|---|---|---|---|
 | Hip pitch and roll, knee, ankle pitch, trunk pitch: 9 | EC-A10020-P2-24, 100/330 Nm, 2.21 kg, 124 × 85 mm | VEICHI RB200-G10024, 24:1, 100/360 Nm, 2.20 kg, 124 × 85 mm | 4.3 Nm at the knee, 2.3 at hip pitch, 2.1 at trunk pitch, 1.6 at hip roll, 1.3 at ankle pitch | No time under load, which knee, hip pitch and trunk pitch need; the knee's squat with 12 kg, 110 Nm for 30 s, is over its rated torque |
 | Hip yaw, and since 2026-12-25 ankle roll, which has the same module: 4 | EC-A4315-P2-36, 25/75 Nm, 0.49 kg, 56 × 69.5 mm | Salma HRA55P-35, 35:1, 17.5/55 Nm, 0.52 kg, 56 × 68 mm | 0.9 Nm at hip yaw, 0.6 at ankle roll | Peak 55 Nm against 51 asked at hip yaw, 45 at ankle roll |
-| Trunk roll: 1 | SEAF70A16NG02, 16/104 Nm, 0.80 kg, 78 × 65 mm | Salma HRA60P-Pro, 57.6:1, 30/90 Nm, 0.59 kg, 60 × 70 mm | 0.3 Nm | Peak 90 Nm against 79 asked; 58 rpm rated, no speed being set for this joint |
+| Trunk roll: 1 | SEAF70A16NG02, 16/104 Nm, 0.80 kg, 78 × 65 mm | Salma HRA60P-Pro, 57.6:1, 30/90 Nm, 0.59 kg, 60 × 70 mm | 0.4 Nm | Peak 90 Nm against 79 asked; 58 rpm rated, no speed being set for this joint |
 
 **Open.** What the candidates' brakes hold: nobody publishes it. **4.5 Nm, the most found in a like module, is just above the 4.2 the knee asks**, with no margin counted, and below the 5.2 of its worst draw on other floors. In a small module the only figure found is 0.42 Nm, at 68 mm [51], less than hip yaw and ankle roll ask. How the instep holds a longer module at ankle roll. The part for each of the fourteen, its mass, its size and its bus. Whether a latch at one angle would do in place of a brake, since the stop's posture is fixed. What a lock that closes by itself does to a body that loses its power while it stands or walks: it freezes the body's shape and does not stop the fall. The blow a fall gives a locked reducer.
 

@@ -34,6 +34,8 @@ A **1.8 mm plastic cover** gives the body its form and keeps fingers out of the 
 
 **It must not lie on a hot module.** It bends under load at 90 to 100 °C and softens at 108 to 110, and a module's housing may reach 100, so a gap or foam stands between them. How wide, the temperature it bears for years, whether it cracks in a fall, the drawing and the moulds, one for each shape, are open.
 
+**Over the antennas it carries no metal**, neither in the plastic nor in the paint: they lie on its inside, across the top of the chest before and behind, and behind the head ([places](../hardware/mechanical/frame/README.md#the-parts-placed-last)).
+
 ## 4.3 Outer surface
 
 **The cover is what is seen and touched.** GEMs-v0 has no textile over it (Plone, 2026-12-25, [plan D-21](../plan/PLAN.md#3-decisions-that-block-everything-else)): it has no skin that senses over the whole body for a textile to protect, and it does not go into harsh places. The textile comes with [GEMs-v1's skin](../versions/v1/spec/04-shell.md#43-outer-layer-tactile-skin-and-textile).

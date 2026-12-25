@@ -11,7 +11,7 @@ Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plon
 | [`frame.py`](frame.py) | The list of parts, the joints, the checks: `python3 frame.py`, `--loads`, `--outline`, `--air`. Needs numpy |
 | [`wires.py`](wires.py) | The harness: what its cables carry, each loop's bending radius and what stands nearest to it. Needs numpy |
 | [`generate_frame.py`](generate_frame.py) | Builds the list in FreeCAD, checks the solids against each other again, writes the two files below |
-| [`gems-frame.step`](gems-frame.step) | The frame in CAD, 494 solids, modules as their envelopes |
+| [`gems-frame.step`](gems-frame.step) | The frame in CAD, 508 solids, modules as their envelopes |
 | [`frame.csv`](frame.csv) | Where each part stands, millimetres above the floor, and its size |
 | [`render_frame.py`](render_frame.py) | The pictures, in Blender |
 
@@ -83,7 +83,7 @@ Placed on 2026-12-25 at Plone's word, so that the shell is drawn round everythin
 
 The cables are chosen by what they carry ([electrical §6q](../../electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)) and lie side by side in a flat row, 11 to 33 mm wide and one cable thick. Across a joint the row hangs in a loop between two clamps. [`wires.py`](wires.py) bends each loop over the joint's travel, looks for the tightest place, and measures how near it comes to every other part (2026-12-25).
 
-**Ten of the eighteen kinds of joint have a loop**; at trunk roll and trunk pitch the cables are split into two:
+**Eleven of the eighteen kinds of joint have a loop**; at trunk roll and trunk pitch the cables are split into two:
 
 | Loop | Length | Least radius while walking, of what its cables ask | Over the whole travel, of what they ask now and then | Nearest part |
 |---|---|---|---|---|
@@ -92,6 +92,7 @@ The cables are chosen by what they carry ([electrical §6q](../../electrical/REA
 | Hip yaw | 162 | 45 of 45 | 41 of 37 | 1.2 |
 | Knee | 181 | 60 of 34 | 30 of 28 | 0.8 |
 | Ankle pitch | 95 | 34 of 30 | 34 of 25 | 3.2 |
+| Ankle roll, behind the heel, at every angle of ankle pitch | 104 | 30 of 30 | 27 of 25 | 2.6 |
 | Trunk roll, left and right | 155, 166 | 67 and 67 of 56 | 51 and 54 of 46 | 2.2 |
 | Trunk pitch, left and right | 152, 145 | 110 and 65 of 54 | 52 and 48 of 44 | 3.2 |
 | Shoulder yaw | 171 | 40 of 38 | 38 of 32 | 0.8 |
@@ -101,8 +102,9 @@ The cables are chosen by what they carry ([electrical §6q](../../electrical/REA
 - **Hip pitch keeps its radius from 78° of flexion to 50° of extension**, not to the 120° of a deep squat. Squatting deep bends the cables tighter than their maker allows; how many squats they last so is not known. At the wrist the radius is 4 mm short while the arm swings.
 - **Several loops pass a part at less than a millimetre.** That is clear on paper and too little for a real one, whose cables sag and are not all alike.
 - **The loops make the limbs thicker**: the upper arm, the elbow, the knee and the ankle [stand further outside the drawing](#against-the-concepts-outline) than before.
-- **No loop was found for the other eight**: trunk yaw, neck yaw with neck pitch, shoulder pitch, shoulder roll, wrist pitch, wrist roll and ankle roll, for which no loop kept its cables' radius, touched nothing and left room for the next. The rows are not drawn either between hip roll and hip pitch, between hip pitch and hip yaw, along the upper arm, and up the waist and the neck.
-- **The cables cannot go through the middle of the modules there** (makers' drawings, 2026-12-25). Of the modules chosen for those eight only the neck's, EC-A3814-H14-107, has a hole, 8 mm wide: one cable, where eight or more cross. No hole is drawn in EC-A4315-P2-36, EC-A4310-P2-36 or EC-A10020-P1-12. ENCOS's hollow planetary modules have holes of 4 to 14 mm; the 14 mm one is 88 mm across where the present one is 56. A straight cable would also have to twist with the joint: igus allows its CF9 cables 90° either way over a metre, which over a module 60 to 80 mm long is 5 to 7°, and all these joints but the ankle's turn 40° or more.
+- **No loop was found for the other seven**: trunk yaw, neck yaw with neck pitch, shoulder pitch, shoulder roll, wrist pitch and wrist roll, for which no loop kept its cables' radius, touched nothing and left room for the next. The rows are not drawn either between hip roll and hip pitch, between hip pitch and hip yaw, along the upper arm, and up the waist and the neck.
+- **The cables cannot go through the middle of the modules there** (makers' drawings, 2026-12-25). Of the modules chosen for those seven, and for ankle roll, only the neck's, EC-A3814-H14-107, has a hole, 8 mm wide: one cable, where eight or more cross. No hole is drawn in EC-A4315-P2-36, EC-A4310-P2-36 or EC-A10020-P1-12. ENCOS's hollow planetary modules have holes of 4 to 14 mm; the 14 mm one is 88 mm across where the present one is 56. A straight cable would also have to twist with the joint: igus allows its CF9 cables 90° either way over a metre, which over a module 60 to 80 mm long is 5 to 7°, and all these joints but the ankle's turn 40° or more.
+- **Wound round the axis like a clock's spring, the cables were tried at the shoulder** (2026-12-25), and are not drawn. Shoulder pitch turns 250°, and such a coil needs a ring out to about 83 mm in the gap between chest and arm. The gap stays free only while the arm hangs or lifts: drawn 10° inward, the upper arm sweeps through it from 50 mm out. Shoulder roll turns 220° and does have room, behind the shoulder: a drum 104 mm across and 23 long, which would stand 26 mm further back than the shoulder pitch module does now. How the cables enter and leave the drum is not worked out.
 - The loops' shape leaves out the cables' weight, their stiffness out of the plane and the set they take.
 
 ## Against the concept's outline
@@ -214,7 +216,7 @@ H1's sole touches the floor from 53 mm behind the ankle, 23%, its heel being rou
 - The joint locks' part, and with it their real length; hip yaw's has 12 mm.
 - **The room at the router's sockets.** Inside an oval as wide and deep as drawn, with a cover of 5 mm, 38 to 42 mm are free behind the middle antenna sockets and 20 behind the outer ones; 30 to 36 before the network sockets and about 15 before the power socket. Its maker keeps 45 and 30. The outer ones need angled plugs, and the power plug's fit is not shown.
 - What the antennas give so close to metal. The mobile antennas' cables, 500 mm, need 370 to 430 from the chest to the router with the neck at its furthest, so 70 at least are left; how they lie in the neck's loop is not drawn.
-- The harness at the [eight kinds of joint without a loop](#the-harness-at-the-joints), hip pitch bent past 78°, and the rows between two loops that are not drawn.
+- The harness at the [seven kinds of joint without a loop](#the-harness-at-the-joints), hip pitch bent past 78°, and the rows between two loops that are not drawn.
 - The current sensor's size, and its place: it has to sit on the chest string's own lead, in the chest ([electrical §6q](../../electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)).
 - Not placed: the slots and their filters, which are the shell's.
 - **The head's boxes have square corners.** Inside an oval as wide and deep as drawn, the router's would stand out by about 3% of its width and the real-time PC's, whose size is assumed, by 8; the plate under them by a third, and it can be cut round.

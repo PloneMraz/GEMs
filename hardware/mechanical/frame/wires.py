@@ -57,7 +57,7 @@ def need(bundle):
 
 # The loops. at: a point of the joint's axis; a, b: the parent's and the child's clamp in the loop's plane - across, along, tilt in
 # deg from straight along - at rest; L: length, mm; plane: where it lies on the axis, or r and side, the cylinder and where on it, deg;
-# turn: which way a positive angle takes the child; up -1: the parent is below.
+# turn: which way a positive angle takes the child; up -1: the parent is below; also: a second joint and where it stands while this one turns.
 _K, _A, _E, _W = (0, 90, f.KNEE_Z), (0, 90, f.ANKLE_Z), (0, 170, f.ELBOW_Z), (0, 0, f.TRUNK_PITCH_Z)
 LOOPS = {
     "hip roll": dict(joint="hip_roll", child="hip_roll", axis="x", at=f.HIP, turn=1, bundle="leg, to the thigh", a=(-46, 59, -15), b=(35, -16, 91), L=139, plane=93),
@@ -65,6 +65,7 @@ LOOPS = {
     "hip yaw": dict(joint="hip_yaw", child="thigh", at=(0, 90, 770), r=83, side=90, turn=1, bundle="leg, to the thigh", a=(22, 48, -47), b=(8, -87, 15), L=162),
     "knee": dict(joint="knee", child="shank", axis="y", at=_K, turn=-1, bundle="leg, past the knee", a=(13, 121, 46), b=(-3, -35, -16), L=181, plane=146),
     "ankle pitch": dict(joint="ankle_pitch", child="ankle", axis="y", at=_A, turn=-1, bundle="leg, to the foot", a=(-8, 66, -26), b=(20, -15, 50), L=95, plane=125),
+    "ankle roll": dict(joint="ankle_roll", child="foot", axis="x", at=_A, turn=1, bundle="leg, to the foot", a=(-25, 19, 340), b=(35, -4, 521), L=104, plane=-58, also={"ankle_pitch": (-30, 0, 50)}),
     "trunk roll, left": dict(joint="trunk_roll", child="waist_roll", axis="x", at=(0, 0, f.TRUNK_ROLL_Z), turn=-1, up=-1, bundle="waist, power and EtherCAT", a=(24, 70, -29), b=(50, -66, 60), L=155, plane=-82),
     "trunk roll, right": dict(joint="trunk_roll", child="waist_roll", axis="x", at=(0, 0, f.TRUNK_ROLL_Z), turn=-1, up=-1, bundle="waist, power and EtherCAT", a=(-28, 86, 25), b=(-51, -62, -55), L=166, plane=-82),
     "trunk pitch, left": dict(joint="trunk_pitch", child="waist_pitch", axis="y", at=_W, turn=1, up=-1, bundle="waist, one side of two", a=(61, 28, -77), b=(-67, -45, -33), L=152, plane=60),
@@ -75,8 +76,8 @@ LOOPS = {
 }
 LOOPS["hip roll, right"] = {**LOOPS["hip roll"], "mirror": True}        # on the pelvis, whose parts differ from side to side; the other loops of the limbs are drawn on both
 # Joints a bundle has to cross and for which no loop was found that keeps its cables' radius, touches nothing and leaves room for the next
-OPEN = ("trunk yaw", "neck yaw and neck pitch together", "shoulder pitch", "shoulder roll", "wrist pitch", "wrist roll", "ankle roll")
-WALK = {"hip_roll": (-5, 8), "hip_pitch": (-45, 35), "hip_yaw": (-5, 5), "knee": (0, 75), "ankle_pitch": (-30, 26), "trunk_roll": (-10, 10),
+OPEN = ("trunk yaw", "neck yaw and neck pitch together", "shoulder pitch", "shoulder roll", "wrist pitch", "wrist roll")
+WALK = {"hip_roll": (-5, 8), "hip_pitch": (-45, 35), "hip_yaw": (-5, 5), "knee": (0, 75), "ankle_pitch": (-30, 26), "ankle_roll": (-8, 8), "trunk_roll": (-10, 10),
         "trunk_pitch": (-5, 20), "shoulder_yaw": (-10, 10), "elbow": (-75, 10), "wrist_yaw": (-10, 10), "shoulder_roll": (0, 20)}
 
 # -- the shape of a loop -----------------------------------------------------------------
@@ -160,8 +161,9 @@ def near(o, sh, body, n=4):
     w, d = need(o["bundle"])[:2]
     par = (f.TREE.get(o["child"]) or f.SIDE.get(o["child"]))[0]
     out = (1e9, "", 0.0)
-    for a, line in zip(sh[0], sh[2]):
-        q = {**f.REST, **f.CLEAR.get(o["joint"], {}), o["joint"]: float(a)}
+    also = [{k: float(v)} for k, w_ in o.get("also", {}).items() for v in w_] or [{}]
+    for a, line, more in ((a, line, m) for a, line in zip(sh[0], sh[2]) for m in also):
+        q = {**f.REST, **f.CLEAR.get(o["joint"], {}), **more, o["joint"]: float(a)}
         t, at = f.pose(q)[par], body.at(q)
         x = np.concatenate([place(o, line[:, ::3], e) for e in np.linspace(d / 2 - w / 2, w / 2 - d / 2, n)])
         x = x @ t[:3, :3].T + t[:3, 3]

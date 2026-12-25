@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-25T10:20:43Z",
+    "timestamp": "2026-12-25T10:44:52Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -271,7 +271,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/wires.py",
       "name": "hardware/mechanical/frame/wires.py",
-      "version": "sha256:040c0d2c26b5",
+      "version": "sha256:5958de8788d7",
       "description": "GEMs-v0's harness: cables, loops at the joints, what they clear",
       "supplier": {
         "name": "Plone Mraz"
@@ -286,7 +286,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "040c0d2c26b5239df7f890f52bb191e8a009b13ad1a0d3ccf11b7a7cd19d941b"
+          "content": "5958de8788d725a892a9f12ac0c717926bab7ef6326c4654b09bd0250849cf95"
         }
       ],
       "scope": "excluded",

@@ -952,6 +952,7 @@ The hip's motor cores are asked 3% over, on the fast walk with the pack at its l
 - The chest's current sensor stands in the pelvis, but the converters take their 17 A in the chest, before it. It has to sit on the chest string's own lead, or the BMS counts wrong.
 - The wires that let the locks go: no lock is chosen, so their current is not known. They are given two cores.
 - The neck's cables: two network lines, the cameras', the microphones' and two antennas' go through it, and only half are in the table.
+- Thinner cables for the wrist and the neck. Dyden's [RM205](https://en.dyden.co.jp/products/robotic-cable-rm205/) has four cores of 0.1 mm² in 3.8 mm, bent to 19, where CF98 is 5.5 mm and 22; four of 0.2 mm² in 4.5 mm, bent to 23, 2.4 A a core at 40 °C; and two screened pairs of 0.1 mm² in 5.4 mm, bent to 27, where the EtherCAT cable is 7 mm and 53. Its maker prints no impedance and does not call the pairs a network cable. A candidate; nothing is changed.
 - Connectors. The modules' drawings show one plug for power and CAN, whose type the maker does not name.
 - The harness's mass: the loops alone are 0.6 kg; the rest has no length yet, and stays in the fixed mass's allowance.
 

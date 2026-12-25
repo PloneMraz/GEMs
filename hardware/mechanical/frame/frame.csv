@@ -259,6 +259,13 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "loop, ankle pitch 5",each,shank,loop,"",-3.9,125.0,78.2,11.0 x 5.5 x 12.6
 "loop, ankle pitch 6",each,shank,loop,"",5.4,125.0,68.5,11.0 x 5.5 x 14.2
 "loop, ankle pitch 7",each,shank,loop,"",15.8,125.0,60.0,11.0 x 5.5 x 12.7
+"loop, ankle roll 1",each,ankle,loop,"",-58.0,63.7,80.5,11.0 x 5.5 x 13.8
+"loop, ankle roll 2",each,ankle,loop,"",-58.0,65.2,66.3,11.0 x 5.5 x 15.5
+"loop, ankle roll 3",each,ankle,loop,"",-58.0,72.3,53.9,11.0 x 5.5 x 13.8
+"loop, ankle roll 4",each,ankle,loop,"",-58.0,84.3,46.3,11.0 x 5.5 x 15.4
+"loop, ankle roll 5",each,ankle,loop,"",-58.0,98.4,44.6,11.0 x 5.5 x 13.8
+"loop, ankle roll 6",each,ankle,loop,"",-58.0,111.6,49.8,11.0 x 5.5 x 15.5
+"loop, ankle roll 7",each,ankle,loop,"",-58.0,121.5,60.1,11.0 x 5.5 x 13.8
 "loop, trunk roll, left 1",middle,pelvis,loop,"",-82.0,18.5,1033.7,14.5 x 7.5 x 20.7
 "loop, trunk roll, left 2",middle,pelvis,loop,"",-82.0,11.1,1054.2,14.5 x 7.5 x 23.2
 "loop, trunk roll, left 3",middle,pelvis,loop,"",-82.0,7.3,1075.7,14.5 x 7.5 x 20.6

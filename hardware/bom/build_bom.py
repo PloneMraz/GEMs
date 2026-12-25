@@ -328,7 +328,7 @@ def build(version="v0"):
             b.use(pn, b.part("GEM-2%02d15" % idx, "Dowel pin, output, %s" % name.replace("_", " "), "OTS", "BUY",
                              ref="plan D-18; hardware/mechanical/modules", level="L1",
                              req="ISO 8734, hardened steel, %g mm; %g mm deep in the module's output, on %g mm; carries what the screws' friction does not at %g Nm" % (d, depth, pcd, sz.module(name)[2]),
-                             notes="length and fit from the CAD"), str(n))
+                             notes="length and fit from the CAD" + ("; the maker does not print how deep the holes are, %g mm is taken" % depth if "pin holes, which is not printed" in fast.gm.MODULES[sz.module(name)[1]]["scaled"] else "")), str(n))
         own = lambda off: "GEM-2%02d%02d" % (idx, off + RAISE * (v1 and (name, off) in OWN_PARTS))
         tail = "%s%s" % (name.replace("_", " "), ", for GEMs-v1's loads" if v1 and name not in _HIP else "")
         where = "hardware/mechanical/" + ("modules" if v1 or name in _HIP else "frame")

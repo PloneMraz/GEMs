@@ -4,14 +4,14 @@
 
 Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plone, 2026-12-25; plan D-21 and [D-23](../../../plan/PLAN.md#3-decisions-that-block-everything-else)): 31 joint modules, the bearings and the linkages, 48 cells, the computers and power parts, nine fans, the sensors, room for the 14 joint locks (red), the antennas (yellow) and the harness with its loops (black). The blue rings are the concept's outline at 1.75 m, its foot set flat.
 
-> **What this is, and what it is not yet.** It is a layout, checked for what overlaps and how far each joint turns. The URDF, the sizing of the modules, the simulation and the bill of materials follow it since 2026-12-25. Plates, tubes and brackets are illustration: they show where the structure can pass, not parts to make, and none has been reckoned for strength.
+> **What this is, and what it is not yet.** It is a layout, checked for what overlaps and how far each joint turns. The URDF, the sizing of the modules, the simulation and the bill of materials follow it since 2026-12-25. Plates, tubes and brackets are illustration: they show where the structure can pass, not parts to make, and none has been reckoned for strength but what holds [the wrist](#the-wrist), by hand formulas.
 
 | File | Contents |
 |---|---|
 | [`frame.py`](frame.py) | The list of parts, the joints, the checks: `python3 frame.py`, `--loads`, `--outline`, `--air`. Needs numpy |
 | [`wires.py`](wires.py) | The harness: what its cables carry, each loop's bending radius and what stands nearest to it. Needs numpy |
 | [`generate_frame.py`](generate_frame.py) | Builds the list in FreeCAD, checks the solids against each other again, writes the two files below |
-| [`gems-frame.step`](gems-frame.step) | The frame in CAD, 509 solids, modules as their envelopes |
+| [`gems-frame.step`](gems-frame.step) | The frame in CAD, 573 solids, modules as their envelopes |
 | [`frame.csv`](frame.csv) | Where each part stands, millimetres above the floor, and its size |
 | [`render_frame.py`](render_frame.py) | The pictures, in Blender |
 
@@ -21,12 +21,27 @@ Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plon
 |---|---|
 | One waist joint in place of three coupled segments | Roll in the pelvis' front at 1.092 m, pitch at 1.204, yaw under a rigid chest. The trunk leans 25° to one side and 20° to the other, of 45 declared, 30 and 25 before the locks were given room; it bends and turns all it is asked |
 | EC-A4315-P2-36 at shoulder roll, shoulder yaw and elbow | Shoulders 412 mm across with the cover, 537 before, 367 drawn |
-| EC-A4310-P2-36 at the wrist | 82 mm across with the cover, about 88 before, 50 drawn: still the part furthest from the drawing |
+| EC-A4310-P2-36 at wrist yaw and roll, DAMIAO's DM-J4340-2EC at wrist pitch; wrist pitch 60° each way and wrist roll 80 | [72 mm across](#the-wrist) with the cover, cables counted; 82 with ENCOS's module at pitch and no cables; 50 drawn |
 | Upper arm 265 mm long | Shoulder to fingertip 0.741 m |
 | Ankle pitch's module higher in the calf, one rod behind the leg | 275 mm above the ankle, 200 before. Ankle 68 mm across with the cover, 111 before, 56 drawn; 77 since the harness has its loops |
 | Knee module up in the thigh, with rods | **Did not work out; it stays on the knee** (Plone), see below |
 
 **Why the knee keeps its module.** Its 200° of travel need two rods a quarter turn apart, each in a layer of its own, and a rod has to run parallel to its cranks or it meets them as it passes the middle. So the knee has to be as wide as the crank at the module: about 1.3 times the drawing. With the module on the knee it was 1.13 times as wide and 1.23 as deep before the lock, with no rods, no second pair of bearings, and all its travel.
+
+## The wrist
+
+![The left forearm and wrist from behind: the cables go from the splice box in the forearm down the wrist's inner side, flat behind the pitch module, and round behind the roll module to the hand](media/gems-frame-wrist.webp)
+
+With an ENCOS module at wrist pitch and the cables laid past it, the wrist came to 93 mm across. Plone asked for about 70, and approved what follows (2026-12-25). It is **72 mm across and 69 deep** at the pitch axis, cover and cables counted.
+
+- **A shorter module**: DAMIAO's DM-J4340-2EC, 53.3 mm long against 60.5.
+- **Its rear face is left free for the cables.** It hangs in a strap 1 mm thick, screwed to a cradle over it, and by two of the screws in its front face; nothing stands behind it. The row of cables lies flat there, 0.8 mm off.
+- **Thinner cables**: four Dyden RM205 in one row, 15.2 mm wide and 3.8 thick, from the forearm on ([electrical §6q](../../electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)).
+- **Less travel**: wrist pitch 60° each way, 70 before, and wrist roll 80, 90 before. Past that no loop kept its radius.
+
+**Strength, by hand formulas**, for 7075-T6 and screws of class 12.9. The strap at 2 kN a side holds 54 Nm by friction and the two screws in the face 33, where the joint asks 20 and the module gives 27 at its peak. The arm from pitch to roll, 44 × 4 mm, sees 78 MPa at the most the simulated tasks ask of wrist roll, 9.1 Nm, and 307 at the 36 its module can give. No fatigue, no blow of a fall on the hand.
+
+**Not known**: what the DM-J4340's own bearing carries, its play and its losses, which its maker does not print; where its plug goes, at the rear end's side, for which 8 mm are left beside the strap.
 
 ## What it holds
 
@@ -85,7 +100,7 @@ Placed on 2026-12-25 at Plone's word, so that the shell is drawn round everythin
 
 The cables are chosen by what they carry ([electrical §6q](../../electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)) and lie side by side in a flat row, 11 to 33 mm wide and one cable thick. Across a joint the row hangs in a loop between two clamps. [`wires.py`](wires.py) bends each loop over the joint's travel, looks for the tightest place, and measures how near it comes to every other part (2026-12-25).
 
-**Eleven of the eighteen kinds of joint have a loop**; at trunk roll and trunk pitch the cables are split into two:
+**Thirteen of the eighteen kinds of joint have a loop**; at trunk roll and trunk pitch the cables are split into two:
 
 | Loop | Length | Least radius while walking, of what its cables ask | Over the whole travel, of what they ask now and then | Nearest part |
 |---|---|---|---|---|
@@ -98,14 +113,22 @@ The cables are chosen by what they carry ([electrical §6q](../../electrical/REA
 | Trunk roll, left and right | 155, 166 | 67 and 67 of 56 | 51 and 54 of 46 | 2.2 |
 | Trunk pitch, left and right | 152, 145 | 110 and 65 of 54 | 52 and 48 of 44 | 3.2 |
 | Shoulder yaw | 171 | 40 of 36 | 38 of 30 | 0.9 |
-| Elbow | 175 | 40 of 36 | 32 of 30 | 1.2 |
-| Wrist yaw | 126 | 29 of 33 | 29 of 28 | 3.2 |
+| Elbow | 179 | 47 of 36 | 30 of 30 | 1.2 |
+| Wrist yaw | 155 | 33 of 25 | 25 of 25 | 1.9 |
+| Wrist pitch, on the module's rear face | 79 | 26 of 25 | 25 of 25 | 0.8 |
+| Wrist roll, behind the hand | 130 | 32 of 21 | 22 of 21 | 2.1 |
 
-- **Hip pitch keeps its radius from 78° of flexion to 50° of extension**, not to the 120° of a deep squat. Squatting deep bends the cables tighter than their maker allows; how many squats they last so is not known. At the wrist the radius is 4 mm short while the arm swings.
+- **Hip pitch keeps its radius from 78° of flexion to 50° of extension**, not to the 120° of a deep squat. Squatting deep bends the cables tighter than their maker allows; how many squats they last so is not known.
 - **Several loops pass a part at less than a millimetre.** That is clear on paper and too little for a real one, whose cables sag and are not all alike.
+- **A neighbouring joint can bring a part into a loop.** Until 2026-12-25 each loop was tried with the other joints at rest, and so the one at wrist yaw was missed: past 130° of elbow it met the upper arm, 18 mm deep at 150. Now each is also tried with every joint next to it at the ends of its travel. Three places are left where the cables meet a part and the parts do not meet each other:
+  - hip pitch's loop, with the leg 35° or more out to the side and more than 40° back at once: 9.9 mm at the most;
+  - shoulder yaw's, with the elbow folded past 140°: 5.0 mm at 150;
+  - wrist yaw's, in the last half degree of the elbow's 150: 0.9 mm.
+
+  The controller would have to keep out of the first two together, or those loops be drawn again. Neither is decided.
 - **The loops make the limbs thicker**: the upper arm, the elbow, the knee and the ankle [stand further outside the drawing](#against-the-concepts-outline) than before.
-- **No loop was found for the other seven**: trunk yaw, neck yaw with neck pitch, shoulder pitch, shoulder roll, wrist pitch and wrist roll, for which no loop kept its cables' radius, touched nothing and left room for the next. The rows are not drawn either between hip roll and hip pitch, between hip pitch and hip yaw, along the upper arm, and up the waist and the neck.
-- **The cables cannot go through the middle of the modules there** (makers' drawings, 2026-12-25). Of the modules chosen for those seven, and for ankle roll, only the neck's, EC-A3814-H14-107, has a hole, 8 mm wide: one cable, where eight or more cross. No hole is drawn in EC-A4315-P2-36, EC-A4310-P2-36 or EC-A10020-P1-12. ENCOS's hollow planetary modules have holes of 4 to 14 mm; the 14 mm one is 88 mm across where the present one is 56. A straight cable would also have to twist with the joint: igus allows its CF9 cables 90° either way over a metre, which over a module 60 to 80 mm long is 5 to 7°, and all these joints but the ankle's turn 40° or more.
+- **No loop was found for the other five**: trunk yaw, neck yaw with neck pitch, shoulder pitch and shoulder roll, for which no loop kept its cables' radius, touched nothing and left room for the next. The rows are not drawn either between hip roll and hip pitch, between hip pitch and hip yaw, along the upper arm, and up the waist and the neck.
+- **The cables cannot go through the middle of the modules there** (makers' drawings, 2026-12-25). Of the modules chosen for those five, for the wrist and for ankle roll, only the neck's, EC-A3814-H14-107, has a hole, 8 mm wide: one cable, where eight or more cross. No hole is drawn in EC-A4315-P2-36, EC-A4310-P2-36, EC-A10020-P1-12 or DM-J4340-2EC. ENCOS's hollow planetary modules have holes of 4 to 14 mm; the 14 mm one is 88 mm across where the present one is 56. A straight cable would also have to twist with the joint: igus allows its CF9 cables 90° either way over a metre, which over a module 60 to 80 mm long is 5 to 7°, and all these joints but the ankle's turn 40° or more.
 - **Wound round the axis like a clock's spring, the cables were tried at the shoulder** (2026-12-25), and are not drawn. Shoulder pitch turns 250°, and such a coil needs a ring out to about 83 mm in the gap between chest and arm. The gap stays free only while the arm hangs or lifts: drawn 10° inward, the upper arm sweeps through it from 50 mm out. Shoulder roll turns 220° and does have room, behind the shoulder: a drum 104 mm across and 23 long, which would stand 26 mm further back than the shoulder pitch module does now. How the cables enter and leave the drum is not worked out.
 - **A flat slip ring is the candidate for shoulder pitch** (Plone, 2026-12-25): a ring that passes the current through sliding contacts, so that no cable has to bend. It is not drawn. Round the module's end, 86 mm across, the gap between chest and arm leaves 8 mm as long as the arm swings inward no further than 10°; JARCH's [JSR-PS108-14S](https://www.throughboreslipring.com/sale-10900191-ultra-thin-pcb-slip-ring-14-circuits.html) is 5 mm thick, with a bore of 108 mm and 14 circuits of 10 A. Tried with a ring 116 mm across, shoulder roll stops 8° inward, 13 without it. Its maker does not print the outside diameter, the life of this model, what a circuit bears in pulses, or whether CAN passes; the arm asks 2.5 A steadily, 26 over a second and 68 in pulses.
 - The loops' shape leaves out the cables' weight, their stiffness out of the plane and the set they take.
@@ -122,9 +145,9 @@ With 5 mm of cover a side:
 | Hips, above the joint | up to 1.28, 1.17 before the locks | up to 1.30 |
 | Waist | inside | up to 1.36, 1.28 before the harness |
 | Upper arm | 1.30, 1.14 before the harness | 0.90 |
-| Elbow | 1.24, 1.14 before | 1.10 |
-| Forearm | 1.17 | 1.31, 1.16 before |
-| Wrist | 1.64 | 1.42 |
+| Elbow | 1.24, 1.14 before | 1.24, 1.10 before the elbow's loop was turned for the wrist |
+| Forearm | 1.25, 1.17 before | 1.16 |
+| Wrist | 1.44, 1.64 before | 1.33, 1.42 before |
 | Thigh, above the knee | up to 1.19 | inside |
 | **Knee** | 1.44, 1.35 before the harness, 1.13 before the locks | 1.23 |
 | **Calf, at its module** | 1.41–1.56, 1.22–1.34 before | 1.23 |
@@ -160,7 +183,7 @@ Peaks of the sizing table, the ground at 2.72 body weights as in [`../modules/`]
 | Waist yaw, RB7013 | 4.35 kN | 27.7 kN | 6.4 | 2 |
 | Shoulder roll, 61905 | 0.82 kN | 4.30 kN | 5.2 | 1.5 |
 | Shoulder yaw module's own | 1.07 kN | 1.89 kN | 1.8 | 1 |
-| **Elbow module's own**, bending | 28.2 Nm | 28 Nm | **0.99** | 1 |
+| **Elbow module's own**, bending | 28.1 Nm | 28 Nm | **1.00** | 1 |
 
 **One rod costs what two did not**: a pair pushes and pulls and leaves no force on the module, a single one hangs on it. The module's peak of 330 Nm would put 10.5 kN on the rod end at the ends of the travel, so the firmware has to hold ankle pitch to about 285 Nm. The sizing table asks 116.
 
@@ -214,12 +237,13 @@ H1's sole touches the floor from 53 mm behind the ankle, 23%, its heel being rou
 ## Open
 
 - **The calf at its module, the wrist and the knee stand furthest outside the drawing**, and at the calf and the knee it is the locks: whether they stay so wide depends on what a brake really adds.
-- The elbow's own bearing, 0.6% over its rating at the peak, reckoned with the lighter wrists: accepted as it is, or given a second bearing.
+- The elbow's own bearing, 0.4% over its rating at the peak, reckoned with the lighter wrists: accepted as it is, or given a second bearing.
+- [The wrist](#the-wrist): its pitch module's bearing, play and losses; the splice box in the forearm, whose size is assumed.
 - The calf's fan: what holds it, and the slots in front of the shin and below the knee, which are the shell's.
 - The joint locks' part, and with it their real length; hip yaw's has 12 mm.
 - **The room at the router's sockets.** Inside an oval as wide and deep as drawn, with a cover of 5 mm, 38 to 42 mm are free behind the middle antenna sockets and 20 behind the outer ones; 30 to 36 before the network sockets and about 15 before the power socket. Its maker keeps 45 and 30. The outer ones need angled plugs, and the power plug's fit is not shown.
 - What the antennas give so close to metal. The mobile antennas' cables, 500 mm, need 370 to 430 from the chest to the router with the neck at its furthest, so 70 at least are left; how they lie in the neck's loop is not drawn.
-- The harness at the [seven kinds of joint without a loop](#the-harness-at-the-joints), and whether a slip ring serves shoulder pitch; hip pitch bent past 78°, and the rows between two loops that are not drawn.
+- The harness at the [five kinds of joint without a loop](#the-harness-at-the-joints), and whether a slip ring serves shoulder pitch; hip pitch bent past 78°, the two postures in which a loop meets a part, and the rows between two loops that are not drawn.
 - The current sensor's size, and its place: it has to sit on the chest string's own lead, in the chest ([electrical §6q](../../electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)).
 - Not placed: the slots and their filters, which are the shell's.
 - **The head's boxes have square corners.** Inside an oval as wide and deep as drawn, the router's would stand out by about 3% of its width and the real-time PC's, whose size is assumed, by 8; the plate under them by a third, and it can be cut round.

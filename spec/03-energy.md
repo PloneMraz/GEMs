@@ -6,7 +6,7 @@ GEMs-v0 carries one battery pack, charges by cable, and rests with its motors of
 
 **The cell** (Plone, 2026-11-24, plan D-5): Amprius SA03, a silicon-anode pouch with a liquid electrolyte, 400 Wh/kg at C/5 and 395 by its 40.26 Wh over 102 g, 1C continuous and 3C for 30 s, 300 cycles to 80% at +0.3C/−1C full depth, 700 to 90% at 70% depth, UN 38.3 and IEC 62133 ([electrical §3](../hardware/electrical/README.md#3-power)).
 
-**The pack**: 48 cells, 12 in series and 4 in parallel — 40.8 V nominal, 30.0 empty, 50.4 full, **1.93 kWh**, 4.9 kg of cells. At 12 W/kg it runs the 78.0 kg body **2.06 h**.
+**The pack**: 48 cells, 12 in series and 4 in parallel — 40.8 V nominal, 30.0 empty, 50.4 full, **1.93 kWh**, 4.9 kg of cells. At 12 W/kg it runs the 77.9 kg body **2.07 h**.
 
 **Solid-state is preferred, not required** (Plone, 2026-11-05), since a solid electrolyte has no liquid to leak or burn beside a person; none is on sale at this density. Where the cell is not solid-state the pack carries the safety it does not: a crush zone between cover and cells, and a venting path away from the head ([plan, pack location](../plan/PLAN.md#pack-location-decided)). The abuse test the pack must pass is `⟦IMPL⟧`.
 

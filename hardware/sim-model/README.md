@@ -25,7 +25,7 @@ The audit closes that loop. It recomputes the model's own properties and compare
   core DOF             31         expected 31         ok
   one waist joint      True       expected True       ok
   mech covers soft     True       expected True       ok
-  total mass kg        78.0       expected 78.0       ok
+  total mass kg        77.9       expected 77.93      ok
   reach m              0.741      expected 0.741      ok
   standing height m    1.75       expected 1.75       ok
   drawn height m       1.75       expected 1.75       ok

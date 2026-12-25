@@ -1,6 +1,6 @@
 # Joint modules in CAD
 
-The joint modules of GEMs-v0, six models that [spec 02.6](../../../spec/02-structure-and-motion.md#26-actuation-and-manipulation) declares, drawn from their makers' installation drawings; the bearings of the legs, how a module is joined to its joint, and its screws — plan [M-1 and M-2](../../../plan/PLAN.md#m--mechanical).
+The joint modules of GEMs-v0, seven models that [spec 02.6](../../../spec/02-structure-and-motion.md#26-actuation-and-manipulation) declares, drawn from their makers' installation drawings; the bearings of the legs, how a module is joined to its joint, and its screws — plan [M-1 and M-2](../../../plan/PLAN.md#m--mechanical).
 
 > **Where the modules stand in GEMs-v0 is in the [frame](../frame/README.md) since 2026-12-25** ([plan D-23](../../../plan/PLAN.md#3-decisions-that-block-everything-else)). The first layout, of 2026-11-24, is told here as well: GEMs-v1 keeps it, and its files are in [that version's CAD](../../../versions/v1/cad/README.md). The hip was the same in both until the same day, when GEMs-v0's was given [room for the joint locks](../frame/README.md#the-parts-placed-last): its hip pitch module stands 16 mm further out than drawn on this page, its hip yaw module 12 lower, its hip roll module 9 further out and 8 higher. The loads and the travel below are of that hip; GEMs-v1's come with `--version v1`. The sections on the wrist, the ankle, what the layout shows and the pack are of that layout, on bodies of 1.65 and 1.75 m; the pictures are of the 1.65 m one. What is said here without naming a version holds for both.
 
@@ -11,7 +11,7 @@ The joint modules of GEMs-v0, six models that [spec 02.6](../../../spec/02-struc
 | [`generate_modules.py`](generate_modules.py) | The modules' dimensions, the layout, the generator in FreeCAD, and the audit |
 | [`bearings.py`](bearings.py) | The leg's bearings, at the three axes of the hip and the two of the ankle: places, loads, the shapes round them, and how far the hip turns past them; the last needs numpy |
 | [`fasteners.py`](fasteners.py) | The screws and pins at each module's faces against its peak torque |
-| `gems-modules.step` | Generated — the six modules, each as its body, cover and output, in millimetres |
+| `gems-modules.step` | Generated — the seven modules, each as its body, cover and output, in millimetres |
 | [`render_modules.py`](render_modules.py) | The Blender scene behind the files of `media/` |
 | [`pack_fit.py`](pack_fit.py) | How many pouch cells fit in each part of the trunk around the modules, and the pack cell by cell; GEMs-v1's layout only; needs numpy |
 | `media/` | Of the layout before the frame: `gems-module-layout.glb`, for a viewer on the web; a turntable in WEBM; eight stills in WebP |
@@ -163,6 +163,7 @@ A bolted face passes torque by the friction its screws press out of it. [`fasten
 | EC-A10020-P2-24 | 330 Nm | 6 × M5 on 50 mm | 84% | 3 × 6 mm on 35 | 222 MPa in shear, 210 on the hole |
 | EC-A4315-P2-36 | 75 Nm | 6 × M3 on 26 mm | 68% | 3 × 4 mm on 26 | 153 and 160 |
 | EC-A4310-P2-36 | 36 Nm | 6 × M3 on 26 mm | 142% | 3 × 4 mm on 26 | 73 and 77 |
+| DM-J4340-2EC | 27 Nm | 6 × M3 on 27 mm | 197% | 3 × 4 mm on 24, their depth not printed, 3 taken | 60 and 62 |
 | EC-A3814-H14-107 | 60 Nm | 6 × M4 on 17 mm | 97% | 6 × 4 mm on 24 | 66 and 48 |
 | EC-A8116-P1-18, GEMs-v1's | 130 Nm | 6 × M4 on 50 mm | 132% | none printed | — |
 | EC-A10020-P1-12 | 150 Nm | 3 × M4 on 38 mm | **43%** | **none printed** | — |

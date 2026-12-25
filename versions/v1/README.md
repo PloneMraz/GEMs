@@ -28,7 +28,7 @@ An upgrade of [GEMs-v0](../../spec/README.md), made by raising its specification
 | | GEMs-v0 | GEMs-v1 |
 |---|---|---|
 | Height | 1.75 m | 1.65 m: not yet reckoned at GEMs-v0's height |
-| Body | 78.0 kg | 102.3 kg |
+| Body | 77.9 kg | 102.3 kg |
 | Fixed mass | 15.3 kg | 20 kg |
 | Cover or shell | 2.5 kg | 7.8 kg |
 | Free-running time | 2.06 h | 1.97 h |

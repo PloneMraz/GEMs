@@ -109,6 +109,12 @@ MODULES = {
         fins=None, bore=0.0,
         holes=[("front", 6, 49.0, 3.0, 10.0, 60.0), ("out", 6, 26.0, 3.0, 10.0, 0.0), ("out", 3, 26.0, 4.0, 3.0, 30.0)],
         scaled="the waist; angles of the bolt circles"),
+    "DM-J4340-2EC": dict(
+        maker="DAMIAO", source="selection manual, 2025-06-30, p. 11", od=57.0, length=53.3,
+        cap=None, flats=None, body=(57.0, 0.0, 52.25), boss=None, output=(35.0, 52.25, 53.3),
+        fins=None, bore=0.0,
+        holes=[("front", 6, 50.0, 3.0, 5.0, 0.0), ("out", 6, 27.0, 3.0, 6.0, 0.0), ("out", 3, 24.0, 4.0, 3.0, 30.0), ("rear", 4, 38.0, 3.0, 4.0, 45.0)],
+        scaled="angles of the bolt circles; the depth of the output's pin holes, which is not printed; left out: two 3 mm pin holes in the front face, the plug at the side of the rear end"),
     "EC-A6416-P2-25": dict(
         maker="ENCOS", source="manual V3.13 §5.1", od=88.0, length=67.5,
         cap=(70.8, 0.0, 11.5), flats=68.0, body=(88.0, 11.5, 58.5), boss=(68.0, 58.5, 63.5), output=(45.0, 63.5, 67.5),

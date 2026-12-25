@@ -491,7 +491,7 @@ def collect_v0_claims():
         c.append(("v0 " + cid, path, text, desc))
 
     # the sizing script, the loop and the body declared part by part agree
-    add("ref mass", "hardware/electrical/actuator_sizing.py", "REF_MASS = %.1f " % m if abs(a.REF_MASS - m) < 0.05 else "REF_MASS must be %.1f" % m, "reference mass in the sizing script")
+    add("ref mass", "hardware/electrical/actuator_sizing.py", "REF_MASS = %.2f " % m if abs(a.REF_MASS - m) < 0.005 else "REF_MASS must be %.2f" % m, "reference mass in the sizing script")
     add("budget", S2, "| **Body** | **%.1f kg** |" % at["body_mass_kg"], "the loop at GEMs-v0's point gives the declared body")
     # 02.1-02.3 the loop
     add("loop", S2, "it is **%.1f**:" % gamma if abs(gamma * m_ext - m) < 0.05 else "THE LOOP GIVES %.1f kg" % (gamma * m_ext), "growth factor, and the loop returns the declared body")

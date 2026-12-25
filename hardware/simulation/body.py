@@ -60,17 +60,19 @@ FIXED = [
 ]
 
 # Rotor inertia, kg mm2: ENCOS manual V3.13. SEmotor's sheet gives none, so
-# trunk roll holds the figure of the ENCOS motor nearest its size (assumed).
+# trunk roll holds the figure of the ENCOS motor nearest its size (assumed); so
+# does wrist pitch, whose maker, DAMIAO, gives none either.
 ROTOR = {"EC-A4310-P2-36": 19.0, "EC-A4315-P2-36": 25.0, "EC-A10020-P1-12": 485.0,
-         "EC-A10020-P2-24": 477.0, "EC-A3814-H14-107": 3.0, "SEAF70A16NG02": 62.0}
+         "EC-A10020-P2-24": 477.0, "EC-A3814-H14-107": 3.0, "SEAF70A16NG02": 62.0, "DM-J4340-2EC": 19.0}
 DAMPING = 0.5           # Nm s/rad at the output; no maker publishes one (assumed)
 # What a module's reducer and bearings keep of its torque, Nm at the output. No
 # maker publishes it: read from the tables of measured torque against phase
 # current in ENCOS's manual V3.13, as the torque the current's straight part
 # promises less the torque measured. SEmotor's sheet has no such table, so trunk
 # roll holds the largest share of peak found among the others, 4.5% (assumed).
+# DAMIAO has none: wrist pitch holds the EC-A4310-P2-36's, as below (assumed).
 LOSS = {"EC-A4310-P2-36": 0.9, "EC-A4315-P2-36": 1.1, "EC-A10020-P1-12": 3.3,
-        "EC-A10020-P2-24": 10.7, "EC-A3814-H14-107": 4.4, "SEAF70A16NG02": 4.7}
+        "EC-A10020-P2-24": 10.7, "EC-A3814-H14-107": 4.4, "SEAF70A16NG02": 4.7, "DM-J4340-2EC": 0.9}
 # What a module takes from the bus: at rest, W against Nm at the output, seven rows of the table of stalls in ENCOS's
 # manual V3.13, and beyond its last with the square of the torque; turning, its output besides and this share of it.
 # hardware/electrical 6h. SEmotor states neither, so trunk roll has the figures of the EC-A4315-P2-36 (assumed).
@@ -82,6 +84,7 @@ STALL_W = {
     "EC-A3814-H14-107": ((0, 0.1, 7.5, 15.7, 23.2, 30.8, 38.1, 46.4), (1.4, 1.4, 5.3, 15.8, 36.0, 71.0, 129.6, 173.8), 0.85),
 }
 STALL_W["SEAF70A16NG02"] = STALL_W["EC-A4315-P2-36"]
+STALL_W["DM-J4340-2EC"] = STALL_W["EC-A4310-P2-36"]
 # The joints that a lock holds with the motors off (spec 03.2, locks.py)
 LOCKED = ("trunk_pitch", "trunk_roll", "hip_pitch", "hip_roll", "hip_yaw", "knee", "ankle_pitch", "ankle_roll")
 LOCK_SMALL = 0.05       # kg, of the locks' allowance: each of the five at hip yaw, ankle roll and trunk roll; the nine large ones share the rest

@@ -10,7 +10,7 @@ Component selection against the specification. Every figure below is sourced; §
 
 ## GEMs-v0's modules — 2026-12-24
 
-The joints, their torques and their modules are in [spec 02.6](../../spec/02-structure-and-motion.md#26-actuation-and-manipulation). They come from the same per-kilogram figures as GEMs-v1's, less running: the knee asks 1.77 Nm/kg (§6c), hip roll 1.23 and ankle pitch 1.40, the figures held before running entered on 2026-11-23. The body is 1.75 m tall since 2026-12-25 (plan D-22), so these figures per kilogram, set on 1.65 m, are multiplied by 1.75/1.65: a moment is a weight times a lever. It weighs 78.0 kg, and the load is at most 6 kg in one hand and 12 kg in two. The knee and ankle pitch then take the hip's EC-A10020-P2-24, and trunk yaw hip yaw's EC-A4315-P2-36. **Since 2026-12-25 the arms are slimmer** (Plone, [plan D-23](../../plan/PLAN.md#3-decisions-that-block-everything-else)): EC-A4315-P2-36 at shoulder roll, shoulder yaw and elbow, EC-A4310-P2-36 at the three wrist joints; the body was 83.7 kg before. Six models of module in all, against nine.
+The joints, their torques and their modules are in [spec 02.6](../../spec/02-structure-and-motion.md#26-actuation-and-manipulation). They come from the same per-kilogram figures as GEMs-v1's, less running: the knee asks 1.77 Nm/kg (§6c), hip roll 1.23 and ankle pitch 1.40, the figures held before running entered on 2026-11-23. The body is 1.75 m tall since 2026-12-25 (plan D-22), so these figures per kilogram, set on 1.65 m, are multiplied by 1.75/1.65: a moment is a weight times a lever. It weighs 77.9 kg, and the load is at most 6 kg in one hand and 12 kg in two. The knee and ankle pitch then take the hip's EC-A10020-P2-24, and trunk yaw hip yaw's EC-A4315-P2-36. **Since 2026-12-25 the arms are slimmer** (Plone, [plan D-23](../../plan/PLAN.md#3-decisions-that-block-everything-else)): EC-A4315-P2-36 at shoulder roll, shoulder yaw and elbow, EC-A4310-P2-36 at wrist yaw and roll, DAMIAO's DM-J4340-2EC at wrist pitch; the body was 83.7 kg before. Seven models of module in all, against nine.
 
 **What decides each module**, run against the 13 modules of the catalogue, the lighter ones first:
 
@@ -22,9 +22,11 @@ The joints, their torques and their modules are in [spec 02.6](../../spec/02-str
 | Shoulder pitch | The holds: SEmotor gives no time for any |
 | Hip yaw, ankle roll, trunk yaw, shoulder roll and yaw, elbow, wrists, neck | They already have the lightest that fits their reducer class or torque |
 
-The set holds up to 95.6 kg of body by its peaks and RMS. **The nearest limits are now the arm's**: shoulder yaw's 30 Nm for 10 s, 95 s on the maker's bench, the elbow's 28 Nm for 10 s, 132 s, and 12 kg carried in both hands, which in simulation asks the elbow 19 to 22 Nm RMS against 25 continuous with the forearms raised, 28 with them level ([spec 02.6](../../spec/02-structure-and-motion.md#26-actuation-and-manipulation)). The squat with 12 kg asks the knee 110 Nm for 30 s, 152 s on the bench. The knee is held to 89.8 rpm, the speed a simulated robot used against a 1.0 m/s push (§6e); GEMs-v0's own [recovery step](../simulation/README.md#how-it-catches-itself) against 0.6 m/s takes up to 71 forward, 68 sideways and 104 backward where one step is enough. The 89.8 needs at least 35.0 V, so in the last part of the discharge, down to 30 V, it is not reached; 104 needs 40.6 V. The level does not choose the leg modules: walking's RMS does, as the table says.
+The set holds up to 95.6 kg of body by its peaks and RMS. **The nearest limits are now the arm's**: shoulder yaw's 30 Nm for 10 s, 95 s on the maker's bench, the elbow's 28 Nm for 10 s, 132 s, and 12 kg carried in both hands, which in simulation asks the elbow 19 to 22 Nm RMS against 25 continuous with the forearms raised, 28 with them level ([spec 02.6](../../spec/02-structure-and-motion.md#26-actuation-and-manipulation)). The squat with 12 kg asks the knee 110 Nm for 30 s, 152 s on the bench. The knee is held to 89.8 rpm, the speed a simulated robot used against a 1.0 m/s push (§6e); GEMs-v0's own [recovery step](../simulation/README.md#how-it-catches-itself) against 0.6 m/s takes up to 73 forward, 74 sideways and 104 backward where one step is enough. The 89.8 needs at least 35.0 V, so in the last part of the discharge, down to 30 V, it is not reached; 104 needs 40.6 V. The level does not choose the leg modules: walking's RMS does, as the table says.
 
-**The heat and the airflow** of §6h to §6j are for bodies of 98 to 107 kg; GEMs-v0's are in [§6p](#6p-gems-v0s-heat-and-its-fans--d-18-2026-12-25). **The wrist's module**, from the same manual: 36 Nm peak, 12 rated, 89 rpm with its sheet at 24 V and 48 V supported, 0.382 kg, Φ56 × 60.5 mm, 10 arcmin of play, 1.89 kN and 28 Nm on its own bearing.
+**The heat and the airflow** of §6h to §6j are for bodies of 98 to 107 kg; GEMs-v0's are in [§6p](#6p-gems-v0s-heat-and-its-fans--d-18-2026-12-25). **The module of wrist yaw and roll**, from the same manual: 36 Nm peak, 12 rated, 89 rpm with its sheet at 24 V and 48 V supported, 0.382 kg, Φ56 × 60.5 mm, 10 arcmin of play, 1.89 kN and 28 Nm on its own bearing.
+
+**Wrist pitch's module is DAMIAO's DM-J4340-2EC** since 2026-12-25 (Plone), for its length: 27 Nm peak, 9 rated at 36 rpm, 100 rpm unloaded, 40:1, 0.362 kg, Φ57 × 53.3 mm with a boss of 1 mm on its output, 24 to 48 V, 2.5 A rated and 9 at the peak, CAN or CAN FD, two encoders [71]. The joint asks 20 Nm at most. Its maker does not print how long it holds a torque, its play, its losses, its rotor's inertia, or what its bearing carries; its curve ends at about 17 Nm. The simulation gives it the EC-A4310's losses and inertia, an assumption. By peak and rated torque, speed and mass it would do at wrist yaw and roll too; it was not looked into there.
 
 ---
 
@@ -869,7 +871,8 @@ GEMs-v0 has no torque sensor at its joints (Plone, [plan D-17](../../plan/PLAN.m
 | EC-A10020-P1-12 | shoulder pitch | 3.3 Nm | 1.2 and 2.2 | 146 Nm |
 | EC-A8116-P1-18 | none since D-23 | 1.5 Nm | 1.7 and 3.8 | 124 Nm |
 | EC-A4315-P2-36 | hip yaw, ankle roll, trunk yaw, shoulder roll and yaw, elbow | 1.1 Nm | 0.9 and 3.2 | 67 Nm |
-| EC-A4310-P2-36 | wrists | 0.9 Nm at rest | — | — |
+| EC-A4310-P2-36 | wrist yaw and roll | 0.9 Nm at rest | — | — |
+| DM-J4340-2EC | wrist pitch | not published; 0.9 assumed | — | — |
 | EC-A3814-H14-107 | neck | 4.4 Nm turning, 1 to 3 at rest | 1.1 and 2.9 | 46 Nm |
 | SEAF70A16NG02 | trunk roll | not known; 4.7 assumed | — | — |
 
@@ -883,7 +886,7 @@ GEMs-v0 has no torque sensor at its joints (Plone, [plan D-17](../../plan/PLAN.m
 
 ## 6p. GEMs-v0's heat and its fans — D-18, 2026-12-25
 
-**The heat**, by the method of §6h to §6j at 78.0 kg and 1.75 m, the torques of people's and Oli's gaits scaled by both, on ENCOS's tables [35]. Reckoned again on 2026-12-25 for the body and the modules of D-23; the wrists are taken with the EC-A4315's table. Trunk roll is not in it: SEmotor publishes no loss.
+**The heat**, by the method of §6h to §6j at 78.0 kg, 0.1 more than the body weighs now, and 1.75 m, the torques of people's and Oli's gaits scaled by both, on ENCOS's tables [35]. Reckoned again on 2026-12-25 for the body and the modules of D-23; the wrists are taken with the EC-A4315's table. Trunk roll is not in it: SEmotor publishes no loss.
 
 | Gait | All joints | Hips, trunk, shoulders | The hotter lower leg |
 |---|---|---|---|
@@ -939,11 +942,15 @@ The cables are in [`wires.py`](../mechanical/frame/wires.py), which prints the t
 | Past the knee | CF9, 2 × 1.5 mm² | 17.2 A | 2.4 | 9 A | 46 A, 0.7 V |
 | Ankle roll | CF9, 4 × 0.5 mm² | 8.2 A | 1.0 | 5 A | 23 A, 0.6 V |
 | Arm, motors and the hand | CF9, 4 × 0.75 mm² | 8.6 A | 2.5 and 3.0 | 26 A in a fall, 7 K | 68 A, 1.6 V |
+| Wrist, its last two motors | Dyden RM205, 4 × 0.1 mm², three cores each way | 1.1 A | 0.1 | 2.0 A in a fall, 5 K | 12 A, 3.0 V |
+| Wrist, the hand's 24 V | the same, three cores each way | 1.1 A | 1.0 | 1.0 A | 0.2 V |
 | Waist | CF9, three of 4 × 1.5 mm² | 12.9 A each | 2.7 and 2.3 | 14 A each, 0.4 K | 48 A each, 0.6 V |
 
-The hip's motor cores are asked 3% over, on the fast walk with the pack at its lowest; its four cores together give off 76% of the heat they may, so it stands. CAN runs in CF98, 4 × 0.25 mm², which is no bus cable: at 1 Mbps over a body's length that is taken to do, not shown.
+The hip's motor cores are asked 3% over, on the fast walk with the pack at its lowest; its four cores together give off 76% of the heat they may, so it stands. **From the forearm to the hand the cables are thinner** (Plone, 2026-12-25): four Dyden RM205 of four cores [72], 3.8 mm each, in one flat row, where three cables of 5.5 mm went before. Six of the sixteen cores carry the last two motors, six the hand's 24 V, two pairs CAN; past wrist roll two cables go on to the hand. They bend to 19 mm. Their maker prints 1.2 A a core at 40 °C and 361 Ω/km; at 50 °C we reckon 1.1 A, without counting that they lie side by side. That leaves the hand's supply a tenth to spare, and nothing says what pulses such cores stand. They meet the arm's thicker cables in a splice box in the forearm, whose size, 18 × 24 × 16 mm, is assumed.
 
-**A fall stays within what the pack gives, but for pulses.** The body braces itself on 35 to 60 A as the mean of a second at 40.8 V, 47 to 80 at 30 V, and the controller holds the whole to 139 A; pushed over sideways it still passes that for up to 54 ms in all, at 196 A at the most, and 222 at 30 V ([simulation](../simulation/README.md#what-the-pack-gives)). The contactor is made for 200 A, each thigh's battery management for 60 at a peak, of which a quarter of such a pulse asks 49 to 56. **Corrected on 2026-12-25:** this section first gave 144 to 200 A as a second's mean in a fall. Most of that was the test controller trembling, not what a fall needs.
+CAN runs in CF98, 4 × 0.25 mm², which is no bus cable: at 1 Mbps over a body's length that is taken to do, not shown.
+
+**A fall stays within what the pack gives, but for pulses.** The body braces itself on up to 57 A as the mean of a second at 40.8 V, 77 at 30 V, and the controller holds the whole to 139 A; pushed over sideways it still passes that for up to 56 ms in all, at 197 A at the most, and 222 at 30 V; backward for 8 ms, at 200 ([simulation](../simulation/README.md#what-the-pack-gives)). The contactor is made for 200 A, each thigh's battery management for 60 at a peak, of which a quarter of such a pulse asks 49 to 56. **Corrected on 2026-12-25:** this section first gave 144 to 200 A as a second's mean in a fall. Most of that was the test controller trembling, not what a fall needs.
 
 **Three ways to join the strings were weighed** (Plone chose the second, 2026-12-25). One battery management in the chest, with 13 sense wires over each hip: against its maker's rule. **One in each thigh**, beside its cells: four power cores and one CAN line cross the hip. All 48 cells in one string: the whole pack's 46 A, both ways, over each hip, in cores of 10 mm² and a cable of 16.5 mm that bends to 66 at the least.
 
@@ -952,7 +959,8 @@ The hip's motor cores are asked 3% over, on the fast walk with the pack at its l
 - The chest's current sensor stands in the pelvis, but the converters take their 17 A in the chest, before it. It has to sit on the chest string's own lead, or the BMS counts wrong.
 - The wires that let the locks go: no lock is chosen, so their current is not known. They are given two cores.
 - The neck's cables: two network lines, the cameras', the microphones' and two antennas' go through it, and only half are in the table.
-- Thinner cables for the wrist and the neck. Dyden's [RM205](https://en.dyden.co.jp/products/robotic-cable-rm205/) has four cores of 0.1 mm² in 3.8 mm, bent to 19, where CF98 is 5.5 mm and 22; four of 0.2 mm² in 4.5 mm, bent to 23, 2.4 A a core at 40 °C; and two screened pairs of 0.1 mm² in 5.4 mm, bent to 27, where the EtherCAT cable is 7 mm and 53. Its maker prints no impedance and does not call the pairs a network cable. A candidate; nothing is changed.
+- Thinner cables for the neck. The wrist's RM205 also comes with four cores of 0.2 mm² in 4.5 mm, bent to 23, 2.4 A a core at 40 °C, and with two screened pairs of 0.1 mm² in 5.4 mm, bent to 27, where the EtherCAT cable is 7 mm and 53. Its maker prints no impedance and does not call the pairs a network cable. A candidate; nothing is changed at the neck.
+- The wrist's cables: CAN in cores with no stated impedance, the pulses, and the splice box.
 - **A slip ring at shoulder pitch**, in place of a loop: a [candidate](../mechanical/frame/README.md#the-harness-at-the-joints) (Plone, 2026-12-25). Motor current would need several of its circuits of 10 A side by side, and whether they bear 68 A in pulses and carry CAN at 1 Mbps is not printed.
 - Connectors. The modules' drawings show one plug for power and CAN, whose type the maker does not name.
 - The harness's mass: the loops alone are 0.6 kg; the rest has no length yet, and stays in the fixed mass's allowance.
@@ -1036,3 +1044,5 @@ Joint torque requirements used by the sizing script: ankle peak 1.4 Nm/kg at pus
 | 68 | Enepaq, [Tiny BMS s516 datasheet](https://media.digikey.com/pdf/Data%20Sheets/UAB%20Enepaq/TinyBMSv2.1-30A.pdf), revision B, 2022-03-24 |
 | 69 | Littelfuse, [JLLN series, Class T](https://littelfuse.com/products/fuses/industrial-power-fuses/class-t-fuses/jlln/jlln060.aspx), read as search excerpts on 2026-12-25 |
 | 70 | igus, [chainflex catalogue, US edition, 2022](https://blog.igus.ca/wp-content/uploads/2024/04/US_CF2022_catalogue_US-size_screen.pdf): CF9, CF98 and CFBUS-LB, and its table of load-carrying capacity |
+| 71 | DAMIAO (达妙), joint motor selection manual, 2025-06-30, p. 11, DM-J4340-2EC, 48 V — the copy in [32], `datasheets/4_达妙_关节电机_20250630.pdf` |
+| 72 | Dyden, [Robotic cable RM205](https://en.dyden.co.jp/products/robotic-cable-rm205/), read on 2026-12-25 |

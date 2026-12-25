@@ -108,8 +108,8 @@ LIM = {
     "knee": (0.0, 2.44), "ankle_pitch": (-0.52, 0.87), "ankle_roll": (-0.35, 0.35),
     "shoulder_pitch": (-3.14, 1.05), "shoulder_roll": (-0.35, 3.14),
     "shoulder_yaw": (-1.57, 1.57), "elbow": (-2.62, 0.0),
-    "wrist_yaw": (-1.57, 1.57), "wrist_pitch": (-1.22, 1.22),
-    "wrist_roll": (-1.57, 1.57),
+    "wrist_yaw": (-1.57, 1.57), "wrist_pitch": (-1.05, 1.05),
+    "wrist_roll": (-1.40, 1.40),        # 60 and 80 deg: as far as the cables bend (Plone, 2026-12-25)
     "trunk_yaw": (-0.79, 0.79), "trunk_pitch": (-0.52, 1.05),
     "trunk_roll": (-0.35, 0.35),        # where the frame stops it, not the human 30 deg (Plone, 2026-12-25)
     "neck_yaw": (-1.31, 1.31), "neck_pitch": (-0.70, 0.70),

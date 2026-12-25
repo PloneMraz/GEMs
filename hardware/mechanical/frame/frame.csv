@@ -154,12 +154,19 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "forearm top",each,forearm,plate,"",0.0,178.9,1036.5,32.0 x 57.8 x 11.0
 "forearm sleeve",each,forearm,plate,"",0.0,170.0,1002.5,62.0 dia x 57.0
 "wrist hub",each,wrist_yaw,plate,"",0.0,170.0,965.1,36.0 dia x 4.7
-"wrist pitch",each,wrist_yaw,module,"EC-A4310-P2-36",0.0,170.0,934.0,56.0 dia x 60.5
-"wrist saddle",each,wrist_yaw,plate,"",0.0,164.0,964.6,28.0 x 60.0 x 3.7
-"wrist saddle, end",each,wrist_yaw,plate,"",0.0,136.5,948.4,28.0 x 5.0 x 28.8
-"wrist arm",each,wrist_pitch,plate,"",-11.5,203.7,923.0,49.0 x 4.7 x 50.0
-"wrist arm, turn",each,wrist_pitch,plate,"",-33.5,192.0,901.5,5.0 x 28.0 x 7.0
-"wrist arm, foot",each,wrist_pitch,plate,"",-33.5,170.0,883.0,5.0 x 28.0 x 44.0
+"wrist pitch",each,wrist_yaw,module,"DM-J4340-2EC",0.0,167.5,934.0,57.0 dia x 52.2
+"wrist strap",each,wrist_yaw,plate,"",0.0,170.5,934.0,59.0 dia x 42.3
+"wrist cradle, front",each,wrist_yaw,plate,"",22.5,170.5,960.6,7.0 x 42.3 x 4.3
+"wrist cradle, strap's end, front",each,wrist_yaw,plate,"",30.0,169.0,959.4,8.0 x 39.3 x 6.8
+"wrist cradle, rear",each,wrist_yaw,plate,"",-22.5,170.5,960.6,7.0 x 42.3 x 4.3
+"wrist cradle, strap's end, rear",each,wrist_yaw,plate,"",-30.0,169.0,959.4,8.0 x 39.3 x 6.8
+"wrist cradle, at the output",each,wrist_yaw,plate,"",0.0,196.7,959.7,36.0 x 3.9 x 6.2
+"wrist arm, on the output",each,wrist_pitch,plate,"",0.0,196.7,934.0,40.0 dia x 3.9
+"wrist arm",each,wrist_pitch,plate,"",0.0,196.7,911.5,44.0 x 3.9 x 45.1
+"wrist arm, front edge",each,wrist_pitch,plate,"",25.4,196.7,903.2,8.8 x 3.9 x 27.5
+"wrist arm, corner",each,wrist_pitch,plate,"",21.9,195.2,900.4,15.8 x 6.8 x 6.8
+"wrist roll plate, ear",each,wrist_pitch,plate,"",27.7,185.3,896.5,4.2 x 26.7 x 14.0
+"wrist roll plate",each,wrist_pitch,plate,"",27.7,170.0,875.0,56.0 dia x 4.2
 "wrist roll",each,wrist_pitch,module,"EC-A4310-P2-36",0.0,170.0,875.0,56.0 dia x 60.5
 "hand mount, front",each,hand,plate,"",33.6,170.0,864.0,4.7 x 28.0 x 46.0
 "hand mount",each,hand,plate,"",7.0,170.0,843.5,58.0 x 36.0 x 5.0
@@ -220,11 +227,22 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "harness, chest",middle,torso,harness,"assumed size",0.0,45.0,1318.0,16.0 dia x 48.0
 "harness, neck",middle,torso,harness,"assumed size",0.0,37.0,1507.5,10.0 dia x 51.0
 "harness, head",middle,head,harness,"assumed size",-36.0,0.0,1604.0,10.0 dia x 32.0
+"harness, splice box in the forearm",each,forearm,harness,"assumed size",-30.0,174.5,1073.3,18.0 x 24.0 x 16.0
 "harness, pelvis",middle,pelvis,harness,"",92.5,44.0,993.5,25.0 x 8.5 x 33.0
 "harness, pelvis, right",middle,pelvis,harness,"",92.5,-44.0,993.5,25.0 x 8.5 x 33.0
 "harness, thigh",each,thigh,harness,"",2.5,159.3,649.0,25.0 x 8.5 x 76.0
 "harness, calf",each,shank,harness,"",-4.5,146.0,374.5,17.5 x 6.5 x 169.0
 "harness, calf, lower",each,shank,harness,"",-7.0,135.5,213.0,17.5 x 6.5 x 155.4
+"harness, bend behind the forearm 1",each,forearm,harness,"",-26.6,212.0,1100.4,17.0 x 6.0 x 5.3
+"harness, bend behind the forearm 2",each,forearm,harness,"",-26.6,211.1,1093.1,17.0 x 6.0 x 9.6
+"harness, bend behind the forearm 3",each,forearm,harness,"",-26.6,207.5,1084.4,17.0 x 6.0 x 9.6
+"harness, bend behind the forearm 4",each,forearm,harness,"",-26.6,200.8,1077.8,17.0 x 6.0 x 9.6
+"harness, bend behind the forearm 5",each,forearm,harness,"",-26.6,192.2,1074.2,17.0 x 6.0 x 9.6
+"harness, splice to wrist yaw 1",each,forearm,harness,"",-33.5,160.0,1073.3,15.2 x 3.8 x 5.3
+"harness, bend behind the wrist 1",each,wrist_pitch,harness,"",-27.4,139.4,907.6,7.6 x 3.8 x 7.6
+"harness, bend behind the wrist 2",each,wrist_pitch,harness,"",-33.8,142.2,905.1,7.6 x 3.8 x 7.6
+"harness, bend behind the wrist 3",each,wrist_pitch,harness,"",-38.7,147.5,903.1,7.6 x 3.8 x 7.6
+"harness, bend behind the wrist 4",each,wrist_pitch,harness,"",-41.4,154.4,902.1,7.6 x 3.8 x 7.6
 "loop, hip roll 1",middle,pelvis,loop,"",93.0,41.9,965.6,25.0 x 8.5 x 18.5
 "loop, hip roll 2",middle,pelvis,loop,"",93.0,41.6,946.2,25.0 x 8.5 x 20.7
 "loop, hip roll 3",middle,pelvis,loop,"",93.0,47.3,927.8,25.0 x 8.5 x 18.4
@@ -302,20 +320,34 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "loop, shoulder yaw 5",each,arm_roll,loop,"",18.3,134.6,1275.7,17.0 x 6.0 x 22.6
 "loop, shoulder yaw 6",each,arm_roll,loop,"",27.0,141.5,1254.7,17.0 x 6.0 x 25.6
 "loop, shoulder yaw 7",each,arm_roll,loop,"",35.2,151.9,1234.7,17.0 x 6.0 x 22.7
-"loop, elbow 1",each,upper_arm,loop,"",2.0,212.0,1236.8,17.0 x 6.0 x 23.1
-"loop, elbow 2",each,upper_arm,loop,"",-17.7,212.0,1224.0,17.0 x 6.0 x 25.8
-"loop, elbow 3",each,upper_arm,loop,"",-27.8,212.0,1202.9,17.0 x 6.0 x 23.1
-"loop, elbow 4",each,upper_arm,loop,"",-25.4,212.0,1179.0,17.0 x 6.0 x 26.1
-"loop, elbow 5",each,upper_arm,loop,"",-15.9,212.0,1156.3,17.0 x 6.0 x 23.3
-"loop, elbow 6",each,upper_arm,loop,"",-5.0,212.0,1134.1,17.0 x 6.0 x 26.2
-"loop, elbow 7",each,upper_arm,loop,"",1.1,212.0,1110.5,17.0 x 6.0 x 23.1
-"loop, wrist yaw 1",each,forearm,loop,"",36.4,172.2,1056.0,16.5 x 5.5 x 16.7
-"loop, wrist yaw 2",each,forearm,loop,"",34.6,159.1,1044.4,16.5 x 5.5 x 18.8
-"loop, wrist yaw 3",each,forearm,loop,"",30.2,149.0,1031.0,16.5 x 5.5 x 16.6
-"loop, wrist yaw 4",each,forearm,loop,"",28.3,146.1,1014.4,16.5 x 5.5 x 18.6
-"loop, wrist yaw 5",each,forearm,loop,"",31.1,150.6,998.2,16.5 x 5.5 x 16.7
-"loop, wrist yaw 6",each,forearm,loop,"",35.3,161.3,985.0,16.5 x 5.5 x 18.8
-"loop, wrist yaw 7",each,forearm,loop,"",36.4,173.5,972.3,16.5 x 5.5 x 16.7
+"loop, elbow 1",each,upper_arm,loop,"",20.7,212.0,1241.0,17.0 x 6.0 x 23.9
+"loop, elbow 2",each,upper_arm,loop,"",-1.9,212.0,1230.1,17.0 x 6.0 x 26.7
+"loop, elbow 3",each,upper_arm,loop,"",-19.9,212.0,1213.1,17.0 x 6.0 x 23.8
+"loop, elbow 4",each,upper_arm,loop,"",-29.8,212.0,1190.3,17.0 x 6.0 x 26.7
+"loop, elbow 5",each,upper_arm,loop,"",-32.4,212.0,1165.4,17.0 x 6.0 x 23.9
+"loop, elbow 6",each,upper_arm,loop,"",-29.9,212.0,1140.2,17.0 x 6.0 x 26.9
+"loop, elbow 7",each,upper_arm,loop,"",-27.3,212.0,1115.0,17.0 x 6.0 x 23.9
+"loop, wrist yaw 1",each,forearm,loop,"",-24.7,147.7,1074.2,15.2 x 3.8 x 20.4
+"loop, wrist yaw 2",each,forearm,loop,"",-6.9,137.8,1073.0,15.2 x 3.8 x 22.7
+"loop, wrist yaw 3",each,forearm,loop,"",11.4,138.0,1064.6,15.2 x 3.8 x 20.3
+"loop, wrist yaw 4",each,forearm,loop,"",21.2,142.6,1047.0,15.2 x 3.8 x 23.0
+"loop, wrist yaw 5",each,forearm,loop,"",22.3,143.3,1025.8,15.2 x 3.8 x 20.7
+"loop, wrist yaw 6",each,forearm,loop,"",18.3,140.6,1004.4,15.2 x 3.8 x 23.3
+"loop, wrist yaw 7",each,forearm,loop,"",15.4,138.8,982.9,15.2 x 3.8 x 20.6
+"loop, wrist pitch 1",each,wrist_yaw,loop,"",15.2,138.7,966.1,15.2 x 3.8 x 10.4
+"loop, wrist pitch 2",each,wrist_yaw,loop,"",13.2,138.7,955.3,15.2 x 3.8 x 11.8
+"loop, wrist pitch 3",each,wrist_yaw,loop,"",9.1,138.7,945.0,15.2 x 3.8 x 10.5
+"loop, wrist pitch 4",each,wrist_yaw,loop,"",3.6,138.7,935.3,15.2 x 3.8 x 11.8
+"loop, wrist pitch 5",each,wrist_yaw,loop,"",-3.0,138.7,926.3,15.2 x 3.8 x 10.5
+"loop, wrist pitch 6",each,wrist_yaw,loop,"",-10.6,138.7,918.3,15.2 x 3.8 x 11.8
+"loop, wrist pitch 7",each,wrist_yaw,loop,"",-19.4,138.7,911.6,15.2 x 3.8 x 10.5
+"loop, wrist roll 1",each,wrist_pitch,loop,"",-42.0,168.8,899.8,7.6 x 3.8 x 17.2
+"loop, wrist roll 2",each,wrist_pitch,loop,"",-42.0,184.7,891.7,7.6 x 3.8 x 19.2
+"loop, wrist roll 3",each,wrist_pitch,loop,"",-42.0,194.9,877.6,7.6 x 3.8 x 17.1
+"loop, wrist roll 4",each,wrist_pitch,loop,"",-42.0,195.7,860.1,7.6 x 3.8 x 19.2
+"loop, wrist roll 5",each,wrist_pitch,loop,"",-42.0,188.2,844.0,7.6 x 3.8 x 17.2
+"loop, wrist roll 6",each,wrist_pitch,loop,"",-42.0,174.6,832.1,7.6 x 3.8 x 19.4
+"loop, wrist roll 7",each,wrist_pitch,loop,"",-42.0,158.6,823.1,7.6 x 3.8 x 17.3
 "loop, hip roll, right 1",middle,pelvis,loop,"",93.0,-41.9,965.6,25.0 x 8.5 x 18.5
 "loop, hip roll, right 2",middle,pelvis,loop,"",93.0,-41.6,946.2,25.0 x 8.5 x 20.7
 "loop, hip roll, right 3",middle,pelvis,loop,"",93.0,-47.3,927.8,25.0 x 8.5 x 18.4

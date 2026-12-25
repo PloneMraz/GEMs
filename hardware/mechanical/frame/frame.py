@@ -59,7 +59,7 @@ LIMITS = {  # deg; signs of the left side in the URDF
     "hip_roll": (-30, 45), "hip_pitch": (-120, 50), "hip_yaw": (-45, 45), "knee": (-60, 140),
     "ankle_pitch": (-30, 50), "ankle_roll": (-20, 20),
     "shoulder_pitch": (-180, 70), "shoulder_roll": (-40, 180), "shoulder_yaw": (-90, 90), "elbow": (-150, 50),
-    "wrist_yaw": (-90, 90), "wrist_pitch": (-70, 70), "wrist_roll": (-90, 90),
+    "wrist_yaw": (-90, 90), "wrist_pitch": (-60, 60), "wrist_roll": (-80, 80),
     "trunk_roll": (-20, 20), "trunk_pitch": (-30, 60), "trunk_yaw": (-90, 90), "neck_yaw": (-75, 75), "neck_pitch": (-40, 40),
 }
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
@@ -153,13 +153,13 @@ def module(name, link, typ, ax, centre, out, lock=0.0):
 # No maker prints the size of a module with a brake that fits here. Two that print both lengths for modules of 110 to
 # 120 mm add 20 to 23 mm; for one of 56 to 78 mm there is no figure, and the 20 is carried over.
 LOCK, LOCK_NOTE = 20.0, "assumed size"
-SIZE = {"EC-A10020-P2-24": (124.0, 85.0), "EC-A10020-P1-12": (124.0, 60.0), "EC-A4315-P2-36": (56.0, 69.5), "EC-A4310-P2-36": (56.0, 60.5),
+SIZE = {"EC-A10020-P2-24": (124.0, 85.0), "EC-A10020-P1-12": (124.0, 60.0), "EC-A4315-P2-36": (56.0, 69.5), "EC-A4310-P2-36": (56.0, 60.5), "DM-J4340-2EC": (57.0, 53.3),
         "EC-A3814-H14-107": (53.0, 78.5), "SEAF70A16NG02": (78.0, 65.0)}
 
 
 # Where a module is slimmer than its envelope, read off its maker's drawing by
 # generate_modules.py: length and radius of the rear end, and of the output's.
-SLIM = {"EC-A10020-P2-24": ((15.5, 50.0), (3.5, 50.0)), "EC-A10020-P1-12": ((9.5, 40.0), (7.0, 43.0))}
+SLIM = {"EC-A10020-P2-24": ((15.5, 50.0), (3.5, 50.0)), "EC-A10020-P1-12": ((9.5, 40.0), (7.0, 43.0)), "DM-J4340-2EC": ((0, 0), (1.05, 17.5))}
 
 
 def ring(name, link, ax, lo, typ, c, house=0.0):
@@ -305,12 +305,22 @@ def arm():
     box("forearm top", "forearm", "plate", (-16, y(-20), 1031), (16, y(eo + 6), 1042))
     tube("forearm sleeve", "forearm", "plate", 2, wy + 6, 1031, 31, 28.5, (0, sy))
     cyl("wrist hub", "wrist_yaw", "plate", 2, 962.8, wy - 0.5, 18, (0, sy))
-    module("wrist pitch", "wrist_yaw", "EC-A4310-P2-36", 1, (0, sy, WRIST_PITCH_Z), 1)
-    box("wrist saddle", "wrist_yaw", "plate", (-14, y(-36), 962.8), (14, y(24), 966.5))
-    box("wrist saddle, end", "wrist_yaw", "plate", (-14, y(-36), 934), (14, y(-31), 962.8))
-    box("wrist arm", "wrist_pitch", "plate", (-36, y(31.3), 898), (13, y(36), 948))
-    box("wrist arm, turn", "wrist_pitch", "plate", (-36, y(8), 898), (-31, y(36), 905))
-    box("wrist arm, foot", "wrist_pitch", "plate", (-36, y(-14), 861), (-31, y(14), 905))
+    # Wrist pitch, slim (Plone, 2026-12-25): the module hangs in a strap 1 mm thick, screwed to a cradle over it, and by two of
+    # its front screws. So its rear face is free, and the cables lie flat on it. The strap leaves 8 mm at the rear for the plug.
+    zp, zr = WRIST_PITCH_Z, WRIST_ROLL_Z
+    a, b = -28.65, 24.65                                    # the module's ends, from the middle of the forearm
+    module("wrist pitch", "wrist_yaw", "DM-J4340-2EC", 1, (0, y((a + b) / 2), zp), 1)
+    tube("wrist strap", "wrist_yaw", "plate", 1, y(a + 8), y(b - 3), 29.5, 28.5, (0, zp))
+    for n, x0, x1, x2 in (("front", 19, 26, 34), ("rear", -19, -26, -34)):
+        box("wrist cradle, " + n, "wrist_yaw", "plate", (min(x0, x1), y(a + 8), zp + 24.5), (max(x0, x1), y(b - 3), zp + 28.8))
+        box("wrist cradle, strap's end, " + n, "wrist_yaw", "plate", (min(x1, x2), y(a + 8), zp + 22), (max(x1, x2), y(b - 6), zp + 28.8))
+    box("wrist cradle, at the output", "wrist_yaw", "plate", (-18, y(b + 0.1), zp + 22.6), (18, y(b + 4), zp + 28.8))
+    cyl("wrist arm, on the output", "wrist_pitch", "plate", 1, y(b + 0.1), y(b + 4), 20, (0, zp))
+    box("wrist arm", "wrist_pitch", "plate", (-22, y(b + 0.1), zr + 13.9), (22, y(b + 4), zp))
+    box("wrist arm, front edge", "wrist_pitch", "plate", (21, y(b + 0.1), zr + 14.5), (29.8, y(b + 4), zr + 42))
+    box("wrist arm, corner", "wrist_pitch", "plate", (14, y(21.8), zr + 22), (29.8, y(b + 4), zr + 28.8))
+    box("wrist roll plate, ear", "wrist_pitch", "plate", (25.6, y(2), zr + 14.5), (29.8, y(b + 4), zr + 28.5))
+    tube("wrist roll plate", "wrist_pitch", "plate", 0, 25.6, 29.8, 28, 17.8, (sy, zr))
     module("wrist roll", "wrist_pitch", "EC-A4310-P2-36", 0, (0, sy, WRIST_ROLL_Z), 1)
     m = WRIST_ROLL_Z - 34.0
     box("hand mount, front", "hand", "plate", (31.3, y(-14), m), (36, y(14), WRIST_ROLL_Z + 12))
@@ -396,6 +406,7 @@ def harness():
     import wires
     for n, (link, a, b, r) in RUNS.items():
         add("harness, " + n, link, "harness", "rod", tuple(map(float, a)), tuple(map(float, b)), float(r), 0.0, note="assumed size")
+    box("harness, splice box in the forearm", "forearm", "harness", *wires.SPLICE, note="assumed size")
     for n, link, a, b, w, t, thin, loop in wires.drawn():
         add(n, link, "loop" if loop else "harness", BAR, a, b, w, t, thin=thin)
 
@@ -733,6 +744,8 @@ def touching(a, b):
     if a["side"] and b["side"] and a["side"] != b["side"]:
         return False
     if {a["cat"], b["cat"]} == {"lock", "module"} and (na + " lock" == nb.split(",")[0] or nb + " lock" == na or na.split(",")[0] + " lock" == nb or nb.split(",")[0] + " lock" == na):
+        return True
+    if a["cat"] == b["cat"] == "harness" and a["link"] == b["link"]:       # one row, in pieces
         return True
     if a["cat"] == b["cat"] == "antenna" or {na, nb} == {"hip yaw lock", "hip bridge"}:       # the bridge is bored through for the module, and so for its lock
         return True

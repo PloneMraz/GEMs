@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 G = 9.81
-REF_MASS = 78.0            # GEMs-v0's body, hardware/simulation/body.py; checked by scripts/gems_budget.py
+REF_MASS = 77.93           # GEMs-v0's body, hardware/simulation/body.py; checked by scripts/gems_budget.py
 
 MARGIN = 0.05              # room the module set keeps over REF_MASS before a joint fails, decided 2026-11-24 (README §6m); a choice, no source
 
@@ -49,6 +49,8 @@ MODULE_CATALOGUE = {
     "EC-A4315-P2-36":   ("ENCOS", "EC-A4315-P2-36", 75.0, 25.0, 117.0, 0.485, "56 x 69.5", "planetary", 36),
     # 24 V on its sheet, "48 V supported": the peak speed is the one at 24 V.
     "EC-A4310-P2-36":   ("ENCOS", "EC-A4310-P2-36", 36.0, 12.0, 89.0, 0.382, "56 x 60.5", "planetary", 36),
+    # The 48 V one of the maker's two; the speed is the sheet's without load.
+    "DM-J4340-2EC":     ("DAMIAO", "DM-J4340-2EC", 27.0, 9.0, 100.0, 0.362, "57 x 53.3", "planetary", 40),
     "EC-A6416-P2-25":   ("ENCOS", "EC-A6416-P2-25", 120.0, 40.0, 120.0, 0.805, "88 x 67.5", "planetary", 25),
     "EC-A8116-P1-18":   ("ENCOS", "EC-A8116-P1-18", 130.0, 40.0, 140.0, 0.961, "105 x 57", "planetary", 18),
     "EC-A10020-P1-12":  ("ENCOS", "EC-A10020-P1-12", 150.0, 50.0, 140.0, 1.373, "124 x 60", "planetary", 12),
@@ -75,7 +77,7 @@ JOINT_MODULE = {
     "trunk_pitch": "EC-A10020-P2-24", "trunk_roll": "SEAF70A16NG02", "trunk_yaw": "EC-A4315-P2-36",
     "shoulder_pitch": "EC-A10020-P1-12", "shoulder_roll": "EC-A4315-P2-36",
     "shoulder_yaw": "EC-A4315-P2-36", "elbow": "EC-A4315-P2-36",
-    "wrist_yaw": "EC-A4310-P2-36", "wrist_pitch": "EC-A4310-P2-36", "wrist_roll": "EC-A4310-P2-36",
+    "wrist_yaw": "EC-A4310-P2-36", "wrist_pitch": "DM-J4340-2EC", "wrist_roll": "EC-A4310-P2-36",
     "neck_yaw": "EC-A3814-H14-107", "neck_pitch": "EC-A3814-H14-107",
 }
 # The arm's reducer class is planetary, 6:1 to 15:1 (hardware/mechanical §2). The

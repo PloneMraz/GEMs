@@ -56,7 +56,7 @@ Cycloidal reducers are heavier and bulkier with more parts [5], which is accepta
 
 | Locks | Kept | Knee | Hip pitch | Hip roll | Hip yaw | Ankle pitch | Trunk pitch | Trunk roll | Ankle roll |
 |---|---|---|---|---|---|---|---|---|---|
-| 12 | 41 or 42 of 45 | 246 Nm | 83 | 133 | 128 | 73 | 54 | 42 | free |
+| 12 | 41 or 42 of 45 | 251 Nm | 83 | 133 | 128 | 73 | 54 | 42 | free |
 | **14** | **45 of 45** | **104 Nm** | 56 | 39 | 33 | 32 | 53 | 23 | 21 |
 
 In 48 draws besides, on other floors, a knee was asked up to 124 Nm. The row for fourteen holds the largest figure of each joint over the bodies run while the [last parts](frame/README.md#the-parts-placed-last) were placed, as what a lock has to hold; between them a knee was asked 96 to 104 Nm, and all 45 draws were kept on each. The figure given here before, 76 Nm at the most, was for a posture met exactly.

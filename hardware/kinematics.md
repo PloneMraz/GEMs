@@ -87,7 +87,7 @@ Design targets for mechanical travel, total range — decided 2026-09-26, to be 
 | Hip pitch | 150° | **170°** — 50° of extension; 90 until 2026-12-24, when [hip roll's bearings](mechanical/modules/README.md#bearings-2026-12-24) were found to stop it at 52 |
 | Knee | 140° | **200°** — 60° past straight |
 | Trunk yaw | 90° | **180°**; in GEMs-v1 spread over three segments (60° each) |
-| Trunk lateral bend | 60° | **90°** — provisional, not sourced |
+| Trunk lateral bend | 60° | GEMs-v0: **40°**, 20 to each side (Plone, 2026-12-25), the soft limit too: there trunk pitch's module [meets hip roll's](mechanical/frame/README.md#how-far-the-joints-turn), and no task simulated asks for more than 12 to a side. GEMs-v1: **90°** — provisional, not sourced |
 | Trunk pitch | 90° | 90° — no change proposed |
 | Neck | 150° yaw, 80° pitch | unchanged: radar and Wi-Fi sensing cover what is behind |
 | All others | human | equal to human until the mechanical design says otherwise |

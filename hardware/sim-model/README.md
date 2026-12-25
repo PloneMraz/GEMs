@@ -68,7 +68,7 @@ Impact, precise torque prediction, energy per step, or any claim about stability
 
 **Colours are for telling parts apart,** not a surface finish: left limbs are orange, right limbs blue, alternating light and dark along each limb, with the pelvis, torso and head in greys. Shading is the viewer's, not the file's.
 
-**The trunk turns at one waist joint** ([plan D-23](../../plan/PLAN.md#3-decisions-that-block-everything-else)): lateral bend, then pitch, then yaw, each driven by its own actuator, with nothing coupled. GEMs-v1's coupled spine is in [kinematics §1.4](../kinematics.md#14-the-trunk-is-a-spine-not-a-waist).
+**The trunk turns at one waist joint** ([plan D-23](../../plan/PLAN.md#3-decisions-that-block-everything-else)): lateral bend, then pitch, then yaw, each driven by its own actuator, with nothing coupled. Lateral bend stops at 20° to each side, where the frame stops it ([kinematics §1.5](../kinematics.md#15-range-of-motion-mechanism-not-biology)). GEMs-v1's coupled spine is in [kinematics §1.4](../kinematics.md#14-the-trunk-is-a-spine-not-a-waist).
 
 **The root is `pelvis`,** floating. Attach it to a world frame in whatever simulator you use; the model does not assume one.
 

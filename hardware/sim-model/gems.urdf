@@ -50,8 +50,8 @@
     <child link="waist"/>
     <origin xyz="0 0 0.0150" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.7900" upper="0.7900" effort="200.0" velocity="8.0"/>
-    <safety_controller soft_lower_limit="-0.5200" soft_upper_limit="0.5200" k_position="100.0" k_velocity="1.5"/>
+    <limit lower="-0.3500" upper="0.3500" effort="200.0" velocity="8.0"/>
+    <safety_controller soft_lower_limit="-0.3500" soft_upper_limit="0.3500" k_position="100.0" k_velocity="1.5"/>
   </joint>
   <link name="trunk_pitch_link">
     <inertial>

@@ -94,8 +94,8 @@ PAIRED = {"upper_arm", "forearm", "hand", "thigh", "shank", "foot"}
 
 # Two tiers of joint limit (kinematics §1.5). LIM is the human range of
 # motion: written as the soft limit (<safety_controller>), a profile the
-# operator may choose. MECH is the mechanical travel the design targets:
-# written as <limit>, and at least as wide as LIM everywhere. Joints absent
+# operator may choose, or less where the frame stops the joint sooner. MECH
+# is the mechanical travel the design targets: written as <limit>, and at least as wide as LIM everywhere. Joints absent
 # from MECH have mechanical travel equal to the human range until the
 # mechanical design says otherwise.
 # Signs are for the left side under the right-hand rule about each joint's
@@ -111,7 +111,7 @@ LIM = {
     "wrist_yaw": (-1.57, 1.57), "wrist_pitch": (-1.22, 1.22),
     "wrist_roll": (-1.57, 1.57),
     "trunk_yaw": (-0.79, 0.79), "trunk_pitch": (-0.52, 1.05),
-    "trunk_roll": (-0.52, 0.52),
+    "trunk_roll": (-0.35, 0.35),        # where the frame stops it, not the human 30 deg (Plone, 2026-12-25)
     "neck_yaw": (-1.31, 1.31), "neck_pitch": (-0.70, 0.70),
 }
 MECH = {
@@ -121,7 +121,6 @@ MECH = {
     "hip_pitch": (-2.09, 0.87),         # 170 deg: 50 deg of extension
     "knee": (-1.05, 2.44),              # 200 deg: 60 deg past straight; lock at 0
     "trunk_yaw": (-1.57, 1.57),         # 180 deg
-    "trunk_roll": (-0.79, 0.79),        # 90 deg, provisional
 }
 SOFT_K_POSITION, SOFT_K_VELOCITY = 100.0, 1.5   # placeholders; the profile is CTRL
 EFFORT, VELOCITY = 200.0, 8.0
@@ -153,6 +152,8 @@ def load(version="v0"):
         if name == "SEG":
             for seg, dims in value.items():
                 m.SEG.setdefault(seg, {}).update(dims)
+        elif name in ("LIM", "MECH"):
+            getattr(m, name).update(value)
         else:
             getattr(m, name)            # a name the tool does not have is an error
             setattr(m, name, value)

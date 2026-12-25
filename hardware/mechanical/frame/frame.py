@@ -60,7 +60,7 @@ LIMITS = {  # deg; signs of the left side in the URDF
     "ankle_pitch": (-30, 50), "ankle_roll": (-20, 20),
     "shoulder_pitch": (-180, 70), "shoulder_roll": (-40, 180), "shoulder_yaw": (-90, 90), "elbow": (-150, 50),
     "wrist_yaw": (-90, 90), "wrist_pitch": (-70, 70), "wrist_roll": (-90, 90),
-    "trunk_roll": (-45, 45), "trunk_pitch": (-30, 60), "trunk_yaw": (-90, 90), "neck_yaw": (-75, 75), "neck_pitch": (-40, 40),
+    "trunk_roll": (-20, 20), "trunk_pitch": (-30, 60), "trunk_yaw": (-90, 90), "neck_yaw": (-75, 75), "neck_pitch": (-40, 40),
 }
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 # link: parent, joint, a point of its axis, axis

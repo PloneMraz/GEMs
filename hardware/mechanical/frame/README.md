@@ -100,14 +100,13 @@ With 5 mm of cover a side:
 
 ## How far the joints turn
 
-One joint at a time, the others out of its way, in steps of 5°, everything in the frame against everything else. All reach what is declared but two:
+One joint at a time, the others out of its way, in steps of 5°, everything in the frame against everything else. All reach what is declared but one:
 
 | Joint | Declared | Clear | What stops it |
 |---|---|---|---|
 | Shoulder roll, inward | −40° | −13° | the upper arm against the shoulder pitch module in the chest, and the charging inlet |
-| Trunk roll | ±45° | −25 to 20° | the trunk pitch module and its lock against the hip roll modules |
 
-In [simulation](../../simulation/README.md) catching a push from the side takes 14° of trunk roll and a bag in one hand 10°; the URDF still allows 30.
+**Trunk roll is declared ±20°** since 2026-12-25 (Plone), 30 and at most 45 before. The frame is clear to 25° one way and 20 the other, where the trunk pitch module and its lock meet the hip roll modules; 30 would take 5 mm more room one way and 10 the other. In [simulation](../../simulation/README.md) catching a push from the side takes 12° of it and a bag in one hand 10°.
 
 Seven postures are clear too: a deep squat, sitting, a crate held before the chest, the hands together before the chest, reaching up, leaning and turning, the legs apart.
 
@@ -180,7 +179,6 @@ H1's sole touches the floor from 53 mm behind the ankle, 23%, its heel being rou
 
 - **The calf at its module, the wrist and the knee stand furthest outside the drawing**, and at the calf and the knee it is the locks: whether they stay so wide depends on what a brake really adds.
 - The elbow's own bearing, 0.6% over its rating at the peak, reckoned with the lighter wrists: accepted as it is, or given a second bearing.
-- **Trunk roll reaches 25° one way and 20° the other**, where trunk pitch's drum meets hip roll's; the URDF allows 30, which lacks about 5 mm one way and 10 the other. The limit is to be lowered, or the room found. No task and no posture for falling asks for more than 20: over six draws of each fall the floor bent the trunk further in two of the eighteen, and with the joint stopped at 20 none of them struck its head, nor its trunk any harder. The figure of 28° for the posture of falling backward, given here before, was wrong: that posture bends the trunk only forward.
 - The calf's fan: what holds it, and the slots in front of the shin and below the knee, which are the shell's.
 - The joint locks' part, and with it their real length; hip yaw's has 12 mm.
 - **The room at the router's sockets.** Inside an oval as wide and deep as drawn, with a cover of 5 mm, 38 to 42 mm are free behind the middle antenna sockets and 20 behind the outer ones; 30 to 36 before the network sockets and about 15 before the power socket. Its maker keeps 45 and 30. The outer ones need angled plugs, and the power plug's fit is not shown.

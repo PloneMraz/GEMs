@@ -92,6 +92,8 @@ SKELETON = {
         "hand": dict(h=0.209),
         "thigh": dict(r=0.058, h=0.40), "shank": dict(r=0.047, h=0.40), "foot": dict(w=0.095, d=0.25, h=0.066, at=(0.0, 0.0)),
     },
+    # the coupled trunk's lateral bend: the human range, and a target, provisional; GEMs-v0's frame stops at 20 deg
+    "LIM": {"trunk_roll": (-0.52, 0.52)}, "MECH": {"trunk_roll": (-0.79, 0.79)},
     "TRUNK": ("spine_lumbar", "spine_thoracic", "torso"), "WAIST": None, "NECK_PITCH": 0.0,
     "SHOULDER_WIDTH": 0.38, "SHOULDER_DROP": 0.095, "WRIST_OFFSET": 0.056, "DECLARED_REACH": 0.76, "DECLARED_HEIGHT": 1.65,
 }

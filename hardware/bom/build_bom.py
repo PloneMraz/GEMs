@@ -72,9 +72,10 @@ LIFECYCLE = {"CONCEPT", "UPG"}
 SKIN_M2, FINE_CM2 = skin_area(point("v1")["height"]), 500    # GEMs-v1's skin area, and the fine region of GEMs-v1's spec 05.2
 ORDINARY_CM2 = round(SKIN_M2 * 1e4 - FINE_CM2)
 CELL_AH = 11.6             # what D-4 reckons the pack's current with (hardware/electrical 6n)
-# Joints whose module GEMs-v1 raises: the raised module's part number is the
-# joint's block with this offset, not 10.
-RAISED_OFFSET = 20
+# One number is one part in every version: where a joint's module, or the parts
+# of its axis (OWN_PARTS), differ between the versions, GEMs-v1's have the
+# number 10 higher.
+RAISE = 10
 # Masses read for the rank-1 candidate of a part (hardware/bom/README.md, "The
 # fixed mass, bottom-up", 2026-11-23): (kg, basis). Only a figure the maker or a
 # seller states for that part; comparables stay in the README, not here.
@@ -111,8 +112,8 @@ JOINTS = [
     (7, "trunk_pitch", "unassigned", "torso"), (8, "trunk_yaw", "unassigned", "torso"),
     (9, "shoulder_pitch", "planetary", "arm"), (10, "shoulder_roll", "planetary", "arm"),
     (11, "shoulder_yaw", "planetary", "arm"), (12, "elbow", "planetary", "arm"),
-    (13, "wrist_yaw", "harmonic", "arm"), (14, "wrist_pitch", "harmonic", "arm"),
-    (15, "wrist_roll", "harmonic", "arm"), (16, "neck_yaw", "harmonic", "neck"),
+    (13, "wrist_yaw", "harmonic, or planetary in GEMs-v0", "arm"), (14, "wrist_pitch", "harmonic, or planetary in GEMs-v0", "arm"),
+    (15, "wrist_roll", "harmonic, or planetary in GEMs-v0", "arm"), (16, "neck_yaw", "harmonic", "neck"),
     (17, "neck_pitch", "harmonic", "neck"),
     (18, "trunk_roll", "unassigned", "torso"),     # lateral bend, D-9
 ]
@@ -128,23 +129,36 @@ MODULE_CHILDREN = [
     (8, "Adapter, module to structure, 7075-T6", "MFG", "MAKE", "hardware/mechanical 1"),
     (9, "Fastener set", "OTS", "BUY", "plan M-3"),
 ]
-# Joints whose module stands off its axis and drives it by a 1:1 parallelogram
-# (hardware/mechanical/modules): what the linkage adds, and the load it carries;
-# and the bearings an axis needs of its own (bearings.py), there and where the
-# module's bearing is rated below the leg's load: how many, their load, and the
-# mass of the one it was checked with.
-# Per version; both reckon with running's ground force (bearings.py), which
-# GEMs-v0, walking, does not reach.
+# Joints whose module stands off its axis and drives it by 1:1 rods: what the
+# linkage adds, how many rods, the load each carries, the rod end, its mass and
+# the rod with it screwed in; and the bearings an axis needs of its own, there
+# and where the module's bearing is rated below the load: how many, their load,
+# and the mass of the one it was checked with. The hip's are both versions'
+# (hardware/mechanical/modules, bearings.py), and so is GEMs-v1's ankle; the rest
+# of GEMs-v0's are in hardware/mechanical/frame (frame.py).
+# Both reckon with running's ground force, which GEMs-v0, walking, does not reach.
+SA8, SA10 = ("SKF SA 8 C, 30 g each", 0.030), ("SKF SA 10 C, 53 g each", 0.053)
 LINKED = {
-    "v0": {"hip_roll": "1.21 kN each at 109 Nm on 45 mm cranks, 1.53 at the ends of the travel, 4.62 at the module's 330 Nm",
-           "ankle_pitch": "1.38 kN each at 124 Nm on 45 mm cranks, 1.80 at the ends of the travel, 4.78 at the module's 330 Nm"},
-    "v1": {"hip_roll": "1.97 kN each at 177 Nm on 45 mm cranks, 2.48 at the ends of the travel, 4.62 at the module's 330 Nm",
-           "ankle_pitch": "2.35 kN each at 212 Nm on 45 mm cranks, 3.06 at the ends of the travel, 4.63 at the module's 320 Nm"}}
-AXIS_BEARING = {"hip_roll": ("2", "%s kN static each, one before and one behind the hip", "0.078", "SKF 6005"),
-                "hip_pitch": ("1", "crossed-roller ring at the module's output: %s kN static equivalent, the ground's force and hip roll's peak torque", "0.35", "THK RB7013"),
-                "hip_yaw": ("1", "crossed-roller ring under the module: %s kN static equivalent, the ground's force and 330 Nm across the axis", "0.3", "THK RB6013"),
-                "ankle_pitch": ("2", "%s kN static each, one on either side of the ankle", "0.045", "SKF 61905"),
-                "ankle_roll": ("2", "%s kN static each, one before and one behind the module", "0.13", "SKF 6205")}
+    "v0": {"hip_roll": (2, 45, "1.13 kN each at 102 Nm, 1.43 at the ends of the travel, 4.62 at the module's 330 Nm", SA8, "M8, 78 mm", "13 mm across flats"),
+           "ankle_pitch": (1, 41, "2.82 kN at 116 Nm, 3.69 at the ends of the travel; the module held to 285 Nm by firmware, for its 330 would put 10.5 kN there", SA10, "M10, 205 mm", "17 mm across flats")},
+    "v1": {"hip_roll": (2, 45, "1.97 kN each at 177 Nm, 2.48 at the ends of the travel, 4.62 at the module's 330 Nm", SA8, "M8, 78 mm", "13 mm across flats"),
+           "ankle_pitch": (2, 45, "2.35 kN each at 212 Nm, 3.06 at the ends of the travel, 4.63 at the module's 320 Nm", SA8, "M8, 140 mm", "13 mm across flats")}}
+_HIP = {"hip_roll": ("2", "%s kN static each, one before and one behind the hip", "0.078", "SKF 6005"),
+        "hip_pitch": ("1", "crossed-roller ring at the module's output: %s kN static equivalent, the ground's force and hip roll's peak torque", "0.35", "THK RB7013"),
+        "hip_yaw": ("1", "crossed-roller ring under the module: %s kN static equivalent, the ground's force and 330 Nm across the axis", "0.3", "THK RB6013")}
+AXIS_BEARING = {
+    "v0": {**_HIP,
+           "ankle_pitch": ("2", "%s kN static each, one on either side of the ankle: the ground, the rod and ankle roll's torque", "0.078", "SKF 6005"),
+           "ankle_roll": ("1", "crossed-roller ring behind the module: %s kN static equivalent, the ground's force and ankle pitch's torque", "0.3", "THK RB6013"),
+           "trunk_roll": ("2", "%s kN static each, before and behind the module: 45 kg above and trunk pitch's torque", "0.045", "SKF 61905"),
+           "trunk_pitch": ("1", "beside the module, across the waist from its output", "0.045", "SKF 61905"),
+           "trunk_yaw": ("1", "crossed-roller ring under the chest: %s kN static equivalent, trunk pitch's and roll's torque", "0.35", "THK RB7013"),
+           "shoulder_roll": ("1", "%s kN static, behind the module: shoulder pitch's torque", "0.045", "SKF 61905"),
+           "shoulder_yaw": ("1", "above the module", "0.045", "SKF 61905")},
+    "v1": {**_HIP,
+           "ankle_pitch": ("2", "%s kN static each, one on either side of the ankle", "0.045", "SKF 61905"),
+           "ankle_roll": ("2", "%s kN static each, one before and one behind the module", "0.13", "SKF 6205")}}
+OWN_PARTS = {(j, off) for off, t in ((11, LINKED), (12, LINKED), (16, LINKED), (13, AXIS_BEARING)) for j in t["v1"] if t["v1"][j] != t["v0"].get(j) and j not in _HIP}
 # What keeps a joint's load off the bearing inside its module (bearings.py, joins).
 JOINED = {"hip_pitch": ("Holding plate, module housing", "1.5 mm steel, on the housing's ten front M4, clamped in the joint's link by two tabs; 330 Nm; the module set within 0.015 mm of the joint's axis"),
           "hip_yaw": ("Coupling, two steel discs", "75 Nm; discs of 0.3 mm, 9 mm apart; 53 mm across, 14.5 long with the flange"),
@@ -154,12 +168,10 @@ JOINED = {"hip_pitch": ("Holding plate, module housing", "1.5 mm steel, on the h
 # checked yet.
 SCREW_NOTE = "ISO 4762 socket head cap screws, class 12.9 (plan D-18); lengths from the CAD; the module makers state no tightening torque"
 LINK_CHILDREN = [
-    (11, "Crank set, 1:1 linkage", "MFG", "MAKE", "1"),
-    (12, "Rod end pair, right- and left-hand, 1:1 linkage", "OTS", "BUY", "2"),
-    (16, "Rod, tapped right- and left-hand, 1:1 linkage", "OTS", "BUY", "2"),
+    (11, "Crank set, 1:1 linkage", "MFG", "MAKE"),
+    (12, "Rod end pair, right- and left-hand, 1:1 linkage", "OTS", "BUY"),
+    (16, "Rod, tapped right- and left-hand, 1:1 linkage", "OTS", "BUY"),
 ]
-ROD_END_KG = 0.030        # SKF SA 8 C, one
-ROD_MM = {"hip_roll": 78, "ankle_pitch": 140}     # the rod, with 12 mm of each rod end screwed in
 
 # Software carried as virtual part numbers: each image is a child of the board
 # it is programmed into, so a shipped body records which image it carries.
@@ -197,7 +209,7 @@ UPG_PARENTS = {"GEM-18080", "GEM-18090"}
 
 
 # Parts only one version has, among those listed in tables below.
-ONLY_V1 = {"GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13310", "GEM-13320", "GEM-13340", "GEM-13350", "GEM-40050", "GEM-50040"}
+ONLY_V1 = {"GEM-13020", "GEM-13021", "GEM-13022", "GEM-13023", "GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13310", "GEM-13320", "GEM-13340", "GEM-13350", "GEM-40050", "GEM-50040"}
 ONLY_V0 = {"GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155", "GEM-13156",
            "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13171", "GEM-13180", "GEM-13190", "GEM-13311"}
 
@@ -216,11 +228,16 @@ def screw_text(fast, model):
     return "the module's holes: " + "; ".join(got) if got else "the maker's sheet prints no holes"
 
 
-def bearing_loads(sz):
-    """hardware/mechanical/modules/bearings.py at the version's body and modules."""
-    sys.path.insert(0, str(HERE.parent / "mechanical" / "modules"))
+def bearing_loads(sz, version):
+    """kN by joint: hardware/mechanical/modules/bearings.py at the version's body
+    and modules; for GEMs-v0 with what hardware/mechanical/frame/frame.py adds."""
+    sys.path[:0] = [str(HERE.parent / "mechanical" / d) for d in ("modules", "frame")]
     import bearings
-    return bearings.loads(sz)
+    kn = {what.replace(" ", "_"): x for what, _, _, x, _ in bearings.loads(sz, version)}
+    if version == "v0":
+        import frame
+        kn.update({k: x for k, _, x, _, _ in frame.loads()})
+    return {k: "%.2f" % x for k, x in kn.items()}
 
 
 def module_pn(idx):
@@ -258,7 +275,7 @@ def build(version="v0"):
     mass = sz.REF_MASS
     torque = {name: t for name, _, t, _ in sz.torque_table(mass)}
     fast = fasteners()
-    bearing = {what.replace(" ", "_"): "%.2f" % kn for what, _, _, kn, _ in bearing_loads(sz)}
+    bearing = bearing_loads(sz, version)
     raises = [n for n in sz.JOINT_MODULE if sz.JOINT_MODULE[n] != root.JOINT_MODULE[n]]
     for pn, d, parent, ref, mb in SOFTWARE:
         upg = parent in UPG_PARENTS
@@ -282,7 +299,7 @@ def build(version="v0"):
         for off, desc, cat, mb, ref in MODULE_CHILDREN:
             if off == 6 and not v1:     # GEMs-v0 takes torque from the modules' current (plan D-17)
                 continue
-            cpn = "GEM-2%02d%02d" % (idx, RAISED_OFFSET if off == 10 and name in raises else off)
+            cpn = "GEM-2%02d%02d" % (idx, off + RAISE * (off == 10 and name in raises))
             kw = {}
             if off == 10:
                 n = ("reducer class per hardware/mechanical 2: %s" % red if red != "unassigned" else
@@ -309,17 +326,21 @@ def build(version="v0"):
                              ref="plan D-18; hardware/mechanical/modules", level="L1",
                              req="ISO 8734, hardened steel, %g mm; %g mm deep in the module's output, on %g mm; carries what the screws' friction does not at %g Nm" % (d, depth, pcd, sz.module(name)[2]),
                              notes="length and fit from the CAD"), str(n))
-        for off, desc, cat, mb, q in LINK_CHILDREN if name in LINKED[version] else ():
-            kw = {11: dict(req="arm 45 mm, a choice"),
-                  12: dict(req="rods: " + LINKED[version][name], mass="%.3f" % (2 * ROD_END_KG), basis="datasheet: SKF SA 8 C, 30 g each"),
-                  16: dict(req="M8, %d mm; the rods' load, GEM-2%02d12" % (ROD_MM[name], idx),
-                           notes="13 mm across flats; mass not stated by the maker")}[off]
-            b.use(pn, b.part("GEM-2%02d%02d" % (idx, off), "%s, %s" % (desc, name.replace("_", " ")), cat, mb,
-                             uom="EA" if off == 16 else "SET", ref="hardware/mechanical/modules", **kw), q)
-        if name in AXIS_BEARING:
-            q, load, kg, model = AXIS_BEARING[name]
-            b.use(pn, b.part("GEM-2%02d13" % idx, "Bearing, joint axis, %s" % name.replace("_", " "), "OTS", "BUY",
-                             ref="hardware/mechanical/modules", req=load % bearing[name], mass=kg, basis="datasheet: " + model), q)
+        own = lambda off: "GEM-2%02d%02d" % (idx, off + RAISE * (v1 and (name, off) in OWN_PARTS))
+        tail = "%s%s" % (name.replace("_", " "), ", for GEMs-v1's loads" if v1 and name not in _HIP else "")
+        where = "hardware/mechanical/" + ("modules" if v1 or name in _HIP else "frame")
+        for off, desc, cat, mb in LINK_CHILDREN if name in LINKED[version] else ():
+            rods, arm, load, (end, end_kg), rod, flats = LINKED[version][name]
+            kw = {11: dict(req="arm %d mm, a choice" % arm),
+                  12: dict(req="rods: " + load, mass="%.3f" % (2 * end_kg), basis="datasheet: " + end),
+                  16: dict(req="%s; the rods' load, %s" % (rod, own(12)),
+                           notes="%s; mass not stated by the maker" % flats)}[off]
+            b.use(pn, b.part(own(off), "%s, %s" % (desc, tail), cat, mb,
+                             uom="EA" if off == 16 else "SET", ref=where, **kw), "1" if off == 11 else str(rods))
+        if name in AXIS_BEARING[version]:
+            q, load, kg, model = AXIS_BEARING[version][name]
+            b.use(pn, b.part(own(13), "Bearing, joint axis, %s" % tail, "OTS", "BUY",
+                             ref=where, req=load % bearing[name] if "%s" in load else load, mass=kg, basis="datasheet: " + model), q)
         if name in JOINED:
             what, need = JOINED[name]
             b.use(pn, b.part("GEM-2%02d14" % idx, "%s, %s" % (what, name.replace("_", " ")), "MFG", "MAKE",
@@ -373,13 +394,17 @@ def build(version="v0"):
     torso = b.part("GEM-13000", "Torso assembly", "ASSY", "MAKE", level="L1", ref="plan M-2")
     b.use(top, torso)
     b.use(torso, S("GEM-13010", "Pelvis structure"))
-    b.use(torso, S("GEM-13020", "Torso structure, upper thorax"))
-    b.use(torso, S("GEM-13021", "Spine segment structure, lumbar"))
-    b.use(torso, S("GEM-13022", "Spine segment structure, lower thoracic"))
-    b.use(torso, b.part("GEM-13023", "Spine coupling mechanism, three axes over three segments",
-                        "MFG", "MAKE", uom="SET", level="L1",
-                        ref="hardware/kinematics.md 1.4; plan D-9",
-                        notes="Gearing, cable or elastic continuum element: IMPL"))
+    if v1:
+        b.use(torso, S("GEM-13020", "Torso structure, upper thorax"))
+        b.use(torso, S("GEM-13021", "Spine segment structure, lumbar"))
+        b.use(torso, S("GEM-13022", "Spine segment structure, lower thoracic"))
+        b.use(torso, b.part("GEM-13023", "Spine coupling mechanism, three axes over three segments",
+                            "MFG", "MAKE", uom="SET", level="L1",
+                            ref="hardware/kinematics.md 1.4; plan D-9",
+                            notes="Gearing, cable or elastic continuum element: IMPL"))
+    else:       # one waist joint and a rigid chest (plan D-23)
+        b.use(torso, S("GEM-13024", "Waist structure, between trunk roll and trunk yaw"))
+        b.use(torso, S("GEM-13025", "Chest structure"))
     b.use(torso, module_pn(8))
     b.use(torso, module_pn(7))
     b.use(torso, module_pn(18))
@@ -389,7 +414,7 @@ def build(version="v0"):
           *(("", "count IMPL; at least 1") if v1 else ("1",)))
 
     b.use(torso, b.part("GEM-13040", "Joint lock", "OTS", "BUY", level="L0", ref="spec 03.2; spec 07.8; hardware/mechanical 2",
-                        req="closed without power" + ("" if v1 else "; at the joint up to 147 Nm (hip pitch), 123 (knee), 100 (trunk pitch), 45 elsewhere"),
+                        req="closed without power" + ("" if v1 else "; at the joint up to 76 Nm (hip pitch), 61 (knee), 34 (trunk pitch), 29 elsewhere"),
                         notes="OPEN: no part chosen; it belongs inside the joint module, and the modules declared are not sold with one; three modules that are, as candidates in avl.csv"),
           *(("", "which joints: IMPL") if v1 else ("12", "trunk pitch and roll; hip pitch, roll and yaw, knee and ankle pitch of each leg")))
 
@@ -408,7 +433,8 @@ def build(version="v0"):
          "bought, configured (plan F-9); 12 cells in series (D-4)"),
         ("GEM-13121", "Current sensor of the BMS", "OTS", "plan E-2", "Hall effect, 200 A either way",
          "sold with the BMS by its maker, which asks for 10% over the peak; without it no state of charge; mass not read"),
-        ("GEM-13130", "Pack enclosure", "MFG", "plan M-2", "", ""),
+        ("GEM-13130", "Pack enclosure", "MFG", "plan M-2", "", "" if v1 else
+         "in three places: 24 cells in the chest, 12 in each thigh (plan D-23); the wiring between them through the hips, their fuses and what a fall on a thigh does: IMPL"),
         ("GEM-13140", "Supercapacitor bank", "OTS", "spec 03.2 measure 3", "burst power", ""),
         ("GEM-13150", "Pre-charge, contactor and fuse set", "OTS", "plan E-2", "30.0-50.4 V; %.0f A continuous, %.0f A for 30 s (D-4)" % (CELL_AH * at["parallel"], 3 * CELL_AH * at["parallel"]), ""),
         ("GEM-13151", "Contactor, motor bus", "OTS", "plan D-14, E-2", "30.0-50.4 V; %.0f A continuous, %.0f A for 30 s; current both ways; 24 V coil" % (CELL_AH * at["parallel"], 3 * CELL_AH * at["parallel"]),
@@ -522,7 +548,7 @@ def build(version="v0"):
                                notes="OPEN: which way and how finely its touch sensors measure; whether it survives a fall on it"))
             b.use(hand, b.part("GEM-%d" % (14950 + o), "Hand mount, wrist roll to hand, %s" % side, "MFG", "MAKE", level="L1",
                                ref="hardware/kinematics.md 2", req="holds the hand's face %g mm below the wrist roll axis" % (1000 * sz.HAND_MOUNT),
-                               notes="to the hand: four M3 on a 20 mm square; to the module: EC-A3814's output, six M4 on 17 mm and six pins on 24 "
+                               notes="to the hand: four M3 on a 20 mm square; to the module: EC-A4310's output, six M3 and three 4 mm pins on 26 mm "
                                      "(plan D-18); no bought adapter found; made by a service; not drawn"))
         else:
             b.use(hand, S("GEM-%d" % (14910 + o), "Hand structure, %s" % side))
@@ -547,7 +573,7 @@ def build(version="v0"):
         m, mb_ = SOURCED_MASS["GEM-%d" % (16040 + o)]
         b.use(leg, b.part("GEM-%d" % (16040 + o), "Force sensor under the ankle, six-axis, %s" % side, "OTS", "BUY",
                           mass=m, basis=mb_, level="L1", ref="spec 05.3; spec 06.6; plan D-12, F-4",
-                          req="GEMs-v0: 2.5 kN down in a recovery step, in simulation",
+                          req="GEMs-v0: 2.5 kN down in a recovery step, in simulation, on the body before D-23",
                           notes="OPEN: the moment at its place in that step; its place in the foot, not drawn"))
         b.use(leg, b.part("GEM-%d" % (16041 + o), "Signal board of the foot's force sensor, %s" % side, "OTS", "BUY",
                           level="L0", ref="plan D-12, E-6", req="1 kHz or more, CAN or EtherCAT",
@@ -626,7 +652,7 @@ def build(version="v0"):
                        req="1.53 m3/min through the hips and trunk, 0.52 through a lower leg, 1.08 through the computers' branch; "
                            "all seven together <= 57 dB(A) at 1 m at full speed (spec 04.8)",
                        notes="D-18, 2026-12-25. No fans of the modules' own: ducts blow on them. OPEN: what sets the speed; "
-                             "the ducts' and louvres' pressure drop; room for 80 mm in the shank"),
+                             "the ducts' and louvres' pressure drop; how the lower leg's air crosses the knee from the fan in the thigh"),
           "7", "2 intake, 2 exhaust, 1 per lower leg, 1 for the compute branch")
     b.use(vent, b.part("GEM-18520", "Air filter media, slot filters", "MATL", "BUY", uom="M2",
                        level="L1", ref="spec 04.8",
@@ -636,8 +662,8 @@ def build(version="v0"):
           "0.14", "intake and exhaust of each branch at 1 m/s face velocity, 1.0 m/s walking")
     b.use(vent, b.part("GEM-18530", "Duct and module shroud set", "MFG", "MAKE", uom="SET",
                        level="L0", ref="spec 04.8; plan M-11",
-                       req="spine duct along the coupled trunk segments; " + ("shrouds at the hip, knee and ankle modules" if v1 else
-                           "the flow led straight onto the hip, knee and ankle modules, which have no fans of their own (plan D-18)"),
+                       req="spine duct along the coupled trunk segments; shrouds at the hip, knee and ankle modules" if v1 else
+                           ("trunk duct past the waist joint; the flow led straight onto the hip, knee and ankle modules, which have no fans of their own (plan D-18)"),
                        notes="geometry from plan M-2 and M-11; drawn by GEMs, made by a bought service"))
 
     # Upgrades (versions/upgrades.md): in GEMs-v1's item master, not in the structure.
@@ -864,7 +890,7 @@ SBOM_SOURCES = [
     ("versions/v1/raised.py", "library", TOOL, "What GEMs-v1 raises over GEMs-v0, as the tools read it", []),
     ("hardware/electrical/actuator_sizing.py", "application", TOOL, "Joint torque table and actuator sizing", ["versions/v1/raised.py"]),
     ("hardware/mechanical/modules/bearings.py", "application", TOOL, "Joint bearings: places, loads and clearances", ["hardware/electrical/actuator_sizing.py"]),
-    ("hardware/mechanical/modules/generate_modules.py", "application", TOOL, "Joint modules, layout and generator in CAD (FreeCAD)", ["hardware/mechanical/modules/bearings.py", "scripts/gems_budget.py", "hardware/mechanical/skeleton/generate_skeleton.py", "hardware/sim-model/generate_urdf.py"]),
+    ("hardware/mechanical/modules/generate_modules.py", "application", TOOL, "Joint modules, GEMs-v1's layout and generator in CAD (FreeCAD)", ["hardware/mechanical/modules/bearings.py", "scripts/gems_budget.py", "hardware/mechanical/skeleton/generate_skeleton.py", "hardware/sim-model/generate_urdf.py"]),
     ("hardware/mechanical/modules/fasteners.py", "application", TOOL, "Screws and pins at the modules' faces against their peak torque", ["hardware/mechanical/modules/generate_modules.py", "hardware/electrical/actuator_sizing.py"]),
     ("hardware/mechanical/frame/frame.py", "application", TOOL, "GEMs-v0's frame: parts, joints, clearances and loads", ["hardware/mechanical/modules/bearings.py", "scripts/gems_budget.py", "hardware/electrical/actuator_sizing.py"]),
     ("hardware/mechanical/frame/generate_frame.py", "application", TOOL, "GEMs-v0's frame in CAD (FreeCAD)", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/modules/generate_modules.py"]),
@@ -872,7 +898,7 @@ SBOM_SOURCES = [
     ("protocol/assess.py", "application", TOOL, "Conformance assessment of the simulated body", ["reference/audit_log.py", "reference/agency.py", "scripts/gems_budget.py"]),
     ("hardware/sim-model/generate_urdf.py", "application", TOOL, "URDF generator and audit", ["hardware/electrical/actuator_sizing.py"]),
     ("hardware/mechanical/skeleton/generate_skeleton.py", "application", TOOL, "CAD skeleton generator (FreeCAD) and audit against the URDF", ["hardware/sim-model/generate_urdf.py"]),
-    ("hardware/bom/build_bom.py", "application", TOOL, "EBOM, MBOM and SBOM generator and check", ["hardware/electrical/actuator_sizing.py", "scripts/gems_budget.py", "hardware/mechanical/modules/bearings.py", "hardware/mechanical/modules/fasteners.py"]),
+    ("hardware/bom/build_bom.py", "application", TOOL, "EBOM, MBOM and SBOM generator and check", ["hardware/electrical/actuator_sizing.py", "scripts/gems_budget.py", "hardware/mechanical/modules/bearings.py", "hardware/mechanical/modules/fasteners.py", "hardware/mechanical/frame/frame.py"]),
     ("realtime_config/check_timing.py", "application", TOOL, "Timing table check against the specification and the firmware architecture", []),
 ]
 

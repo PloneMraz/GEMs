@@ -9,8 +9,8 @@ The skeleton is every version's (hardware/kinematics.md, through
 hardware/sim-model/generate_urdf.py). What GEMs-v0 asks of its joints, and
 their modules, are in hardware/electrical/actuator_sizing.py; its pack, cover
 and fixed mass in scripts/gems_budget.py. Here are what the fixed mass is made
-of, where every mass sits (the modules' places from
-hardware/mechanical/modules/layout.csv), and the model.
+of, where every mass sits (the places of the modules, the cells, the computers and
+the fans from the frame, hardware/mechanical/frame/frame.csv), and the model.
 
     python3 hardware/simulation/body.py          # write gems-v0.xml
     python3 hardware/simulation/body.py --check  # audit, write nothing
@@ -51,14 +51,17 @@ FIXED = [
     ("force sensors of the feet, 2 x 190 g", 0.38, "feet"),
     ("(a) joint locks, 12", 2.40, "locks"),
     ("impact protectors", 1.10, "segments"),
-    ("fans 0.77, (a) ducts and heat sinks", 1.50, "torso"),
-    ("computers 0.73, power 0.65, router 0.45, IMU 0.01, (a) OBC, boards, relays, fuse, heat sinks", 3.24, "torso"),
+    ("fans, seven of 110 g", 0.77, "fans"),
+    ("(a) ducts and heat sinks", 0.73, "torso"),
+    ("router 0.45, real-time computer 0.20", 0.65, "router, real-time PC"),
+    ("contactor 0.19, CAN bridges 0.075", 0.265, "contactor and relays, CAN bridges"),
+    ("compute module and carrier 0.45, BMS 0.21, converters 0.23, IMU 0.01, (a) OBC, boards, relays, fuse, heat sinks", 2.325, "torso"),
     ("(a) harness, foam, hand mounts, fasteners", 4.74, "segments"),
 ]
 
 # Rotor inertia, kg mm2: ENCOS manual V3.13. SEmotor's sheet gives none, so
 # trunk roll holds the figure of the ENCOS motor nearest its size (assumed).
-ROTOR = {"EC-A4315-P2-36": 25.0, "EC-A8116-P1-18": 189.0, "EC-A10020-P1-12": 485.0,
+ROTOR = {"EC-A4310-P2-36": 19.0, "EC-A4315-P2-36": 25.0, "EC-A10020-P1-12": 485.0,
          "EC-A10020-P2-24": 477.0, "EC-A3814-H14-107": 3.0, "SEAF70A16NG02": 62.0}
 DAMPING = 0.5           # Nm s/rad at the output; no maker publishes one (assumed)
 # What a module's reducer and bearings keep of its torque, Nm at the output. No
@@ -66,20 +69,18 @@ DAMPING = 0.5           # Nm s/rad at the output; no maker publishes one (assume
 # current in ENCOS's manual V3.13, as the torque the current's straight part
 # promises less the torque measured. SEmotor's sheet has no such table, so trunk
 # roll holds the largest share of peak found among the others, 4.5% (assumed).
-LOSS = {"EC-A4315-P2-36": 1.1, "EC-A8116-P1-18": 1.5, "EC-A10020-P1-12": 3.3,
+LOSS = {"EC-A4310-P2-36": 0.9, "EC-A4315-P2-36": 1.1, "EC-A10020-P1-12": 3.3,
         "EC-A10020-P2-24": 10.7, "EC-A3814-H14-107": 4.4, "SEAF70A16NG02": 4.7}
 # The joints that a lock holds with the motors off (spec 03.2, locks.py)
 LOCKED = ("trunk_pitch", "trunk_roll", "hip_pitch", "hip_roll", "hip_yaw", "knee", "ankle_pitch")
 SOLE_FRICTION = 0.8     # dry rubber on a floor (assumed)
-TRUNK_SEGMENTS = 3
-IMU_AT = (0.0, 0.0, 0.10)   # in the chest, as the BOM's GEM-13030; the place is a choice
+IMU_AT = (0.038, 0.0, 0.278)   # on the chest's top plate, as the BOM's GEM-13030; the place is a choice, the frame does not show it yet
 
-
-# The skeleton draws the trunk as one box 339 mm wide, which the hanging upper
-# arms (inner face at 149 mm) would stand inside. Where the arms hang, the
-# trunk of GEMs-v0 is narrower; its mass and inertia keep the skeleton's box.
-WAIST_W = 0.265
-NARROW = ("spine_lumbar", "spine_thoracic")
+# The frame's links, as the URDF calls them.
+FRAME_LINK = {"pelvis": "pelvis", "waist_roll": "waist", "waist_pitch": "trunk_pitch_link", "torso": "torso", "neck": "neck_yaw_link", "head": "head",
+              "hip_roll": "hip_roll_link", "hip_pitch": "hip_pitch_link", "thigh": "thigh", "shank": "shank", "ankle": "ankle_pitch_link", "foot": "foot",
+              "shoulder": "shoulder_pitch_link", "arm_roll": "shoulder_roll_link", "upper_arm": "upper_arm", "forearm": "forearm",
+              "wrist_yaw": "wrist_yaw_link", "wrist_pitch": "wrist_pitch_link", "hand": "hand"}
 
 
 def base(joint):
@@ -104,6 +105,23 @@ def offsets(robot):
         o = gu._xyz(j.find("origin"))
         off[j.find("child").get("link")] = tuple(a + b for a, b in zip(off[j.find("parent").get("link")], o))
     return off
+
+
+def drawn_parts(off):
+    """The frame's modules, cells, computers and fans, both sides: name, category,
+    link, centre in the link's frame, size, all in m."""
+    stand = sum(gu.SEG[k]["h"] for k in ("pelvis", "thigh", "shank", "foot"))
+    out = []
+    with open(ROOT / "hardware/mechanical/frame/frame.csv", newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["kind"] not in ("module", "pack", "box", "fan"):
+                continue
+            size = [float(v) / 1000 for v in r["size_mm"].replace(" dia", "").split(" x ")]
+            x, y, z = (float(r[k]) / 1000 for k in ("x_mm", "y_mm", "z_mm"))
+            for p, s in ((("l_", 1), ("r_", -1)) if r["side"] == "each" else (("", 1),)):
+                link = FRAME_LINK[r["link"]] if r["link"] == "pelvis" or not p or r["part"] == "shoulder pitch" else p + FRAME_LINK[r["link"]]
+                out.append((p + r["part"], r["kind"], link, tuple(a - b for a, b in zip((x, s * y, z - stand), off[link])), size, r["type"]))
+    return out
 
 
 def solid(kind, size, m):
@@ -139,8 +157,7 @@ def parts():
              for l in robot.findall("link") if l.find("visual") is not None}
     frac = dict(gu.MASS_FRAC)
     trunk = frac.pop("torso")
-    for k in gu.TRUNK:
-        frac[k] = trunk * gu.SEG[k]["h"] / gu.TRUNK_HEIGHT
+    frac.update({k: trunk * x for k, x in gu.trunk_shares().items()})
     total = sum(frac[s] for s in drawn.values())
     area = sum(seg_area(s) for s in drawn.values())
     by_rule = {}
@@ -148,40 +165,46 @@ def parts():
         by_rule[where] = by_rule.get(where, 0.0) + kg
     for link, seg in drawn.items():
         kind, size = seg_shape(seg)
-        c = (0.0, 0.0, gu.seg_centre_z(seg))
+        c = gu.seg_centre(seg)
         share = frac[seg] / total
         out.append((link, "structure", F_STR * BODY_KG * share, c, kind, size))
         out.append((link, "cover", COVER_KG * seg_area(seg) / area, c, kind, size))
         out.append((link, "protectors, harness", by_rule["segments"] * share, c, kind, size))
-    out.append(("head", "sensors", by_rule["head"], (0.0, 0.0, gu.seg_centre_z("head")), *seg_shape("head")))
+    out.append(("head", "sensors", by_rule["head"], gu.seg_centre("head"), *seg_shape("head")))
     for p in ("l_", "r_"):
-        out.append((p + "hand", "hand", by_rule["hands"] / 2, (0.0, 0.0, gu.seg_centre_z("hand")), *seg_shape("hand")))
-    out.append(("torso", "compute, power boards, fans", by_rule["torso"], (0.03, 0.0, 0.08), "box", (0.08, 0.20, 0.14)))
+        out.append((p + "hand", "hand", by_rule["hands"] / 2, gu.seg_centre("hand"), *seg_shape("hand")))
+    out.append(("torso", "compute, power boards", by_rule["torso"], (0.03, 0.0, 0.14), "box", (0.15, 0.12, 0.16)))
 
-    # the pack where the drawings hold it: two thirds in the upper back
-    boxes = {}
-    with open(ROOT / "hardware/mechanical/modules/pack.csv", newline="", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            boxes.setdefault(r["box"], []).append([float(r[k]) / 1000 for k in ("x_mm", "y_mm", "z_mm")])
-    cells = sum(len(b) for b in boxes.values())
-    for box, link, size in (("upper", "torso", (0.06, 0.22, 0.14)), ("lower", "spine_thoracic", (0.06, 0.16, 0.10))):
-        c = [sum(x[k] for x in boxes[box]) / len(boxes[box]) for k in range(3)]
-        out.append((link, "pack", PACK_KG * len(boxes[box]) / cells, tuple(a - b for a, b in zip(c, off[link])), "box", size))
+    # what the frame shows in its place: the pack in the chest and the thighs, the fans, the computers
+    frame = drawn_parts(off)
+    cells = sum(int(t.split()[0]) for _, kind, _, _, _, t in frame if kind == "pack")
+    if cells != CELLS_S * CELLS_P:
+        raise SystemExit("frame.csv holds %d cells, the pack %d" % (cells, CELLS_S * CELLS_P))
+    fans = sum(kind == "fan" for _, kind, *_ in frame)
+    for name, kind, link, c, size, t in frame:
+        if kind == "pack":
+            out.append((link, "pack", PACK_KG * int(t.split()[0]) / cells, c, "box", size))
+        elif kind == "fan":
+            out.append((link, "fan", by_rule["fans"] / fans, c, "box", size))
+        for what, kg in {"router": 0.45, "real-time PC": 0.20, "contactor and relays": 0.19, "CAN bridges": 0.075}.items():
+            if name == what:
+                out.append((link, name, kg, c, "box", size))
 
     for p in ("l_", "r_"):      # between ankle and sole; its place is not drawn
-        out.append((p + "foot", "force sensor", by_rule["feet"] / 2, (0.0, 0.0, gu.seg_centre_z("foot")), *seg_shape("foot")))
+        out.append((p + "foot", "force sensor", by_rule["feet"] / 2, gu.seg_centre("foot"), *seg_shape("foot")))
 
     # the modules, twelve with an allowance for a lock, on the link that holds the housing
     dims = {}
-    with open(ROOT / "hardware/mechanical/modules/layout.csv", newline="", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            row = asz.module(base(r["joint"]))
-            d, h = (float(v) / 1000 for v in row[6].split("x"))
-            axis = [abs(int(float(r["output_" + a]))) for a in "xyz"].index(1)
-            c = tuple(float(r[k]) / 1000 - o for k, o in zip(("x_mm", "y_mm", "z_mm"), off[r["housing_link"]]))
-            lock = by_rule["locks"] / 12 if base(r["joint"]) in LOCKED else 0.0
-            out.append((r["housing_link"], r["joint"], row[5] + lock, c, "cyl", (d / 2, h, axis)))
-            dims[r["joint"]] = row
+    axes = {j.get("name"): [abs(int(v)) for v in j.find("axis").get("xyz").split()].index(1) for j in robot.findall("joint")}
+    for name, kind, link, c, size, model in frame:
+        if kind == "module":
+            joint = name.replace(" ", "_")
+            row = asz.module(base(joint))
+            if row[1] != model:
+                raise SystemExit("frame.csv has %s at %s, the sizing %s" % (model, joint, row[1]))
+            lock = by_rule["locks"] / 12 if base(joint) in LOCKED else 0.0
+            out.append((link, joint, row[5] + lock, c, "cyl", (size[0] / 2, size[1], axes[joint])))
+            dims[joint] = row
     return robot, out, dims
 
 
@@ -245,12 +268,11 @@ def generate():
             el.set("pos", f(*gu._xyz(j.find("origin"))))
             lim, name = j.find("limit"), j.get("name")
             row = asz.module(base(name)) if j.find("mimic") is None else None
-            k = TRUNK_SEGMENTS if name in dims and name.startswith("trunk") else 1
             je = ET.SubElement(el, "joint", name=name, type="hinge", axis=j.find("axis").get("xyz"),
-                               range=f(float(lim.get("lower")), float(lim.get("upper"))), damping=f(DAMPING * k * k))
-            if row:                      # rotor seen at the joint; a coupled trunk axis turns three segments
-                je.set("armature", f(ROTOR[row[1]] * 1e-6 * row[8] ** 2 * k * k))
-                je.set("frictionloss", f(LOSS[row[1]] * k))
+                               range=f(float(lim.get("lower")), float(lim.get("upper"))), damping=f(DAMPING))
+            if row:                      # rotor seen at the joint
+                je.set("armature", f(ROTOR[row[1]] * 1e-6 * row[8] ** 2))
+                je.set("frictionloss", f(LOSS[row[1]]))
         if link in by_link:
             m, c, t = lump(by_link[link])
         else:
@@ -259,11 +281,11 @@ def generate():
         seg = link[2:] if link[:2] in ("l_", "r_") else link
         if seg in gu.SEG:
             s = gu.SEG[seg]
-            g = ET.SubElement(el, "geom", name=link, pos=f(0, 0, gu.seg_centre_z(seg)), rgba=f(*gu.colour(link, seg), 1),
+            g = ET.SubElement(el, "geom", name=link, pos=f(*gu.seg_centre(seg)), rgba=f(*gu.colour(link, seg), 1),
                               friction=f(SOLE_FRICTION, 0.005, 0.0001), contype="2", conaffinity="3", group="1")
             if s["kind"] == "box":
                 g.set("type", "box")
-                g.set("size", f(s["d"] / 2, (WAIST_W if seg in NARROW else s["w"]) / 2, s["h"] / 2))
+                g.set("size", f(s["d"] / 2, s["w"] / 2, s["h"] / 2))
             else:
                 g.set("type", "capsule")
                 g.set("size", f(s["r"], max(s["h"] / 2 - s["r"], 0.01)))
@@ -277,8 +299,8 @@ def generate():
         if link == "torso":
             ET.SubElement(el, "site", name="imu", pos=f(*IMU_AT), size="0.01")
         if seg == "foot":
-            ET.SubElement(el, "site", name=link + "_sole", pos=f(0, 0, -gu.SEG["foot"]["h"]), size="0.01")
-            ET.SubElement(el, "site", name=link + "_pad", type="box", pos=f(0, 0, -gu.SEG["foot"]["h"]), rgba="0 0 0 0",
+            ET.SubElement(el, "site", name=link + "_sole", pos=f(gu.seg_centre("foot")[0], 0, -gu.SEG["foot"]["h"]), size="0.01")
+            ET.SubElement(el, "site", name=link + "_pad", type="box", pos=f(gu.seg_centre("foot")[0], 0, -gu.SEG["foot"]["h"]), rgba="0 0 0 0",
                           size=f(gu.SEG["foot"]["d"] / 2 + 0.01, gu.SEG["foot"]["w"] / 2 + 0.01, 0.01))
         if seg == "hand":
             ET.SubElement(el, "site", name=link + "_grip", pos=f(0, 0, -asz.WRIST_TO_GRIP), size="0.01")
@@ -301,9 +323,8 @@ def generate():
         if mim is not None:
             ET.SubElement(eq, "joint", joint1=name, joint2=mim.get("joint"), polycoef="0 1 0 0 0", solref="0.004 1")
             continue
-        k = TRUNK_SEGMENTS if name.startswith("trunk") else 1
         peak = asz.module(base(name))[2]
-        ET.SubElement(act, "motor", name=name, joint=name, gear=f(k), ctrlrange=f(-peak, peak))
+        ET.SubElement(act, "motor", name=name, joint=name, gear="1", ctrlrange=f(-peak, peak))
     return mj, items
 
 
@@ -341,7 +362,7 @@ def audit(mj, items):
         ("body kg", round(mass, 1), round(BODY_KG, 1), abs(mass - BODY_KG) < 0.05),
         ("fixed mass kg", round(fixed, 2), FIXED_KG, abs(fixed - FIXED_KG) < 1e-6),
         ("actuated joints", len(mj.find("actuator")), 31, len(mj.find("actuator")) == 31),
-        ("coupled trunk joints", len(mj.find("equality")), 6, len(mj.find("equality")) == 6),
+        ("coupled joints", len(mj.find("equality")), 0, len(mj.find("equality")) == 0),
         ("modules hold", bad or "all", "all", not bad),
         ("  and 5% heavier", over or "all", "all", not over),
         ("skeleton", all(c[3] for c in gu.audit(robot, round(BODY_KG, 4))), True, all(c[3] for c in gu.audit(robot, BODY_KG))),

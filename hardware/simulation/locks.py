@@ -29,10 +29,11 @@ import numpy as np
 MODEL = pathlib.Path(__file__).resolve().parent / "gems-v0.xml"
 SETTLE, HOLD, KEPT = 2.0, 6.0, 0.020     # s, s, m
 GIVE, SHUT = 0.015, 0.004                # s, time constants of a joint held by its motor, which gives a little, and by its lock (assumed)
-# radians; what is not named is 0. Hip and knee at right angles, the rear foot on its toes.
-KNEEL = {"l_hip_pitch": -1.58, "l_knee": 1.58, "l_ankle_pitch": 0.0,
-         "r_hip_pitch": 0.0, "r_knee": 1.75, "r_ankle_pitch": -0.35,
-         "l_hip_roll": 0.1, "r_hip_roll": -0.1, "l_ankle_roll": -0.1,
+# radians; what is not named is 0. The front foot flat, the rear foot laid back.
+# Found by trial in this simulation, some 900 postures drawn at random: the one that
+# asks least of the twelve locks among those they keep.
+KNEEL = {"l_hip_pitch": -1.53, "l_knee": 1.75, "l_ankle_pitch": -0.22,
+         "r_hip_pitch": 0.20, "r_knee": 1.55, "r_ankle_pitch": 0.85, "trunk_pitch": 0.15,
          "l_shoulder_roll": 0.12, "r_shoulder_roll": -0.12, "l_elbow": -0.35, "r_elbow": -0.35}
 GROUPS = {
     "neck": ["neck_yaw", "neck_pitch"],
@@ -64,7 +65,7 @@ def kneel(free=(), friction=None, push=None, change=None):
     d = mujoco.MjData(m)
     for j in range(1, m.njnt):
         n = m.joint(j).name
-        d.qpos[m.jnt_qposadr[j]] = pose.get(n[:-2] if n[-2:] in ("_2", "_3") else n, 0.0)
+        d.qpos[m.jnt_qposadr[j]] = pose.get(n, 0.0)
     mujoco.mj_forward(m, d)
     d.qpos[2] -= min(lowest(m, d, g) for g in range(m.ngeom) if m.geom_contype[g] and m.geom_bodyid[g]) - 0.001
     lock = np.array([m.equality("lock_" + n).id for n in names])

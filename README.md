@@ -50,7 +50,7 @@ GEMs specifies a ~1.75 m humanoid body whose purpose is to acquire physical expe
 
 | Version | What it is for | Where |
 |---|---|---|
-| **GEMs-v0** | The root: moving, interacting, and a few basic activities — grasping, carrying, reading, writing. 83.7 kg; in [simulation](hardware/simulation/README.md) it stands, squats, walks, holds a thing by its fingers and carries it, catches itself by a step when pushed while standing, and falls; it does not reach for things, read or write yet | [`spec/`](spec/) |
+| **GEMs-v0** | The root: moving, interacting, and a few basic activities — grasping, carrying, reading, writing. 78.0 kg; in [simulation](hardware/simulation/README.md) it stands, squats, walks, holds a thing by its fingers and carries it, catches itself by a step when pushed while standing, and falls; it does not reach for things, read or write yet | [`spec/`](spec/) |
 | **GEMs-v1** | An upgrade by a raised specification: armour, heavier loads, running, touch over the whole body, more senses. ~102 kg, on paper | [`versions/v1/`](versions/v1/README.md) |
 | **Upgrades** | Ideas past GEMs-v1: skin that heals, changing stiffness and colour, rescue in fire and water, and others | [`versions/upgrades.md`](versions/upgrades.md) |
 
@@ -65,8 +65,8 @@ Structure, actuation and energy sit on a single coupled loop — function raises
 | Property | GEMs-v0 | GEMs-v1 |
 |---|---|---|
 | Height, joints | 1.75 m, 31 and 6 in each hand | 1.65 m, not yet reckoned at GEMs-v0's 1.75; 31 and the hands |
-| Mass | **83.7 kg** | **~102 kg**; 83–151 across endurance and armour |
-| Free-running endurance | 1.9 h, charged by cable | 2 h, with a dock |
+| Mass | **78.0 kg** | **~102 kg**; 83–151 across endurance and armour |
+| Free-running endurance | 2.1 h, charged by cable | 2 h, with a dock |
 | Rest | motors off, on a support | asleep for **~years**, bounded by the cells' self-discharge |
 | Protection | its own falls and everyday knocks | handgun rounds, stab and everyday impact, as one multi-layer package |
 | Load | at most 6 kg in one hand, 12 kg in two | 15 and 20 kg |
@@ -107,7 +107,7 @@ One directory per group, and the body's three design disciplines nest under `har
 | [`hardware/sim-model/`](hardware/sim-model/) | URDF generated from the kinematics, audited against it | ✅ |
 | [`hardware/simulation/`](hardware/simulation/README.md) | GEMs-v0 declared, generated as a MuJoCo model and run through its tasks | ◐ thirteen tasks and three falls; reaching, reading, writing and rising to come |
 | [`hardware/design/`](hardware/design/) | Concept art, then industrial design and expressive capability (plan ID) | ◐ concept art |
-| [`hardware/bom/`](hardware/bom/) | EBOM, MBOM and SBOM from one definition, checked against each other; approved manufacturer list, blanks where not yet verified | ◐ 223 parts, 16 with a verified price |
+| [`hardware/bom/`](hardware/bom/) | EBOM, MBOM and SBOM from one definition, checked against each other; approved manufacturer list, blanks where not yet verified | ◐ 223 parts, 13 with a verified price |
 | [`versions/`](versions/README.md) | How the versions relate; GEMs-v1, as what it raises over `spec/`, with its own bill of materials and CAD; the ideas for upgrades | ✅ |
 | [`firmware/`](firmware/) | Code that runs directly on the microcontrollers, bare metal or RTOS: joint control, battery management, secure boot and attestation, low-power beacon. Also the architecture of all real-time code, the balance, reflex and supervisor modules included, which run under Linux with a real-time kernel (D-3) | ◐ architecture; source awaits a target |
 | [`software/`](software/) | Code that runs under Linux on the embedded computers: capture drivers, feature extraction and compression, sensor fusion, log synchronisation, link management | 🔜 described, no source yet |
@@ -140,14 +140,14 @@ One directory per group, and the body's three design disciplines nest under `har
 | ✅ | Agency tagging by efference copy — reference model for the firmware port, with protocol §7.1 run against it |
 | ✅ | Conformance assessment of the simulated body — **16 of 21 unmet, and named** |
 | ✅ | Kinematic configuration — DOF, arrangement, reach |
-| ✅ | Simulation model — 31 DOF URDF with a coupled three-segment spine and two-tier joint limits, generated from the kinematics and audited against it |
+| ✅ | Simulation model — 31 DOF URDF with one waist joint (GEMs-v1's keeps a coupled three-segment spine) and two-tier joint limits, generated from the kinematics and audited against it |
 | ◐ | GEMs-v0 in simulation — thirteen tasks and three falls done; reaching, reading, writing and rising to come ([`hardware/simulation/`](hardware/simulation/README.md)) |
 | 🔜 | Firmware source, and the real-time control code (the board is chosen, not bought) |
 | 🔜 | Feature extraction, fusion, link management |
 | ✅ | Component selection, sourced — actuators, power, compute, bus, materials, reducers, GEMs-v0's hand, sensors, computers and fans |
 | ✅ | Actuator torque density reconciled with `f_act` — peak over module mass, a bought module declared at each joint since 2026-11-23, the basis declared, the trunk sized from measured human strength, the arms from a declared 15 kg payload; `f_act` split into its scaling and fixed parts |
 | ✅ | Work plan to a complete design — decisions, packages, firmware and software task lists ([`plan/`](plan/PLAN.md)) |
-| ◐ | EBOM, MBOM and SBOM — 217 part numbers for GEMs-v0 and 238 for GEMs-v1, 58 and 59 routings, CycloneDX SBOM; sources and prices filled only where verified ([`hardware/bom/`](hardware/bom/)) |
+| ◐ | EBOM, MBOM and SBOM — 223 part numbers for GEMs-v0 and 238 for GEMs-v1, 58 and 59 routings, CycloneDX SBOM; sources and prices filled only where verified ([`hardware/bom/`](hardware/bom/)) |
 | ◐ | Mechanical CAD — the skeleton, the joint modules and the pack laid out, the leg's linkages, bearings and joinings as illustration; GEMs-v0's whole frame laid out, every part in its place ([`frame/`](hardware/mechanical/frame/README.md)); no structure, no part drawings ([`hardware/mechanical/`](hardware/mechanical/)) |
 | 🔜 | Electrical schematics |
 

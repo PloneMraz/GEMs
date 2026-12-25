@@ -76,7 +76,7 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "knee housing plate",each,thigh,plate,"",0.0,59.4,494.0,124.0 dia x 6.8
 "knee housing plate, root",each,thigh,plate,"",12.5,59.4,554.5,75.0 x 6.8 x 5.0
 "leg fan",each,thigh,fan,"fan 80 x 80 x 25",56.5,90.0,608.0,25.0 x 80.0 x 80.0
-"pack, thigh",each,thigh,pack,"",11.5,90.0,636.3,60.0 x 102.0 x 145.6
+"pack, thigh",each,thigh,pack,"12 SA03 cells",11.5,90.0,636.3,60.0 x 102.0 x 145.6
 "knee",each,thigh,module,"EC-A10020-P2-24",0.0,96.0,494.0,124.0 dia x 66.0
 "knee hub",each,shank,plate,"",0.0,137.2,494.0,68.0 dia x 7.5
 "shank arm",each,shank,plate,"",12.0,137.2,453.0,44.0 x 7.5 x 82.0
@@ -95,14 +95,14 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "ankle shaft -1",each,ankle,plate,"",0.0,68.0,70.0,24.8 dia x 14.0
 "ankle crank, disc on the output",each,ankle_crank,crank,"",0.0,132.0,345.0,62.0 dia x 6.0
 "ankle crank arm",each,ankle_crank,crank,"",-20.2,132.0,341.4,24.0 x 6.0 x 60.2
-"ankle crank pin",each,ankle_crank,crank,"",-40.4,145.5,337.9,10.0 dia x 27.0
-"ankle rod eye, top",each,ankle_rod,rod,"",-40.4,154.5,337.9,30.0 dia x 9.0
-"ankle rod eye, foot",each,ankle_rod,rod,"",-40.4,97.0,62.9,30.0 dia x 9.0
-"ankle rod",each,ankle_rod,rod,"",-40.4,125.8,200.4,18.0 dia x 204.9
-"ankle rod's threads",each,ankle_rod,rod,"",-40.4,125.8,200.4,10.0 dia x 254.9
+"ankle crank pin",each,ankle_crank,crank,"",-40.4,144.8,337.9,10.0 dia x 25.5
+"ankle rod eye, top",each,ankle_rod,rod,"",-40.4,153.0,337.9,30.0 dia x 9.0
+"ankle rod eye, foot",each,ankle_rod,rod,"",-40.4,95.5,62.9,30.0 dia x 9.0
+"ankle rod",each,ankle_rod,rod,"",-40.4,124.2,200.4,19.6 dia x 204.9
+"ankle rod's threads",each,ankle_rod,rod,"",-40.4,124.2,200.4,10.0 dia x 254.9
 "ankle block",each,ankle,plate,"",0.0,90.0,70.0,28.0 x 30.0 x 28.0
-"ankle lever",each,ankle,crank,"",-20.2,88.5,66.4,24.0 x 8.0 x 60.2
-"ankle pin",each,ankle,crank,"",-40.4,93.8,62.9,10.0 dia x 15.5
+"ankle lever",each,ankle,crank,"",-20.2,87.0,66.4,24.0 x 8.0 x 60.2
+"ankle pin",each,ankle,crank,"",-40.4,92.2,62.9,10.0 dia x 15.5
 "ankle roll hub",each,ankle,plate,"",20.1,90.0,70.0,12.3 x 28.0 x 28.0
 "ankle roll flange",each,ankle,plate,"",27.1,90.0,70.0,59.0 dia x 1.7
 "ankle roll ring",each,foot,bearing,"RB6013",35.0,90.0,70.0,96.0 dia x 13.0
@@ -149,9 +149,9 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "hand mount, front",each,hand,plate,"",33.6,170.0,864.0,4.7 x 28.0 x 46.0
 "hand mount",each,hand,plate,"",7.0,170.0,843.5,58.0 x 36.0 x 5.0
 "hand",each,hand,box,"Linker Hand O6",0.0,170.0,752.5,76.0 x 40.0 x 177.0
-"pack, chest middle",middle,torso,pack,"",12.3,0.0,1372.0,145.6 x 118.0 x 60.0
-"pack, chest side +1",middle,torso,pack,"",12.8,92.5,1305.5,145.6 x 46.0 x 60.0
-"pack, chest side -1",middle,torso,pack,"",12.8,-92.5,1305.5,145.6 x 46.0 x 60.0
+"pack, chest middle",middle,torso,pack,"14 SA03 cells",12.3,0.0,1372.0,145.6 x 118.0 x 60.0
+"pack, chest side +1",middle,torso,pack,"5 SA03 cells",12.8,92.5,1305.5,145.6 x 46.0 x 60.0
+"pack, chest side -1",middle,torso,pack,"5 SA03 cells",12.8,-92.5,1305.5,145.6 x 46.0 x 60.0
 "BMS",middle,torso,box,"Orion Jr 2",107.0,0.0,1334.0,38.0 x 181.0 x 102.0
 "OBC and carrier",middle,torso,box,"assumed size",141.0,0.0,1334.0,25.0 x 109.0 x 92.0
 "compute module and carrier",middle,torso,box,"assumed size",-10.0,0.0,1432.0,108.0 x 92.0 x 55.0

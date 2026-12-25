@@ -4,7 +4,7 @@
 
 Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plone, 2026-12-25; plan D-21 and [D-23](../../../plan/PLAN.md#3-decisions-that-block-everything-else)): 31 joint modules, the bearings and the linkages, 48 cells, the computers and power parts, seven fans, the head's sensors. The blue rings are the concept's outline at 1.75 m, its foot set flat.
 
-> **What this is, and what it is not yet.** It is a layout, checked for what overlaps and how far each joint turns. **The rest of the repository still describes the frame before it**: the URDF, the sizing of the modules, the simulation, the bill of materials and [`../modules/`](../modules/) have three coupled trunk segments, the larger arm modules and two rods at the ankle. They follow once the points under [For Plone](#for-plone) are settled. Plates, tubes and brackets are illustration: they show where the structure can pass, not parts to make, and none has been reckoned for strength.
+> **What this is, and what it is not yet.** It is a layout, checked for what overlaps and how far each joint turns. The URDF, the sizing of the modules, the simulation and the bill of materials follow it since 2026-12-25. Plates, tubes and brackets are illustration: they show where the structure can pass, not parts to make, and none has been reckoned for strength.
 
 | File | Contents |
 |---|---|
@@ -23,7 +23,7 @@ Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plon
 | EC-A4310-P2-36 at the wrist | 82 mm across with the cover, about 88 before, 50 drawn: still the part furthest from the drawing |
 | Upper arm 265 mm long | Shoulder to fingertip 0.741 m |
 | Ankle pitch's module higher in the calf, one rod behind the leg | 275 mm above the ankle, 200 before. Ankle 68 mm across with the cover, 111 before, 56 drawn |
-| Knee module up in the thigh, with rods | **Did not work out; it stays on the knee**, see below |
+| Knee module up in the thigh, with rods | **Did not work out; it stays on the knee** (Plone), see below |
 
 **Why the knee keeps its module.** Its 200° of travel need two rods a quarter turn apart, each in a layer of its own, and a rod has to run parallel to its cranks or it meets them as it passes the middle. So the knee has to be as wide as the crank at the module: about 1.3 times the drawing. With the module on the knee it is 1.13 times as wide and 1.23 as deep, with no rods, no second pair of bearings, and all its travel.
 
@@ -59,7 +59,7 @@ With 5 mm of cover a side:
 | Ankle | 1.21–1.34 | 1.31 |
 | Head, neck | inside | inside |
 
-**The foot stands forward of the ankle**, 56 mm behind it and 195 ahead, as the concept draws it. The URDF has the ankle over the foot's middle. A slim ankle needs it: ankle roll's module lies ahead of the joint, in the instep. The instep is 100 mm high there, fuller than drawn.
+**The foot stands forward of the ankle**, 56 mm behind it and 195 ahead, as the concept draws it. Until 2026-12-25 the ankle stood over the foot's middle. A slim ankle needs it: ankle roll's module lies ahead of the joint, in the instep. The instep is 100 mm high there, fuller than drawn.
 
 ## How far the joints turn
 
@@ -78,30 +78,30 @@ Peaks of the sizing table, the ground at 2.72 body weights as in [`../modules/`]
 
 | | Asked | Rated | Ratio | Wanted |
 |---|---|---|---|---|
-| Ankle rod end, SKF SA 10 C | 3.96 kN | 9.15 kN, half its static rating | 2.3 | 1 |
-| Ankle pitch, SKF 6005, was 61905 | 3.67 kN | 6.55 kN | 1.8 | 1.5 |
-| **Ankle pitch module's own**, the rod pulling on it from one side | force and bending as shares of ENCOS's ratings, added: 0.93 at the ends of the travel | 1 | **1.08** | 1 |
-| Ankle roll, one RB6013 ring | 5.59 kN | 24.3 kN | 4.3 | 2 |
-| Waist roll, 61905 | 2.69 kN | 4.30 kN | 1.6 | 1.5 |
-| Waist yaw, RB7013 | 4.64 kN | 27.7 kN | 6.0 | 2 |
-| Shoulder roll, 61905 | 0.95 kN | 4.30 kN | 4.5 | 1.5 |
-| Shoulder yaw module's own | 1.25 kN | 1.89 kN | 1.5 | 1 |
-| **Elbow module's own**, bending | 28.4 Nm | 28 Nm | **0.98** | 1 |
+| Ankle rod end, SKF SA 10 C | 3.69 kN | 9.15 kN, half its static rating | 2.5 | 1 |
+| Ankle pitch, SKF 6005, was 61905 | 3.42 kN | 6.55 kN | 1.9 | 1.5 |
+| **Ankle pitch module's own**, the rod pulling on it from one side | force and bending as shares of ENCOS's ratings, added: 0.85 at the ends of the travel | 1 | **1.18** | 1 |
+| Ankle roll, one RB6013 ring | 5.21 kN | 24.3 kN | 4.7 | 2 |
+| Waist roll, 61905 | 2.53 kN | 4.30 kN | 1.7 | 1.5 |
+| Waist yaw, RB7013 | 4.35 kN | 27.7 kN | 6.4 | 2 |
+| Shoulder roll, 61905 | 0.82 kN | 4.30 kN | 5.2 | 1.5 |
+| Shoulder yaw module's own | 1.07 kN | 1.89 kN | 1.8 | 1 |
+| **Elbow module's own**, bending | 28.2 Nm | 28 Nm | **0.99** | 1 |
 
-**One rod costs what two did not**: a pair pushes and pulls and leaves no force on the module, a single one hangs on it. The module's peak of 330 Nm would put 10.5 kN on the rod end at the ends of the travel, so the firmware has to hold ankle pitch to about 285 Nm. The sizing table asks 124.
+**One rod costs what two did not**: a pair pushes and pulls and leaves no force on the module, a single one hangs on it. The module's peak of 330 Nm would put 10.5 kN on the rod end at the ends of the travel, so the firmware has to hold ankle pitch to about 285 Nm. The sizing table asks 116.
 
 ![The leg](media/gems-frame-leg.webp)
 
-## For Plone
+## Settled the same day
 
-1. **The cells in the thighs**, or a smaller pack.
-2. **The knee's module on the knee**, against what was approved.
-3. **The foot forward of the ankle**, which changes how the body balances.
+Plone approved three things the CAD had raised (2026-12-25): **24 of the 48 cells in the thighs**, 12 in each; **the knee's module on the knee**; **the foot forward of the ankle**.
+
+**What the foot costs.** In [simulation](../../simulation/README.md#how-it-catches-itself) the body pushed backward at 0.6 m/s now catches itself by one step in 2 draws of 20 and falls in 10, where the body before it managed 19. The foot is the likeliest cause, not a proven one.
 
 ## Open
 
 - The wrist, and the calf at its module, stand furthest outside the drawing.
-- The elbow's own bearing, 2% over its rating at the peak: to be reckoned again with the lighter wrists, or given a second bearing.
+- The elbow's own bearing, 0.6% over its rating at the peak, reckoned with the lighter wrists: accepted as it is, or given a second bearing.
 - Not placed: the 12 joint locks, none chosen; the stop request button; the charging inlet; the inertial unit; the BMS's current sensor; the antennas; harness, ducts and filters. The air for the calf's module has to cross the knee from a fan in the thigh.
 - Bolted joints, screws and pins of the new modules; the structure itself.
 - A pack in three places: its wiring through the hip's joints, its fuses, how the BMS sees it, and what a fall on the thigh does to the cells.

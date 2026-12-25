@@ -10,7 +10,7 @@ Everything below is a **declared configuration**, not a derived constraint. A di
 |---|---|---|
 | **Legs** | **12** | 6 × 2 — hip roll, pitch, yaw; knee; ankle pitch, roll |
 | **Arms** | **14** | 7 × 2 — shoulder pitch, roll, yaw; elbow; wrist yaw, pitch, roll |
-| **Trunk** | **3** | yaw, pitch, lateral bend — each spread over three coupled segments, one actuator per axis (see 1.4) |
+| **Trunk** | **3** | lateral bend, pitch, yaw — one waist joint in GEMs-v0; in GEMs-v1 each spread over three coupled segments, one actuator per axis (see 1.4) |
 | **Neck** | **2** | yaw, pitch |
 | **Core total** | **31** | |
 | **Hands** | **2 × 5 … 2 × 21** | declared separately — see 1.2 |
@@ -52,6 +52,8 @@ Even the largest configuration is **0.5%** of GEMs-v0's link of about 1 Gbps ([s
 
 ### 1.4 The trunk is a spine, not a waist
 
+**This is GEMs-v1's trunk.** Since 2026-12-25 GEMs-v0 has one waist joint instead (Plone, [plan D-23](../plan/PLAN.md#3-decisions-that-block-everything-else)): lateral bend in the pelvis' front, 15 mm above the pelvis frame, pitch 102 mm higher, and yaw under a rigid chest, each with its own module on its own axis. It gives up the spine's spread of the motion for a trunk that can be laid out with bought parts and holds the pack, the computers and the fans in one chest. Everything below is the three-segment spine.
+
 In a human the trunk does not turn at one joint. Rotation is spread over many vertebrae, most of it through the thoracic spine; the lumbar spine barely turns at all, its facet joints set against it ([Anatomy Standard](https://www.anatomystandard.com/biomechanics/spine/rom-of-spine.html)). A single yaw joint at the waist turns the body exactly where a human does not, and at large angles reads as a figure twisted at one seam.
 
 **Decision D-9, 2026-09-26: a coupled multi-segment spine.** The trunk is three segments — lumbar, lower thoracic, and the upper thorax that carries the shoulders, the neck and the battery pack. Each of three axes — yaw, pitch and lateral bend — has **one actuator**, and a coupling mechanism (gearing, cable or an elastic continuum element; `⟦IMPL⟧`) spreads its motion over the three segments. The motion is distributed like a spine's; the actuator count is that of a three-axis waist.
@@ -64,7 +66,7 @@ Rejected: one actuator per segment per axis, the approach of musculoskeletal hum
 
 The coupling ratio between segments is `⟦IMPL⟧`. The simulation model spreads each axis equally; the human distribution — most rotation thoracic, little lumbar — is the reference the mechanical design should move toward. The battery pack sits on the top segment, rigid with the shoulders, so the spine turns beneath it.
 
-**Lateral bend is new with this decision.** It is sized, with the other two trunk axes, from measured human trunk strength per kilogram ([`electrical/`](electrical/README.md#6a-trunk-lateral-bend-torque--research-2026-09-26)): 0.95 Nm/kg, 79 Nm at GEMs-v0's 82.9 kg and 97 at GEMs-v1's 102.3 (91 Nm at the 96 kg point of that date).
+**Lateral bend is new with this decision.** It is sized, with the other two trunk axes, from measured human trunk strength per kilogram ([`electrical/`](electrical/README.md#6a-trunk-lateral-bend-torque--research-2026-09-26)): 0.95 Nm/kg, 79 Nm at GEMs-v0's 78.0 kg, its height counted, and 97 at GEMs-v1's 102.3 (91 Nm at the 96 kg point of that date).
 
 ### 1.5 Range of motion: mechanism, not biology
 
@@ -84,7 +86,7 @@ Design targets for mechanical travel, total range — decided 2026-09-26, to be 
 | Elbow | 150° | **200°** — 50° past straight |
 | Hip pitch | 150° | **170°** — 50° of extension; 90 until 2026-12-24, when [hip roll's bearings](mechanical/modules/README.md#bearings-2026-12-24) were found to stop it at 52 |
 | Knee | 140° | **200°** — 60° past straight |
-| Trunk yaw | 90° | **180°**, spread over three segments (60° each) |
+| Trunk yaw | 90° | **180°**; in GEMs-v1 spread over three segments (60° each) |
 | Trunk lateral bend | 60° | **90°** — provisional, not sourced |
 | Trunk pitch | 90° | 90° — no change proposed |
 | Neck | 150° yaw, 80° pitch | unchanged: radar and Wi-Fi sensing cover what is behind |
@@ -100,25 +102,26 @@ GEMs-v1's facial micro-actuators and pupil actuation ([spec 05.3](../versions/v1
 
 ## 2. Reach and segment lengths
 
-For a ~1.75 m body (Plone, 2026-12-25, [plan D-22](../plan/PLAN.md#3-decisions-that-block-everything-else)), taken from ordinary human proportion and scaled by height. It was 1.65 m from 2026-09-26 (D-8), and GEMs-v1 is still reckoned there: every length below but the hand's, the wrist's and the hips' spacing is that body's times 1.75/1.65, and [`raised.py`](../versions/v1/raised.py) holds the old ones.
+For a ~1.75 m body (Plone, 2026-12-25, [plan D-22](../plan/PLAN.md#3-decisions-that-block-everything-else)), taken from ordinary human proportion and scaled by height. It was 1.65 m from 2026-09-26 (D-8), and GEMs-v1 is still reckoned there. The arm, the shoulders and the foot are those of [GEMs-v0's frame](mechanical/frame/README.md) (D-23); the legs are the 1.65 m body's times 1.75/1.65. [`raised.py`](../versions/v1/raised.py) holds GEMs-v1's lengths.
 
 | Measure | Declared |
 |---|---|
-| Shoulder to fingertip | **~0.79 m** — with GEMs-v0's hand, 177 mm long |
-| Shoulder to elbow | ~0.318 m |
+| Shoulder to fingertip | **~0.74 m** — with GEMs-v0's hand, 177 mm long |
+| Shoulder to elbow | 0.265 m, 0.318 before D-23 |
 | Elbow to wrist | ~0.265 m |
-| Wrist roll to the hand's face | 0.032 m — the wrist roll module's radius of 26.5 mm and a plate, `⟦IMPL⟧`, drawn here and made by a service, no bought one being found (plan D-18): four M3 on a 20 mm square at the hand, by its manual |
-| Wrist roll to grip centre | **0.110 m** — a handle of 25 to 40 mm settles 74 to 79 mm past the hand's face |
-| Shoulder to grip centre | **0.69 m** — the lever a held object acts on |
+| Wrist roll to the hand's face | 0.034 m — the wrist roll module's radius of 28 mm and a plate, `⟦IMPL⟧`, drawn here and made by a service, no bought one being found (plan D-18): four M3 on a 20 mm square at the hand, by its manual |
+| Wrist roll to grip centre | **0.112 m** — a handle of 25 to 40 mm settles 74 to 79 mm past the hand's face |
+| Shoulder to grip centre | **0.64 m** — the lever a held object acts on |
 | Elbow to grip centre | 0.38 m |
-| Shoulder width | ~0.40 m |
-| Shoulder height | **~1.43 m** above the ground, 0.101 m below the top of the torso: 82% of the height, as since 2026-11-24, from women of 1.63–1.67 m in ANSUR II, whose acromion is at 1.353 m, the mean of 442 ([data](https://www.openlab.psu.edu/ansur2/)) |
-| Wrist pitch to wrist roll | **0.056 m** along the forearm, pitch above roll — since 2026-11-24, so that each axis has room for its own module ([modules](mechanical/modules/README.md#wrist-hip-and-shoulder-2026-11-24)); the three wrist axes no longer meet at one point, and the elbow-to-wrist 0.265 m is to the roll axis |
+| Between the shoulder joints | 0.34 m |
+| Shoulder height | **1.405 m** above the ground: 80% of the height, where the frame puts it. GEMs-v1's is 82% of its height, as since 2026-11-24, from women of 1.63–1.67 m in ANSUR II, whose acromion is at 1.353 m, the mean of 442 ([data](https://www.openlab.psu.edu/ansur2/)) |
+| Wrist pitch to wrist roll | **0.059 m**, 0.056 in GEMs-v1, along the forearm, pitch above roll — since 2026-11-24, so that each axis has room for its own module ([modules](mechanical/modules/README.md#wrist-hip-and-shoulder-2026-11-24)); the three wrist axes no longer meet at one point, and the elbow-to-wrist 0.265 m is to the roll axis |
 | Hip joint spacing | **0.18 m**, centre to centre — held as a constraint since 2026-11-24, and not widened with the height: hip roll's torque in walking grows with it ([electrical §6h](electrical/README.md#6h-walking-heat-by-speed-and-the-hip-roll-lever--m-11-2026-11-24)) |
 | Hip to knee | ~0.424 m |
 | Knee to ankle | ~0.424 m |
+| Foot | 0.251 m, **0.056 behind the ankle and 0.195 ahead** (Plone, 2026-12-25, D-23); until then the ankle stood over its middle |
 
-The **0.79 m** figure is full reach. The arm-torque sizing of [spec 02.6](../spec/02-structure-and-motion.md#26-actuation-and-manipulation) uses the **0.69 m** grip-centre lever.
+The **0.74 m** figure is full reach. The arm-torque sizing of [spec 02.6](../spec/02-structure-and-motion.md#26-actuation-and-manipulation) uses the **0.64 m** grip-centre lever.
 
 **The hand is longer than was assumed** (2026-12-24). Until the hand was chosen, the grip was put 0.06 m from the wrist and the fingertips 0.11, which made the lever 0.61 m and the reach 0.66 on the 1.65 m body. The Linker Hand O6 is 177 mm long, and it hangs below the wrist roll module, not at its centre. Where a handle settles was found by closing the hand on cylinders in [its maker's simulation model](https://github.com/linker-bot/linker-sim-assets); it was not measured on a hand. GEMs-v0's arm modules hold the longer lever with room to spare. GEMs-v1's wrist pitch would not: with 15 kg in this hand it would be asked about 26 Nm, and it holds 20. That version keeps the old 0.06 m, as an assumption, until its own hand is chosen.
 
@@ -129,7 +132,7 @@ The **0.79 m** figure is full reach. The arm-torque sizing of [spec 02.6](../spe
 | 43 logged joints | Full-tier log rate, [spec 06.4](../spec/06-audit-surface.md#64-audit-log) |
 | 43 joints × 4 channels | Proprioception channel, [spec 05.3](../spec/05-sensing.md#53-channels) |
 | Joint count and gearing | `f_act`, [spec 02.2](../spec/02-structure-and-motion.md#22-the-four-coefficients) — still `⟦IMPL⟧`, because count alone does not fix mass |
-| 0.69 m shoulder-to-grip, 0.38 m elbow-to-grip | Arm torque, [spec 02.6](../spec/02-structure-and-motion.md#26-actuation-and-manipulation) |
+| 0.64 m shoulder-to-grip, 0.38 m elbow-to-grip | Arm torque, [spec 02.6](../spec/02-structure-and-motion.md#26-actuation-and-manipulation) |
 | Joint count | Module count in [firmware](../firmware/ARCHITECTURE.md) |
 
 > **Joint count does not fix `f_act`.** More joints means more actuators, but a joint's actuator is sized by the torque it carries, and an ankle carries nothing like a wrist. The actuator mass fraction stays `⟦IMPL⟧` until parts are chosen; what this document fixes is how many there are, not what they weigh.
@@ -139,7 +142,7 @@ The **0.79 m** figure is full reach. The arm-torque sizing of [spec 02.6](../spe
 | `⟦IMPL⟧` | Depends on |
 |---|---|
 | Joint range of motion, per joint — the mechanical travel actually achieved, against the targets of 1.5 | Mechanical design |
-| Spine coupling mechanism and ratios | Mechanical design (D-9) |
+| GEMs-v1's spine coupling mechanism and ratios | Mechanical design (D-9) |
 | Reducer ratio, per joint | Actuator selection |
 | Segment mass distribution | Structural design |
 | Hand configuration fitted | `⟦CTRL⟧` — see 1.2 |

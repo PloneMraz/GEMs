@@ -45,12 +45,12 @@ FINGERTIP_Z = WRIST_ROLL_Z - 34.0 - 177.0        # the O6 below its mount
 # SKF SA 10 C: eye 30 across, 9 wide, 18.3 kN static, tilt 12 deg. Half of the
 # static rating under a load that reverses, as SKF permits for the SA 8 C (catalogue read
 # 2026-12-25, tables of rod ends).
-EYE_W, EYE_D, ROD_R, STUD_R, STUD = 9.0, 30.0, 9.0, 5.0, 38.0      # the rod's half-width; the rod end's thread, and how far from the eye's middle the rod begins
+EYE_W, EYE_D, ROD_R, STUD_R, STUD = 9.0, 30.0, 9.8, 5.0, 38.0      # the rod's half-width; the rod end's thread, and how far from the eye's middle the rod begins
 ROD_KN = 18.3 / 2
 ANKLE_R = 41.0
 CALF_MODULE = (0.0, 345.0)                       # x, z of the ankle pitch module's axis on the straight leg
 ANKLE_MID = 10.0                                 # deg, the middle of the ankle's travel: the arm square to the rod
-ANKLE_PLANES = (64.5, 7.0)                       # y of the rod's two eyes from the leg's middle
+ANKLE_PLANES = (63.0, 5.5)                       # y of the rod's two eyes from the leg's middle
 
 HIP_SPACER = 3.5            # under the eyes of hip roll's rods: the rod, 15 across its corners, is wider than the eye and would meet the roll link
 
@@ -239,8 +239,8 @@ def leg():
 
     # ankle and foot
     box("ankle block", "ankle", "plate", (-14, y(-15), 56), (14, y(15), 84))
-    bar("ankle lever", "ankle", "crank", (0, y(-1.5), ANKLE_Z), (ax, y(-1.5), ANKLE_Z + az), 24, 8, across=True)
-    cyl("ankle pin", "ankle", "crank", 1, y(-4), y(dn + 4.5), 5, (ax, ANKLE_Z + az))
+    bar("ankle lever", "ankle", "crank", (0, y(-3), ANKLE_Z), (ax, y(-3), ANKLE_Z + az), 24, 8, across=True)
+    cyl("ankle pin", "ankle", "crank", 1, y(-5.5), y(dn + 4.5), 5, (ax, ANKLE_Z + az))
     box("ankle roll hub", "ankle", "plate", (14, y(-14), 56), (26.3, y(14), 84))
     cyl("ankle roll flange", "ankle", "plate", 0, 26.3, 28, 29.5, (hy, ANKLE_Z))
     ring("ankle roll ring", "foot", 0, 28.5, br.YAW, (hy, ANKLE_Z), 3)
@@ -359,7 +359,7 @@ def block(name, link, lo, axes, n):
     d = [0.0, 0.0, 0.0]
     st, ln, wd = axes
     d[st], d[ln], d[wd] = n * PITCH + 2 * WALL, CELL[0] + 2 * WALL, CELL[1] + 2 * WALL
-    box(name, link, "pack", lo, tuple(a + b for a, b in zip(lo, d)), cells=n)
+    box(name, link, "pack", lo, tuple(a + b for a, b in zip(lo, d)), typ="%d SA03 cells" % n, cells=n)
     BLOCKS.append(dict(name=name, link=link, lo=lo, size=tuple(d), axes=axes, n=n))
 
 
@@ -693,7 +693,7 @@ def travel(body, joint, base=None, step=5):
 
 
 def loads():
-    """What the parts this frame adds carry: name, kN or Nm asked, rated, the least ratio wanted."""
+    """What the parts this frame adds carry: key, name, kN or Nm asked, rated, the least ratio wanted."""
     import gems_budget as gb
     asz = gb.sizing("v0")
     kg = asz.REF_MASS
@@ -707,16 +707,16 @@ def loads():
     dp = lambda n: br.RINGS[n][4]
     one = lambda f, nm, a, l: f * a / l + nm / l            # two bearings l mm apart, the force a from the far one
     return [
-        ("ankle rod end SA 10 C, at the ends of the travel, kN", rod, ROD_KN, 1.0),
-        ("ankle pitch's bearing 6005: ground, rod, ankle roll, kN", (ground + mid) / 2 + need["ankle_roll"] / 46.0, b("6005"), 1.5),
-        ("calf module's own bearing, force and bending as shares", mid / 6.76 + mid * arm_f / 300.0, 1.0, 1.0),
-        ("the same at the ends of the travel", rod / 6.76 + rod * arm_f / 300.0, 1.0, 1.0),
-        ("ankle roll's ring RB6013: ground, ankle pitch, kN", ground + 2 * need["ankle_pitch"] / dp("RB6013"), b("RB6013"), 2.0),
-        ("waist roll's bearing 61905: trunk pitch, 45 kg above, kN", one(45 * br.G / 1000, need["trunk_pitch"], 40, 64), b("61905"), 1.5),
-        ("waist yaw's ring RB7013: trunk pitch and roll, kN", 2 * math.hypot(need["trunk_pitch"], need["trunk_roll"]) / dp("RB7013") + 0.45, b("RB7013"), 2.0),
-        ("shoulder roll's bearing 61905: shoulder pitch, kN", need["shoulder_pitch"] / 64, b("61905"), 1.5),
-        ("shoulder yaw module's own, 1.89 kN: shoulder roll over 40 mm", need["shoulder_roll"] / 40, 1.89, 1.0),
-        ("elbow module's own bearing, bending, Nm", need["elbow"], 28.0, 1.0),
+        ("ankle_rod", "ankle rod end SA 10 C, at the ends of the travel, kN", rod, ROD_KN, 1.0),
+        ("ankle_pitch", "ankle pitch's bearing 6005: ground, rod, ankle roll, kN", (ground + mid) / 2 + need["ankle_roll"] / 46.0, b("6005"), 1.5),
+        ("calf", "calf module's own bearing, force and bending as shares", mid / 6.76 + mid * arm_f / 300.0, 1.0, 1.0),
+        ("calf_end", "the same at the ends of the travel", rod / 6.76 + rod * arm_f / 300.0, 1.0, 1.0),
+        ("ankle_roll", "ankle roll's ring RB6013: ground, ankle pitch, kN", ground + 2 * need["ankle_pitch"] / dp("RB6013"), b("RB6013"), 2.0),
+        ("trunk_roll", "waist roll's bearing 61905: trunk pitch, 45 kg above, kN", one(45 * br.G / 1000, need["trunk_pitch"], 40, 64), b("61905"), 1.5),
+        ("trunk_yaw", "waist yaw's ring RB7013: trunk pitch and roll, kN", 2 * math.hypot(need["trunk_pitch"], need["trunk_roll"]) / dp("RB7013") + 0.45, b("RB7013"), 2.0),
+        ("shoulder_roll", "shoulder roll's bearing 61905: shoulder pitch, kN", need["shoulder_pitch"] / 64, b("61905"), 1.5),
+        ("shoulder_yaw", "shoulder yaw module's own, 1.89 kN: shoulder roll over 40 mm", need["shoulder_roll"] / 40, 1.89, 1.0),
+        ("elbow", "elbow module's own bearing, bending, Nm", need["elbow"], 28.0, 1.0),
     ]
 
 
@@ -759,7 +759,7 @@ def main():
         z = clashes(b, b.at(q))
         print("  %-32s %s" % (n, "clear" if not z else "%d overlaps, worst %.1f: %s / %s" % (len(z), *z[0])))
     if a.loads:
-        for n, x, y, k in loads():
+        for _, n, x, y, k in loads():
             print("  %-62s %6.2f of %6.2f  %.2f times, %.1f wanted%s" % (n, x, y, y / x, k, "" if y / x >= k else "   SHORT"))
         return
     js = a.joints if a.joints is not None else list(LIMITS)

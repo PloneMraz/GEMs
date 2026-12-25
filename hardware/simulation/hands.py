@@ -109,7 +109,7 @@ class Hand:
 # -- what the hands hold -----------------------------------------------------
 BAR = 0.016                     # m, radius of every handle here
 FACE = 0.0145                   # m, the palm's face from the hand's axis
-MOUNT = 0.032                   # m, the hand's face below the wrist's roll axis
+MOUNT = 0.034                   # m, the hand's face below the wrist's roll axis
 KG = 0.370                      # of one hand, without what its touch sensors add (spec 02.6)
 
 

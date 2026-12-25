@@ -1,6 +1,8 @@
 # Joint modules in CAD
 
-The joint modules of GEMs-v0, six models that [spec 02.6](../../../spec/02-structure-and-motion.md#26-actuation-and-manipulation) declares, drawn from their makers' installation drawings, and a first layout of all 31 on the body — plan [M-1 and M-2](../../../plan/PLAN.md#m--mechanical), begun 2026-11-24 for GEMs-v1 and redrawn for GEMs-v0 on 2026-12-24, and again on 2026-12-25 for its height of 1.75 m ([plan D-22](../../../plan/PLAN.md#3-decisions-that-block-everything-else)). The tables and the lists of what fits are of that body, unless they say otherwise; the pictures, and the dated accounts of how a place was found, are of the 1.65 m one, whose arrangement is the same. The same scripts draw [GEMs-v1](../../../versions/v1/cad/README.md), whose differences are on its own page; what is said here without naming a version holds for both.
+The joint modules of GEMs-v0, six models that [spec 02.6](../../../spec/02-structure-and-motion.md#26-actuation-and-manipulation) declares, drawn from their makers' installation drawings; the bearings of the legs, how a module is joined to its joint, and its screws — plan [M-1 and M-2](../../../plan/PLAN.md#m--mechanical).
+
+> **Where the modules stand in GEMs-v0 is in the [frame](../frame/README.md) since 2026-12-25** ([plan D-23](../../../plan/PLAN.md#3-decisions-that-block-everything-else)). The first layout, of 2026-11-24, is told here as well: GEMs-v1 keeps it, and its files are in [that version's CAD](../../../versions/v1/cad/README.md). The hip is the same in both. The sections on the wrist, the ankle, what the layout shows and the pack are of that layout, on bodies of 1.65 and 1.75 m; the pictures are of the 1.65 m one. What is said here without naming a version holds for both.
 
 ![The 31 joint modules on the segment envelopes](media/gems-modules-whole.webp)
 
@@ -10,19 +12,16 @@ The joint modules of GEMs-v0, six models that [spec 02.6](../../../spec/02-struc
 | [`bearings.py`](bearings.py) | The leg's bearings, at the three axes of the hip and the two of the ankle: places, loads, the shapes round them, and how far the hip turns past them; the last needs numpy |
 | [`fasteners.py`](fasteners.py) | The screws and pins at each module's faces against its peak torque |
 | `gems-modules.step` | Generated — the six modules, each as its body, cover and output, in millimetres |
-| `gems-module-layout.step` | Generated — the 31 module envelopes in place, with the leg's linkages and bearings, illustration, facing FreeCAD's *Front* as the [skeleton](../skeleton/README.md#two-frames-one-rotation) does |
-| [`layout.csv`](layout.csv) | Generated — where each module sits, how far it stands outside the segment envelopes, how far its joint turns before two modules touch |
 | [`render_modules.py`](render_modules.py) | The Blender scene behind the files of `media/` |
-| [`pack_fit.py`](pack_fit.py), [`pack.csv`](pack.csv) | How many pouch cells fit in each part of the trunk around the modules, and the pack cell by cell; needs numpy |
-| `gems-pack.step` | Generated — the pack's 48 cells in place, and 3 mm walls round their blocks, illustration |
-| `media/` | `gems-module-layout.glb`, for a viewer on the web; a turntable in WEBM; eight stills in WebP |
+| [`pack_fit.py`](pack_fit.py) | How many pouch cells fit in each part of the trunk around the modules, and the pack cell by cell; GEMs-v1's layout only; needs numpy |
+| `media/` | Of the layout before the frame: `gems-module-layout.glb`, for a viewer on the web; a turntable in WEBM; eight stills in WebP |
 
 ```bash
 python3 hardware/mechanical/modules/generate_modules.py          # build, audit, write
 python3 hardware/mechanical/modules/generate_modules.py --check  # build and audit, write nothing
 python3 hardware/mechanical/modules/bearings.py                  # the bearings' loads and the hip's travel; needs numpy
 python3 hardware/mechanical/modules/fasteners.py                 # screws and pins; GEMs-v0 only
-python3 hardware/mechanical/modules/pack_fit.py --turn           # the joints turned, the pack against the modules; needs numpy
+python3 hardware/mechanical/modules/pack_fit.py --version v1 --turn   # the joints turned, the pack against the modules; needs numpy
 # the others take --version v1
 ```
 
@@ -45,6 +44,8 @@ The first layout of the day, every module driving its own axis directly, did not
 The trunk's modules were rearranged to make room: pitch on the middle segment's axis, yaw and roll on the upper's.
 
 ## Ankle, 2026-12-24
+
+**In GEMs-v0 this changed on 2026-12-25** ([plan D-23](../../../plan/PLAN.md#3-decisions-that-block-everything-else)): the module stands 275 mm above the ankle and drives it by one rod behind the leg, the pitch axis runs on 6005 bearings and ankle roll on one RB6013 ring ([frame](../frame/README.md#what-the-bearings-carry)). What follows is GEMs-v1's ankle, with the figures it had in GEMs-v0.
 
 **The ankle pitch module is in the calf, 200 mm above its axis** (Plone, 2026-12-24). On the axis, 66 mm above the floor, a drum of Φ124 left 4 mm for the sole: with the ankle rolled and pitched to the ends of its travel it stood 7 mm through the sole, and with the foot flat it met the floor once the shank leaned about 6° to the side. The check of modules against modules could not see it; [GEMs-v0](../../simulation/README.md#what-it-touches), whose modules touch the floor, did.
 
@@ -70,15 +71,17 @@ A module on its own axis brings a bearing with it. Hip roll and ankle pitch are 
 
 | Axis | Where | Load, static | Bearing | Rated | Margin, least asked |
 |---|---|---|---|---|---|
-| Hip roll | 79 mm before and behind the hip | 3.21 kN on one | SKF 6005, 25 × 47 × 12 mm | 6.55 kN | 2.0, 1.5 |
-| Hip pitch | one ring at the module's output, 38 mm outward of the hip's middle | 12.11 kN equivalent | THK RB7013, crossed rollers, 70 × 100 × 13 mm | 27.7 kN | 2.3, 2.0 |
-| Hip yaw | one ring under the module, 178 mm below the hip | 9.90 kN equivalent | THK RB6013, crossed rollers, 60 × 90 × 13 mm | 24.3 kN | 2.5, 2.0 |
-| Ankle pitch | 43.5 mm inside and 48 mm outside the ankle | 1.99 kN on one | SKF 61905, 25 × 42 × 9 mm | 4.30 kN | 2.2, 1.5 |
-| Ankle roll | 58 mm before and 43 mm behind the ankle | 4.54 kN on one | SKF 6205, 25 × 52 × 15 mm | 7.80 kN | 1.7, 1.5 |
+| Hip roll | 79 mm before and behind the hip | 3.13 kN on one | SKF 6005, 25 × 47 × 12 mm | 6.55 kN | 2.1, 1.5 |
+| Hip pitch | one ring at the module's output, 38 mm outward of the hip's middle | 11.82 kN equivalent | THK RB7013, crossed rollers, 70 × 100 × 13 mm | 27.7 kN | 2.3, 2.0 |
+| Hip yaw | one ring under the module, 178 mm below the hip | 9.83 kN equivalent | THK RB6013, crossed rollers, 60 × 90 × 13 mm | 24.3 kN | 2.5, 2.0 |
+| Ankle pitch, before D-23 | 43.5 mm inside and 48 mm outside the ankle | 1.99 kN on one | SKF 61905, 25 × 42 × 9 mm | 4.30 kN | 2.2, 1.5 |
+| Ankle roll, before D-23 | 58 mm before and 43 mm behind the ankle | 4.54 kN on one | SKF 6205, 25 × 52 × 15 mm | 7.80 kN | 1.7, 1.5 |
 
-**These five are chosen for GEMs-v0**, sealed on both sides (Plone, 2026-12-25, [plan D-20](../../../plan/PLAN.md#3-decisions-that-block-everything-else)): 6005-2RSH, RB7013UU, RB6013UU, 61905-2RS1 and 6205-2RSH. **How long they last** is no question of rolling fatigue. In three of its simulated walks — at 0.5 m/s, faster, and with 12 kg in a crate — with each axis's torque read moment by moment, a ground force of 1.2 body weights throughout and a swing counted by its angle, the shortest rated life is about 880,000 h, at hip pitch. That reckoning does not cover the wear of a bearing that only trembles: hip roll swings 1 to 3° in those walks. Balls that never change places wear a groove, and no maker's figure for it was found.
+The ankle's two rows are GEMs-v0's at 83.7 kg; its own are now in the [frame](../frame/README.md#what-the-bearings-carry).
 
-**The load** is the ground's force at its highest in running, 2.72 body weights, 2.23 kN, together with the peak torque of the neighbouring module that crosses the axis: 330 Nm of hip roll at hip pitch and hip yaw, 75 Nm from ankle roll at ankle pitch, 330 from ankle pitch at ankle roll. GEMs-v0 does not run, so this is an upper bound for its gait, and the two peaks need not fall together. Its recovery step was put to the same bearings moment by moment, sixteen runs: up to 2.4 kN under the sole, with the least margin at ankle roll, 1.6 times, stepping backward, and 2.0 or more at every other bearing added here. The knee, which turns on its module's own, was bent by up to 233 Nm of the 300 it is rated for, stepping sideways. Ankle roll was bent by up to 360 Nm for a moment, stepping backward, above the 330 taken here; its small module's own bearing, below, would go from 40% of its rating to 41. The 2.72 is the hardest single step in the 31 trials at 2.5 m/s of Fukuchi et al.'s [running dataset](https://doi.org/10.7717/peerj.3298), counted from the treadmill's vertical force; the runners' own medians reach 2.61. The ground's horizontal force is left out.
+**These five were chosen for GEMs-v0**, sealed on both sides (Plone, 2026-12-25, [plan D-20](../../../plan/PLAN.md#3-decisions-that-block-everything-else)): 6005-2RSH, RB7013UU, RB6013UU, 61905-2RS1 and 6205-2RSH. Since D-23 the frame uses the first four, the 6005 at the ankle's pitch axis too and the RB6013 at ankle roll; the 6205 is GEMs-v1's alone. **How long they last** is no question of rolling fatigue. In three of its simulated walks — at 0.5 m/s, faster, and with 12 kg in a crate — with each axis's torque read moment by moment, a ground force of 1.2 body weights throughout and a swing counted by its angle, the shortest rated life is about 880,000 h, at hip pitch. That reckoning does not cover the wear of a bearing that only trembles: hip roll swings 1 to 3° in those walks. Balls that never change places wear a groove, and no maker's figure for it was found.
+
+**The load** is the ground's force at its highest in running, 2.72 body weights, 2.08 kN, together with the peak torque of the neighbouring module that crosses the axis: 330 Nm of hip roll at hip pitch and hip yaw, 75 Nm from ankle roll at ankle pitch, 330 from ankle pitch at ankle roll. GEMs-v0 does not run, so this is an upper bound for its gait, and the two peaks need not fall together. Its recovery step, on the 1.65 m body, was put to the same bearings moment by moment, sixteen runs: up to 2.4 kN under the sole, with the least margin at ankle roll, 1.6 times, stepping backward, and 2.0 or more at every other bearing added here. The knee, which turns on its module's own, was bent by up to 233 Nm of the 300 it is rated for, stepping sideways. Ankle roll was bent by up to 360 Nm for a moment, stepping backward, above the 330 taken here; its small module's own bearing, below, would go from 40% of its rating to 41. The 2.72 is the hardest single step in the 31 trials at 2.5 m/s of Fukuchi et al.'s [running dataset](https://doi.org/10.7717/peerj.3298), counted from the treadmill's vertical force; the runners' own medians reach 2.61. The ground's horizontal force is left out.
 
 **The ratings and margins.** The 6005 is from [its sheet](https://cdn.shopify.com/s/files/1/0749/0302/8007/files/SKF_6005_specification.pdf), the 61905 and 6205 from a [page of SKF's catalogue](https://baa.vn/document/type-6-skf-bac-dan-cau-ranh-sau-don-day-d25-30mm-12079-catalog.pdf), the rings and their formula, `P0 = Fr + 2M/dp + 0.44 Fa`, from [THK's catalogue](https://cdn.shopify.com/s/files/1/1148/4670/files/Cross_Roller_Ring_-_Catalog.pdf). THK asks at least 2 to 3 under impact, and recommends 7 for long life, which this is far from. The 1.5 for ball bearings under peak loads, some permanent deformation accepted, is a [distributor's table](https://coolenbearings.com/tech/rolling-bearings/bearing-size/bearing-size-selection-based-static-load); it asks 2 where none is accepted, which ankle roll's 1.7 would not meet. A fall, and wear under a small swing that reverses at every step, are not checked.
 
@@ -91,7 +94,7 @@ A module on its own axis brings a bearing with it. Hip roll and ankle pitch are 
 
 **Around the ankle**, the width does not change. The foot is a yoke, hung on a bearing before the roll module and one behind it; their housings reach 30 mm below the ankle and leave 36 for the foot and its sole.
 
-**In bending**, as solid sections under the static load: the front bracket sees 65 MPa, hip yaw's sleeve 49, and **the thigh's arm 127**, 85 × 12 mm carrying 260 Nm sideways; the recovery step sideways puts up to 336 through it, about 165 MPa. No material is chosen and fatigue is not checked.
+**In bending**, as solid sections under the static load: the front bracket sees 63 MPa, hip yaw's sleeve 49, and **the thigh's arm 119**, 85 × 12 mm carrying 242 Nm sideways; the recovery step sideways puts up to 336 through it, about 165 MPa. No material is chosen and fatigue is not checked.
 
 **How far the hip turns**, with 3 mm kept to the bearings, their brackets, the keel, the link and the rods, in steps of 2.5°:
 
@@ -108,13 +111,13 @@ A module on its own axis brings a bearing with it. Hip roll and ankle pitch are 
 
 | Module | Rated | Asked, mean runner | Highest runner |
 |---|---|---|---|
-| Knee, EC-A10020-P2-24 | 6.76 kN, 300 Nm | 2.23 kN, 176 Nm | 237 Nm |
+| Knee, EC-A10020-P2-24 | 6.76 kN, 300 Nm | 2.08 kN, 164 Nm | 221 Nm |
 
 It holds.
 
 ## Rods and rod ends, 2026-12-25
 
-Chosen by Plone, [plan D-20](../../../plan/PLAN.md#3-decisions-that-block-everything-else). Hip roll and ankle pitch have two rods a side, the same but for their length.
+Chosen by Plone, [plan D-20](../../../plan/PLAN.md#3-decisions-that-block-everything-else). Hip roll and ankle pitch have two rods a side, the same but for their length. **In GEMs-v0 the ankle has one rod instead since D-23**, about 205 mm long on M10 rod ends, SKF SA 10 C, asked 3.69 of the 9.15 kN permitted ([frame](../frame/README.md#what-the-bearings-carry)); how long those last was not reckoned.
 
 | Part | Chosen for GEMs-v0 | What it says |
 |---|---|---|
@@ -137,17 +140,17 @@ At hip pitch, hip yaw and ankle roll two bearings sit on one axis, the joint's a
 
 | Module | Rated | Bolted fast | As joined | On its bearing |
 |---|---|---|---|---|
-| Hip pitch, EC-A10020-P2-24 | 6.76 kN, 300 Nm | 148% | **72%** | 4.43 kN, 18 Nm |
-| Hip yaw, EC-A4315-P2-36 | 1.89 kN, 28 Nm | 541% | **17%** | 0.16 kN, 3 Nm |
-| Ankle roll, EC-A4315-P2-36 | 1.89 kN, 28 Nm | 305% | **40%** | 0.34 kN, 6 Nm |
+| Hip pitch, EC-A10020-P2-24 | 6.76 kN, 300 Nm | 145% | **70%** | 4.34 kN, 18 Nm |
+| Hip yaw, EC-A4315-P2-36 | 1.89 kN, 28 Nm | 538% | **17%** | 0.16 kN, 3 Nm |
+| Ankle roll, EC-A4315-P2-36 | 1.89 kN, 28 Nm | 598% | **33%** | 0.29 kN, 5 Nm |
 
 The share is the force over its rating plus the bending over its own, under the same peak loads as the bearings' table. It is the worst over what is not known: the ring's seat may give twice as much again as the ring, the 3005 inside the small module may be twice as stiff as guessed, and the module's axis may run 0.015 mm off the joint's.
 
-**That last figure is a requirement on assembly, and hip pitch is the one that needs it.** The bearings go in first, the module last, set to the joint's axis before its housing is clamped. At 0.02 mm hip pitch is at 83%, and at 0.05 it would be past its rating, at 152. The discs do better on that count, and still ask for it.
+**That last figure is a requirement on assembly, and hip pitch is the one that needs it.** The bearings go in first, the module last, set to the joint's axis before its housing is clamped. At 83.7 kg of body, at 0.02 mm hip pitch was at 83%, and at 0.05 past its rating, at 152. The discs do better on that count, and still ask for it.
 
 **The stiffnesses** are read off THK's diagrams for the rings (catalogue A18-18). ENCOS names the bearings inside its modules, a 9008 and a 3005. For the first, THK's RA9008 is taken, whose dynamic rating is the 6.76 kN that ENCOS prints; at 300 Nm THK's RA9008 is at half its static rating. The second is an estimate, scaled from a larger one. How stiff a bearing is across its axis is an estimate too.
 
-**In the discs**, at the module's 75 Nm peak and the worst tilt: 146 MPa in shear and up to 386 in bending, at the inner edge. They add about 3.5 arc minutes of twist at that peak, against the 10 of play ENCOS gives the reducer. Spring steel stands that once. **Fatigue is not checked**, and the inner edge, where the disc is welded to its boss, is where it would start. The plate's tabs see 44 MPa.
+**In the discs**, at the module's 75 Nm peak and the worst tilt: 146 MPa in shear and up to 404 in bending, at the inner edge. They add about 3.5 arc minutes of twist at that peak, against the 10 of play ENCOS gives the reducer. Spring steel stands that once. **Fatigue is not checked**, and the inner edge, where the disc is welded to its boss, is where it would start. The plate's tabs see 44 MPa.
 
 **Made, not bought.** The plate and the coupling do nothing but join bought parts to this body, so they are drawn here, for a shop to cut and weld. A first search found no bought coupling for 75 Nm that could be confirmed to fit 53 × 14.5 mm; one that does would take its place. **Open besides:** the material; and in GEMs-v1 the joint torque sensor that its bill of materials puts at every output, for which no room is drawn.
 
@@ -159,19 +162,22 @@ A bolted face passes torque by the friction its screws press out of it. [`fasten
 |---|---|---|---|---|---|
 | EC-A10020-P2-24 | 330 Nm | 6 × M5 on 50 mm | 84% | 3 × 6 mm on 35 | 222 MPa in shear, 210 on the hole |
 | EC-A4315-P2-36 | 75 Nm | 6 × M3 on 26 mm | 68% | 3 × 4 mm on 26 | 153 and 160 |
+| EC-A4310-P2-36 | 36 Nm | 6 × M3 on 26 mm | 142% | 3 × 4 mm on 26 | 73 and 77 |
 | EC-A3814-H14-107 | 60 Nm | 6 × M4 on 17 mm | 97% | 6 × 4 mm on 24 | 66 and 48 |
-| EC-A8116-P1-18 | 130 Nm | 6 × M4 on 50 mm | 132% | none printed | — |
+| EC-A8116-P1-18, GEMs-v1's | 130 Nm | 6 × M4 on 50 mm | 132% | none printed | — |
 | EC-A10020-P1-12 | 150 Nm | 3 × M4 on 38 mm | **43%** | **none printed** | — |
 
-**The first three get dowel pins**, ISO 8734, hardened. Their holes are held to 0.01 mm, and the manual names the like holes in the EC-A3814's front face pin holes. The last column is the worst case, the screws carrying nothing. What the module's output is made of, and so what its holes stand, is not published. **At the fixed faces**, front and rear, friction holds at least 129% at every module.
+**All but the last two get dowel pins**, ISO 8734, hardened. Their holes are held to 0.01 mm, and the manual names the like holes in the EC-A3814's front face pin holes. The last column is the worst case, the screws carrying nothing. What the module's output is made of, and so what its holes stand, is not published. **At the fixed faces**, front and rear, friction holds at least 129% at every module.
 
-**Open: shoulder pitch and roll.** The EC-A10020-P1-12's drawing shows three slots of 7 mm in the output and no pin holes. Whether the slots are meant to take the torque is not said; its 38 mm circle is scaled, not printed. Shoulder pitch and roll themselves ask 61 Nm or less in the declared load cases, under the 65 that friction holds; a fall is not counted. SEmotor's sheet for trunk roll prints no holes at all.
+**Open: shoulder pitch.** The EC-A10020-P1-12's drawing shows three slots of 7 mm in the output and no pin holes. Whether the slots are meant to take the torque is not said; its 38 mm circle is scaled, not printed. Shoulder pitch itself asks 53 Nm or less in the declared load cases, under the 65 that friction holds; a fall is not counted. SEmotor's sheet for trunk roll prints no holes at all.
 
 **No thermal pad or grease goes between these faces.** It would lower the friction that the table counts on. The heat leaves by the air instead ([spec 04.8](../../../spec/04-shell.md#48-ventilation-and-surface-temperature)).
 
 **What the figures rest on.** The preload is VDI 2230's, 90% of yield with a friction of 0.12 in the thread, by our own code: 4.4 kN for M3, 7.6 for M4, 12.4 for M5. The 0.15 between the faces is assumed. Nothing is taken off for settling or for the spread of a torque wrench, and ENCOS states no tightening torque: the EC-A8116's front thread, 5.5 mm deep, may ask for less than class 12.9 allows, and has more than three times the friction it needs.
 
-## What it shows
+## What the first layout shows
+
+*GEMs-v1's, and GEMs-v0's until D-23, as counted on GEMs-v0's 1.75 m body. How far GEMs-v0's joints turn now is in the [frame](../frame/README.md#how-far-the-joints-turn).*
 
 In the zero pose no two modules overlap. Turned alone, **two modules stop 5 of the 31 joints** before the end of their mechanical travel, as in GEMs-v1, and against 18 of 28 in the first layout, which did not check the trunk:
 
@@ -194,7 +200,7 @@ Part of each figure is the URDF's, whose segments are thinner than a person's: a
 
 **The knee is Φ124, within a person's lower thigh of 129**, where GEMs-v1's is 170; along its axis it is longer, 85 mm against 73. **Trunk roll sits 16 mm further back than GEMs-v1's**, behind a trunk yaw module of Φ56 instead of 88. It cannot come closer: at 7 mm off trunk yaw, the trunk would bend forward 41° before the two met, of 60; at 11 it bends the whole way.
 
-The check turns one joint at a time, in steps of 2°, with plain cylinders for the modules and nothing else of the body — no segment, no pack, and rods and bearings only where said — so a clear figure is not a promise. For the leg three checks go further since 2026-12-24, and stop the generator if they fail: the shank's and the ankle's modules against the sole, 15 mm kept, over the ankle's travel; the calf module against the thigh, the knee fully bent; the ankle's rods against the ankle roll module beside them and the knee's drum, 100 mm off about the knee's axis. The hips have [`bearings.py`](bearings.py), run by itself. The arms and the trunk have none like them. The shoulder pitch modules stand where the battery pack lies, in the upper back; how the pack goes round them is [below](#the-pack).
+The check turns one joint at a time, in steps of 2°, with plain cylinders for the modules and nothing else of the body — no segment, no pack, and rods and bearings only where said — so a clear figure is not a promise. For the leg three checks go further since 2026-12-24, and stop the generator if they fail: the shank's and the ankle's modules against the sole, 15 mm kept, over the ankle's travel; the calf module against the thigh, the knee fully bent; the ankle's rods against the ankle roll module beside them and the knee's drum, 100 mm off about the knee's axis. The hips have [`bearings.py`](bearings.py), run by itself. The arms and the trunk have none like them. The shoulder pitch modules stand where the battery pack lies, in the upper back; how the pack goes round them is [below](#the-pack-before-d-23).
 
 ## Room for the pack
 
@@ -212,9 +218,11 @@ Where cells fit around the modules, counted by [`pack_fit.py`](pack_fit.py) with
 
 Cells are boxes at their largest tolerance with 0.5 mm between faces. Nothing is kept for terminals, compression, cooling, the crush zone or the vent path, so a real pack holds less; how much less is not sourced. The fill is a greedy one, so a better lattice holds somewhat more.
 
-## The pack
+## The pack before D-23
 
-**12 SA03 cells in series and 4 in parallel, 48 cells**, 1.93 kWh in 4.9 kg, 1.92 h at 12 W/kg ([spec 03.1](../../../spec/03-energy.md#31-source)). **32 are in the upper back, eight of the twelve groups, and 16 in the lower thoracic segment, four**: the split, and keeping out of the pelvis, are Plone's (2026-11-24, for GEMs-v1's 60). Each box holds whole groups; the left half is mirrored, with 3 mm of wall on every side, cell by cell in [`pack.csv`](pack.csv).
+*GEMs-v0's cells are now in the chest and the thighs ([frame](../frame/README.md#what-it-holds)); GEMs-v1's pack is on [its page](../../../versions/v1/cad/README.md#the-pack-2026-11-24).*
+
+**12 SA03 cells in series and 4 in parallel, 48 cells**, 1.93 kWh in 4.9 kg, 1.92 h at 12 W/kg and 83.7 kg ([spec 03.1](../../../spec/03-energy.md#31-source)). **32 are in the upper back, eight of the twelve groups, and 16 in the lower thoracic segment, four**: the split, and keeping out of the pelvis, are Plone's (2026-11-24, for GEMs-v1's 60). Each box holds whole groups; the left half is mirrored, with 3 mm of wall on every side.
 
 - **The back is at x = −130 mm**, 20 mm less than GEMs-v1's: a trunk 230 mm deep before the cover, where women of 1.63–1.67 m have a chest of 249 mm (206–297, 5th to 95th percentile) and a waist of 214 (169–276) in ANSUR II. There the symmetric fill holds 40 and 30 cells, so 80% of the upper box and 53% of the lower are used.
 - **On the 1.65 m body one box did not hold it**: the upper back alone took 46 cells even at −150. At 1.75 m it takes 60 at −125, by a fill that is not mirrored, so the whole pack may go there and leave the waist: to be looked at in the packaging study.

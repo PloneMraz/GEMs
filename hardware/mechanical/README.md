@@ -33,7 +33,7 @@ What is fixed here is what the CAD will be made of and what the joints will be m
 | Class | Mechanism | Why |
 |---|---|---|
 | **Hip, knee** | Cycloidal / RV or planetary — not strain-wave | Footfall delivers shock, and strain-wave gears are damaged by it [5][6]. Cycloidal shares the load across many pins at ~85% efficiency [5]; planetary is not ruled out by that reason, and three of the four bought candidates found at the legs' torque and speed are planetary ([electrical §6d](../electrical/README.md#6d-actuator-candidates--d-2-2026-11-22)) |
-| **Shoulder, elbow** | QDD planetary, 6:1–15:1; up to 18:1 at shoulder yaw and elbow | Backdrivable — see below |
+| **Shoulder, elbow** | QDD planetary, 6:1–15:1; up to 18:1 at shoulder yaw and elbow; in GEMs-v0 36:1 at shoulder roll, yaw and elbow | Backdrivable — see below |
 | **Wrist, neck** | Harmonic | Smallest and lightest at high ratio, best precision, and these joints see no shock [5][6] |
 
 **The arms are the interesting case, and the specification decides it.** Harmonic drives are the industry standard for robot arms [6] and are lighter than cycloidal at the same ratio — but at high ratio they are effectively non-backdrivable. A stalled arm cannot yield: contact force becomes whatever the controller commands, with nothing mechanical setting a ceiling.
@@ -41,6 +41,8 @@ What is fixed here is what the CAD will be made of and what the joints will be m
 [Spec 01](../../spec/01-architecture.md#application-frame) puts safe human contact in the core group. QDD at 6:1–15:1 keeps the arm backdrivable, which makes compliance a property of the mechanism rather than a promise made by software that can fail. The cost is torque density, and §1 of the electrical selection shows there is very little of that to spare — so this is a real trade made deliberately, not a free choice.
 
 **Shoulder yaw and elbow, up to 18:1, since 2026-11-24 (Plone).** The lightest bought module whose sheet holds the static lift there is the EC-A8116-P1-18. Its rotor inertia seen at the output is 0.061 kg·m², below the 0.070 of the shoulder's EC-A10020-P1-12 at 12:1; the friction a person would push against is not published for either ([electrical §6k](../electrical/README.md#6k-static-holds--d-2-2026-11-24)). The shoulder's other axes keep 6:1–15:1.
+
+**GEMs-v0, 36:1 at shoulder roll, shoulder yaw and elbow, since 2026-12-25 (Plone, [plan D-23](../../plan/PLAN.md#3-decisions-that-block-everything-else)).** The EC-A4315-P2-36 makes the arm slim enough for the concept's outline, and its small rotor is felt as 0.032 kg·m² at the output, less than half of the 0.070 of the shoulder pitch module at 12:1. What a person would push against besides is its friction, about 1.1 Nm by [our reckoning](../electrical/README.md#6o-torque-from-the-motors-current--d-17-2026-12-24); no maker's figure exists. GEMs-v0's wrists are planetary too, the EC-A4310-P2-36, with 10 arcmin of play.
 
 Cycloidal reducers are heavier and bulkier with more parts [5], which is acceptable in the legs and not in the wrists.
 
@@ -50,9 +52,9 @@ Cycloidal reducers are heavier and bulkier with more parts [5], which is accepta
 
 [Spec 03.2](../../spec/03-energy.md#32-energy-measures) measure 4, for GEMs-v0. A lock closes without power and holds its joint's angle, so that the body stays down when [the stop command](../../spec/07-firmware-and-software.md#78-the-stop-command) takes the motors' power.
 
-**Twelve joints need one**, from [`locks.py`](../simulation/locks.py), the body on one knee: trunk pitch and roll, and in each leg hip pitch, roll and yaw, knee and ankle pitch. With ten, the ankles free, it goes down; the neck, the arms, trunk yaw and ankle roll can hang free. The largest torques at the joint, on the 1.75 m body, are 147 and 114 Nm at the hip pitches, 123 at the knee that kneels, 100 at trunk pitch; the other eight stay under 45.
+**Twelve joints need one**, from [`locks.py`](../simulation/locks.py), the body on one knee: trunk pitch and roll, and in each leg hip pitch, roll and yaw, knee and ankle pitch. With ten, the ankles free, it goes down; the neck, the arms, trunk yaw and ankle roll can hang free. The largest torques at the joint, in the posture found on 2026-12-25 for the body of D-23, are 76 and 65 Nm at the hip pitches, 61 at the front knee and 49 at the one that kneels, 34 at trunk pitch; the other seven stay at 29 or less. The posture before it asked up to 147.
 
-**It has to sit inside the module.** Slim holding brakes made for robot joints give up to about 11 Nm spring-applied and 17 by permanent magnet [47], so they stand on the motor's shaft, ahead of the reducer: at the hip, 147 Nm behind 24:1 is 6.1 Nm there, before losses. A brake at the joint's own side would have to give the whole torque. What is bought is then a module with its brake, not a brake.
+**It has to sit inside the module.** Slim holding brakes made for robot joints give up to about 11 Nm spring-applied and 17 by permanent magnet [47], so they stand on the motor's shaft, ahead of the reducer: at the hip, 76 Nm behind 24:1 is 3.2 Nm there, before losses. A brake at the joint's own side would have to give the whole torque. What is bought is then a module with its brake, not a brake.
 
 | Found | What it says |
 |---|---|
@@ -66,11 +68,11 @@ Cycloidal reducers are heavier and bulkier with more parts [5], which is accepta
 
 | Joints | Declared | Candidate | Brake asked | Against [the rule](../electrical/README.md#6f-modules-declared-at-the-joint--d-2-2026-11-23) for a declared module |
 |---|---|---|---|---|
-| Hip pitch and roll, knee, ankle pitch, trunk pitch: 9 | EC-A10020-P2-24, 100/330 Nm, 2.21 kg, 124 × 85 mm | VEICHI RB200-G10024, 24:1, 100/360 Nm, 2.20 kg, 124 × 85 mm | 5.1 Nm at the knee, 6.1 at hip pitch, 4.2 at trunk pitch | No time under load, which knee, hip pitch and trunk pitch need; the knee's squat with 12 kg, 119 Nm for 30 s, is over its rated torque |
-| Hip yaw: 2 | EC-A4315-P2-36, 25/75 Nm, 0.49 kg, 56 × 69.5 mm | Salma HRA55P-35, 35:1, 17.5/55 Nm, 0.52 kg, 56 × 68 mm | 1.4 Nm | Peak 55 Nm against 55 asked, nothing to spare |
-| Trunk roll: 1 | SEAF70A16NG02, 16/104 Nm, 0.80 kg, 78 × 65 mm | Salma HRA60P-Pro, 57.6:1, 30/90 Nm, 0.59 kg, 60 × 70 mm | 0.5 Nm | Peak 90 Nm against 84 asked; 58 rpm rated, no speed being set for this joint |
+| Hip pitch and roll, knee, ankle pitch, trunk pitch: 9 | EC-A10020-P2-24, 100/330 Nm, 2.21 kg, 124 × 85 mm | VEICHI RB200-G10024, 24:1, 100/360 Nm, 2.20 kg, 124 × 85 mm | 3.2 Nm at hip pitch, 2.5 at the knee, 1.4 at trunk pitch | No time under load, which knee, hip pitch and trunk pitch need; the knee's squat with 12 kg, 98 Nm for 30 s, is just under its rated torque |
+| Hip yaw: 2 | EC-A4315-P2-36, 25/75 Nm, 0.49 kg, 56 × 69.5 mm | Salma HRA55P-35, 35:1, 17.5/55 Nm, 0.52 kg, 56 × 68 mm | 0.6 Nm | Peak 55 Nm against 51 asked |
+| Trunk roll: 1 | SEAF70A16NG02, 16/104 Nm, 0.80 kg, 78 × 65 mm | Salma HRA60P-Pro, 57.6:1, 30/90 Nm, 0.59 kg, 60 × 70 mm | 0.2 Nm | Peak 90 Nm against 79 asked; 58 rpm rated, no speed being set for this joint |
 
-**Open.** What the candidates' brakes hold: 4.5 Nm, the most found in a like module, is short of hip pitch's 6.1 and the knee's 5.1, so a posture that loads them less may decide it. The part for each of the twelve, its mass, its size and its bus. Whether a latch at one angle would do in place of a brake, since the stop's posture is fixed. What a lock that closes by itself does to a body that loses its power while it stands or walks: it freezes the body's shape and does not stop the fall. The blow a fall gives a locked reducer.
+**Open.** What the candidates' brakes hold: nobody publishes it. 4.5 Nm, the most found in a like module, is above the 3.2 that hip pitch now asks, with no margin counted; a posture that loads the joints less was what decided it. The part for each of the twelve, its mass, its size and its bus. Whether a latch at one angle would do in place of a brake, since the stop's posture is fixed. What a lock that closes by itself does to a body that loses its power while it stands or walks: it freezes the body's shape and does not stop the fall. The blow a fall gives a locked reducer.
 
 ## 3. Protection
 

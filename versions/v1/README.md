@@ -28,15 +28,19 @@ An upgrade of [GEMs-v0](../../spec/README.md), made by raising its specification
 | | GEMs-v0 | GEMs-v1 |
 |---|---|---|
 | Height | 1.75 m | 1.65 m: not yet reckoned at GEMs-v0's height |
-| Body | 83.7 kg | 102.3 kg |
+| Body | 78.0 kg | 102.3 kg |
 | Fixed mass | 15.3 kg | 20 kg |
 | Cover or shell | 2.5 kg | 7.8 kg |
-| Free-running time | 1.92 h | 1.97 h |
-| Knee | 157 Nm, EC-A10020-P2-24 | 285 Nm, EC-A13715-P1-12.67 |
-| Ankle pitch | 124 Nm, EC-A10020-P2-24 | 212 Nm, RMD-X12-P20-320 |
+| Free-running time | 2.06 h | 1.97 h |
+| Knee | 146 Nm, EC-A10020-P2-24 | 285 Nm, EC-A13715-P1-12.67 |
+| Ankle pitch | 116 Nm, EC-A10020-P2-24 | 212 Nm, RMD-X12-P20-320 |
 | Trunk yaw | EC-A4315-P2-36 | EC-A6416-P2-25 |
+| Shoulder roll | EC-A4315-P2-36 | EC-A10020-P1-12 |
+| Shoulder yaw, elbow | EC-A4315-P2-36 | EC-A8116-P1-18 |
+| Wrists | EC-A4310-P2-36 | EC-A3814-H14-107 |
+| Trunk | one waist joint of three axes | a spine of three segments, coupled |
 
-The other joints have the same modules in both.
+The other joints have the same modules in both. GEMs-v0's arms and trunk were GEMs-v1's until 2026-12-25 ([plan D-23](../../plan/PLAN.md#3-decisions-that-block-everything-else)); the frame made for them is GEMs-v0's alone.
 
 **In the shared chapters** the raise adds little: the beacon has to survive sleep as well ([06.5](../../spec/06-audit-surface.md#65-low-power-beacon)); contact force is measured at the skin and not only estimated at the joints, and the vibration of the cardiac co-regulation module is logged as a contact with a person ([06.6](../../spec/06-audit-surface.md#66-contact-amplitude)); the software captures the radio, smell and thermal channels too, and compresses about as much as GEMs-v0, 8 : 1, on four times the data or more ([07.4](../../spec/07-firmware-and-software.md#74-what-software-must-guarantee)); a fall is of 102 kg.
 

@@ -1,41 +1,41 @@
 # Simulation model
 
-A URDF of the GEMs body, generated from the declared kinematic configuration, at GEMs-v0's mass. The skeleton is every version's; only the masses differ.
+A URDF of the GEMs body, generated from the declared kinematic configuration, at GEMs-v0's mass. It has GEMs-v0's one waist joint, arm and foot since 2026-12-25 ([plan D-23](../../plan/PLAN.md#3-decisions-that-block-everything-else)); GEMs-v1 keeps its spine of three coupled segments, which its CAD takes from this script and [`raised.py`](../../versions/v1/raised.py); no URDF of it is kept.
 
 | File | Contents |
 |---|---|
 | [`generate_urdf.py`](generate_urdf.py) | The generator, and the audit that holds the model to the declaration |
-| `gems.urdf` | Generated output — 38 links, 37 joints: 31 actuated, 6 coupled through `<mimic>`. Do not hand-edit |
+| `gems.urdf` | Generated output — 32 links, 31 joints, all actuated. Do not hand-edit |
 
 ```bash
 python3 hardware/sim-model/generate_urdf.py            # write gems.urdf
 python3 hardware/sim-model/generate_urdf.py --check    # audit only
-python3 hardware/sim-model/generate_urdf.py --mass 102.3 # GEMs-v1's body
+python3 hardware/sim-model/generate_urdf.py --mass 82.4 --out X.urdf   # the same body at another mass
 ```
 
 Python 3, standard library only.
 
 ## Generated, not written
 
-The model is produced from [`../kinematics.md`](../kinematics.md) rather than authored beside it. A hand-written URDF is a second declaration of the same facts, and two declarations drift: the file says 0.79 m reach, the document says something else, and nobody notices until a controller is tuned against the wrong one.
+The model is produced from [`../kinematics.md`](../kinematics.md) rather than authored beside it. A hand-written URDF is a second declaration of the same facts, and two declarations drift: the file says 0.74 m reach, the document says something else, and nobody notices until a controller is tuned against the wrong one.
 
 The audit closes that loop. It recomputes the model's own properties and compares them to the declaration:
 
 ```
   core DOF             31         expected 31         ok
-  trunk spread 3 segs  True       expected True       ok
+  one waist joint      True       expected True       ok
   mech covers soft     True       expected True       ok
-  total mass kg        83.7       expected 83.7       ok
-  reach m              0.792      expected 0.792      ok
-  standing height m    1.757      expected 1.75       ok
-  drawn height m       1.757      expected 1.75       ok
-  drawn segments       17         expected 17         ok
+  total mass kg        78.0       expected 78.0       ok
+  reach m              0.741      expected 0.741      ok
+  standing height m    1.75       expected 1.75       ok
+  drawn height m       1.75       expected 1.75       ok
+  drawn segments       16         expected 16         ok
   torso above waist    True       expected True       ok
   feet point forward   True       expected True       ok
   joints move as named True       expected True       ok
 ```
 
-The first three check the structure: 31 actuated joints, each trunk axis spread over its three segments by `<mimic>`, and mechanical travel at least as wide as the soft limit everywhere. The next three add up declared figures. The next four measure the geometry actually written — the boxes and cylinders a viewer draws in the zero pose — because a model can have every length right and still draw the torso below the waist. The last drives each limb joint to its limits, on both sides, and checks by forward kinematics that it moves the way its name says: the elbow brings the hand forward, the knee folds the shin back, abduction carries a limb outward, and the larger half of each asymmetric range points the way the human one does. Those asymmetries are checked against the soft limits — the human profile — not against the mechanical travel, which is wider by design.
+The first three check the structure: 31 actuated joints, the trunk's three axes at one waist joint, and mechanical travel at least as wide as the soft limit everywhere. The next three add up declared figures. The next four measure the geometry actually written — the boxes and cylinders a viewer draws in the zero pose — because a model can have every length right and still draw the torso below the waist. The last drives each limb joint to its limits, on both sides, and checks by forward kinematics that it moves the way its name says: the elbow brings the hand forward, the knee folds the shin back, abduction carries a limb outward, and the larger half of each asymmetric range points the way the human one does. Those asymmetries are checked against the soft limits — the human profile — not against the mechanical travel, which is wider by design.
 
 A mismatch exits non-zero. If the declaration changes, regenerate; if the generator disagrees with the declaration, one of them is wrong and the audit says which figure.
 
@@ -62,13 +62,13 @@ Impact, precise torque prediction, energy per step, or any claim about stability
 
 ## Model notes
 
-**Twenty-one intermediate links carry 1 g each.** URDF gives every joint a child link, so a three-axis shoulder needs two massless links between the torso and the upper arm, and each of the three trunk segments needs two. Some tools reject exactly-zero mass, so they carry a gram — 21 g across the body, 0.03% of it. They carry no geometry: each segment is drawn once, on the link that holds its mass.
+**The links between the axes of one joint carry 1 g each.** URDF gives every joint a child link, so a three-axis shoulder needs two massless links between the torso and the upper arm, and the waist needs two. Some tools reject exactly-zero mass, so they carry a gram. They carry no geometry: each segment is drawn once, on the link that holds its mass.
 
 **Axes follow the URDF convention** — x forward, y left, z up. The zero pose stands upright with arms at the sides and palms facing the thighs; the torso and head extend upward from their joints, every other segment hangs below its own. Joint angles follow the right-hand rule about each axis, so flexion that carries a limb forward is negative, and roll and yaw limits are mirrored between the left and right sides.
 
 **Colours are for telling parts apart,** not a surface finish: left limbs are orange, right limbs blue, alternating light and dark along each limb, with the pelvis, torso and head in greys. Shading is the viewer's, not the file's.
 
-**The trunk is three segments with coupled joints** (kinematics §1.4, D-9). Each axis — yaw, pitch, lateral bend — has one actuated joint at the lumbar segment and two `<mimic>` joints above it, so a trunk command turns all three segments together: 30° commanded is 90° at the shoulders. Simulators that ignore `<mimic>` treat the followers as free joints and need an equality constraint added — MuJoCo, for one, expresses coupling that way.
+**The trunk turns at one waist joint** ([plan D-23](../../plan/PLAN.md#3-decisions-that-block-everything-else)): lateral bend, then pitch, then yaw, each driven by its own actuator, with nothing coupled. GEMs-v1's coupled spine is in [kinematics §1.4](../kinematics.md#14-the-trunk-is-a-spine-not-a-waist).
 
 **The root is `pelvis`,** floating. Attach it to a world frame in whatever simulator you use; the model does not assume one.
 

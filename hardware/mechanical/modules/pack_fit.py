@@ -2,13 +2,15 @@
 # SPDX-FileCopyrightText: 2026 Plone Mraz
 # SPDX-License-Identifier: Apache-2.0
 """
-Room for the battery pack: how many catalogue pouch cells fit in each part of
+Room for GEMs-v1's battery pack: how many catalogue pouch cells fit in each part of
 the trunk, around the joint modules of layout.csv (plan M-2, D-5).
 
     python3 hardware/mechanical/modules/pack_fit.py            # needs numpy
     python3 hardware/mechanical/modules/pack_fit.py --layout   # write pack.csv: the pack, cell by cell
     python3 hardware/mechanical/modules/pack_fit.py --turn     # the joints turned, the pack against the modules
-    ... --version v1                                           # GEMs-v1's modules and pack, in versions/v1/cad/
+
+It reads and writes versions/v1/cad/. GEMs-v0's pack is placed in ../frame, 24
+cells in the chest and 12 in each thigh (plan D-23).
 
 Cells are boxes at their largest printed tolerance with 0.5 mm between faces, laid
 by a greedy lattice in free space 2 mm fine. Nothing is kept for walls, terminals,
@@ -30,7 +32,7 @@ import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 ap = argparse.ArgumentParser(description="room for the battery pack")
-ap.add_argument("--version", choices=("v0", "v1"), default="v0")
+ap.add_argument("--version", choices=("v1",), default="v1")
 ap.add_argument("--layout", action="store_true", help="write pack.csv")
 ap.add_argument("--turn", action="store_true", help="the joints turned, the pack against the modules")
 ARGS = ap.parse_args()

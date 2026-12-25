@@ -5,7 +5,7 @@ The parametric CAD skeleton of the GEMs body — plan [M-1](../../../plan/PLAN.m
 | File | Contents |
 |---|---|
 | [`generate_skeleton.py`](generate_skeleton.py) | The generator, and the audit that holds the CAD to the URDF |
-| `gems-skeleton.step` | Generated output — 37 joint frames, 17 segment envelopes, 16 swept keep-out volumes and 5 joint-module keep-outs, in millimetres. Do not hand-edit |
+| `gems-skeleton.step` | Generated output — 31 joint frames, 16 segment envelopes, 15 swept keep-out volumes and 5 joint-module keep-outs, in millimetres. Do not hand-edit |
 
 ```bash
 python3 hardware/mechanical/skeleton/generate_skeleton.py                       # build, audit, write gems-skeleton.step
@@ -22,19 +22,19 @@ The skeleton is generated from [`../../kinematics.md`](../../kinematics.md) thro
 The audit measures the CAD after FreeCAD has built it and compares it with the URDF generator's own forward kinematics in the zero pose, at 1 µm:
 
 ```
-  joint frames             37         expected 37         ok
+  joint frames             31         expected 31         ok
   actuated joints          31         expected 31         ok
   frames at URDF origin    True       expected True       ok
   frames on URDF axis      True       expected True       ok
-  segment envelopes        17         expected 17         ok
+  segment envelopes        16         expected 16         ok
   envelopes = URDF         True       expected True       ok
-  drawn height m           1.757      expected 1.75       ok
+  drawn height m           1.75       expected 1.75       ok
   solids valid             True       expected True       ok
   faces FreeCAD Front -Y   True       expected True       ok
   left side toward +X      True       expected True       ok
-  swept keep-outs          16         expected 16         ok
+  swept keep-outs          15         expected 15         ok
   keep-outs valid          True       expected True       ok
-  poses checked            282        expected 282        ok
+  poses checked            213        expected 213        ok
   points outside keep-out  0          expected 0          ok
   module keep-outs         5          expected 5          ok
   modules on joint axis    True       expected True       ok
@@ -44,7 +44,7 @@ The audit measures the CAD after FreeCAD has built it and compares it with the U
 
 The last line reads the written STEP file back, because what leaves the generator is the file, not the document. A mismatch exits non-zero and leaves no file behind. The audit was itself checked by breaking the generator on purpose — an envelope shifted by 10 µm, a joint axis turned, the turn of the next section left out of the document and then out of the file — and each was reported.
 
-The keep-outs are checked by posing each segment at every combination of each joint's lower, middle and upper travel — 3 poses for a one-joint segment, 27 for a three-joint one, 282 in all — and testing that up to 150 points of its surface lie inside its keep-out. That is a sample, not a proof: the containment rests on how the volume is built (below), and the sample catches a build that went wrong. Breaking the generator by leaving the travel out of the sweep was reported, 1536 points outside.
+The keep-outs are checked by posing each segment at every combination of each joint's lower, middle and upper travel — 3 poses for a one-joint segment, 27 for a three-joint one, 213 in all — and testing that up to 150 points of its surface lie inside its keep-out. That is a sample, not a proof: the containment rests on how the volume is built (below), and the sample catches a build that went wrong. Breaking the generator by leaving the travel out of the sweep was reported, 1536 points outside.
 
 The module keep-outs are checked for their centre on the joint's origin and their axis on the joint's, at 1 µm, and for the datasheet's radius and volume; and each names the module that `hardware/electrical/actuator_sizing.py` declares at that joint, at its sheet's size, so the skeleton cannot keep an old module when spec 02.6 changes. A module moved 10 µm off its joint's origin was reported; a knee keep-out 1 mm too wide, or naming another module than the declared one, fails the last check (its logic tried outside FreeCAD).
 
@@ -58,15 +58,15 @@ FreeCAD 1.1 drops an `App::Part`'s placement when it writes STEP, so the generat
 
 ## What is in it
 
-**Joint frames.** One marker per URDF joint: a rod of 60 mm through the joint's zero-pose origin, along its axis, carrying the joint's name, parent link, child link, type and, for the six coupled trunk joints, the joint it follows. The joints of one multi-axis group — shoulder, hip, wrist, ankle, each trunk segment — share an origin and differ in axis.
+**Joint frames.** One marker per URDF joint: a rod of 60 mm through the joint's zero-pose origin, along its axis, carrying the joint's name, parent link, child link and type. The shoulder's three joints, the hip's and the ankle's share an origin and differ in axis; the waist's roll lies 102 mm below its pitch and yaw, and wrist roll 59 mm below wrist pitch.
 
-**Segment envelopes.** The 17 drawn segments of the URDF: the same boxes and cylinders at the same places. They follow proportion, not structure ([sim-model](../../sim-model/README.md#what-is-estimated--which-is-most-of-it)): they mark where each segment's contents go, not what size those contents are. Section sizing waits for load cases and the joint modules for D-2.
+**Segment envelopes.** The 16 drawn segments of the URDF: the same boxes and cylinders at the same places. They follow proportion, not structure ([sim-model](../../sim-model/README.md#what-is-estimated--which-is-most-of-it)): they mark where each segment's contents go, not what size those contents are. Section sizing waits for load cases and the joint modules for D-2.
 
 **Swept keep-out volumes,** one for each segment but the pelvis (`keepout_l_thigh` and so on, in the group `KeepOutSwept`): the space the segment's envelope can occupy as the joints between it and its parent segment turn through their mechanical travel, the `<limit>` of the URDF. The parent and everything above it stay in the zero pose, so a keep-out is the reach of one segment relative to the one it hangs from — the thigh's is the hip's three axes, the foot's the ankle's two — not of a whole limb.
 
-Each is built joint by joint, from the joint nearest the segment out to its parent — the order in which the joints' turns compose: the envelope's points are taken about the joint's axis, the rectangle that bounds them in radius and height is revolved through the angle the shape already spans plus the joint's travel, and the next joint revolves the result. The volume therefore contains the true sweep and is larger than it — 1 mm and 0.5° of margin on top — never smaller. How much larger shows in the numbers: the thigh's is 434 L, the upper arm's 185 L, because three axes revolving a bounding sector each time compound. It is the space no other part may enter, not the space the segment fills.
+Each is built joint by joint, from the joint nearest the segment out to its parent — the order in which the joints' turns compose: the envelope's points are taken about the joint's axis, the rectangle that bounds them in radius and height is revolved through the angle the shape already spans plus the joint's travel, and the next joint revolves the result. The volume therefore contains the true sweep and is larger than it — 1 mm and 0.5° of margin on top — never smaller. How much larger shows in the numbers: the thigh's was 434 L and the upper arm's 185 L on an earlier body, because three axes revolving a bounding sector each time compound. It is the space no other part may enter, not the space the segment fills.
 
-**Joint-module keep-outs** — all 31 modules, drawn and laid out, are in [`../modules/`](../modules/README.md) since 2026-11-24 — at both hip pitch joints, both knees and trunk pitch (`module_l_knee` and so on, in the group `KeepOutModule`), for the module [spec 02.6](../../../spec/02-structure-and-motion.md#26-actuation-and-manipulation) declares at all five in GEMs-v0, not yet procured: ENCOS EC-A10020-P2-24, Φ124 × 85 mm. GEMs-v1's knee has a larger one, Φ170 × 73, drawn in [its own CAD](../../../versions/v1/cad/README.md). Each keep-out is a cylinder of the datasheet's outer diameter and thickness, on the joint's axis and centred on its origin. That is the module's own volume, not its place: where along the axis it sits, whether it turns its joint directly or through a linkage, and how the modules of one multi-axis group clear one another are layout (plan M-2). A module keep-out overlaps the envelopes and the swept keep-outs around it, as the hardware will.
+**Joint-module keep-outs** — all 31 modules in their places are in [`../frame/`](../frame/README.md) since 2026-12-25 — at both hip pitch joints, both knees and trunk pitch (`module_l_knee` and so on, in the group `KeepOutModule`), for the module [spec 02.6](../../../spec/02-structure-and-motion.md#26-actuation-and-manipulation) declares at all five in GEMs-v0, not yet procured: ENCOS EC-A10020-P2-24, Φ124 × 85 mm. GEMs-v1's knee has a larger one, Φ170 × 73, drawn in [its own CAD](../../../versions/v1/cad/README.md). Each keep-out is a cylinder of the datasheet's outer diameter and thickness, on the joint's axis and centred on its origin. That is the module's own volume, not its place: where along the axis it sits, whether it turns its joint directly or through a linkage, and how the modules of one multi-axis group clear one another are layout (plan M-2). A module keep-out overlaps the envelopes and the swept keep-outs around it, as the hardware will.
 
 ## What is not in it yet
 

@@ -50,33 +50,38 @@ from actuator_sizing import REF_MASS, VERSIONS, raised  # noqa: E402  (GEMs-v0's
 # fore-aft (x), h is along the segment (z). Segments hang below their joint
 # unless listed in UPWARD.
 
+# at: how far a segment's near end stands from its link's origin, forward and up.
 SEG = {
     "pelvis":    dict(kind="box", w=0.297, d=0.18, h=0.159),
-    # The trunk (0.457 m) is three coupled segments (kinematics §1.4, plan D-9):
-    # lumbar, lower thoracic, and the upper thorax that carries the shoulders,
-    # the neck and the battery pack.
-    "spine_lumbar":   dict(kind="box", w=0.339, d=0.212, h=0.117),
-    "spine_thoracic": dict(kind="box", w=0.339, d=0.212, h=0.117),
-    "torso":          dict(kind="box", w=0.339, d=0.212, h=0.223),
-    "head":      dict(kind="box", w=0.159, d=0.191, h=0.223),
-    "upper_arm": dict(kind="cyl", r=0.048, h=0.318),  # declared 0.318
-    "forearm":   dict(kind="cyl", r=0.040, h=0.265),  # declared 0.265
+    # GEMs-v0's trunk (plan D-23, hardware/mechanical/frame): the waist turns with
+    # trunk roll and holds the pitch module, the chest stands on yaw. The chest's
+    # link begins at the pitch axis, its box 72 mm above.
+    "waist":     dict(kind="box", w=0.18, d=0.150, h=0.174),
+    "torso":     dict(kind="box", w=0.270, d=0.254, h=0.210, at=(0.032, 0.072)),
+    "head":      dict(kind="box", w=0.159, d=0.191, h=0.216, at=(0.031, -0.056)),      # nods about the ears' height
+    "upper_arm": dict(kind="cyl", r=0.038, h=0.265),  # declared 0.265
+    "forearm":   dict(kind="cyl", r=0.036, h=0.265),  # declared 0.265
     # GEMs-v0's hand, the Linker Hand O6 held open (kinematics §2, 2026-12-24): 177 mm
-    # long and 76.5 wide, its face 32 mm below the wrist roll axis. Without its thumb.
+    # long and 76.5 wide, its face 34 mm below the wrist roll axis. Without its thumb.
     # Palm faces the thigh.
-    "hand":      dict(kind="box", w=0.04, d=0.0765, h=0.209),
+    "hand":      dict(kind="box", w=0.04, d=0.0765, h=0.211),
     "thigh":     dict(kind="cyl", r=0.061, h=0.424),  # declared 0.424
     "shank":     dict(kind="cyl", r=0.050, h=0.424),  # declared 0.424
-    "foot":      dict(kind="box", w=0.101, d=0.265, h=0.070),
+    "foot":      dict(kind="box", w=0.101, d=0.251, h=0.070, at=(0.0695, 0.0)),        # 56 mm behind the ankle, 195 ahead
 }
-UPWARD = {"spine_lumbar", "spine_thoracic", "torso", "head"}
-TRUNK = ("spine_lumbar", "spine_thoracic", "torso")
+UPWARD = {"waist", "spine_lumbar", "spine_thoracic", "torso", "head"}
+TRUNK = ("waist", "torso")
+# GEMs-v0's one waist joint: the roll and pitch axes above the pelvis' frame, m; yaw
+# is upright through the pitch axis. None: the trunk is D-9's three coupled segments,
+# lumbar, lower thoracic and upper thorax, which GEMs-v1 keeps.
+WAIST = dict(roll=0.015, pitch=0.117)
+NECK_PITCH = 0.396          # declared: the neck's pitch axis above the waist's, 1.59 m above the ground; 0 with a coupled trunk, where it is the chest's top
 TRUNK_HEIGHT = sum(SEG[k]["h"] for k in TRUNK)
-SHOULDER_WIDTH = 0.403      # declared
-SHOULDER_DROP = 0.101      # declared: shoulder below the top of the torso, 1.43 m above the ground (kinematics §2)
-WRIST_OFFSET = 0.056       # declared: wrist pitch above wrist roll (kinematics §2, 2026-11-24)
+SHOULDER_WIDTH = 0.340      # declared
+SHOULDER_DROP = 0.071      # declared: shoulder below the top of the torso, 1.405 m above the ground (kinematics §2)
+WRIST_OFFSET = 0.059       # declared: wrist pitch above wrist roll (kinematics §2)
 HIP_WIDTH = 0.18           # declared: hip joint spacing, held since 2026-11-24 (kinematics §2)
-DECLARED_REACH = 0.792      # declared: shoulder to fingertip
+DECLARED_REACH = 0.741      # declared: shoulder to fingertip
 DECLARED_HEIGHT = 1.75      # GEMs-v0 since 2026-12-25 (Plone, plan D-22); GEMs-v1 is still 1.65
 
 # Winter's anthropometric segment mass fractions. Sum to 1.0 over the body.
@@ -96,8 +101,8 @@ PAIRED = {"upper_arm", "forearm", "hand", "thigh", "shank", "foot"}
 # Signs are for the left side under the right-hand rule about each joint's
 # axis: pitch about +y, so flexion that carries a limb forward is negative;
 # roll about +x, so abduction of a left limb is positive. Right-side roll and
-# yaw limits are mirrored in add_joint. Trunk limits are totals across its
-# three segments.
+# yaw limits are mirrored in add_joint. Trunk limits are totals, across three
+# segments where the trunk has them.
 LIM = {
     "hip_roll": (-0.52, 0.79), "hip_pitch": (-2.09, 0.52), "hip_yaw": (-0.79, 0.79),
     "knee": (0.0, 2.44), "ankle_pitch": (-0.52, 0.87), "ankle_roll": (-0.35, 0.35),
@@ -115,7 +120,7 @@ MECH = {
     "elbow": (-2.62, 0.87),             # 200 deg: 50 deg past straight
     "hip_pitch": (-2.09, 0.87),         # 170 deg: 50 deg of extension
     "knee": (-1.05, 2.44),              # 200 deg: 60 deg past straight; lock at 0
-    "trunk_yaw": (-1.57, 1.57),         # 180 deg, spread over three segments
+    "trunk_yaw": (-1.57, 1.57),         # 180 deg
     "trunk_roll": (-0.79, 0.79),        # 90 deg, provisional
 }
 SOFT_K_POSITION, SOFT_K_VELOCITY = 100.0, 1.5   # placeholders; the profile is CTRL
@@ -124,7 +129,7 @@ EFFORT, VELOCITY = 200.0, 8.0
 # Display colours, RGB. Left limbs warm, right limbs cool, so the sides can be
 # told apart at a glance; along each limb the shade alternates so adjacent
 # segments never share a colour. Axial segments are neutral.
-AXIAL_RGB = {"pelvis": (0.25, 0.25, 0.28), "spine_lumbar": (0.33, 0.36, 0.42),
+AXIAL_RGB = {"pelvis": (0.25, 0.25, 0.28), "waist": (0.33, 0.36, 0.42), "spine_lumbar": (0.33, 0.36, 0.42),
              "spine_thoracic": (0.46, 0.50, 0.58), "torso": (0.40, 0.44, 0.52),
              "head": (0.80, 0.80, 0.82)}
 LIMB_SHADE = {"upper_arm": 0, "forearm": 1, "hand": 2,
@@ -147,7 +152,7 @@ def load(version="v0"):
     for name, value in up.SKELETON.items():
         if name == "SEG":
             for seg, dims in value.items():
-                m.SEG[seg].update(dims)
+                m.SEG.setdefault(seg, {}).update(dims)
         else:
             getattr(m, name)            # a name the tool does not have is an error
             setattr(m, name, value)
@@ -185,16 +190,25 @@ DUMMY_MASS = 1e-3
 DUMMY_INERTIA = 1e-6
 
 
-def seg_centre_z(seg_name):
-    h = SEG[seg_name]["h"]
-    return h / 2.0 if seg_name in UPWARD else -h / 2.0
+def seg_centre(seg_name):
+    """A segment's middle in its link's frame, m."""
+    s = SEG[seg_name]
+    x, z = s.get("at", (0.0, 0.0))
+    return x, 0.0, z + (s["h"] / 2.0 if seg_name in UPWARD else -s["h"] / 2.0)
+
+
+def trunk_shares():
+    """The trunk's mass over its segments, by their volume."""
+    v = {k: SEG[k]["w"] * SEG[k]["d"] * SEG[k]["h"] for k in TRUNK}
+    return {k: x / sum(v.values()) for k, x in v.items()}
 
 
 def add_link(robot, name, seg_name, mass):
     s = SEG[seg_name]
     link = ET.SubElement(robot, "link", name=name)
     ix, iy, iz = inertia(s, mass)
-    cz = "0 0 %.4f" % seg_centre_z(seg_name)
+    cx, _, cz = seg_centre(seg_name)
+    cz = "%s 0 %.4f" % ("%.4f" % cx if cx else "0", cz)
     inert = ET.SubElement(link, "inertial")
     ET.SubElement(inert, "origin", xyz=cz, rpy="0 0 0")
     ET.SubElement(inert, "mass", value="%.4f" % mass)
@@ -256,8 +270,7 @@ X, Y, Z = "1 0 0", "0 1 0", "0 0 1"
 def build(total_mass):
     masses = {k: total_mass * f for k, f in MASS_FRAC.items()}
     trunk_mass = masses.pop("torso")
-    for k in TRUNK:
-        masses[k] = trunk_mass * SEG[k]["h"] / TRUNK_HEIGHT
+    masses.update({k: trunk_mass * x for k, x in trunk_shares().items()})
 
     robot = ET.Element("robot", name="gems")
     robot.append(ET.Comment(
@@ -270,31 +283,40 @@ def build(total_mass):
 
     add_link(robot, "pelvis", "pelvis", masses["pelvis"])
 
-    # trunk: 3 axes, each spread over 3 coupled segments. The first segment's
-    # joints are the actuated masters; the others follow through <mimic>.
-    parent, z0 = "pelvis", 0.0
-    share = 1.0 / len(TRUNK)
-    for i, seg_name in enumerate(TRUNK, start=1):
-        sfx = "" if i == 1 else "_%d" % i
-        yaw_l, pitch_l = "trunk_yaw%s_link" % sfx, "trunk_pitch%s_link" % sfx
-        add_dummy(robot, yaw_l)
-        add_joint(robot, "trunk_yaw" + sfx, parent, yaw_l, "0 0 %.4f" % z0, Z,
-                  limit_key="trunk_yaw", share=share, mimic=None if i == 1 else "trunk_yaw")
-        add_dummy(robot, pitch_l)
-        add_joint(robot, "trunk_pitch" + sfx, yaw_l, pitch_l, "0 0 0", Y,
-                  limit_key="trunk_pitch", share=share, mimic=None if i == 1 else "trunk_pitch")
-        add_link(robot, seg_name, seg_name, masses[seg_name])
-        add_joint(robot, "trunk_roll" + sfx, pitch_l, seg_name, "0 0 0", X,
-                  limit_key="trunk_roll", share=share, mimic=None if i == 1 else "trunk_roll")
-        parent, z0 = seg_name, SEG[seg_name]["h"]
+    if WAIST:
+        # trunk: one joint at the waist, roll in the pelvis' front, pitch above it, yaw under the chest
+        add_link(robot, "waist", "waist", masses["waist"])
+        add_joint(robot, "trunk_roll", "pelvis", "waist", "0 0 %.4f" % WAIST["roll"], X)
+        add_dummy(robot, "trunk_pitch_link")
+        add_joint(robot, "trunk_pitch", "waist", "trunk_pitch_link", "0 0 %.4f" % (WAIST["pitch"] - WAIST["roll"]), Y)
+        add_link(robot, "torso", "torso", masses["torso"])
+        add_joint(robot, "trunk_yaw", "trunk_pitch_link", "torso", "0 0 0", Z)
+    else:
+        # trunk: 3 axes, each spread over 3 coupled segments. The first segment's
+        # joints are the actuated masters; the others follow through <mimic>.
+        parent, z0 = "pelvis", 0.0
+        share = 1.0 / len(TRUNK)
+        for i, seg_name in enumerate(TRUNK, start=1):
+            sfx = "" if i == 1 else "_%d" % i
+            yaw_l, pitch_l = "trunk_yaw%s_link" % sfx, "trunk_pitch%s_link" % sfx
+            add_dummy(robot, yaw_l)
+            add_joint(robot, "trunk_yaw" + sfx, parent, yaw_l, "0 0 %.4f" % z0, Z,
+                      limit_key="trunk_yaw", share=share, mimic=None if i == 1 else "trunk_yaw")
+            add_dummy(robot, pitch_l)
+            add_joint(robot, "trunk_pitch" + sfx, yaw_l, pitch_l, "0 0 0", Y,
+                      limit_key="trunk_pitch", share=share, mimic=None if i == 1 else "trunk_pitch")
+            add_link(robot, seg_name, seg_name, masses[seg_name])
+            add_joint(robot, "trunk_roll" + sfx, pitch_l, seg_name, "0 0 0", X,
+                      limit_key="trunk_roll", share=share, mimic=None if i == 1 else "trunk_roll")
+            parent, z0 = seg_name, SEG[seg_name]["h"]
 
-    th = seg_length("torso")
+    th = seg_length("torso") + SEG["torso"].get("at", (0.0, 0.0))[1]
 
     # neck 2 + head
     add_dummy(robot, "neck_yaw_link")
     add_joint(robot, "neck_yaw", "torso", "neck_yaw_link", "0 0 %.4f" % th, Z)
     add_link(robot, "head", "head", masses["head"])
-    add_joint(robot, "neck_pitch", "neck_yaw_link", "head", "0 0 0", Y)
+    add_joint(robot, "neck_pitch", "neck_yaw_link", "head", "0 0 %.4f" % (NECK_PITCH - th) if NECK_PITCH else "0 0 0", Y)
 
     for side, sgn in (("l", 1.0), ("r", -1.0)):
         p = side + "_"
@@ -424,7 +446,7 @@ def joint_senses(robot):
                            float(j.find("safety_controller").get("soft_upper_limit")))
            for j in robot.findall("joint")}
     hand = (0.0, 0.0, -seg_length("hand"))
-    toe = (SEG["foot"]["d"] / 2.0, 0.0, 0.0)
+    toe = (SEG["foot"]["d"] / 2.0 + seg_centre("foot")[0], 0.0, 0.0)
     ok = True
     for side, out in (("l", 1.0), ("r", -1.0)):
         p = side + "_"
@@ -472,7 +494,8 @@ def audit(robot, total_mass):
         m = j.find("mimic")
         if m is not None:
             coupled.setdefault(m.get("joint"), []).append(j.get("name"))
-    trunk_spread = all(len(coupled.get(a, [])) == len(TRUNK) - 1
+    links = 0 if WAIST else len(TRUNK) - 1          # joints that follow each trunk axis
+    trunk_spread = all(len(coupled.get(a, [])) == links
                        for a in ("trunk_yaw", "trunk_pitch", "trunk_roll"))
     covers = all(float(j.find("limit").get("lower")) <= float(j.find("safety_controller").get("soft_lower_limit")) + 1e-9
                  and float(j.find("limit").get("upper")) >= float(j.find("safety_controller").get("soft_upper_limit")) - 1e-9
@@ -482,19 +505,20 @@ def audit(robot, total_mass):
     reach = (seg_length("upper_arm") + seg_length("forearm")
              + seg_length("hand"))
     height = (seg_length("foot") + seg_length("shank") + seg_length("thigh")
-              + seg_length("pelvis") + TRUNK_HEIGHT + seg_length("head"))
+              + seg_length("pelvis") + (WAIST["pitch"] + NECK_PITCH if WAIST else TRUNK_HEIGHT)
+              + seg_length("head") + SEG["head"].get("at", (0.0, 0.0))[1])
 
     ext = geometry_extents(robot)
     drawn_height = (max(e[2][1] for e in ext.values())
                     - min(e[2][0] for e in ext.values()))
     foot = ext["l_foot"]
     foot_forward = (foot[0][1] - foot[0][0]) > (foot[1][1] - foot[1][0])
-    torso_above_waist = ext["spine_lumbar"][2][0] >= -1e-9
+    torso_above_waist = ext[TRUNK[0]][2][0] >= -1e-9
     senses = joint_senses(robot)
 
     checks = [
         ("core DOF", len(dof), 31, len(dof) == 31),
-        ("trunk spread 3 segs", trunk_spread, True, trunk_spread),
+        ("one waist joint" if WAIST else "trunk spread 3 segs", trunk_spread, True, trunk_spread),
         ("mech covers soft", covers, True, covers),
         ("total mass kg", round(mass, 1), total_mass,
          abs(mass - total_mass) < 0.5),
@@ -504,7 +528,7 @@ def audit(robot, total_mass):
          abs(height - DECLARED_HEIGHT) < 0.02),
         ("drawn height m", round(drawn_height, 3), DECLARED_HEIGHT,
          abs(drawn_height - DECLARED_HEIGHT) < 0.02),
-        ("drawn segments", len(ext), 17, len(ext) == 17),
+        ("drawn segments", len(ext), 14 + len(TRUNK), len(ext) == 14 + len(TRUNK)),
         ("torso above waist", torso_above_waist, True, torso_above_waist),
         ("feet point forward", foot_forward, True, foot_forward),
         ("joints move as named", senses, True, senses),
@@ -516,7 +540,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mass", type=float, default=REF_MASS,
-                    help="total body mass in kg (default: GEMs-v0's; GEMs-v1's is 102.3)")
+                    help="total body mass in kg (default: GEMs-v0's)")
     ap.add_argument("--out", default=None, help="output path")
     ap.add_argument("--check", action="store_true",
                     help="audit against the declaration, write nothing")

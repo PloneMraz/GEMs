@@ -20,17 +20,18 @@ takes no options of its own, and reports what the FreeCAD side prints.
 
 WHAT IS IN IT
 -------------
-  * Joint frames: one marker per URDF joint — 37 of them, 31 actuated and 6
-    coupled through <mimic> — a 60 mm rod through the joint's zero-pose
+  * Joint frames: one marker per URDF joint — 31 in GEMs-v0, all actuated (a
+    version whose trunk is coupled has 6 more, through <mimic>, and one more
+    segment) — a 60 mm rod through the joint's zero-pose
     origin along its axis, carrying the joint's name, parent, child and type.
     Joints of one multi-axis group (shoulder, hip, wrist, ankle, trunk
     segment) share an origin and differ in axis.
-  * Segment envelopes: the 17 drawn segments of the URDF — the same boxes and
+  * Segment envelopes: the 16 drawn segments of the URDF — the same boxes and
     cylinders, at the same places. They follow proportion, not structure
     (hardware/sim-model/README.md): they mark where a segment's contents go,
     not what size those contents are.
 
-  * Swept keep-out volumes: for each of the 16 segments other than the
+  * Swept keep-out volumes: for each of the 15 segments other than the
     pelvis, the space it can occupy as the joints between it and its parent
     segment turn through their mechanical travel (<limit>), with the parent
     and everything above it held in the zero pose. Built by revolving, joint
@@ -453,11 +454,11 @@ def build_and_audit(mode, out, fcstd):
         if model != "%s %s" % row[:2] or (od, th) != tuple(float(v) for v in row[6].split(" x ")):
             bad_decl += 1
     checks = [
-        ("joint frames", len(markers), len(origins), len(markers) == len(origins) == 37),
+        ("joint frames", len(markers), len(origins), len(markers) == len(origins) == (31 if gu.WAIST else 37)),
         ("actuated joints", n_act, actuated, n_act == actuated == 31),
         ("frames at URDF origin", bad_origin == 0, True, bad_origin == 0),
         ("frames on URDF axis", bad_axis == 0, True, bad_axis == 0),
-        ("segment envelopes", len(bodies), len(ext), len(bodies) == len(ext) == 17),
+        ("segment envelopes", len(bodies), len(ext), len(bodies) == len(ext) == (16 if gu.WAIST else 17)),
         ("envelopes = URDF", bad_env == 0, True, bad_env == 0),
         ("drawn height m", round(drawn, 3), gu.DECLARED_HEIGHT,
          abs(drawn - gu.DECLARED_HEIGHT) < 0.02),
@@ -465,7 +466,7 @@ def build_and_audit(mode, out, fcstd):
          all(o.Shape.isValid() for _, o in markers + bodies)),
         ("faces FreeCAD Front -Y", faces_front, True, faces_front),
         ("left side toward +X", left_to_x, True, left_to_x),
-        ("swept keep-outs", len(keepouts), 16, len(keepouts) == 16),
+        ("swept keep-outs", len(keepouts), len(ext) - 1, len(keepouts) == len(ext) - 1),
         ("keep-outs valid", keep_valid, True, keep_valid),
         ("poses checked", poses, n_poses, poses == n_poses > 0),
         ("points outside keep-out", outside, 0, outside == 0),

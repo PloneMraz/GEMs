@@ -3,7 +3,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """
 The leg's bearings: where they sit, what they carry, and how far the hip still
-turns round them.
+turns round them. The hip is both versions'; the ankle here is GEMs-v1's. What GEMs-v0's
+ankle, waist and arms carry is in ../frame (plan D-23).
 
     python3 hardware/mechanical/modules/bearings.py     # the loads and the hip's clear travel; exits 1 if short; needs numpy
     python3 hardware/mechanical/modules/bearings.py --version v1
@@ -35,7 +36,7 @@ import math
 # load rating, kN. Chosen for GEMs-v0, sealed: 6005-2RSH, 61905-2RS1, 6205-2RSH
 # (Plone, 2026-12-25, plan D-20).
 BEARINGS = {"6005": (25.0, 47.0, 12.0, 6.55), "61905": (25.0, 42.0, 9.0, 4.3), "6205": (25.0, 52.0, 15.0, 7.8)}
-HIP, ANKLE, FOOT = "6005", "61905", "6205"
+HIP, ANKLE, FOOT = "6005", "61905", "6205"      # ANKLE and FOOT: GEMs-v1's ankle
 # Crossed-roller ring, THK, chosen the same day and sealed too (RB6013UU, RB7013UU):
 # the same, and the rollers' pitch circle, mm. One ring
 # takes thrust, radial load and moment together.
@@ -129,6 +130,7 @@ YAW_RING_R = RINGS[YAW][1] / 2 + HOUSING
 # rims, the first bolted to the output, the second to what turns.
 DISC = (16.5, 24.5, 0.3)                    # inner and outer radius of a disc's free part, thickness
 DISC_RIM = 26.5
+ANKLE_RING = (35.0, 43.0)                    # GEMs-v0's ankle roll (../frame): its ring's middle and the module's output face, facing back, mm before the ankle
 DISC_AT = (2.0, 11.0)                       # the two discs' middles, from the output face
 COUPLING = 14.5                             # its length with the flange it turns
 SLEEVE = (28.5, 31.0)                       # the tube round the module, inner and outer radius
@@ -255,7 +257,7 @@ def spring(z, across, along, tx, ty):
     return r.T @ np.diag([across[0], across[1], along, tx, ty]) @ r
 
 
-def joined(name, kg, peak, soft, hard, off, how=True):
+def joined(name, kg, peak, soft, hard, off, how=True, version="v1"):
     """The joint's load shared by its own bearings and, beside them, the module's:
     the share of the module's rating used, force and moment added; kN and Nm on
     it; the discs' bending stress, MPa; the joint's tilt, mrad. `peak` is the neighbouring module's torque, Nm, with the ground's force,
@@ -279,6 +281,10 @@ def joined(name, kg, peak, soft, hard, off, how=True):
             out, sgn = YAW_OUT, -1.0
             main = ring(YAW, YAW_TOP - RINGS[YAW][2] / 2, soft)
             cases = [(0, 0, f, m, 0)]
+        elif version == "v0":                        # one ring, in front of the ankle (../frame)
+            out, sgn = ANKLE_RING[1], -1.0
+            main = ring(YAW, ANKLE_RING[0], soft)
+            cases = [(f, 0, 0, 0, s * m) for s in (1, -1)]
         else:                                        # a 6205 gives 0.44e-3 (Q^2/D)^(1/3) mm at Q = 5 F / 9 balls of 7.9 mm, and 6 um of play
             out, sgn = YAW_L / 2, 1.0
             q = 1000.0 * sum(foot_load(kg, peak))
@@ -305,7 +311,7 @@ def joined(name, kg, peak, soft, hard, off, how=True):
     return worst
 
 
-def joins(asz):
+def joins(asz, version):
     """axis, module, how much of its own bearing's rating is used, kN and Nm added
     as shares, bolted fast and as designed; and the discs' stress: the worst over
     the stiffnesses that are not known."""
@@ -316,7 +322,7 @@ def joins(asz):
         stiff = (1.0, HARD) if INNER[mod][0] == "3005" else (1.0,)
         res = []
         for how in (False, True):
-            r = [joined(j, asz.REF_MASS, peak(by), s, h, OFF_AXIS, how) for s in (1.0, SOFT) for h in stiff]
+            r = [joined(j, asz.REF_MASS, peak(by), s, h, OFF_AXIS, how, version) for s in (1.0, SOFT) for h in stiff]
             res.append(max(r)[:3] + (max(x[3] for x in r), max(x[4] for x in r)))
         t = asz.MODULE_CATALOGUE[mod][2] * 1000.0
         shear = t / 2 / DRUM_R / (TAB[0] * TAB[1]) if j == "hip_pitch" else t / (2 * math.pi * DISC[0] ** 2 * DISC[2])
@@ -475,14 +481,17 @@ def report():
     return 0 if good else 1
 
 
-def loads(asz):
+def loads(asz, version):
     """axis, bearing, rated kN, load kN, least margin, for each bearing: the
     ground's peak force together with the neighbouring module's peak torque."""
     kg = asz.REF_MASS
     peak = lambda n: asz.MODULE_CATALOGUE[asz.JOINT_MODULE[n]][2]
-    return [("hip roll", "SKF " + HIP, BEARINGS[HIP][3], sum(hip_load(kg, peak("hip_pitch"))), MARGIN),
+    hip = [("hip roll", "SKF " + HIP, BEARINGS[HIP][3], sum(hip_load(kg, peak("hip_pitch"))), MARGIN),
             ("hip pitch", "THK " + PITCH, RINGS[PITCH][3], sum(pitch_load(kg, peak("hip_roll"))), RING_MARGIN),
-            ("hip yaw", "THK " + YAW, RINGS[YAW][3], sum(yaw_load(kg, max(peak("hip_pitch"), peak("hip_roll")))), RING_MARGIN),
+            ("hip yaw", "THK " + YAW, RINGS[YAW][3], sum(yaw_load(kg, max(peak("hip_pitch"), peak("hip_roll")))), RING_MARGIN)]
+    if version == "v0":
+        return hip
+    return hip + [
             ("ankle pitch", "SKF " + ANKLE, BEARINGS[ANKLE][3], sum(ankle_load(kg, peak("ankle_roll"))), MARGIN),
             ("ankle roll", "SKF " + FOOT, BEARINGS[FOOT][3], sum(foot_load(kg, peak("ankle_pitch"))), MARGIN)]
 
@@ -499,7 +508,7 @@ def main():
     print("Bearings, GEMs-%s, %.1f kg" % (version, asz.REF_MASS))
     kg, bad = asz.REF_MASS, False
     peak = lambda n: asz.MODULE_CATALOGUE[asz.JOINT_MODULE[n]][2]
-    for what, name, rated, kn, least in loads(asz):
+    for what, name, rated, kn, least in loads(asz, version):
         bad |= rated < least * kn
         print("  %-12s %-10s %5.2f kN, rated %5.2f static, %.1f times, at least %.1f" % (what, name, kn, rated, rated / kn, least))
     for j in ("knee",):
@@ -517,7 +526,7 @@ def main():
     if bad:
         print("MISMATCH a bearing under its least margin")
     print("  a module's own bearing, share of its rating, worst case:")
-    for j, mod, fast, now, shear in joins(asz):
+    for j, mod, fast, now, shear in joins(asz, version):
         print("    %-10s %-15s bolted fast %3.0f%%; as joined %3.0f%%, %.2f kN and %.0f Nm; %s %.0f MPa in shear%s; tilt %.1f mrad"
               % (j.replace("_", " "), mod, 100 * fast[0], 100 * now[0], now[1], now[2], "tabs" if j == "hip_pitch" else "discs", shear, "" if j == "hip_pitch" else ", %.0f in bending" % now[3], now[4]))
         if now[0] > 1.0:

@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 G = 9.81
-REF_MASS = 83.7            # GEMs-v0's body, hardware/simulation/body.py; checked by scripts/gems_budget.py
+REF_MASS = 78.0            # GEMs-v0's body, hardware/simulation/body.py; checked by scripts/gems_budget.py
 
 MARGIN = 0.05              # room the module set keeps over REF_MASS before a joint fails, decided 2026-11-24 (README §6m); a choice, no source
 
@@ -47,6 +47,8 @@ MARGIN = 0.05              # room the module set keeps over REF_MASS before a jo
 # (SEmotor); speed is ENCOS's peak speed or SEmotor's maximum speed.
 MODULE_CATALOGUE = {
     "EC-A4315-P2-36":   ("ENCOS", "EC-A4315-P2-36", 75.0, 25.0, 117.0, 0.485, "56 x 69.5", "planetary", 36),
+    # 24 V on its sheet, "48 V supported": the peak speed is the one at 24 V.
+    "EC-A4310-P2-36":   ("ENCOS", "EC-A4310-P2-36", 36.0, 12.0, 89.0, 0.382, "56 x 60.5", "planetary", 36),
     "EC-A6416-P2-25":   ("ENCOS", "EC-A6416-P2-25", 120.0, 40.0, 120.0, 0.805, "88 x 67.5", "planetary", 25),
     "EC-A8116-P1-18":   ("ENCOS", "EC-A8116-P1-18", 130.0, 40.0, 140.0, 0.961, "105 x 57", "planetary", 18),
     "EC-A10020-P1-12":  ("ENCOS", "EC-A10020-P1-12", 150.0, 50.0, 140.0, 1.373, "124 x 60", "planetary", 12),
@@ -71,19 +73,27 @@ JOINT_MODULE = {
     "hip_pitch": "EC-A10020-P2-24", "hip_roll": "EC-A10020-P2-24", "hip_yaw": "EC-A4315-P2-36",
     "knee": "EC-A10020-P2-24", "ankle_pitch": "EC-A10020-P2-24", "ankle_roll": "EC-A4315-P2-36",
     "trunk_pitch": "EC-A10020-P2-24", "trunk_roll": "SEAF70A16NG02", "trunk_yaw": "EC-A4315-P2-36",
-    "shoulder_pitch": "EC-A10020-P1-12", "shoulder_roll": "EC-A10020-P1-12",
-    "shoulder_yaw": "EC-A8116-P1-18", "elbow": "EC-A8116-P1-18",
-    "wrist_yaw": "EC-A3814-H14-107", "wrist_pitch": "EC-A3814-H14-107", "wrist_roll": "EC-A3814-H14-107",
+    "shoulder_pitch": "EC-A10020-P1-12", "shoulder_roll": "EC-A4315-P2-36",
+    "shoulder_yaw": "EC-A4315-P2-36", "elbow": "EC-A4315-P2-36",
+    "wrist_yaw": "EC-A4310-P2-36", "wrist_pitch": "EC-A4310-P2-36", "wrist_roll": "EC-A4310-P2-36",
     "neck_yaw": "EC-A3814-H14-107", "neck_pitch": "EC-A3814-H14-107",
 }
-# The arm's reducer class is planetary, 6:1 to 15:1 (hardware/mechanical §2); at
-# these joints up to 18:1 is allowed (Plone, 2026-11-24; README §6k).
-ARM_RATIO_MAX = {"elbow": 18, "shoulder_yaw": 18}
+# The arm's reducer class is planetary, 6:1 to 15:1 (hardware/mechanical §2). The
+# rule stands for how heavily a person feels the motor through it, its rotor
+# inertia times the ratio squared: 0.070 kg m2 for the EC-A10020-P1-12 at 12:1. At
+# these joints the EC-A4315-P2-36 at 36:1 shows 0.032 and keeps 1.1 Nm of friction,
+# so its ratio is allowed (Plone, 2026-12-25, plan D-23).
+ARM_RATIO_MAX = {"shoulder_roll": 36, "shoulder_yaw": 36, "elbow": 36}
+# Wrist and neck are strain-wave (hardware/mechanical §2); GEMs-v0's wrists are
+# planetary since the same day, 10 arcmin of backlash, 0.3 mm at the grip.
+PLANETARY_WRIST = ("wrist_yaw", "wrist_pitch", "wrist_roll")
 # Time a module holds a torque standing still, 30 to 100 °C on its maker's
 # bench, (Nm, s): the stall temperature-rise tables of the ENCOS manual
 # (README ref 35). None in place of seconds: the row is marked sustainable.
 # SEmotor and MyActuator publish no such table.
 STALL_HOLD = {
+    "EC-A4310-P2-36": [(14.0, 1941), (15.0, 393), (17.5, 226), (19.5, 139), (21.0, 108), (23.0, 76), (25.0, 54), (26.5, 28), (28.0, 17)],
+    "EC-A4315-P2-36": [(20.0, None), (23.0, 441), (26.0, 205), (29.0, 112), (32.0, 70), (35.0, 42), (38.0, 35), (40.0, 24)],
     "EC-A8116-P1-18":  [(25.0, None), (30.0, 483), (35.0, 228), (40.0, 162), (50.0, 112), (60.0, 15), (70.0, 3)],
     "EC-A10020-P1-12": [(50.0, 1133), (53.0, 827), (55.0, 621), (58.0, 512), (61.5, 318)],
     "EC-A13715-P1-12.67": [(80.0, 1670), (105.0, 710), (130.0, 181), (160.0, 49), (170.0, 44), (195.0, 13)],
@@ -93,22 +103,22 @@ STALL_HOLD = {
 # reach is passed through, 2 s at most; picking up and setting down, 10 s at
 # most; anything longer only where the module's table starts.
 PASS_S, LIFT_S = 2.0, 10.0
-# Trunk, straight and leaning as a whole, arms hanging: the moment at the lowest
-# of the three pitch axes, the heavier case, since how the coupling shares it is
-# not designed (⟦IMPL⟧). Geometry and mass fractions of the URDF (Winter's, a
-# human's): the mass above the pelvis as a share of the body, its centre above
-# that axis, and the shoulders above that axis, m.
-UPPER_FRAC = 0.536
-LENGTHS = {"UPPER_COM": 0.2857, "SHOULDER_HEIGHT": 0.335}     # on the 1.65 m body, as all of LENGTHS; derive() sets them to HEIGHT
+# Trunk, straight and leaning as a whole, arms hanging: the moment at the pitch
+# axis (GEMs-v1: the lowest of its three, the heavier case). Geometry and mass
+# fractions of the URDF (Winter's, a human's), the arms' mass at the shoulders,
+# from which they hang: the mass above that axis as a share of the body, its
+# centre above and ahead of it, and the shoulders above it, m. LENGTHS holds every
+# length of the version's own body.
+LENGTHS = {"TRUNK_FRAC": 0.4488, "TRUNK_COM": 0.2335, "TRUNK_AHEAD": 0.0247, "SHOULDER_HEIGHT": 0.211}
 LIFT_LEAN_DEG = 30.0       # trunk lean allowed with PAYLOAD_KG in the hands
 HUG_KG, HUG_SHOULDER, HUG_ELBOW = 12.0, 0.30, 0.20   # LOAD_CASES, two hands; 12 kg is GEMs-v0's most (Plone, 2026-12-24)
 # A load hanging from one hand bends the trunk sideways, and it is carried, so
 # trunk roll is held to its continuous torque. It hangs BAG_OUT from the trunk's
 # middle to clear the thigh; the trunk leans BAG_LEAN_DEG away from it. The four
 # lengths and the arms' part are read off hardware/simulation walking with 6 and
-# 10 kg at leans of 0 to 9 deg, and give its mean torque within 0.5 Nm.
+# 10 kg at leans of 0 to 9 deg, and give its mean torque within 0.2 Nm.
 BAG_KG, BAG_LEAN_DEG, BAG_STATUS = 6.0, 9.0, "declared"
-LENGTHS.update(BAG_OUT=0.31, BAG_UP=0.23, BAG_ARMS=0.33, ROLL_ARM=0.079)   # m, m, kg m, m
+LENGTHS.update(BAG_OUT=0.3537, BAG_UP=0.2611, BAG_ARMS=0.3545, ROLL_ARM=0.1447)   # m, m, kg m, m
 # Squatting to work, decided 2026-11-24 (Plone; README §6l): how long is the
 # situation's, and what the hardware must hold at least is (load kg, trunk lean
 # limit deg, seconds): SQUATS, set in derive(). Kneeling, on one knee by
@@ -116,7 +126,8 @@ LENGTHS.update(BAG_OUT=0.31, BAG_UP=0.23, BAG_ARMS=0.33, ROLL_ARM=0.079)   # m, 
 # The squat: planar, both legs alike, feet flat. Lengths of the URDF and
 # Winter's mass fractions; shank tilt to the ankle's 30 deg, and the centre of
 # mass kept 3 cm inside the heel and 6 cm inside the toe.
-LENGTHS.update(THIGH=0.40, SHANK=0.40, FOOT_HALF=0.125, UPPER_ABOVE_HIP=0.4357, SHOULDER_ABOVE_HIP=0.485)
+UPPER_FRAC = 0.536         # the mass above the pelvis, a share of the body
+LENGTHS.update(THIGH=0.424, SHANK=0.424, HEEL=0.056, TOE=0.195, UPPER_ABOVE_HIP=0.4690, SHOULDER_ABOVE_HIP=0.487)
 PELVIS_FRAC, THIGH_FRAC, SHANK_FRAC = 0.142, 0.100, 0.0465
 # Speed a joint's module must reach, output rpm (README §6e): the knee's 9.4
 # rad/s in balance recovery, ankle pitch's 3.7 rad/s in walking. The 9.4 is of a
@@ -162,16 +173,16 @@ def module(name):
 # the joint axis with the arm held straight out, the posture of maximum
 # gravitational moment.
 HEIGHT = 1.75             # m, declared (plan D-22)
-BASE_HEIGHT = 1.65        # the body on which the per-kg moments and the lengths below were set
-UPPER_ARM = 0.318         # shoulder to elbow, 1.75 m body
+BASE_HEIGHT = 1.65        # the body on which the per-kg moments below were set
+UPPER_ARM = 0.265         # shoulder to elbow (plan D-23)
 FOREARM = 0.265           # elbow to wrist
-# Wrist roll axis to the centre of a held object (plan D-6, 2026-12-24): 32 mm to
-# the hand's mounting face - the roll module's radius of 26.5 and a plate, ⟦IMPL⟧ -
+# Wrist roll axis to the centre of a held object (plan D-6, 2026-12-24): 34 mm to
+# the hand's mounting face - the roll module's radius of 28 and a plate, ⟦IMPL⟧ -
 # and 78 to where a handle of 25-40 mm settles in the closed Linker Hand O6, 74-79
 # on its maker's simulation model.
-HAND_MOUNT = 0.032
-WRIST_TO_GRIP = HAND_MOUNT + 0.078      # 0.110 m
-SHOULDER_TO_GRIP = ELBOW_TO_GRIP = 0.0  # 0.69 and 0.38 m, set in derive()
+HAND_MOUNT = 0.034
+WRIST_TO_GRIP = HAND_MOUNT + 0.078      # 0.112 m
+SHOULDER_TO_GRIP = ELBOW_TO_GRIP = 0.0  # 0.64 and 0.38 m, set in derive()
 
 # Arm payload, decided 2026-12-24 for GEMs-v0 (spec 02.6): 6 kg in one hand
 # at most, arm horizontal, load at the grip centre. Shoulder roll carries the same
@@ -230,7 +241,7 @@ def derive():
     """The tables that follow from the figures above: JOINTS, LOAD_CASES, SQUATS."""
     global JOINTS, LOAD_CASES, SQUATS, SHOULDER_TO_GRIP, ELBOW_TO_GRIP, ARM_STRUCTURE, SHOULDER_YAW_POS, WRIST_POS, LONGER
     LONGER = HEIGHT / BASE_HEIGHT
-    globals().update((k, v * LONGER) for k, v in LENGTHS.items())
+    globals().update(LENGTHS)
     SHOULDER_YAW_POS, WRIST_POS = UPPER_ARM / 2, UPPER_ARM + FOREARM
     ELBOW_TO_GRIP = FOREARM + WRIST_TO_GRIP
     SHOULDER_TO_GRIP = UPPER_ARM + ELBOW_TO_GRIP
@@ -454,7 +465,7 @@ def module_check(body_mass):
         if peak < t:
             bad.append("%s: %s peak %.0f Nm < %.0f Nm" % (name, model, peak, t))
         cls = "legs" if basis == "per_kg" else ("wrist" if name.startswith(("wrist", "neck")) else "arm")
-        if cls == "legs" and red == "harmonic" or cls == "wrist" and red != "harmonic" \
+        if cls == "legs" and red == "harmonic" or cls == "wrist" and red != "harmonic" and name not in PLANETARY_WRIST \
                 or cls == "arm" and not (red == "planetary" and 6 <= ratio <= ARM_RATIO_MAX.get(name, 15)):
             bad.append("%s: %s reducer %s %s:1 outside its class" % (name, model, red, ratio))
         if name in MIN_RPM and rpm * BUS_V[1] / SHEET_V < MIN_RPM[name]:
@@ -521,10 +532,11 @@ def bag_roll(body_mass, load_kg, deg):
 
 
 def trunk_lean(body_mass, deg, load_kg):
-    """Moment at the lowest trunk pitch axis, Nm: the trunk straight and leaning
+    """Moment at the (lowest) trunk pitch axis, Nm: the trunk straight and leaning
     `deg`, the arms hanging, `load_kg` in the hands."""
-    from math import radians, sin
-    return G * sin(radians(deg)) * (UPPER_FRAC * body_mass * UPPER_COM + load_kg * SHOULDER_HEIGHT)
+    from math import cos, radians, sin
+    a = radians(deg)
+    return G * (sin(a) * (TRUNK_FRAC * body_mass * TRUNK_COM + load_kg * SHOULDER_HEIGHT) + cos(a) * TRUNK_FRAC * body_mass * TRUNK_AHEAD)
 
 
 @functools.lru_cache(maxsize=64)
@@ -550,7 +562,7 @@ def squat(body_mass, load_kg, lean_deg):
                 above = mu + mp + load_kg + mt
                 xa = (mu * ux + mp * hx + load_kg * lx + mt * tx) / above
                 com = (above * xa + ms * kx / 2) / (above + ms)
-                if not -FOOT_HALF + 0.03 <= com <= FOOT_HALF - 0.06:
+                if not -HEEL + 0.03 <= com <= TOE - 0.06:
                     continue
                 knee = abs(above * G * (kx - xa) / 2)
                 if best is None or knee < best[0]:
@@ -558,8 +570,7 @@ def squat(body_mass, load_kg, lean_deg):
         if best and best[0] > worst[0]:
             worst = best
     a = radians(lean_deg)
-    trunk = G * (sin(a) * UPPER_FRAC * body_mass * UPPER_COM
-                 + load_kg * (SHOULDER_HEIGHT * sin(a) + HUG_SHOULDER * cos(a)))
+    trunk = trunk_lean(body_mass, lean_deg, load_kg) + G * load_kg * HUG_SHOULDER * cos(a)
     return worst[0], worst[1], trunk, worst[2]
 
 
@@ -580,7 +591,7 @@ def static_holds(body_mass):
          trunk_lean(body_mass, LIFT_LEAN_DEG, PAYLOAD_KG), LIFT_S),
         ("shoulder_pitch", "held", "%.0f kg hugged, two hands" % HUG_KG, HUG_KG / 2 * G * HUG_SHOULDER + s_self, None),
         ("elbow", "held", "%.0f kg hugged, two hands" % HUG_KG, HUG_KG / 2 * G * HUG_ELBOW + e_self, None),
-        ("trunk_pitch", "held", "%.0f kg hugged, upright" % HUG_KG, HUG_KG * G * HUG_SHOULDER, None),
+        ("trunk_pitch", "held", "%.0f kg hugged, upright" % HUG_KG, trunk_lean(body_mass, 0.0, HUG_KG) + HUG_KG * G * HUG_SHOULDER, None),
     ]
     for load, lean, secs in SQUATS:
         knee, hip, trunk, bend = squat(body_mass, load, lean)

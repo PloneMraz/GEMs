@@ -36,7 +36,8 @@ CLASS = "12.9"                              # chosen, plan D-18
 # Holes the drawings give a diameter, not a thread, by module: (face, diameter).
 # Read as pin holes: they are held to 0.01 mm, and the manual names the like
 # holes in the EC-A3814's front face so (销孔).
-PLAIN = {"EC-A10020-P2-24": ("out", 6.0, 5.0), "EC-A4315-P2-36": ("out", 4.0, 3.0), "EC-A3814-H14-107": ("out", 4.0, 4.3)}
+PLAIN = {"EC-A10020-P2-24": ("out", 6.0, 5.0), "EC-A4315-P2-36": ("out", 4.0, 3.0), "EC-A4310-P2-36": ("out", 4.0, 3.0),
+         "EC-A3814-H14-107": ("out", 4.0, 4.3)}
 
 
 def preload(d, grade=CLASS):

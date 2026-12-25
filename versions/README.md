@@ -13,7 +13,7 @@ None of them has been built. A version is a design; a unit, GEMs01 or GEMs02 in 
 ## What holds in every version
 
 - **The controller is off the body** ([01](../spec/01-architecture.md#the-invariant-pillar-the-controller-is-off-the-body)), and so are the [audit surface](../spec/06-audit-surface.md), what the [on-body code](../spec/07-firmware-and-software.md) must guarantee, and the [platform contract](../spec/08-platform-contract.md).
-- **One skeleton of 31 joints**, one catalogue of joint modules and one hip. Its height is 1.75 m since 2026-12-25 (Plone, [plan D-22](../plan/PLAN.md#3-decisions-that-block-everything-else)); GEMs-v1's mass and modules were reckoned at 1.65 and have not been reckoned again, so its pages and tools still hold 1.65.
+- **31 joints at the same places of the body**, one catalogue of joint modules and one hip. GEMs-v0's trunk turns at one waist joint since 2026-12-25 (plan D-23), GEMs-v1's still at three coupled segments. Its height is 1.75 m since 2026-12-25 (Plone, [plan D-22](../plan/PLAN.md#3-decisions-that-block-everything-else)); GEMs-v1's mass and modules were reckoned at 1.65 and have not been reckoned again, so its pages and tools still hold 1.65.
 - **The mass loop** ([02.1](../spec/02-structure-and-motion.md#21-the-mass-loop)): raising the specification means running it again, never adding a part to a finished body.
 
 ## How a version is declared

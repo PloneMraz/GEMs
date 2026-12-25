@@ -1,6 +1,6 @@
 # GEMs-v1 in CAD
 
-GEMs-v1's joint modules and pack, drawn and laid out by the scripts of [`hardware/mechanical/modules/`](../../../hardware/mechanical/modules/README.md), whose page tells how they are made, what is read and what is illustration, and why each module is where it is. This page has what differs. The skeleton is the same.
+GEMs-v1's joint modules and pack, drawn and laid out by the scripts of [`hardware/mechanical/modules/`](../../../hardware/mechanical/modules/README.md), whose page tells how they are made, what is read and what is illustration, and why each module is where it is. This page has what differs from GEMs-v0 **as it was until 2026-12-25**, when both had one layout; GEMs-v0's [frame](../../../hardware/mechanical/frame/README.md) has since changed its trunk, arms and ankle (plan D-23), and GEMs-v1's has not.
 
 | File | Contents |
 |---|---|
@@ -17,7 +17,7 @@ python3 hardware/mechanical/modules/pack_fit.py --version v1
 
 ## What differs
 
-| | GEMs-v0 | GEMs-v1 |
+| | GEMs-v0 before D-23 | GEMs-v1 |
 |---|---|---|
 | Knee | Φ124 × 85 mm, 25 mm outside its segments | Φ170 × 73 mm, 41 outside |
 | Ankle pitch | EC-A10020-P2-24, Φ124 × 85 | RMD-X12-P20-320, the same envelope and place |
@@ -29,7 +29,7 @@ The other modules, the linkages and the bearings are the same parts at the same 
 
 ## Loads
 
-| | GEMs-v0 | GEMs-v1 | Rated, static |
+| | GEMs-v0 before D-23 | GEMs-v1 | Rated, static |
 |---|---|---|---|
 | The ground's force, running | 2.21 kN, an upper bound: it does not run | 2.73 kN | |
 | Hip roll's bearings, on one | 3.19 kN | 3.45 | 6.55 |

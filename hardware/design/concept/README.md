@@ -35,9 +35,11 @@ Read against GEMs-v1 at the declared operating point — 1.65 m, ~102 kg, 2 h wi
 
 ## Measured against GEMs-v0
 
-The outer form of GEMs-v0 follows the concept (Plone, 2026-12-25, plan D-21). This is how far its bought parts let it, at the height of 1.75 m chosen the same day (plan D-22). The concept was measured in pixels on the turnaround image, scaled so that crown to sole is 1.75 m; the images are drawn in perspective, so read it to about 5 mm. The other column is what the parts span in the [module layout](../../mechanical/modules/README.md) and its [pack](../../mechanical/modules/pack.csv), plus 10 mm for the cover and its foam on both sides. No air gap over a hot module is counted, nor any structure outside the modules, so the real need is larger.
+The outer form of GEMs-v0 follows the concept (Plone, 2026-12-25, plan D-21). This is how far its bought parts let it, at the height of 1.75 m chosen the same day (plan D-22). The concept was measured in pixels on the turnaround image, scaled so that crown to sole is 1.75 m; the images are drawn in perspective, so read it to about 5 mm. The other column is what the parts span in the [layout before the frame](../../mechanical/modules/README.md#what-the-first-layout-shows) and its pack, plus 10 mm for the cover and its foam on both sides. No air gap over a hot module is counted, nor any structure outside the modules, so the real need is larger.
 
-| Place, height above the floor | Concept | GEMs-v0 needs | What sets it |
+**This is what led to the [frame](../../mechanical/frame/README.md#against-the-concepts-outline)** (plan D-23, the same day), which stands inside the outline or up to a third outside it, the wrist more; the table is the layout before it.
+
+| Place, height above the floor | Concept | GEMs-v0 needed | What sets it |
 |---|---|---|---|
 | Shoulders, across both arms, 1.43 m | 345 mm | 537 | the shoulder roll modules, Φ124, on joints 403 apart |
 | Upper trunk, front to back, 1.27–1.38 m | 196–212 | 244 | the pack behind, trunk roll's module in front |
@@ -49,11 +51,11 @@ The outer form of GEMs-v0 follows the concept (Plone, 2026-12-25, plan D-21). Th
 | Wrist, across, 0.91 m | 46 | 89 | the wrist pitch module, 78.5 long |
 | Neck, across, 1.54 m | 71 | 89 | the neck pitch module, 78.5 long |
 
-The hips fit, and the head's width of about 150 mm takes the 124 mm depth camera. **The concept's proportions are to be kept; the size of the cover may change, and the figure may be a little wider than drawn as long as it stays rather slender; the chest, the upper arms, the calves, the elbows and the knees may be made a little larger** (Plone, 2026-12-25). Height alone does not close the gap: to hold the parts as they lie today, the calf would need a body of 2.9 m and the ankle one of 3.7.
+The hips fit, and the head's width of about 150 mm takes the 124 mm depth camera. **The concept's proportions are to be kept; the size of the cover may change, and the figure may be a little wider than drawn as long as it stays rather slender; the chest, the upper arms, the calves, the elbows and the knees may be made a little larger** (Plone, 2026-12-25). Height alone does not close the gap: to hold the parts as they lay then, the calf would need a body of 2.9 m and the ankle one of 3.7.
 
 **Two things about the images that change the reading** (2026-12-25). The figure stands on its toes, its heels some 70 mm up; with the foot set flat and the crown at 1.75 m everything above the ankle is drawn about 4% larger than the table has it, and its knee and ankle then lie within about 10 mm of GEMs-v0's. And in the side view the arm hides the back from the hips to the ribs, so the depth of the trunk there is read from shading, not from an outline: about 145 mm at the waist. The drawn arm is also shorter: about 0.68 m from shoulder to fingertip, where GEMs-v0's is 0.79.
 
-So the frame has to be laid out inside the concept's outline: parts placed elsewhere, or slimmer ones chosen. That belongs to the packaging study (plan M-2), which comes before the cover.
+So the frame had to be laid out inside the concept's outline: parts placed elsewhere, or slimmer ones chosen. That is the [frame](../../mechanical/frame/README.md), which comes before the cover.
 
 ## Provenance and rights
 

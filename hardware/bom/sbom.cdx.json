@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-25T03:03:57Z",
+    "timestamp": "2026-12-25T04:52:40Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -91,7 +91,7 @@
       "type": "library",
       "bom-ref": "versions/v1/raised.py",
       "name": "versions/v1/raised.py",
-      "version": "sha256:31ae17694e95",
+      "version": "sha256:4c2c7666ec15",
       "description": "What GEMs-v1 raises over GEMs-v0, as the tools read it",
       "supplier": {
         "name": "Plone Mraz"
@@ -106,7 +106,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "31ae17694e95395c310dfa34714d2729d3ec69e89dc0d7512db2d3020c9b27c6"
+          "content": "4c2c7666ec15d4ced87beede65db041b3e81f5a985ea8c9a19a24e782baf055d"
         }
       ],
       "scope": "excluded",
@@ -121,7 +121,7 @@
       "type": "application",
       "bom-ref": "hardware/electrical/actuator_sizing.py",
       "name": "hardware/electrical/actuator_sizing.py",
-      "version": "sha256:318f238c8681",
+      "version": "sha256:0c59070932e9",
       "description": "Joint torque table and actuator sizing",
       "supplier": {
         "name": "Plone Mraz"
@@ -136,7 +136,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "318f238c86811fa4ff6a360ec038be9277449da718bf4e875e304a4633a17d17"
+          "content": "0c59070932e9dc532aba7f3c72eabf45b6239d9eb7422731de3744ecaf038a01"
         }
       ],
       "scope": "excluded",
@@ -151,7 +151,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/modules/bearings.py",
       "name": "hardware/mechanical/modules/bearings.py",
-      "version": "sha256:9b1aaa9567ef",
+      "version": "sha256:441fca9db293",
       "description": "Joint bearings: places, loads and clearances",
       "supplier": {
         "name": "Plone Mraz"
@@ -166,7 +166,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "9b1aaa9567ef65968ba4f6263ce31f1d3e854a23bc38e5896ce48285bd5e9e5e"
+          "content": "441fca9db2938dd0ab8a9718a7ea7e0121f3f193efde1761a3307e7b43f9d0b5"
         }
       ],
       "scope": "excluded",
@@ -181,8 +181,8 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/modules/generate_modules.py",
       "name": "hardware/mechanical/modules/generate_modules.py",
-      "version": "sha256:3b36db485564",
-      "description": "Joint modules, layout and generator in CAD (FreeCAD)",
+      "version": "sha256:127141870322",
+      "description": "Joint modules, GEMs-v1's layout and generator in CAD (FreeCAD)",
       "supplier": {
         "name": "Plone Mraz"
       },
@@ -196,7 +196,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3b36db485564846c1d920c69889924ad6c0c4d1dd91d2d37bc2aa3cadd9e3eeb"
+          "content": "1271418703226fa2eb243b16a9147e92b6fcc2f44ca36cbc336f62235061a998"
         }
       ],
       "scope": "excluded",
@@ -211,7 +211,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/modules/fasteners.py",
       "name": "hardware/mechanical/modules/fasteners.py",
-      "version": "sha256:6e58402f2bcf",
+      "version": "sha256:8bd05720715f",
       "description": "Screws and pins at the modules' faces against their peak torque",
       "supplier": {
         "name": "Plone Mraz"
@@ -226,7 +226,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "6e58402f2bcf844dd21a1d6abb0587a340573eefb5123ffe6141cbf1d9534ebe"
+          "content": "8bd05720715ffec618b3bdbc46a6c034821a5e89d3e9cd82801a666c0743edcb"
         }
       ],
       "scope": "excluded",
@@ -241,7 +241,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/frame.py",
       "name": "hardware/mechanical/frame/frame.py",
-      "version": "sha256:8390cb364fbc",
+      "version": "sha256:271ac98df41d",
       "description": "GEMs-v0's frame: parts, joints, clearances and loads",
       "supplier": {
         "name": "Plone Mraz"
@@ -256,7 +256,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8390cb364fbc21028f6d303e01ffbe5fd6cd1a2d2da597d351d4ae3c49da2c95"
+          "content": "271ac98df41d736554e18d239829db19084f5cc240571d5e76c3ab34faa04e18"
         }
       ],
       "scope": "excluded",
@@ -361,7 +361,7 @@
       "type": "application",
       "bom-ref": "hardware/sim-model/generate_urdf.py",
       "name": "hardware/sim-model/generate_urdf.py",
-      "version": "sha256:9859d974c3ad",
+      "version": "sha256:4e883b9ed9f0",
       "description": "URDF generator and audit",
       "supplier": {
         "name": "Plone Mraz"
@@ -376,7 +376,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "9859d974c3ad065dcc20511f6b2c0bb999e2f725d3dfa7bdd98fc7dca2522de6"
+          "content": "4e883b9ed9f08decc436a308825fa8a4e4fb302ff57fca97a208b7de1ee8689c"
         }
       ],
       "scope": "excluded",
@@ -391,7 +391,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/skeleton/generate_skeleton.py",
       "name": "hardware/mechanical/skeleton/generate_skeleton.py",
-      "version": "sha256:8d44451ce388",
+      "version": "sha256:ab10a0a929b3",
       "description": "CAD skeleton generator (FreeCAD) and audit against the URDF",
       "supplier": {
         "name": "Plone Mraz"
@@ -406,7 +406,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8d44451ce3889bd704925d322d1bdd80c8ffffe35923e23387f801ff645e8a89"
+          "content": "ab10a0a929b32bfcadaf9aa022703e4e5a2b5ff8a0d441ddafe6c7b9ab1206b2"
         }
       ],
       "scope": "excluded",
@@ -421,7 +421,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:fcad1fa31966",
+      "version": "sha256:56fad7c9f742",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -436,7 +436,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "fcad1fa31966eb366a7cd4163b18211b1d38a1b7d7e409cc781f1098ca2f8063"
+          "content": "56fad7c9f7429e6efec3d60a946f459bfed77ee5237333f216e405935824cba5"
         }
       ],
       "scope": "excluded",
@@ -618,6 +618,7 @@
         "scripts/gems_budget.py",
         "hardware/mechanical/modules/bearings.py",
         "hardware/mechanical/modules/fasteners.py",
+        "hardware/mechanical/frame/frame.py",
         "cpython"
       ]
     },

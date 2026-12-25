@@ -2,17 +2,20 @@
 # SPDX-FileCopyrightText: 2026 Plone Mraz
 # SPDX-License-Identifier: Apache-2.0
 """
-The joint modules in CAD, and where they sit: plan M-1 and M-2, first pass.
+The joint modules in CAD, and where GEMs-v1's sit: plan M-1 and M-2.
 
-    python3 hardware/mechanical/modules/generate_modules.py            # build, audit, write the STEP files and layout.csv
+    python3 hardware/mechanical/modules/generate_modules.py            # GEMs-v0's modules: build, audit, write gems-modules.step
     python3 hardware/mechanical/modules/generate_modules.py --check    # build and audit, write nothing
-    python3 hardware/mechanical/modules/generate_modules.py --mesh DIR # also write one STL per module part and layout.json
-    python3 hardware/mechanical/modules/generate_modules.py --version v1   # GEMs-v1's, written to versions/v1/cad/
+    python3 hardware/mechanical/modules/generate_modules.py --mesh DIR # also write one STL per module part
+    python3 hardware/mechanical/modules/generate_modules.py --version v1   # GEMs-v1's modules, layout and pack, written to versions/v1/cad/
 
-MODULES are the modules that spec 02.6 declares, GEMs-v0's six and the three
-that GEMs-v1 raises, drawn from their makers' installation drawings. A figure marked M is read off the drawing, where it is
+MODULES are the modules that spec 02.6 declares, GEMs-v0's and those that
+GEMs-v1 raises, drawn from their makers' installation drawings. A figure marked M is read off the drawing, where it is
 printed; one marked S is scaled from the drawing, where it is not, and is
 illustration. SEmotor's sheet prints the envelope only.
+
+Where GEMs-v0's stand is in ../frame since 2026-12-25 (plan D-23), with every
+other part; the layout here is GEMs-v1's.
 
 LAYOUT is a first layout, not a design: each module lies on its joint's own
 axis line and slides along it until it clears its neighbours, with 3 mm between
@@ -100,6 +103,12 @@ MODULES = {
         fins=None, bore=0.0,
         holes=[("front", 6, 49.0, 3.0, 10.0, 60.0), ("out", 6, 26.0, 3.0, 10.0, 0.0), ("out", 3, 26.0, 4.0, 3.0, 30.0)],
         scaled="the waist's ends; angles of the bolt circles"),
+    "EC-A4310-P2-36": dict(
+        maker="ENCOS", source="manual V3.13 §2.1", od=56.0, length=60.5,
+        cap=None, flats=None, body=(56.0, 0.0, 55.5), waist=(54.5, 19.5, 38.0), boss=None, output=(35.0, 55.5, 60.5),
+        fins=None, bore=0.0,
+        holes=[("front", 6, 49.0, 3.0, 10.0, 60.0), ("out", 6, 26.0, 3.0, 10.0, 0.0), ("out", 3, 26.0, 4.0, 3.0, 30.0)],
+        scaled="the waist; angles of the bolt circles"),
     "EC-A6416-P2-25": dict(
         maker="ENCOS", source="manual V3.13 §5.1", od=88.0, length=67.5,
         cap=(70.8, 0.0, 11.5), flats=68.0, body=(88.0, 11.5, 58.5), boss=(68.0, 58.5, 63.5), output=(45.0, 63.5, 67.5),
@@ -124,7 +133,7 @@ MODULES = {
         fins=None, bore=0.0, holes=[], scaled="everything but the envelope, 78 x 65 mm"),
 }
 
-# Where each module's centre lies, in its joint's axis line: offset along the
+# GEMs-v1's layout. Where each module's centre lies, in its joint's axis line: offset along the
 # joint axis from the joint origin, mm; the direction its output faces along the
 # axis (+1, -1); the URDF link its housing is fixed to; and, for a trunk axis
 # spread over three coupled segments, the segment joint it drives. Left side;
@@ -704,21 +713,86 @@ def set_header(path, title):
     p.write_text(head + sep + body, encoding="ascii", newline="")
 
 
+def drawn_modules(ok):
+    """The modules in use as solids, held to their sheets' envelopes."""
+    import FreeCAD as App
+    size_ok = all(tuple(float(v) for v in asz.MODULE_CATALOGUE[n][6].split(" x ")) == (MODULES[n]["od"], MODULES[n]["length"]) for n in USED)
+    ok("envelopes = spec 02.6", size_ok, True, size_ok)
+    parts, bb_ok, valid = {n: solids(n) for n in USED}, True, True
+    for n, ps in parts.items():
+        d = MODULES[n]
+        bb = App.BoundBox()
+        for s in ps.values():
+            valid = valid and s.isValid() and len(s.Solids) >= 1
+            bb.add(s.BoundBox)
+        bb_ok = bb_ok and abs(bb.XLength - d["od"]) < 0.05 and abs(bb.ZLength - d["length"]) < 1e-3 and abs(bb.ZMin + d["length"] / 2) < 1e-3
+    ok("solids valid", valid, True, valid)
+    ok("solids = envelopes", bb_ok, True, bb_ok)
+    return parts
+
+
+def write_modules(doc, parts, out):
+    """gems-modules.step: the modules in a row."""
+    import FreeCAD as App
+    import Import
+    objs, x = [], 0.0
+    for n in USED:
+        x += MODULES[n]["od"] / 2 + 15
+        for part, s in parts[n].items():
+            o = doc.addObject("Part::Feature", (n + "_" + part).replace("-", "_").replace(".", "_"))
+            t = s.copy()
+            t.Placement = App.Placement(App.Vector(x, 0, 0), App.Rotation()).multiply(t.Placement)
+            o.Shape = t
+            o.Label = n + " " + part
+            objs.append(o)
+        x += MODULES[n]["od"] / 2 + 15
+    Import.export(objs, str(out / STEP_MODULES))
+    set_header(out / STEP_MODULES, "gems-modules")
+
+
+def mesh_modules(parts, md):
+    import MeshPart
+    for n, ps in parts.items():
+        for part, s in ps.items():
+            MeshPart.meshFromShape(Shape=s, LinearDeflection=0.12, AngularDeflection=0.35).write(str(md / ("%s__%s.stl" % (n, part))))
+
+
+def modules_only(mode, out, mesh, checks, ok):
+    """GEMs-v0: the modules alone. Where they stand is ../frame's."""
+    import FreeCAD as App
+    parts = drawn_modules(ok)
+    for label, got, want, good in checks:
+        print("  %-26s %-10s expected %-10s %s" % (label, got, want, "ok" if good else "MISMATCH"))
+    print("  modules: " + ", ".join(USED))
+    if not all(c[3] for c in checks):
+        return 1
+    if mode == "check":
+        print("Checked; nothing written.")
+        return 0
+    write_modules(App.newDocument("gems_modules"), parts, out)
+    if mesh:
+        md = pathlib.Path(mesh)
+        md.mkdir(parents=True, exist_ok=True)
+        mesh_modules(parts, md)
+    print("Wrote %s (%d bytes)" % (STEP_MODULES, (out / STEP_MODULES).stat().st_size))
+    return 0
+
+
 def build(mode, out, mesh):
     import FreeCAD as App
     import Import
     import MeshPart
     import Part
     V = App.Vector
-    robot, joints, rows = place()
     checks = []
     ok = lambda label, got, want, good: checks.append((label, got, want, bool(good)))
+    if VERSION == "v0":
+        return modules_only(mode, pathlib.Path(out), mesh, checks, ok)
+    robot, joints, rows = place()
 
     # 1. the data: modules are spec 02.6's, at their sheets' envelope
     used = {m["module"] for m in rows}
     ok("modules in use", len(used), len(USED), used == set(USED))
-    size_ok = all(tuple(float(v) for v in asz.MODULE_CATALOGUE[n][6].split(" x ")) == (d["od"], d["length"]) for n, d in MODULES.items() if n in USED)
-    ok("envelopes = spec 02.6", size_ok, True, size_ok)
     ok("modules placed", len(rows), 31, len(rows) == 31)
     off = max(math.sqrt(max(0.0, sum((c - o) ** 2 for c, o in zip(m["centre"], m["origin"])) - sum((c - o) * a for c, o, a in zip(m["centre"], m["origin"], m["axis"])) ** 2)) for m in rows if not m["remote"])
     ok("on their joint's axis mm", round(off, 6), 0.0, off < 1e-6)
@@ -738,7 +812,7 @@ def build(mode, out, mesh):
     gaps = br.ankle_gaps(math.degrees(ankle_travel()[1] - ankle_travel()[0]) / 2)
     ok("ankle bearing off the eyes", "%.1f" % min(gaps[0], gaps[2]), ">= %.0f mm" % GAP, min(gaps[0], gaps[2]) >= GAP)
     ok("ankle bearing off the rods", "%.1f" % gaps[1], ">= %.1f mm" % br.ROD_GAP, gaps[1] >= br.ROD_GAP)     # across the corners of the one chosen
-    for what, _, rated, kn, least in br.loads(asz):
+    for what, _, rated, kn, least in br.loads(asz, VERSION):
         ok("%s bearing, kN" % what, "%.2f" % kn, "<= %.2f" % (rated / least), kn * least <= rated)
     lim = [math.degrees(v) for v in gu.MECH["hip_pitch"]]
     ok("hip travel = bearings.py's", "%.0f..%.0f" % tuple(lim), "-%.0f..%.0f" % br.HIP_TRAVEL, max(abs(lim[0] + br.HIP_TRAVEL[0]), abs(lim[1] - br.HIP_TRAVEL[1])) < 0.5)
@@ -748,17 +822,7 @@ def build(mode, out, mesh):
     ok("yaw, foot modules = its", (m["od"] / 2, m["length"]), (br.YAW_R, br.YAW_L), (m["od"] / 2, m["length"]) == (br.YAW_R, br.YAW_L) and asz.JOINT_MODULE["hip_yaw"] == asz.JOINT_MODULE["ankle_roll"])
 
     # 2. the solids, against the data
-    parts = {n: solids(n) for n in USED}
-    vol_ok = bb_ok = valid = True
-    for n, ps in parts.items():
-        d = MODULES[n]
-        bb = App.BoundBox()
-        for s in ps.values():
-            valid = valid and s.isValid() and len(s.Solids) >= 1
-            bb.add(s.BoundBox)
-        bb_ok = bb_ok and abs(bb.XLength - d["od"]) < 0.05 and abs(bb.ZLength - d["length"]) < 1e-3 and abs(bb.ZMin + d["length"] / 2) < 1e-3
-    ok("solids valid", valid, True, valid)
-    ok("solids = envelopes", bb_ok, True, bb_ok)
+    parts = drawn_modules(ok)
     # 3. mirror
     pos = {m["name"]: m for m in rows}
     mir = all(abs(pos[n]["centre"][1] + pos["r" + n[1:]]["centre"][1]) < 1e-9 and abs(pos[n]["centre"][0] - pos["r" + n[1:]]["centre"][0]) < 1e-9 for n in pos if n.startswith("l_"))
@@ -817,19 +881,7 @@ def build(mode, out, mesh):
     doc = App.newDocument("gems_modules")
     out = pathlib.Path(out)
     turn = App.Placement(V(0, 0, 0), App.Rotation(V(0, 0, 1), gs.CAD_TURN_DEG))
-    objs, x = [], 0.0
-    for n in USED:
-        x += MODULES[n]["od"] / 2 + 15
-        for part, s in parts[n].items():
-            o = doc.addObject("Part::Feature", (n + "_" + part).replace("-", "_").replace(".", "_"))
-            t = s.copy()
-            t.Placement = App.Placement(V(x, 0, 0), App.Rotation()).multiply(t.Placement)
-            o.Shape = t
-            o.Label = n + " " + part
-            objs.append(o)
-        x += MODULES[n]["od"] / 2 + 15
-    Import.export(objs, str(out / STEP_MODULES))
-    set_header(out / STEP_MODULES, "gems-modules")
+    write_modules(doc, parts, out)
     objs = []
     for m in rows:
         o = doc.addObject("Part::Feature", "module_" + m["name"])
@@ -868,9 +920,7 @@ def build(mode, out, mesh):
     if mesh:
         md = pathlib.Path(mesh)
         md.mkdir(parents=True, exist_ok=True)
-        for n, ps in parts.items():
-            for part, s in ps.items():
-                MeshPart.meshFromShape(Shape=s, LinearDeflection=0.12, AngularDeflection=0.35).write(str(md / ("%s__%s.stl" % (n, part))))
+        mesh_modules(parts, md)
         for n, s in linkage_solids(joints, rows) + carrier_solids():
             MeshPart.meshFromShape(Shape=s, LinearDeflection=0.12, AngularDeflection=0.35).write(str(md / ("linkage-%s.stl" % n)))
         segs = [dict(e, centre=list(e["centre"])) for e in gs.skeleton(robot)[1]]

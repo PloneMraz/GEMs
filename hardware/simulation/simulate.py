@@ -60,6 +60,7 @@ TORQUE_ERR = 0.10           # ENCOS's tables: 2 to 6% of peak off a smooth curve
 LOSS_ERR = 0.5              # how far a joint's own loss may be from the declared (assumed)
 MADE_UP, SLOW = 0.5, 0.1    # the share of the loss the controller adds back, and rad/s below which it adds less.
                             # More than a joint really loses sets it trembling at rest, so no more than the least it may lose
+TRUNK_W = 0.5               # how firmly the trunk keeps straight, against 1.5 for the arms: low enough to lean when asked
 SEED = 1                    # draws the errors; the same seed gives the same run
 BUS = pt.asz.BUS_V[1]       # nominal pack voltage; the modules' speeds are the sheets' at 48 V
 
@@ -83,7 +84,7 @@ def log3(R):
 
 
 class Body:
-    """The model, its reduced coordinates (a coupled trunk axis is one) and its modules."""
+    """The model, its reduced coordinates (coupled joints count as one) and its modules."""
 
     def __init__(self, payload=()):
         spec = mujoco.MjSpec.from_file(str(pt.OUT))
@@ -149,7 +150,7 @@ class Body:
                        contype=2, conaffinity=3, friction=[pt.SOLE_FRICTION, 0.005, 0.0001], rgba=[0.65, 0.33, 0.1, 1])
             hands.attach(spec, s + "_hand", s, hands.MOUNT)
             h.mass = kg = h.mass - hands.KG          # the mount and what else the wrist carries
-            h.ipos, h.fullinertia = [0, 0, -hands.MOUNT / 2], [*(kg / 12 * np.array([0.04**2 + 0.032**2, 0.076**2 + 0.032**2, 0.076**2 + 0.04**2])), 0, 0, 0]
+            h.ipos, h.fullinertia = [0, 0, -hands.MOUNT / 2], [*(kg / 12 * np.array([0.04**2 + hands.MOUNT**2, 0.076**2 + hands.MOUNT**2, 0.076**2 + 0.04**2])), 0, 0, 0]
             for x in list(spec.excludes):           # the hand's own housing sits where the wrist's neighbour did
                 for one, two in ((x.bodyname1, x.bodyname2), (x.bodyname2, x.bodyname1)):
                     if one == s + "_hand":
@@ -189,15 +190,25 @@ class Body:
 POSE = {"l_shoulder_roll": 0.12, "r_shoulder_roll": -0.12, "l_elbow": -0.35, "r_elbow": -0.35}
 FOOT = pt.gu.SEG["foot"]
 SOLE = np.array([FOOT["d"], FOOT["w"]])
+# The foot stands forward of the ankle (plan D-23), so the controller tells heel
+# from toe. What it calls a foot's place is a point level with the ankle and AHEAD
+# of it, m, over which it would have the body stand and step: near the ankle, as
+# people stand, since over the sole's middle the shank leans on the ankle's stop.
+# Found by trial in this simulation. BEHIND and BEFORE: from there to the sole's
+# corners, back right and front left.
+AHEAD = 0.035
+PLACE = np.array([AHEAD, 0.0, 0.0])
+BEHIND = np.array([pt.gu.seg_centre("foot")[0] - FOOT["d"] / 2 - AHEAD, -FOOT["w"] / 2])
+BEFORE = BEHIND + SOLE
 # When a fall is taken as certain, and the posture it is met in. Found by trial in this simulation.
 LOST, LOST_WALKING, LOST_STEPPED, TILTED = 0.05, 0.16, 0.12, 0.5
 TIPPED = 0.02               # rad, a sole no longer flat
 BRACE_IN, BRACE_HOLD, BRACE_OUT = 0.30, 1.5, 1.0       # s: into the posture, held, let go
 MIRRORED = ("hip_roll", "hip_yaw", "ankle_roll", "shoulder_roll", "shoulder_yaw", "wrist_roll")
 BRACE = {                   # rad; what is not named goes to zero
-    "front": {"trunk_pitch": -0.45, "hip_pitch": -0.77, "knee": 1.38, "ankle_pitch": -0.80, "hip_roll": 0.03,
-              "shoulder_pitch": -1.56, "elbow": -0.82, "neck_pitch": -0.64},
-    "back": {"trunk_pitch": 0.30, "hip_pitch": -1.20, "knee": 1.50, "ankle_pitch": -0.30, "hip_roll": 0.10,
+    "front": {"trunk_pitch": 0.29, "hip_pitch": -0.24, "knee": 0.63, "ankle_pitch": 0.26,
+              "shoulder_pitch": -1.60, "shoulder_roll": 0.24, "elbow": -0.11, "neck_pitch": -0.28},
+    "back": {"trunk_pitch": 0.90, "hip_pitch": -1.20, "knee": 1.50, "ankle_pitch": -0.30, "hip_roll": 0.10,
              "shoulder_pitch": 0.60, "shoulder_roll": 0.30, "elbow": -0.40, "neck_pitch": 0.50},
     "left": {"trunk_pitch": -0.08, "hip_pitch": -1.34, "knee": 0.93, "ankle_pitch": -0.26, "hip_roll": 0.18,
              "shoulder_pitch": -0.45, "shoulder_roll": 0.42, "elbow": -1.55, "neck_pitch": 0.22},
@@ -224,14 +235,14 @@ class Run:
         self.d.qpos[b.qadr] = self.pose
         self.crouch(drop)
         self.feet = ["l_foot", "r_foot"]
-        self.corners = np.array([[x, y, -FOOT["h"]] for x in (-FOOT["d"] / 2, FOOT["d"] / 2) for y in (-FOOT["w"] / 2, FOOT["w"] / 2)])
+        self.corners = np.array([[AHEAD + x, y, -FOOT["h"]] for x in (BEHIND[0], BEFORE[0]) for y in (BEHIND[1], BEFORE[1])])
         self.Si = np.linalg.pinv(b.S)
         self.stance = {"l_foot": True, "r_foot": True}
         self.log, self.err = [], []
         self.com0 = self.d.subtree_com[1].copy()
-        self.foot0 = {n: self.d.body(n).xpos.copy() for n in self.feet}
+        self.foot0 = {n: self.spot(n) for n in self.feet}
         self.ref = dict(com=self.com0.copy(), dcom=np.zeros(3), ddcom=np.zeros(3), pose=self.pose.copy(),
-                        dpose=np.zeros(len(b.names)), swing=None, lean=0.0, side=0.0)
+                        dpose=np.zeros(len(b.names)), swing=None, lean=0.0, bow=0.0, side=0.0)
         self.kcom, self.dcom = np.array([16.0, 16.0, 60.0]), np.array([8.0, 8.0, 15.0])
         self.omega = math.sqrt(G / self.com0[2])
         self.zmp_ref = None
@@ -305,15 +316,23 @@ class Run:
         return np.array(out)
 
     def crouch(self, drop):
-        """Bend the knees until the pelvis is `drop` lower, soles flat on the floor."""
-        L = pt.gu.SEG["thigh"]["h"]
+        """Bend the knees until the pelvis is `drop` lower, soles flat on the floor,
+        and lean the legs until the centre of mass is over the feet's places."""
+        L, z0, lean = pt.gu.SEG["thigh"]["h"], self.d.qpos[2], 0.0
         a = math.acos(1 - drop / (2 * L))
-        for s in "lr":
-            for j, v in (("hip_pitch", -a), ("knee", 2 * a), ("ankle_pitch", -a)):
-                self.d.qpos[self.m.joint(s + "_" + j).qposadr[0]] = v
-                self.pose[self.b.names.index(s + "_" + j)] = v
-        self.d.qpos[2] -= drop
-        mujoco.mj_forward(self.m, self.d)
+        for _ in range(6):
+            for s in "lr":
+                for j, v in (("hip_pitch", lean - a), ("knee", 2 * a), ("ankle_pitch", -a - lean)):
+                    self.d.qpos[self.m.joint(s + "_" + j).qposadr[0]] = v
+                    self.pose[self.b.names.index(s + "_" + j)] = v
+            self.d.qpos[2] = z0 - 2 * L * (1 - math.cos(a) * math.cos(lean))
+            mujoco.mj_forward(self.m, self.d)
+            lean += (self.spot("l_foot")[0] - self.d.subtree_com[1][0]) / (2 * L)
+
+    def spot(self, foot):
+        """Where a foot is: PLACE on it."""
+        x = self.d.body(foot)
+        return x.xpos + x.xmat.reshape(3, 3) @ PLACE
 
     # -- one control step --------------------------------------------------
     def control(self):
@@ -346,7 +365,7 @@ class Run:
             acc = acc - sum(m.body_mass[i] * self.turning(d.xipos[i], i)[0] for i in range(1, m.nbody)) / b.mass
         task(Jc, acc, np.array([10.0, 10.0, 10.0]))
         # pelvis and chest upright, facing the way the walk faces
-        for link, kp, kd, w, lean, side in (("pelvis", 120, 22, 4.0, 0.0, 0.0), ("torso", 100, 20, 3.0, r["lean"], r["side"])):
+        for link, kp, kd, w, lean, side in (("pelvis", 120, 22, 4.0, r["bow"], 0.0), ("torso", 100, 20, 3.0, r["lean"], r["side"])):
             mujoco.mj_jacBody(m, d, jp, jr, m.body(link).id)
             J = jr @ S
             R = d.body(link).xmat.reshape(3, 3)
@@ -359,7 +378,8 @@ class Run:
         gens, cols = [], []
         for name in self.feet:
             bid = m.body(name).id
-            mujoco.mj_jacBody(m, d, jp, jr, bid)
+            at = self.spot(name)
+            mujoco.mj_jac(m, d, jp, jr, at, bid)
             Jp, Jr = jp @ S, jr @ S
             R = d.body(name).xmat.reshape(3, 3)
             if self.stance[name]:
@@ -381,14 +401,14 @@ class Run:
                         cols.append(Jk.T @ (np.array(g) / math.sqrt(2)))
             else:
                 p, dp, ddp = r["swing"]
-                cp, cr = self.turning(d.xpos[bid], bid) if self.catch else (0, 0)
-                task(Jp, ddp + 400 * (p - d.body(name).xpos) + 40 * (dp - Jp @ v) - cp, 12.0)
+                cp, cr = self.turning(at, bid) if self.catch else (0, 0)
+                task(Jp, ddp + 400 * (p - at) + 40 * (dp - Jp @ v) - cp, 12.0)
                 task(Jr, -400 * log3(R) - 40 * (Jr @ v) - cr, 6.0)
         # posture: everything else near its pose
         q = d.qpos[b.qadr]
         P = np.zeros((n - 6, n))
         P[:, 6:] = np.eye(n - 6)
-        wp = np.array([0.15 if "hip" in j or "knee" in j or "ankle" in j else 1.5 for j in b.names])
+        wp = np.array([0.15 if "hip" in j or "knee" in j or "ankle" in j else TRUNK_W if "trunk" in j else 1.5 for j in b.names])
         task(P, 80 * (r["pose"] - q) + 18 * (r["dpose"] - v[6:]), wp)
         A = np.vstack(A)
         y = np.concatenate(y)
@@ -417,13 +437,13 @@ class Run:
 
     def clip_support(self, z):
         """Keep a wanted centre of pressure inside the soles that stand."""
-        pts = [self.d.body(n).xpos[:2] for n in self.feet if self.stance[n]]
+        pts = [self.spot(n)[:2] for n in self.feet if self.stance[n]]
         if self.catch:                      # one foot far from the other: along the line between them, not the box round both
             c = pts[0] + np.linspace(0, 1, 21)[:, None] * (pts[-1] - pts[0])
-            near = np.clip(z, c - 0.44 * SOLE, c + 0.44 * SOLE)
+            near = np.clip(z, c + 0.88 * BEHIND, c + 0.88 * BEFORE)
             return near[np.argmin(np.linalg.norm(near - z, axis=1))]
-        lo = np.min(pts, axis=0) - np.array([FOOT["d"] / 2, FOOT["w"] / 2]) * 0.88
-        hi = np.max(pts, axis=0) + np.array([FOOT["d"] / 2, FOOT["w"] / 2]) * 0.88
+        lo = np.min(pts, axis=0) + 0.88 * BEHIND
+        hi = np.max(pts, axis=0) + 0.88 * BEFORE
         return np.clip(z, lo, hi)
 
     def falling(self):
@@ -636,8 +656,13 @@ def lift(**k):
     return r.go(plan, **k)
 
 
+LEAN, BOW = 0.30, 0.30      # rad at the bottom of the squat: how far chest and pelvis lean forward, the trunk straight; found by trial
+
+
 def squat(**k):
-    """12 kg held in front, 6 on each hand; down 0.30 m, 3 s there, up."""
+    """12 kg held in front, 6 on each hand; down 0.30 m, 3 s there, up. The body
+    bows from the hips as people do, or its weight would fall behind the ankles,
+    whose travel ends at 30 deg."""
     r = Run(11.0, payload=held(pt.HUG_KG, "lr"), thing=("crate", pt.HUG_KG), pose=HUG)
     r.ref["com"][:2] = r.foot0["l_foot"][0], 0.0
     r.ref["com"][0] += 0.01
@@ -649,10 +674,10 @@ def squat(**k):
         r.ref["com"][2] = z0 - 0.30 * (s1 - s2)
         r.ref["dcom"][2] = -0.30 * (v1 - v2) / 2.5
         r.ref["ddcom"][2] = -0.30 * (a1 - a2) / 2.5**2
-        r.ref["lean"] = 0.30 * (s1 - s2)
+        r.ref["lean"], r.ref["bow"] = LEAN * (s1 - s2), BOW * (s1 - s2)
         for s in "lr":              # the elbows give back what the trunk leans: the crate stays level, off the thighs
             k = r.b.names.index(s + "_elbow")
-            r.ref["pose"][k], r.ref["dpose"][k] = r.pose[k] - r.ref["lean"], -0.30 * (v1 - v2) / 2.5
+            r.ref["pose"][k], r.ref["dpose"][k] = r.pose[k] - r.ref["lean"], -LEAN * (v1 - v2) / 2.5
     return r.go(plan, **k)
 
 
@@ -702,7 +727,7 @@ class Walk:
         w0, ref = r.omega, r.ref
         r.zmp_ref = self.start.copy()
         ref["dcm"] = self.start.copy()
-        ref["com"][2] = r.com0[2] - r.foot0["l_foot"][2] + np.mean([r.d.body(n).xpos[2] for n in r.feet if r.stance[n]])
+        ref["com"][2] = r.com0[2] - r.foot0["l_foot"][2] + np.mean([r.spot(n)[2] for n in r.feet if r.stance[n]])
         tau = t - self.t0
         for n in r.feet:
             r.stance[n] = True
@@ -715,7 +740,7 @@ class Walk:
         i = int(tau / self.T)
         if i >= self.N:
             s = math.exp(-3 * (tau - self.N * self.T))
-            c = np.mean([r.d.body(n).xpos[:2] for n in r.feet], axis=0)
+            c = np.mean([r.spot(n)[:2] for n in r.feet], axis=0)
             ref["dcm"] = c
             r.zmp_ref = c
             return
@@ -725,7 +750,7 @@ class Walk:
             lead = r.d.body(s + "_foot").xpos[0] - r.d.body("pelvis").xpos[0]
             ref["pose"][k] = r.pose[k] + self.ARMS * lead
         sup, z = self.sup[i]
-        z = r.d.body(sup).xpos[:2].copy()
+        z = r.spot(sup)[:2]
         drift = z - self.sup[i][1]
         ref["dcm"] = z + (self.xi[i] - self.sup[i][1]) * math.exp(w0 * ph)
         r.zmp_ref = z
@@ -733,7 +758,7 @@ class Walk:
         if ph < self.D:
             return
         s0 = (ph - self.D) / (self.T - self.D)
-        foot = r.d.body(sw).xpos
+        foot = r.spot(sw)
         if i not in self.moved:
             self.moved[i] = foot.copy()
         a = self.moved[i]
@@ -752,7 +777,7 @@ class Walk:
         p[:2] = a[:2] + (self.goal - a[:2]) * s
         dp[:2], ddp[:2] = (self.goal - a[:2]) * ds / T, (self.goal - a[:2]) * dds / T**2
         u = math.sin(math.pi * s0)
-        p[2] = r.d.body(sup).xpos[2] + self.h * u * u - 0.004 * s0
+        p[2] = r.spot(sup)[2] + self.h * u * u - 0.004 * s0
         dp[2] = self.h * math.pi / T * math.sin(2 * math.pi * s0)
         ddp[2] = 2 * self.h * (math.pi / T)**2 * math.cos(2 * math.pi * s0)
         ref["swing"] = (p, dp, ddp)
@@ -770,7 +795,7 @@ class Catch:
     # body sinks to reach. Backward the foot rises more and the body sinks less:
     # with the knee bent the ankle's travel leaves the toes hanging, and they
     # strike first. Sinking less still, the knee turns faster.
-    AHEAD, BACK, ASIDE = (0.33, 0.04, 0.03, 0.04), (0.33, 0.06, 0.03, 0.02), (0.20, 0.04, 0.03, 0.04)
+    AHEAD, BACK, ASIDE = (0.33, 0.04, 0.03, 0.04), (0.33, 0.06, 0.03, 0.02), (0.24, 0.04, 0.03, 0.04)
     DRAW = (0.40, 0.04, 0.0, 0.0)
     REACH, WIDE, NARROW = 0.60, 0.62, 0.16      # m from the standing foot: lengthwise; sideways, most and least
     ARMS, ARMS_IN = 0.70, 0.15      # rad, shoulder roll, and s to get there: hands clear of the thighs
@@ -789,7 +814,7 @@ class Catch:
     def lift(self, r, t, foot, kind, how):
         self.air, self.on = foot, r.feet[1 - r.feet.index(foot)]
         self.kind, self.t0, (self.T, self.up, self.out, self.drop) = kind, t, how
-        self.a = r.d.body(foot).xpos.copy()
+        self.a = r.spot(foot)
         self.way = np.array([self.a[:2], np.zeros(2), np.zeros(2)])
         self.z1 = r.ref["com"][2]
         if r.catch is None:
@@ -802,7 +827,7 @@ class Catch:
     def __call__(self, r, t):
         d, w0, ref = r.d, r.omega, r.ref
         xi = d.subtree_com[1][:2] + r.vcom()[:2] / w0
-        at = {n: d.body(n).xpos[:2].copy() for n in r.feet}
+        at = {n: r.spot(n)[:2] for n in r.feet}
         if self.air is None:
             off = xi - r.clip_support(xi)
             if np.linalg.norm(off) > self.LEAVES and t - self.t0 > (0.05 if r.catch else 0):
@@ -817,7 +842,7 @@ class Catch:
             elif self.kind == "catch":
                 c = at[self.last]
                 r.zmp_ref = ref["dcm"] = c
-                if t - self.t0 > 0.05 and np.all(np.abs(xi - c) < self.OVER * SOLE / 2):
+                if t - self.t0 > 0.05 and np.all((xi - c > self.OVER * BEHIND) & (xi - c < self.OVER * BEFORE)):
                     self.lift(r, t, next(n for n in r.feet if n != self.last), "draw", self.DRAW)
             else:
                 r.zmp_ref = ref["dcm"] = np.mean(list(at.values()), axis=0)
@@ -829,13 +854,13 @@ class Catch:
             return
         ph = t - self.t0
         if ph > 0.6 * self.T and r.est.on[r.feet.index(self.air)] or ph > self.T + self.LATE:
-            self.log.append((self.kind, self.air[0], t, d.body(self.air).xpos - self.a, xi - at[self.air]))
+            self.log.append((self.kind, self.air[0], t, r.spot(self.air) - self.a, xi - at[self.air]))
             r.stance[self.air] = True
             self.last, self.air, self.t0 = self.air, None, t
             r.zmp_ref = ref["dcm"] = at[self.last]
             return
         left, s0 = max(self.T - ph, 0.0), min(ph / self.T, 1.0)
-        foot = d.body(self.on).xpos.copy()
+        foot = r.spot(self.on)
         foot[2] += FOOT["h"] + (r.corners @ d.body(self.on).xmat.reshape(3, 3).T)[:, 2].min()     # of a flat foot on the same floor
         out = 1 if self.air[0] == "l" else -1
         r.zmp_ref = ref["dcm"] = foot[:2]
@@ -905,7 +930,7 @@ TASKS = {
 }
 DROPPED = 0.020             # m: a handle that has moved this far in the hand is not held
 FALLS = [n for n in TASKS if n.startswith("fall")]
-TRUNK = ("pelvis", "spine_lumbar", "spine_thoracic", "torso")
+TRUNK = ("pelvis", "waist", "torso")
 STILL = 0.5                 # rad/s (or m/s): slower than this in every joint at the end is lying still
 
 

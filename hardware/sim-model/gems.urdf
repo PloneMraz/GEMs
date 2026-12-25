@@ -4,8 +4,8 @@
   <link name="pelvis">
     <inertial>
       <origin xyz="0 0 -0.0795" rpy="0 0 0"/>
-      <mass value="11.8854"/>
-      <inertia ixx="0.112406" iyy="0.057130" izz="0.119457" ixy="0" ixz="0" iyz="0"/>
+      <mass value="11.0760"/>
+      <inertia ixx="0.104751" iyy="0.053240" izz="0.111322" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
       <origin xyz="0 0 -0.0795" rpy="0 0 0"/>
@@ -23,20 +23,35 @@
       </geometry>
     </collision>
   </link>
-  <link name="trunk_yaw_link">
+  <link name="waist">
     <inertial>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="0.0010"/>
-      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+      <origin xyz="0 0 0.0870" rpy="0 0 0"/>
+      <mass value="6.8109"/>
+      <inertia ixx="0.035574" iyy="0.029955" izz="0.031160" ixy="0" ixz="0" iyz="0"/>
     </inertial>
+    <visual>
+      <origin xyz="0 0 0.0870" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.1500 0.1800 0.1740"/>
+      </geometry>
+      <material name="waist">
+        <color rgba="0.33 0.36 0.42 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0870" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.1500 0.1800 0.1740"/>
+      </geometry>
+    </collision>
   </link>
-  <joint name="trunk_yaw" type="revolute">
+  <joint name="trunk_roll" type="revolute">
     <parent link="pelvis"/>
-    <child link="trunk_yaw_link"/>
-    <origin xyz="0 0 0.0000" rpy="0 0 0"/>
-    <axis xyz="0 0 1"/>
-    <limit lower="-0.5233" upper="0.5233" effort="200.0" velocity="8.0"/>
-    <safety_controller soft_lower_limit="-0.2633" soft_upper_limit="0.2633" k_position="100.0" k_velocity="1.5"/>
+    <child link="waist"/>
+    <origin xyz="0 0 0.0150" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.7900" upper="0.7900" effort="200.0" velocity="8.0"/>
+    <safety_controller soft_lower_limit="-0.5200" soft_upper_limit="0.5200" k_position="100.0" k_velocity="1.5"/>
   </joint>
   <link name="trunk_pitch_link">
     <inertial>
@@ -46,168 +61,42 @@
     </inertial>
   </link>
   <joint name="trunk_pitch" type="revolute">
-    <parent link="trunk_yaw_link"/>
+    <parent link="waist"/>
     <child link="trunk_pitch_link"/>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <origin xyz="0 0 0.1020" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.1733" upper="0.3500" effort="200.0" velocity="8.0"/>
-    <safety_controller soft_lower_limit="-0.1733" soft_upper_limit="0.3500" k_position="100.0" k_velocity="1.5"/>
-  </joint>
-  <link name="spine_lumbar">
-    <inertial>
-      <origin xyz="0 0 0.0585" rpy="0 0 0"/>
-      <mass value="7.6072"/>
-      <inertia ixx="0.081530" iyy="0.037169" izz="0.101343" ixy="0" ixz="0" iyz="0"/>
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0.0585" rpy="0 0 0"/>
-      <geometry>
-        <box size="0.2120 0.3390 0.1170"/>
-      </geometry>
-      <material name="spine_lumbar">
-        <color rgba="0.33 0.36 0.42 1"/>
-      </material>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.0585" rpy="0 0 0"/>
-      <geometry>
-        <box size="0.2120 0.3390 0.1170"/>
-      </geometry>
-    </collision>
-  </link>
-  <joint name="trunk_roll" type="revolute">
-    <parent link="trunk_pitch_link"/>
-    <child link="spine_lumbar"/>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <axis xyz="1 0 0"/>
-    <limit lower="-0.2633" upper="0.2633" effort="200.0" velocity="8.0"/>
-    <safety_controller soft_lower_limit="-0.1733" soft_upper_limit="0.1733" k_position="100.0" k_velocity="1.5"/>
-  </joint>
-  <link name="trunk_yaw_2_link">
-    <inertial>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="0.0010"/>
-      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
-    </inertial>
-  </link>
-  <joint name="trunk_yaw_2" type="revolute">
-    <parent link="spine_lumbar"/>
-    <child link="trunk_yaw_2_link"/>
-    <origin xyz="0 0 0.1170" rpy="0 0 0"/>
-    <axis xyz="0 0 1"/>
-    <limit lower="-0.5233" upper="0.5233" effort="200.0" velocity="8.0"/>
-    <safety_controller soft_lower_limit="-0.2633" soft_upper_limit="0.2633" k_position="100.0" k_velocity="1.5"/>
-    <mimic joint="trunk_yaw" multiplier="1" offset="0"/>
-  </joint>
-  <link name="trunk_pitch_2_link">
-    <inertial>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="0.0010"/>
-      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
-    </inertial>
-  </link>
-  <joint name="trunk_pitch_2" type="revolute">
-    <parent link="trunk_yaw_2_link"/>
-    <child link="trunk_pitch_2_link"/>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <axis xyz="0 1 0"/>
-    <limit lower="-0.1733" upper="0.3500" effort="200.0" velocity="8.0"/>
-    <safety_controller soft_lower_limit="-0.1733" soft_upper_limit="0.3500" k_position="100.0" k_velocity="1.5"/>
-    <mimic joint="trunk_pitch" multiplier="1" offset="0"/>
-  </joint>
-  <link name="spine_thoracic">
-    <inertial>
-      <origin xyz="0 0 0.0585" rpy="0 0 0"/>
-      <mass value="7.6072"/>
-      <inertia ixx="0.081530" iyy="0.037169" izz="0.101343" ixy="0" ixz="0" iyz="0"/>
-    </inertial>
-    <visual>
-      <origin xyz="0 0 0.0585" rpy="0 0 0"/>
-      <geometry>
-        <box size="0.2120 0.3390 0.1170"/>
-      </geometry>
-      <material name="spine_thoracic">
-        <color rgba="0.46 0.50 0.58 1"/>
-      </material>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.0585" rpy="0 0 0"/>
-      <geometry>
-        <box size="0.2120 0.3390 0.1170"/>
-      </geometry>
-    </collision>
-  </link>
-  <joint name="trunk_roll_2" type="revolute">
-    <parent link="trunk_pitch_2_link"/>
-    <child link="spine_thoracic"/>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <axis xyz="1 0 0"/>
-    <limit lower="-0.2633" upper="0.2633" effort="200.0" velocity="8.0"/>
-    <safety_controller soft_lower_limit="-0.1733" soft_upper_limit="0.1733" k_position="100.0" k_velocity="1.5"/>
-    <mimic joint="trunk_roll" multiplier="1" offset="0"/>
-  </joint>
-  <link name="trunk_yaw_3_link">
-    <inertial>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="0.0010"/>
-      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
-    </inertial>
-  </link>
-  <joint name="trunk_yaw_3" type="revolute">
-    <parent link="spine_thoracic"/>
-    <child link="trunk_yaw_3_link"/>
-    <origin xyz="0 0 0.1170" rpy="0 0 0"/>
-    <axis xyz="0 0 1"/>
-    <limit lower="-0.5233" upper="0.5233" effort="200.0" velocity="8.0"/>
-    <safety_controller soft_lower_limit="-0.2633" soft_upper_limit="0.2633" k_position="100.0" k_velocity="1.5"/>
-    <mimic joint="trunk_yaw" multiplier="1" offset="0"/>
-  </joint>
-  <link name="trunk_pitch_3_link">
-    <inertial>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="0.0010"/>
-      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
-    </inertial>
-  </link>
-  <joint name="trunk_pitch_3" type="revolute">
-    <parent link="trunk_yaw_3_link"/>
-    <child link="trunk_pitch_3_link"/>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <axis xyz="0 1 0"/>
-    <limit lower="-0.1733" upper="0.3500" effort="200.0" velocity="8.0"/>
-    <safety_controller soft_lower_limit="-0.1733" soft_upper_limit="0.3500" k_position="100.0" k_velocity="1.5"/>
-    <mimic joint="trunk_pitch" multiplier="1" offset="0"/>
+    <limit lower="-0.5200" upper="1.0500" effort="200.0" velocity="8.0"/>
+    <safety_controller soft_lower_limit="-0.5200" soft_upper_limit="1.0500" k_position="100.0" k_velocity="1.5"/>
   </joint>
   <link name="torso">
     <inertial>
-      <origin xyz="0 0 0.1115" rpy="0 0 0"/>
-      <mass value="14.4991"/>
-      <inertia ixx="0.198940" iyy="0.114390" izz="0.193159" ixy="0" ixz="0" iyz="0"/>
+      <origin xyz="0.0320 0 0.1770" rpy="0 0 0"/>
+      <mass value="20.8791"/>
+      <inertia ixx="0.203571" iyy="0.188983" izz="0.239093" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
-      <origin xyz="0 0 0.1115" rpy="0 0 0"/>
+      <origin xyz="0.0320 0 0.1770" rpy="0 0 0"/>
       <geometry>
-        <box size="0.2120 0.3390 0.2230"/>
+        <box size="0.2540 0.2700 0.2100"/>
       </geometry>
       <material name="torso">
         <color rgba="0.40 0.44 0.52 1"/>
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0 0.1115" rpy="0 0 0"/>
+      <origin xyz="0.0320 0 0.1770" rpy="0 0 0"/>
       <geometry>
-        <box size="0.2120 0.3390 0.2230"/>
+        <box size="0.2540 0.2700 0.2100"/>
       </geometry>
     </collision>
   </link>
-  <joint name="trunk_roll_3" type="revolute">
-    <parent link="trunk_pitch_3_link"/>
+  <joint name="trunk_yaw" type="revolute">
+    <parent link="trunk_pitch_link"/>
     <child link="torso"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
-    <axis xyz="1 0 0"/>
-    <limit lower="-0.2633" upper="0.2633" effort="200.0" velocity="8.0"/>
-    <safety_controller soft_lower_limit="-0.1733" soft_upper_limit="0.1733" k_position="100.0" k_velocity="1.5"/>
-    <mimic joint="trunk_roll" multiplier="1" offset="0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5700" upper="1.5700" effort="200.0" velocity="8.0"/>
+    <safety_controller soft_lower_limit="-0.7900" soft_upper_limit="0.7900" k_position="100.0" k_velocity="1.5"/>
   </joint>
   <link name="neck_yaw_link">
     <inertial>
@@ -219,37 +108,37 @@
   <joint name="neck_yaw" type="revolute">
     <parent link="torso"/>
     <child link="neck_yaw_link"/>
-    <origin xyz="0 0 0.2230" rpy="0 0 0"/>
+    <origin xyz="0 0 0.2820" rpy="0 0 0"/>
     <axis xyz="0 0 1"/>
     <limit lower="-1.3100" upper="1.3100" effort="200.0" velocity="8.0"/>
     <safety_controller soft_lower_limit="-1.3100" soft_upper_limit="1.3100" k_position="100.0" k_velocity="1.5"/>
   </joint>
   <link name="head">
     <inertial>
-      <origin xyz="0 0 0.1115" rpy="0 0 0"/>
-      <mass value="6.7797"/>
-      <inertia ixx="0.042379" iyy="0.048706" izz="0.034894" ixy="0" ixz="0" iyz="0"/>
+      <origin xyz="0.0310 0 0.0520" rpy="0 0 0"/>
+      <mass value="6.3180"/>
+      <inertia ixx="0.037875" iyy="0.043772" izz="0.032518" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
-      <origin xyz="0 0 0.1115" rpy="0 0 0"/>
+      <origin xyz="0.0310 0 0.0520" rpy="0 0 0"/>
       <geometry>
-        <box size="0.1910 0.1590 0.2230"/>
+        <box size="0.1910 0.1590 0.2160"/>
       </geometry>
       <material name="head">
         <color rgba="0.80 0.80 0.82 1"/>
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0 0.1115" rpy="0 0 0"/>
+      <origin xyz="0.0310 0 0.0520" rpy="0 0 0"/>
       <geometry>
-        <box size="0.1910 0.1590 0.2230"/>
+        <box size="0.1910 0.1590 0.2160"/>
       </geometry>
     </collision>
   </link>
   <joint name="neck_pitch" type="revolute">
     <parent link="neck_yaw_link"/>
     <child link="head"/>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <origin xyz="0 0 0.1140" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
     <limit lower="-0.7000" upper="0.7000" effort="200.0" velocity="8.0"/>
     <safety_controller soft_lower_limit="-0.7000" soft_upper_limit="0.7000" k_position="100.0" k_velocity="1.5"/>
@@ -264,7 +153,7 @@
   <joint name="l_shoulder_pitch" type="revolute">
     <parent link="torso"/>
     <child link="l_shoulder_pitch_link"/>
-    <origin xyz="0 0.2015 0.1220" rpy="0 0 0"/>
+    <origin xyz="0 0.1700 0.2110" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
     <limit lower="-3.1400" upper="1.2200" effort="200.0" velocity="8.0"/>
     <safety_controller soft_lower_limit="-3.1400" soft_upper_limit="1.0500" k_position="100.0" k_velocity="1.5"/>
@@ -286,23 +175,23 @@
   </joint>
   <link name="l_upper_arm">
     <inertial>
-      <origin xyz="0 0 -0.1590" rpy="0 0 0"/>
-      <mass value="2.3436"/>
-      <inertia ixx="0.021099" iyy="0.021099" izz="0.002700" ixy="0" ixz="0" iyz="0"/>
+      <origin xyz="0 0 -0.1325" rpy="0 0 0"/>
+      <mass value="2.1840"/>
+      <inertia ixx="0.013569" iyy="0.013569" izz="0.001577" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
-      <origin xyz="0 0 -0.1590" rpy="0 0 0"/>
+      <origin xyz="0 0 -0.1325" rpy="0 0 0"/>
       <geometry>
-        <cylinder radius="0.0480" length="0.3180"/>
+        <cylinder radius="0.0380" length="0.2650"/>
       </geometry>
       <material name="l_upper_arm">
         <color rgba="0.90 0.55 0.20 1"/>
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0 -0.1590" rpy="0 0 0"/>
+      <origin xyz="0 0 -0.1325" rpy="0 0 0"/>
       <geometry>
-        <cylinder radius="0.0480" length="0.3180"/>
+        <cylinder radius="0.0380" length="0.2650"/>
       </geometry>
     </collision>
   </link>
@@ -317,13 +206,13 @@
   <link name="l_forearm">
     <inertial>
       <origin xyz="0 0 -0.1325" rpy="0 0 0"/>
-      <mass value="1.3392"/>
-      <inertia ixx="0.008373" iyy="0.008373" izz="0.001071" ixy="0" ixz="0" iyz="0"/>
+      <mass value="1.2480"/>
+      <inertia ixx="0.007708" iyy="0.007708" izz="0.000809" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
       <origin xyz="0 0 -0.1325" rpy="0 0 0"/>
       <geometry>
-        <cylinder radius="0.0400" length="0.2650"/>
+        <cylinder radius="0.0360" length="0.2650"/>
       </geometry>
       <material name="l_forearm">
         <color rgba="0.96 0.80 0.50 1"/>
@@ -332,14 +221,14 @@
     <collision>
       <origin xyz="0 0 -0.1325" rpy="0 0 0"/>
       <geometry>
-        <cylinder radius="0.0400" length="0.2650"/>
+        <cylinder radius="0.0360" length="0.2650"/>
       </geometry>
     </collision>
   </link>
   <joint name="l_elbow" type="revolute">
     <parent link="l_upper_arm"/>
     <child link="l_forearm"/>
-    <origin xyz="0 0 -0.3180" rpy="0 0 0"/>
+    <origin xyz="0 0 -0.2650" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
     <limit lower="-2.6200" upper="0.8700" effort="200.0" velocity="8.0"/>
     <safety_controller soft_lower_limit="-2.6200" soft_upper_limit="0.0000" k_position="100.0" k_velocity="1.5"/>
@@ -354,7 +243,7 @@
   <joint name="l_wrist_yaw" type="revolute">
     <parent link="l_forearm"/>
     <child link="l_wrist_yaw_link"/>
-    <origin xyz="0 0 -0.2090" rpy="0 0 0"/>
+    <origin xyz="0 0 -0.2060" rpy="0 0 0"/>
     <axis xyz="0 0 1"/>
     <limit lower="-1.5700" upper="1.5700" effort="200.0" velocity="8.0"/>
     <safety_controller soft_lower_limit="-1.5700" soft_upper_limit="1.5700" k_position="100.0" k_velocity="1.5"/>
@@ -376,30 +265,30 @@
   </joint>
   <link name="l_hand">
     <inertial>
-      <origin xyz="0 0 -0.1045" rpy="0 0 0"/>
-      <mass value="0.5022"/>
-      <inertia ixx="0.001895" iyy="0.002073" izz="0.000312" ixy="0" ixz="0" iyz="0"/>
+      <origin xyz="0 0 -0.1055" rpy="0 0 0"/>
+      <mass value="0.4680"/>
+      <inertia ixx="0.001799" iyy="0.001965" izz="0.000291" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
-      <origin xyz="0 0 -0.1045" rpy="0 0 0"/>
+      <origin xyz="0 0 -0.1055" rpy="0 0 0"/>
       <geometry>
-        <box size="0.0765 0.0400 0.2090"/>
+        <box size="0.0765 0.0400 0.2110"/>
       </geometry>
       <material name="l_hand">
         <color rgba="0.65 0.33 0.10 1"/>
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0 -0.1045" rpy="0 0 0"/>
+      <origin xyz="0 0 -0.1055" rpy="0 0 0"/>
       <geometry>
-        <box size="0.0765 0.0400 0.2090"/>
+        <box size="0.0765 0.0400 0.2110"/>
       </geometry>
     </collision>
   </link>
   <joint name="l_wrist_roll" type="revolute">
     <parent link="l_wrist_pitch_link"/>
     <child link="l_hand"/>
-    <origin xyz="0 0 -0.0560" rpy="0 0 0"/>
+    <origin xyz="0 0 -0.0590" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
     <limit lower="-1.5700" upper="1.5700" effort="200.0" velocity="8.0"/>
     <safety_controller soft_lower_limit="-1.5700" soft_upper_limit="1.5700" k_position="100.0" k_velocity="1.5"/>
@@ -437,8 +326,8 @@
   <link name="l_thigh">
     <inertial>
       <origin xyz="0 0 -0.2120" rpy="0 0 0"/>
-      <mass value="8.3700"/>
-      <inertia ixx="0.133180" iyy="0.133180" izz="0.015572" ixy="0" ixz="0" iyz="0"/>
+      <mass value="7.8000"/>
+      <inertia ixx="0.124110" iyy="0.124110" izz="0.014512" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
       <origin xyz="0 0 -0.2120" rpy="0 0 0"/>
@@ -467,8 +356,8 @@
   <link name="l_shank">
     <inertial>
       <origin xyz="0 0 -0.2120" rpy="0 0 0"/>
-      <mass value="3.8921"/>
-      <inertia ixx="0.060741" iyy="0.060741" izz="0.004865" ixy="0" ixz="0" iyz="0"/>
+      <mass value="3.6270"/>
+      <inertia ixx="0.056604" iyy="0.056604" izz="0.004534" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
       <origin xyz="0 0 -0.2120" rpy="0 0 0"/>
@@ -511,23 +400,23 @@
   </joint>
   <link name="l_foot">
     <inertial>
-      <origin xyz="0 0 -0.0350" rpy="0 0 0"/>
-      <mass value="1.2137"/>
-      <inertia ixx="0.001527" iyy="0.007598" izz="0.008134" ixy="0" ixz="0" iyz="0"/>
+      <origin xyz="0.0695 0 -0.0350" rpy="0 0 0"/>
+      <mass value="1.1310"/>
+      <inertia ixx="0.001423" iyy="0.006400" izz="0.006899" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
-      <origin xyz="0 0 -0.0350" rpy="0 0 0"/>
+      <origin xyz="0.0695 0 -0.0350" rpy="0 0 0"/>
       <geometry>
-        <box size="0.2650 0.1010 0.0700"/>
+        <box size="0.2510 0.1010 0.0700"/>
       </geometry>
       <material name="l_foot">
         <color rgba="0.65 0.33 0.10 1"/>
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0 -0.0350" rpy="0 0 0"/>
+      <origin xyz="0.0695 0 -0.0350" rpy="0 0 0"/>
       <geometry>
-        <box size="0.2650 0.1010 0.0700"/>
+        <box size="0.2510 0.1010 0.0700"/>
       </geometry>
     </collision>
   </link>
@@ -549,7 +438,7 @@
   <joint name="r_shoulder_pitch" type="revolute">
     <parent link="torso"/>
     <child link="r_shoulder_pitch_link"/>
-    <origin xyz="0 -0.2015 0.1220" rpy="0 0 0"/>
+    <origin xyz="0 -0.1700 0.2110" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
     <limit lower="-3.1400" upper="1.2200" effort="200.0" velocity="8.0"/>
     <safety_controller soft_lower_limit="-3.1400" soft_upper_limit="1.0500" k_position="100.0" k_velocity="1.5"/>
@@ -571,23 +460,23 @@
   </joint>
   <link name="r_upper_arm">
     <inertial>
-      <origin xyz="0 0 -0.1590" rpy="0 0 0"/>
-      <mass value="2.3436"/>
-      <inertia ixx="0.021099" iyy="0.021099" izz="0.002700" ixy="0" ixz="0" iyz="0"/>
+      <origin xyz="0 0 -0.1325" rpy="0 0 0"/>
+      <mass value="2.1840"/>
+      <inertia ixx="0.013569" iyy="0.013569" izz="0.001577" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
-      <origin xyz="0 0 -0.1590" rpy="0 0 0"/>
+      <origin xyz="0 0 -0.1325" rpy="0 0 0"/>
       <geometry>
-        <cylinder radius="0.0480" length="0.3180"/>
+        <cylinder radius="0.0380" length="0.2650"/>
       </geometry>
       <material name="r_upper_arm">
         <color rgba="0.20 0.58 0.75 1"/>
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0 -0.1590" rpy="0 0 0"/>
+      <origin xyz="0 0 -0.1325" rpy="0 0 0"/>
       <geometry>
-        <cylinder radius="0.0480" length="0.3180"/>
+        <cylinder radius="0.0380" length="0.2650"/>
       </geometry>
     </collision>
   </link>
@@ -602,13 +491,13 @@
   <link name="r_forearm">
     <inertial>
       <origin xyz="0 0 -0.1325" rpy="0 0 0"/>
-      <mass value="1.3392"/>
-      <inertia ixx="0.008373" iyy="0.008373" izz="0.001071" ixy="0" ixz="0" iyz="0"/>
+      <mass value="1.2480"/>
+      <inertia ixx="0.007708" iyy="0.007708" izz="0.000809" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
       <origin xyz="0 0 -0.1325" rpy="0 0 0"/>
       <geometry>
-        <cylinder radius="0.0400" length="0.2650"/>
+        <cylinder radius="0.0360" length="0.2650"/>
       </geometry>
       <material name="r_forearm">
         <color rgba="0.58 0.82 0.92 1"/>
@@ -617,14 +506,14 @@
     <collision>
       <origin xyz="0 0 -0.1325" rpy="0 0 0"/>
       <geometry>
-        <cylinder radius="0.0400" length="0.2650"/>
+        <cylinder radius="0.0360" length="0.2650"/>
       </geometry>
     </collision>
   </link>
   <joint name="r_elbow" type="revolute">
     <parent link="r_upper_arm"/>
     <child link="r_forearm"/>
-    <origin xyz="0 0 -0.3180" rpy="0 0 0"/>
+    <origin xyz="0 0 -0.2650" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
     <limit lower="-2.6200" upper="0.8700" effort="200.0" velocity="8.0"/>
     <safety_controller soft_lower_limit="-2.6200" soft_upper_limit="0.0000" k_position="100.0" k_velocity="1.5"/>
@@ -639,7 +528,7 @@
   <joint name="r_wrist_yaw" type="revolute">
     <parent link="r_forearm"/>
     <child link="r_wrist_yaw_link"/>
-    <origin xyz="0 0 -0.2090" rpy="0 0 0"/>
+    <origin xyz="0 0 -0.2060" rpy="0 0 0"/>
     <axis xyz="0 0 1"/>
     <limit lower="-1.5700" upper="1.5700" effort="200.0" velocity="8.0"/>
     <safety_controller soft_lower_limit="-1.5700" soft_upper_limit="1.5700" k_position="100.0" k_velocity="1.5"/>
@@ -661,30 +550,30 @@
   </joint>
   <link name="r_hand">
     <inertial>
-      <origin xyz="0 0 -0.1045" rpy="0 0 0"/>
-      <mass value="0.5022"/>
-      <inertia ixx="0.001895" iyy="0.002073" izz="0.000312" ixy="0" ixz="0" iyz="0"/>
+      <origin xyz="0 0 -0.1055" rpy="0 0 0"/>
+      <mass value="0.4680"/>
+      <inertia ixx="0.001799" iyy="0.001965" izz="0.000291" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
-      <origin xyz="0 0 -0.1045" rpy="0 0 0"/>
+      <origin xyz="0 0 -0.1055" rpy="0 0 0"/>
       <geometry>
-        <box size="0.0765 0.0400 0.2090"/>
+        <box size="0.0765 0.0400 0.2110"/>
       </geometry>
       <material name="r_hand">
         <color rgba="0.10 0.38 0.55 1"/>
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0 -0.1045" rpy="0 0 0"/>
+      <origin xyz="0 0 -0.1055" rpy="0 0 0"/>
       <geometry>
-        <box size="0.0765 0.0400 0.2090"/>
+        <box size="0.0765 0.0400 0.2110"/>
       </geometry>
     </collision>
   </link>
   <joint name="r_wrist_roll" type="revolute">
     <parent link="r_wrist_pitch_link"/>
     <child link="r_hand"/>
-    <origin xyz="0 0 -0.0560" rpy="0 0 0"/>
+    <origin xyz="0 0 -0.0590" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
     <limit lower="-1.5700" upper="1.5700" effort="200.0" velocity="8.0"/>
     <safety_controller soft_lower_limit="-1.5700" soft_upper_limit="1.5700" k_position="100.0" k_velocity="1.5"/>
@@ -722,8 +611,8 @@
   <link name="r_thigh">
     <inertial>
       <origin xyz="0 0 -0.2120" rpy="0 0 0"/>
-      <mass value="8.3700"/>
-      <inertia ixx="0.133180" iyy="0.133180" izz="0.015572" ixy="0" ixz="0" iyz="0"/>
+      <mass value="7.8000"/>
+      <inertia ixx="0.124110" iyy="0.124110" izz="0.014512" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
       <origin xyz="0 0 -0.2120" rpy="0 0 0"/>
@@ -752,8 +641,8 @@
   <link name="r_shank">
     <inertial>
       <origin xyz="0 0 -0.2120" rpy="0 0 0"/>
-      <mass value="3.8921"/>
-      <inertia ixx="0.060741" iyy="0.060741" izz="0.004865" ixy="0" ixz="0" iyz="0"/>
+      <mass value="3.6270"/>
+      <inertia ixx="0.056604" iyy="0.056604" izz="0.004534" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
       <origin xyz="0 0 -0.2120" rpy="0 0 0"/>
@@ -796,23 +685,23 @@
   </joint>
   <link name="r_foot">
     <inertial>
-      <origin xyz="0 0 -0.0350" rpy="0 0 0"/>
-      <mass value="1.2137"/>
-      <inertia ixx="0.001527" iyy="0.007598" izz="0.008134" ixy="0" ixz="0" iyz="0"/>
+      <origin xyz="0.0695 0 -0.0350" rpy="0 0 0"/>
+      <mass value="1.1310"/>
+      <inertia ixx="0.001423" iyy="0.006400" izz="0.006899" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
-      <origin xyz="0 0 -0.0350" rpy="0 0 0"/>
+      <origin xyz="0.0695 0 -0.0350" rpy="0 0 0"/>
       <geometry>
-        <box size="0.2650 0.1010 0.0700"/>
+        <box size="0.2510 0.1010 0.0700"/>
       </geometry>
       <material name="r_foot">
         <color rgba="0.10 0.38 0.55 1"/>
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0 -0.0350" rpy="0 0 0"/>
+      <origin xyz="0.0695 0 -0.0350" rpy="0 0 0"/>
       <geometry>
-        <box size="0.2650 0.1010 0.0700"/>
+        <box size="0.2510 0.1010 0.0700"/>
       </geometry>
     </collision>
   </link>

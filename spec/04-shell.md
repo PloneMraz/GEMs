@@ -8,7 +8,7 @@ Sources are numbered as in [`hardware/mechanical`](../hardware/mechanical/README
 
 **Where a fall lands: certified protectors, held at EN 1621-1 Level 2** (provisional). In simulated falls of a 42 kg humanoid, damage "occurs mainly on the sides of the body" and high stress appears "near major joints, which tend to protrude and make early contact during a fall" [23]. **TM.**
 
-| Zone | Bought candidate | Anchor | Thickness | Mass |
+| Zone | Bought | Anchor | Thickness | Mass |
 |---|---|---|---|---|
 | Knees, elbows (4) | D3O Diablo L2 elbow/knee, 227 × 144 mm [35] | EN 1621-1 Level 2 | 9.5 mm | 106 g each |
 | Shoulders (2) | D3O Diablo L2 shoulder, 195 × 144 mm [35] | EN 1621-1 Level 2 | 9.5 mm | 95 g each |
@@ -16,11 +16,15 @@ Sources are numbered as in [`hardware/mechanical`](../hardware/mechanical/README
 | Back (1) | D3O BP4 L1, size M, 496 × 259 mm [37] | EN 1621-2 Level 1 | 16 mm | 336 g |
 | **The set** | | | | **1.10 kg** |
 
+They are GEMs-v0's since 2026-12-25 (Plone, [plan D-20](../plan/PLAN.md#3-decisions-that-block-everything-else)); the level they are held at stays provisional until a fall model sizes it. Their maker states no highest temperature for them, and they lie over modules that reach 100 °C.
+
 EN 1621-1 drops 5 kg onto the protector at no more than 50 J and passes Level 2 at a mean transmitted force under 20 kN [38][39] — read from a test house's summary, not from the standard. **Whether that stands for a fall of an 82.9 kg body is not shown.** In simulation the hands meet the floor at up to 4.8 m/s, 6.1 after a recovery step that was not enough, and the head at up to 1.6 falling straight forward, 2.6 with an earlier layout, and 2.8 diagonally ([falls](../hardware/simulation/README.md#how-it-falls)); no force has been computed. **The head has no protector declared**, and falling forward it still strikes: open.
 
 **Kneeling.** The body works on one knee by preference ([02.6](02-structure-and-motion.md#static-holds)), so a knee's pad also carries a static load: up to the whole body's 0.81 kN, 0.93 with 12 kg. What carries it — the protector, a pad of its own or a cap on the structure — is `⟦IMPL⟧`, plan M-8.
 
-**At pinch points, and between the cover and hot modules: foam.** A bought candidate, Rogers PORON XRD, 0.14–0.40 kg/m² per millimetre of thickness [14]. Thickness and area are `⟦IMPL⟧`.
+**At pinch points, and between the cover and hot modules: foam**, Rogers BISCO HT-800, a silicone, **3.18 mm** thick, 1.12 kg/m² (Plone, 2026-12-25, plan D-20) [56]. It bears −55 to 200 °C and is UL 94 V-0. PORON XRD, the candidate before it, is a urethane; other PORON foams are held to 90 °C in continuous use [57], and a module's housing may reach 100. The area is `⟦IMPL⟧`.
+
+**Foam alone does not make a safe surface.** By our own reckoning, with a module at 100 °C, a room at 40, foam and cover touching each other and the module, and 10 W/m²K outside, the plastic settles at about 80 to 83 °C: under the temperature at which it bends, and far over the 48 °C a hand may touch ([4.8](#48-ventilation-and-surface-temperature)). So the foam keeps parts apart where they must meet, and the air that flows between cover and module has to do the cooling.
 
 ## 4.2 Cover
 

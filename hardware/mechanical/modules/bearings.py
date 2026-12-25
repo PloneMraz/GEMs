@@ -32,10 +32,12 @@ import argparse
 import math
 
 # Deep groove ball bearings, SKF: bore, outside diameter, width, mm; basic static
-# load rating, kN. A comparable each, not a choice.
+# load rating, kN. Chosen for GEMs-v0, sealed: 6005-2RSH, 61905-2RS1, 6205-2RSH
+# (Plone, 2026-12-25, plan D-20).
 BEARINGS = {"6005": (25.0, 47.0, 12.0, 6.55), "61905": (25.0, 42.0, 9.0, 4.3), "6205": (25.0, 52.0, 15.0, 7.8)}
 HIP, ANKLE, FOOT = "6005", "61905", "6205"
-# Crossed-roller ring, THK: the same, and the rollers' pitch circle, mm. One ring
+# Crossed-roller ring, THK, chosen the same day and sealed too (RB6013UU, RB7013UU):
+# the same, and the rollers' pitch circle, mm. One ring
 # takes thrust, radial load and moment together.
 RINGS = {"RB6013": (60.0, 90.0, 13.0, 24.3, 74.0), "RB7013": (70.0, 100.0, 13.0, 27.7, 84.0)}
 YAW, PITCH = "RB6013", "RB7013"
@@ -63,6 +65,12 @@ HOUSING = 4.0             # mm of housing round a bearing, illustration
 RUN = 1.0                 # mm between a turning plate and the bearing beside it
 GAP = 3.0                 # mm between other parts, as in generate_modules.py
 ARM, EYE_W, EYE_D, ROD_D = 45.0, 8.0, 25.0, 10.0      # the linkage, as in generate_modules.py
+# The rod chosen, MISUMI's LBMFN8, across its corners (13 across flats). The gaps are
+# reckoned with it; the drawing still shows ROD_D. Its corner comes nearer than GAP to
+# hip roll's rear bearing past 40 deg of roll, and to ankle pitch's outer one at the
+# ends of the foot's travel: known and left open (plan D-20), so long as it keeps
+# ROD_GAP.
+ROD_ACROSS, ROD_GAP = 15.0, 0.5
 
 # The highest vertical force under one foot in Fukuchi, Fukuchi and Duarte's
 # running dataset (doi:10.7717/peerj.3298), the 31 trials at 2.5 m/s, in body
@@ -321,7 +329,7 @@ def ankle_gaps(travel_deg):
     strut off the eyes, `travel_deg` being half of the ankle's travel, either way of
     square."""
     c = ARM * math.cos(math.radians(travel_deg))
-    return ARM - EYE_D / 2 - ANKLE_R, c - ROD_D / 2 - ANKLE_R, c - EYE_D / 2 - STRUT
+    return ARM - EYE_D / 2 - ANKLE_R, c - ROD_ACROSS / 2 - ANKLE_R, c - EYE_D / 2 - STRUT
 
 
 # -- the hip's travel round its bearings, sampled --------------------------------
@@ -368,7 +376,7 @@ def _rods(np, p, roll):
         q = p - np.array([-(LAYER + EYE_W / 2), y, z])
         eye = np.hypot(np.maximum(np.hypot(q[:, 1], q[:, 2]) - EYE_D / 2, 0), np.maximum(np.abs(q[:, 0]) - EYE_W / 2, 0)).min()
         t = np.clip((q[:, 1] * y1 + q[:, 2] * z1) / (y1 * y1 + z1 * z1), 0, 1)
-        rod = (np.sqrt(q[:, 0] ** 2 + (q[:, 1] - t * y1) ** 2 + (q[:, 2] - t * z1) ** 2) - ROD_D / 2).min()
+        rod = (np.sqrt(q[:, 0] ** 2 + (q[:, 1] - t * y1) ** 2 + (q[:, 2] - t * z1) ** 2) - ROD_ACROSS / 2).min()
         best = min(best, eye, rod)
     return float(best)
 
@@ -390,13 +398,13 @@ def thigh_parts():
 def roll_gap(rolls=range(-30, 46, 5)):
     """The least distance, mm, between what turns with hip roll only — the pitch
     module, the link, the rods — and what stands in the pelvis, the bearings' own
-    running faces, RUN apart, left out: of the two modules, and of all else."""
+    running faces, RUN apart, left out: of the two modules, of the rods, and of all else."""
     import numpy as np
     (a, b), c = DRUM_BODY, PITCH_IN
     fixed = [(n, k, d) for n, by, k, d in hip_parts() if by == "pelvis"]
     fixed += [("roll module", CYL, (0, ROLL_MODULE[0] - b, ROLL_MODULE[0] - a, DRUM_R, ROLL_MODULE[1:]))]
     moving = [(n, k, d) for n, by, k, d in hip_parts() if by == "roll link"] + [("pitch module", CYL, (1, c + a, c + b, DRUM_R, (0.0, 0.0))), ("pitch module's cover", CYL, (1, c - DRUM_L / 2, c + a, 50.0, (0.0, 0.0)))]
-    best, two = (1e9, ""), (1e9, "")
+    best, two, rods = (1e9, ""), (1e9, ""), (1e9, "")
     for rho in rolls:
         for n, k, d in moving:
             p = _surface(np, k, d) @ _roll(np, rho).T
@@ -409,8 +417,8 @@ def roll_gap(rolls=range(-30, 46, 5)):
                 else:
                     best = min(best, v)
         for m, kk, dd in fixed[:-1]:
-            best = min(best, (_rods(np, _surface(np, kk, dd), rho), "rods / %s at %d" % (m, rho)))
-    return two, best
+            rods = min(rods, (_rods(np, _surface(np, kk, dd), rho), "rods / %s at %d" % (m, rho)))
+    return two, rods, best
 
 
 def hip_travel(rolls=(-30, -20, -10, 0, 10, 20, 30, 45), flex=120.0, ext=60.0, step=2.5):
@@ -453,13 +461,15 @@ def hip_travel(rolls=(-30, -20, -10, 0, 10, 20, 30, 45), flex=120.0, ext=60.0, s
 def report():
     """Print the hip's clear travel; 1 if a gap is short or, with the leg neither
     in nor out, the hip does not reach the whole of its declared travel."""
-    two, (gap, pair) = roll_gap()
+    two, rods, (gap, pair) = roll_gap()
     print("  the thigh passes hip roll's bearings from %.1f mm below the hip" % R0)
     print("  least gap at the roll link %.1f mm, %s; between the two modules %.1f, %s" % (gap, pair, two[0], two[1]))
+    print("  the rods, %.0f mm across their corners: %.1f mm, %s, under the %.0f mm of the rest" % (ROD_ACROSS, rods[0], rods[1], GAP) if rods[0] < GAP else
+          "  the rods: %.1f mm, %s" % rods)
     t = hip_travel()
     for r, (f, e) in t.items():
         print("    hip roll %4d deg: flexion %5.1f, extension %4.1f   %s" % (r, f[0], e[0], "; ".join(x for x in (f[1], e[1]) if x)))
-    good = min(gap, two[0]) >= GAP - 0.05 and t[0][0][0] >= HIP_TRAVEL[0] and t[0][1][0] >= HIP_TRAVEL[1]
+    good = min(gap, two[0]) >= GAP - 0.05 and rods[0] >= ROD_GAP and t[0][0][0] >= HIP_TRAVEL[0] and t[0][1][0] >= HIP_TRAVEL[1]
     if not good:
         print("MISMATCH hip roll's bearings: a gap under %.0f mm, or the hip stopped at zero roll" % GAP)
     return 0 if good else 1

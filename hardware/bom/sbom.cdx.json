@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-24T23:47:21Z",
+    "timestamp": "2026-12-25T00:12:49Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -151,7 +151,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/modules/bearings.py",
       "name": "hardware/mechanical/modules/bearings.py",
-      "version": "sha256:53bc8da8cee5",
+      "version": "sha256:9b1aaa9567ef",
       "description": "Joint bearings: places, loads and clearances",
       "supplier": {
         "name": "Plone Mraz"
@@ -166,7 +166,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "53bc8da8cee5619f0edbf1f8c9dad24329376452900a9d3ed8103fc5d61f2850"
+          "content": "9b1aaa9567ef65968ba4f6263ce31f1d3e854a23bc38e5896ce48285bd5e9e5e"
         }
       ],
       "scope": "excluded",
@@ -181,7 +181,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/modules/generate_modules.py",
       "name": "hardware/mechanical/modules/generate_modules.py",
-      "version": "sha256:9051edecdb6e",
+      "version": "sha256:bcfd1f76a18e",
       "description": "Joint modules, layout and generator in CAD (FreeCAD)",
       "supplier": {
         "name": "Plone Mraz"
@@ -196,7 +196,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "9051edecdb6ea9b381ca1a2eb0a2ac2e9b97c2cb0212688d9db29f4380eb0dc6"
+          "content": "bcfd1f76a18eb748ac506331729fb211b98561d6716e8b45d058d724debeb417"
         }
       ],
       "scope": "excluded",
@@ -361,7 +361,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:541ad23f69a9",
+      "version": "sha256:8d35700ba1fe",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -376,7 +376,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "541ad23f69a986c41cfd57e05f33e31df3a457468286bb8da305c0514a020565"
+          "content": "8d35700ba1fe737ab0c777cbd74390d153bf8bfbc5fdfbd02118e53673d43c98"
         }
       ],
       "scope": "excluded",

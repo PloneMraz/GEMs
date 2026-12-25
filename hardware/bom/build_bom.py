@@ -155,8 +155,11 @@ JOINED = {"hip_pitch": ("Holding plate, module housing", "1.5 mm steel, on the h
 SCREW_NOTE = "ISO 4762 socket head cap screws, class 12.9 (plan D-18); lengths from the CAD; the module makers state no tightening torque"
 LINK_CHILDREN = [
     (11, "Crank set, 1:1 linkage", "MFG", "MAKE", "1"),
-    (12, "Rod with two rod ends, 1:1 linkage", "OTS", "BUY", "2"),
+    (12, "Rod end pair, right- and left-hand, 1:1 linkage", "OTS", "BUY", "2"),
+    (16, "Rod, tapped right- and left-hand, 1:1 linkage", "OTS", "BUY", "2"),
 ]
+ROD_END_KG = 0.030        # SKF SA 8 C, one
+ROD_MM = {"hip_roll": 78, "ankle_pitch": 140}     # the rod, with 12 mm of each rod end screwed in
 
 # Software carried as virtual part numbers: each image is a child of the board
 # it is programmed into, so a shipped body records which image it carries.
@@ -184,8 +187,9 @@ CONSUMABLES = [
     ("GEM-50010", "Threadlocker, medium strength", "ML"),
     ("GEM-50030", "Thermal interface material", "G"),
     ("GEM-50040", "Adhesive, shell layer bonding", "ML"),
-    ("GEM-50050", "Cable ties and heat-shrink", "SET"),
+    ("GEM-50050", "Cable ties", "SET"),
     ("GEM-50060", "Shipping crate and packaging", "SET"),
+    ("GEM-50070", "Heat-shrink tubing, adhesive-lined", "SET"),
 ]
 
 
@@ -306,9 +310,12 @@ def build(version="v0"):
                              req="ISO 8734, hardened steel, %g mm; %g mm deep in the module's output, on %g mm; carries what the screws' friction does not at %g Nm" % (d, depth, pcd, sz.module(name)[2]),
                              notes="length and fit from the CAD"), str(n))
         for off, desc, cat, mb, q in LINK_CHILDREN if name in LINKED[version] else ():
-            kw = dict(req="rods: " + LINKED[version][name] if off == 12 else "arm 45 mm, a choice")
+            kw = {11: dict(req="arm 45 mm, a choice"),
+                  12: dict(req="rods: " + LINKED[version][name], mass="%.3f" % (2 * ROD_END_KG), basis="datasheet: SKF SA 8 C, 30 g each"),
+                  16: dict(req="M8, %d mm; the rods' load, GEM-2%02d12" % (ROD_MM[name], idx),
+                           notes="13 mm across flats; mass not stated by the maker")}[off]
             b.use(pn, b.part("GEM-2%02d%02d" % (idx, off), "%s, %s" % (desc, name.replace("_", " ")), cat, mb,
-                             uom="SET" if off == 11 else "EA", ref="hardware/mechanical/modules", **kw), q)
+                             uom="EA" if off == 16 else "SET", ref="hardware/mechanical/modules", **kw), q)
         if name in AXIS_BEARING:
             q, load, kg, model = AXIS_BEARING[name]
             b.use(pn, b.part("GEM-2%02d13" % idx, "Bearing, joint axis, %s" % name.replace("_", " "), "OTS", "BUY",
@@ -355,7 +362,8 @@ def build(version="v0"):
     b.use(head, b.part("GEM-11100", "Head sensor interface set", "OTS", "BUY", uom="SET",
                        mass=SOURCED_MASS["GEM-11100"][0], basis=SOURCED_MASS["GEM-11100"][1],
                        level="L0", ref="plan E-6",
-                       notes="bought interface boards for the head sensors: which, IMPL (plan E-6)"))
+                       notes="bought interface boards for the head sensors: which, IMPL (plan E-6)" + ("" if v1 else
+                             "; OPEN: that the depth camera runs through the candidate is not confirmed (plan D-20)")))
 
     neck = b.part("GEM-12000", "Neck assembly", "ASSY", "MAKE", level="L1", ref="hardware/kinematics.md 1")
     b.use(top, neck)
@@ -454,7 +462,7 @@ def build(version="v0"):
         ("GEM-13250", "SDR front-end, 2 ch x 56 MHz", "OTS", "L1", "spec 05.3", "16 bit I/Q", ""),
         ("GEM-13260", "On-board computer (OBC), link-loss kernel", "OTS", "L0", "spec 07.5; plan D-13", "",
          "a small computer of its own, bought; stands by while the IPC is online; mass not found"),
-        ("GEM-13280", "Stop request button", "OTS", "L0", "spec 07.8; plan D-15", "two contacts, wired to the real-time computer apart from the microphones; cuts no power",
+        ("GEM-13280", "Stop request button", "OTS", "L0", "spec 07.8; plan D-15, D-20", "two contacts, one opening as the other closes, wired to the real-time computer apart from the microphones; cuts no power",
          "its place on the body: IMPL; not an emergency stop device in the sense of ISO 13850"),
         ("GEM-13261", "Carrier board of the OBC", "OTS", "L0", "spec 07.5; plan D-13", "two network ports; 12 V",
          "mass not found"),
@@ -554,7 +562,7 @@ def build(version="v0"):
     b.use(shell, b.part("GEM-18110", "Impact padding, foam, pinch points and heat break", "MATL", "BUY",
                         uom="M2", level="L2", ref="spec 04.1",
                         req="pinch points; " + ("armour shell <= 70 C over hot modules (spec 04.1)" if v1 else "heat break between cover and hot modules (spec 04.1)"),
-                        notes="areal density IMPL: thickness not set; candidates in avl.csv"),
+                        notes="areal density IMPL: thickness not set; candidates in avl.csv" if v1 else "3.18 mm, 1.12 kg/m2 by the data sheet in avl.csv (plan D-20); the area is IMPL"),
           "", "coverage IMPL (plan M-8)")
     b.use(shell, b.part("GEM-18120", "Impact protector set, knees, elbows, shoulders, hips, back",
                         "OTS", "BUY", uom="SET", mass="1.10",
@@ -752,10 +760,11 @@ def build_mbom(b, roots):
                      ("Holding plate", "Bolt the holding plate to the housing's front; set the module to the joint's axis, then clamp the tabs", None),
                      ("Coupling", "Bolt the coupling to the output, then to what it turns", None),
                      ("Crank set", "Fit cranks to the output and to the joint", None),
-                     ("Rod with", "Fit rods between the cranks; set both to one length", None),
+                     ("Rod end pair", "Screw a right- and a left-hand rod end into each rod; set both rods to one length", None),
+                     ("Rod, tapped", "Fit the rods between the cranks; lock their nuts", None),
                      ("Fastener set", "Fasten and torque to drawing", "GEM-50010")]
             have = [b.parts[l["child"]]["description"] for l in children[asm]]
-            steps = [x for x in steps if x[0] not in ("Dowel pin", "Bearing, joint axis", "Holding plate", "Coupling", "Crank set", "Rod with", "Joint torque sensor") or any(d.startswith(x[0]) for d in have)]
+            steps = [x for x in steps if x[0] not in ("Dowel pin", "Bearing, joint axis", "Holding plate", "Coupling", "Crank set", "Rod end pair", "Rod, tapped", "Joint torque sensor") or any(d.startswith(x[0]) for d in have)]
             for key, text, cons in steps:
                 l = line(asm, key)
                 op(asm, "WC-JNT", text, l["child"], l["qty"], l["qty_basis"])
@@ -804,8 +813,8 @@ def build_mbom(b, roots):
             op(asm, wc, "(consumable) %s" % b.parts["GEM-50040"]["description"],
                "GEM-50040", "", AS_CONSUMED)
         if asm == "GEM-19000":
-            op(asm, wc, "(consumable) %s" % b.parts["GEM-50050"]["description"],
-               "GEM-50050", "", AS_CONSUMED)
+            for cons in ("GEM-50050", "GEM-50070"):
+                op(asm, wc, "(consumable) %s" % b.parts[cons]["description"], cons, "", AS_CONSUMED)
         if wc == "WC-SUB" or asm == "GEM-10000":
             op(asm, wc, "(consumable) %s" % b.parts["GEM-50010"]["description"],
                "GEM-50010", "", AS_CONSUMED)

@@ -141,7 +141,7 @@ In command, the OBC MUST:
 
 **A stop is a command to the whole body, not a cut in its supply** (Plone, 2026-12-24, plan D-15). The body goes to one fixed, safe posture; then the motors alone lose their power. The senses, the computers and the link keep theirs, and the unit ends in the resting state of [03.4](03-energy.md#34-power-states).
 
-**Who orders it.** The Main Controller, for its own body. A person near the unit asks it by voice, or, where the unit cannot take the words in, by the **stop request button** on the body. The button cuts nothing: it sends a request, by a path that does not pass through the microphones.
+**Who orders it.** The Main Controller, for its own body. A person near the unit asks it by voice, or, where the unit cannot take the words in, by the **stop request button** on the body. The button cuts nothing: it sends a request, by a path that does not pass through the microphones. It is a flush button that springs back, ringed in blue (EAO 82-5153.1124; Plone, 2026-12-25, plan D-20): it does not look like an emergency stop, and it is harder to press by accident than a raised one. One contact opens as the other closes, so a broken wire or a stuck contact shows itself and is not taken for a press.
 
 | When the button is pressed | What follows |
 |---|---|

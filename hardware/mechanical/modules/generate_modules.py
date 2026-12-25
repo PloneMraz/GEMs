@@ -179,7 +179,7 @@ REMOTE = {"hip_roll": tuple(a + b for a, b in zip(HIP, br.ROLL_MODULE)), "ankle_
 # one on the ankle. A crank arm of ARM mm (a choice); the arms square to the rods
 # at the middle of the travel; a rod end's eye as SKF's SA 8 C, 8 mm wide and 25
 # across; a crank plate as thick as the eye is wide (illustration).
-ARM, EYE_W, EYE_D, ROD_D, PLATE = br.ARM, br.EYE_W, br.EYE_D, br.ROD_D, 8.0      # the rod's 10 mm is illustration
+ARM, EYE_W, EYE_D, ROD_D, PLATE = br.ARM, br.EYE_W, br.EYE_D, br.ROD_D, 8.0      # the rod's 10 mm is illustration: the one chosen is 13 across flats (bearings.py, ROD_ACROSS)
 SOLE_MIN = 15.0           # mm kept under the lowest module for the sole and its sensing, a choice
 
 
@@ -735,7 +735,8 @@ def build(mode, out, mesh):
     hang = min(m["centre"][1] - MODULES[m["module"]]["length" if m["out"][1] else "od"] / 2 for m in rows if m["name"] in ("l_elbow", "l_wrist_yaw", "l_wrist_pitch", "l_wrist_roll")) - HIP[1] - br.PITCH_ARM[1]
     ok("thigh's arm off the wrist", "%.1f" % hang, ">= %.0f mm" % GAP, hang >= GAP)
     gaps = br.ankle_gaps(math.degrees(ankle_travel()[1] - ankle_travel()[0]) / 2)
-    ok("ankle bearing off the rods", "%.1f" % min(gaps), ">= %.0f mm" % GAP, min(gaps) >= GAP)
+    ok("ankle bearing off the eyes", "%.1f" % min(gaps[0], gaps[2]), ">= %.0f mm" % GAP, min(gaps[0], gaps[2]) >= GAP)
+    ok("ankle bearing off the rods", "%.1f" % gaps[1], ">= %.1f mm" % br.ROD_GAP, gaps[1] >= br.ROD_GAP)     # across the corners of the one chosen
     for what, _, rated, kn, least in br.loads(asz):
         ok("%s bearing, kN" % what, "%.2f" % kn, "<= %.2f" % (rated / least), kn * least <= rated)
     lim = [math.degrees(v) for v in gu.MECH["hip_pitch"]]

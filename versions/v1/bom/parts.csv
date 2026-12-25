@@ -12,8 +12,9 @@ GEM-40100,A,"Kernel image, on-board computer",SW,MAKE,EA,,,TM,L0,CONCEPT,spec 07
 GEM-50010,A,"Threadlocker, medium strength",CONS,BUY,ML,,,TM,L0,CONCEPT,MBOM only,,
 GEM-50030,A,Thermal interface material,CONS,BUY,G,,,TM,L0,CONCEPT,MBOM only,,
 GEM-50040,A,"Adhesive, shell layer bonding",CONS,BUY,ML,,,TM,L0,CONCEPT,MBOM only,,
-GEM-50050,A,Cable ties and heat-shrink,CONS,BUY,SET,,,TM,L0,CONCEPT,MBOM only,,
+GEM-50050,A,Cable ties,CONS,BUY,SET,,,TM,L0,CONCEPT,MBOM only,,
 GEM-50060,A,Shipping crate and packaging,CONS,BUY,SET,,,TM,L0,CONCEPT,MBOM only,,
+GEM-50070,A,"Heat-shrink tubing, adhesive-lined",CONS,BUY,SET,,,TM,L0,CONCEPT,MBOM only,,
 GEM-20100,A,"Joint assembly, hip pitch",ASSY,MAKE,EA,,,TM,L1,CONCEPT,hardware/kinematics.md 1,,
 GEM-20110,A,"Actuator module (motor, reducer, encoders, drive board), hip pitch",OTS,BUY,EA,2.211,datasheet: ENCOS EC-A10020-P2-24,TM,L2,CONCEPT,plan D-2; hardware/electrical 2,181 Nm peak at 102.3 kg of body (spec 02.6),"D-2: ENCOS EC-A10020-P2-24 declared at this joint (spec 02.6), 330/100 Nm peak/continuous, 123 rpm at 48 V; alternates in avl.csv; not procured; reducer class per hardware/mechanical 2: cycloidal or planetary"
 GEM-20106,A,"Joint torque sensor, hip pitch",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 05.3; spec 06.6,,
@@ -27,7 +28,8 @@ GEM-20206,A,"Joint torque sensor, hip roll",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 05.3
 GEM-20208,A,"Adapter, module to structure, 7075-T6, hip roll",MFG,MAKE,EA,,,TM,L0,CONCEPT,hardware/mechanical 1,,
 GEM-20209,A,"Fastener set, hip roll",OTS,BUY,SET,,,TM,L0,CONCEPT,plan M-3,,
 GEM-20211,A,"Crank set, 1:1 linkage, hip roll",MFG,MAKE,SET,,,TM,L0,CONCEPT,hardware/mechanical/modules,"arm 45 mm, a choice",
-GEM-20212,A,"Rod with two rod ends, 1:1 linkage, hip roll",OTS,BUY,EA,,,TM,L0,CONCEPT,hardware/mechanical/modules,"rods: 1.97 kN each at 177 Nm on 45 mm cranks, 2.48 at the ends of the travel, 4.62 at the module's 330 Nm",
+GEM-20212,A,"Rod end pair, right- and left-hand, 1:1 linkage, hip roll",OTS,BUY,SET,0.060,"datasheet: SKF SA 8 C, 30 g each",TM,L0,CONCEPT,hardware/mechanical/modules,"rods: 1.97 kN each at 177 Nm on 45 mm cranks, 2.48 at the ends of the travel, 4.62 at the module's 330 Nm",
+GEM-20216,A,"Rod, tapped right- and left-hand, 1:1 linkage, hip roll",OTS,BUY,EA,,,TM,L0,CONCEPT,hardware/mechanical/modules,"M8, 78 mm; the rods' load, GEM-20212",13 mm across flats; mass not stated by the maker
 GEM-20213,A,"Bearing, joint axis, hip roll",OTS,BUY,EA,0.078,datasheet: SKF 6005,TM,L0,CONCEPT,hardware/mechanical/modules,"3.45 kN static each, one before and one behind the hip",
 GEM-20300,A,"Joint assembly, hip yaw",ASSY,MAKE,EA,,,TM,L1,CONCEPT,hardware/kinematics.md 1,,
 GEM-20310,A,"Actuator module (motor, reducer, encoders, drive board), hip yaw",OTS,BUY,EA,0.485,datasheet: ENCOS EC-A4315-P2-36,TM,L2,CONCEPT,plan D-2; hardware/electrical 2,63 Nm peak at 102.3 kg of body (spec 02.6),"D-2: ENCOS EC-A4315-P2-36 declared at this joint (spec 02.6), 75/25 Nm peak/continuous, 117 rpm at 48 V; alternates in avl.csv; not procured; reducer class per hardware/mechanical 2: cycloidal or planetary"
@@ -47,7 +49,8 @@ GEM-20506,A,"Joint torque sensor, ankle pitch",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 0
 GEM-20508,A,"Adapter, module to structure, 7075-T6, ankle pitch",MFG,MAKE,EA,,,TM,L0,CONCEPT,hardware/mechanical 1,,
 GEM-20509,A,"Fastener set, ankle pitch",OTS,BUY,SET,,,TM,L0,CONCEPT,plan M-3,,
 GEM-20511,A,"Crank set, 1:1 linkage, ankle pitch",MFG,MAKE,SET,,,TM,L0,CONCEPT,hardware/mechanical/modules,"arm 45 mm, a choice",
-GEM-20512,A,"Rod with two rod ends, 1:1 linkage, ankle pitch",OTS,BUY,EA,,,TM,L0,CONCEPT,hardware/mechanical/modules,"rods: 2.35 kN each at 212 Nm on 45 mm cranks, 3.06 at the ends of the travel, 4.63 at the module's 320 Nm",
+GEM-20512,A,"Rod end pair, right- and left-hand, 1:1 linkage, ankle pitch",OTS,BUY,SET,0.060,"datasheet: SKF SA 8 C, 30 g each",TM,L0,CONCEPT,hardware/mechanical/modules,"rods: 2.35 kN each at 212 Nm on 45 mm cranks, 3.06 at the ends of the travel, 4.63 at the module's 320 Nm",
+GEM-20516,A,"Rod, tapped right- and left-hand, 1:1 linkage, ankle pitch",OTS,BUY,EA,,,TM,L0,CONCEPT,hardware/mechanical/modules,"M8, 140 mm; the rods' load, GEM-20512",13 mm across flats; mass not stated by the maker
 GEM-20513,A,"Bearing, joint axis, ankle pitch",OTS,BUY,EA,0.045,datasheet: SKF 61905,TM,L0,CONCEPT,hardware/mechanical/modules,"2.25 kN static each, one on either side of the ankle",
 GEM-20600,A,"Joint assembly, ankle roll",ASSY,MAKE,EA,,,TM,L1,CONCEPT,hardware/kinematics.md 1,,
 GEM-20610,A,"Actuator module (motor, reducer, encoders, drive board), ankle roll",OTS,BUY,EA,0.485,datasheet: ENCOS EC-A4315-P2-36,TM,L2,CONCEPT,plan D-2; hardware/electrical 2,55 Nm peak at 102.3 kg of body (spec 02.6),"D-2: ENCOS EC-A4315-P2-36 declared at this joint (spec 02.6), 75/25 Nm peak/continuous, 117 rpm at 48 V; alternates in avl.csv; not procured; no reducer class assigned in hardware/mechanical 2; conflicts with the planetary module family of hardware/electrical 2"
@@ -156,7 +159,7 @@ GEM-13270,A,CAN to EtherCAT bridge,OTS,BUY,EA,0.0149,"ENCOS manual V3.13, EtherC
 GEM-13240,A,"Audit log storage, 2 TB",OTS,BUY,EA,0.009,Transcend MTE712P datasheet: 9 g,TM,L1,CONCEPT,spec 07.6,~1600 h full tier; keeps what it was given when power fails,in the real-time computer's M.2 slot; that it fits under the board not checked
 GEM-13250,A,"SDR front-end, 2 ch x 56 MHz",OTS,BUY,EA,,,TM,L1,CONCEPT,spec 05.3,16 bit I/Q,
 GEM-13260,A,"On-board computer (OBC), link-loss kernel",OTS,BUY,EA,,,TM,L0,CONCEPT,spec 07.5; plan D-13,,"a small computer of its own, bought; stands by while the IPC is online; mass not found"
-GEM-13280,A,Stop request button,OTS,BUY,EA,,,TM,L0,CONCEPT,spec 07.8; plan D-15,"two contacts, wired to the real-time computer apart from the microphones; cuts no power",its place on the body: IMPL; not an emergency stop device in the sense of ISO 13850
+GEM-13280,A,Stop request button,OTS,BUY,EA,,,TM,L0,CONCEPT,"spec 07.8; plan D-15, D-20","two contacts, one opening as the other closes, wired to the real-time computer apart from the microphones; cuts no power",its place on the body: IMPL; not an emergency stop device in the sense of ISO 13850
 GEM-13261,A,Carrier board of the OBC,OTS,BUY,EA,,,TM,L0,CONCEPT,spec 07.5; plan D-13,two network ports; 12 V,mass not found
 GEM-13300,A,Communications assembly,ASSY,MAKE,EA,,,TM,L1,CONCEPT,spec 01 Link,,
 GEM-13310,A,"mmWave uplink radio, 60 GHz",OTS,BUY,EA,,,TM,L1,CONCEPT,spec 01 Link,"~8 Gbps, ~1 ms PHY",

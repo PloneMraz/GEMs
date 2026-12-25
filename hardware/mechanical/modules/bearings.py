@@ -109,6 +109,7 @@ ROLL_MODULE = (-(WEB[1] - 7.0 - DRUM_L / 2), -12.0, 138.0)       # hip roll's mo
 PITCH_ARM, PITCH_ARM_X = (RING[1] + RUN, RING[1] + RUN + 12.0), (-25.0, 60.0)      # y from, to; x from, to: wider forward, where nothing stops it
 HIP_TRAVEL = (120.0, 50.0)                  # deg of flexion and extension declared, the URDF's
 KEEL = (78.0, 102.0)                        # y inward from the hip: a plate between the two hips, 24 thick
+LOCK, LOCK_R, LOCK_YAW = 0.0, 50.0, 0.0     # what a joint lock adds behind a large module, its radius, and behind hip yaw's: see place()
 PELVIS_Z = 75.0                             # the pelvis envelope's underside
 ROLL_MID = 7.5                              # deg, the middle of hip roll's travel, where the arms are square to the rods
 
@@ -144,6 +145,25 @@ FOOT_BR = BEARINGS[FOOT][1] / 2 + HOUSING
 BOX, CYL = "box", "cyl"
 
 
+def place(version):
+    """Set the hip for a version. GEMs-v0's modules carry joint locks, 20 mm behind
+    each large one (../frame): there hip pitch's module stands 16 mm further out, so
+    that its lock does not meet the other leg's, the keel is 20 thick, and hip roll's module
+    is 9 mm further out and 8 higher, clear of the wider drum and of trunk roll's
+    module; hip yaw's hangs 12 mm lower, all that the thigh's pack leaves its lock. GEMs-v1's locks are not placed; its hip is as before."""
+    global LOCK, LOCK_YAW, YAW_OUT, YAW_TOP, PITCH_IN, FACE, RING, FRONT, PITCH_ARM, KEEL, ROLL_MODULE
+    v0 = version == "v0"
+    LOCK, LOCK_YAW, PITCH_IN = (20.0, 12.0, 4.0) if v0 else (0.0, 0.0, -12.0)
+    YAW_OUT = -(R0 + LOCK_YAW + YAW_L)
+    YAW_TOP = YAW_OUT - 3.0
+    FACE = PITCH_IN + DRUM_L / 2
+    RING = (FACE + 1.0, FACE + 1.0 + RINGS[PITCH][2])
+    FRONT = FACE - 3.5
+    PITCH_ARM = (RING[1] + RUN, RING[1] + RUN + 12.0)
+    KEEL = (80.0, 100.0) if v0 else (78.0, 102.0)
+    ROLL_MODULE = (ROLL_MODULE[0],) + ((-3.0, 146.0) if v0 else (-12.0, 138.0))
+
+
 def tilt():
     """Angle of the hip's rods from the vertical, rad, positive inward."""
     return math.atan2(-ROLL_MODULE[1], ROLL_MODULE[2])
@@ -154,7 +174,7 @@ def hip_parts():
     (axis 0..2, from, to, radius, centre in the other two)."""
     x0, x1 = LAYER, HIP_X
     t = tilt()
-    y0, y1 = PITCH_IN - DRUM_L / 2, RING[1] - 2.0          # the link: inner plate on the module's rear, outer plate round the ring
+    y0, y1 = PITCH_IN - DRUM_L / 2 - LOCK, RING[1] - 2.0          # the link: inner plate on the module's rear, outer plate round the ring
     return [
         ("rear bearing", "pelvis", CYL, (0, -x1, -x0, HIP_R, (0.0, 0.0))),
         ("front bearing", "pelvis", CYL, (0, x0, x1, HIP_R, (0.0, 0.0))),
@@ -409,7 +429,7 @@ def roll_gap(rolls=range(-30, 46, 5)):
     (a, b), c = DRUM_BODY, PITCH_IN
     fixed = [(n, k, d) for n, by, k, d in hip_parts() if by == "pelvis"]
     fixed += [("roll module", CYL, (0, ROLL_MODULE[0] - b, ROLL_MODULE[0] - a, DRUM_R, ROLL_MODULE[1:]))]
-    moving = [(n, k, d) for n, by, k, d in hip_parts() if by == "roll link"] + [("pitch module", CYL, (1, c + a, c + b, DRUM_R, (0.0, 0.0))), ("pitch module's cover", CYL, (1, c - DRUM_L / 2, c + a, 50.0, (0.0, 0.0)))]
+    moving = [(n, k, d) for n, by, k, d in hip_parts() if by == "roll link"] + [("pitch module", CYL, (1, c + a, c + b, DRUM_R, (0.0, 0.0))), ("pitch module's cover", CYL, (1, c - DRUM_L / 2 - LOCK, c + a, 50.0, (0.0, 0.0)))]
     best, two, rods = (1e9, ""), (1e9, ""), (1e9, "")
     for rho in rolls:
         for n, k, d in moving:
@@ -484,6 +504,7 @@ def report():
 def loads(asz, version):
     """axis, bearing, rated kN, load kN, least margin, for each bearing: the
     ground's peak force together with the neighbouring module's peak torque."""
+    place(version)
     kg = asz.REF_MASS
     peak = lambda n: asz.MODULE_CATALOGUE[asz.JOINT_MODULE[n]][2]
     hip = [("hip roll", "SKF " + HIP, BEARINGS[HIP][3], sum(hip_load(kg, peak("hip_pitch"))), MARGIN),
@@ -505,6 +526,7 @@ def main():
     ap.add_argument("--version", choices=("v0", "v1"), default="v0")
     version = ap.parse_args().version
     asz = sizing(version)
+    place(version)
     print("Bearings, GEMs-%s, %.1f kg" % (version, asz.REF_MASS))
     kg, bad = asz.REF_MASS, False
     peak = lambda n: asz.MODULE_CATALOGUE[asz.JOINT_MODULE[n]][2]

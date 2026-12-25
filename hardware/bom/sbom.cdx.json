@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-25T06:10:54Z",
+    "timestamp": "2026-12-25T06:57:04Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -121,7 +121,7 @@
       "type": "application",
       "bom-ref": "hardware/electrical/actuator_sizing.py",
       "name": "hardware/electrical/actuator_sizing.py",
-      "version": "sha256:82b90de0f999",
+      "version": "sha256:75ac347c7407",
       "description": "Joint torque table and actuator sizing",
       "supplier": {
         "name": "Plone Mraz"
@@ -136,7 +136,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "82b90de0f9997f479463c4d2a0525469d233fd56b3ab3a27cbb968bfdafbf7da"
+          "content": "75ac347c7407bacc1b50d03c71cc0af9e400db059b59468989d06a6d5e076333"
         }
       ],
       "scope": "excluded",
@@ -151,7 +151,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/modules/bearings.py",
       "name": "hardware/mechanical/modules/bearings.py",
-      "version": "sha256:441fca9db293",
+      "version": "sha256:bc578ece7f0b",
       "description": "Joint bearings: places, loads and clearances",
       "supplier": {
         "name": "Plone Mraz"
@@ -166,7 +166,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "441fca9db2938dd0ab8a9718a7ea7e0121f3f193efde1761a3307e7b43f9d0b5"
+          "content": "bc578ece7f0b720d778a127f25931bbf4a3214bb5788418513f597c17867d774"
         }
       ],
       "scope": "excluded",
@@ -241,7 +241,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/frame.py",
       "name": "hardware/mechanical/frame/frame.py",
-      "version": "sha256:7b445430d491",
+      "version": "sha256:0985063dfbca",
       "description": "GEMs-v0's frame: parts, joints, clearances and loads",
       "supplier": {
         "name": "Plone Mraz"
@@ -256,7 +256,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7b445430d49190786e9faa156fa0d09ba8e9c84b22789b0e2fe23102502c0155"
+          "content": "0985063dfbca32dcf856c2706d3bd1c04436b00c58b6d8079ca7805c82c4c963"
         }
       ],
       "scope": "excluded",
@@ -271,7 +271,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/generate_frame.py",
       "name": "hardware/mechanical/frame/generate_frame.py",
-      "version": "sha256:5b30c17f65f6",
+      "version": "sha256:b8f35be1e818",
       "description": "GEMs-v0's frame in CAD (FreeCAD)",
       "supplier": {
         "name": "Plone Mraz"
@@ -286,7 +286,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5b30c17f65f6883450e14da6e79689d563a10f56d354f993bc81ac5c7d6a3d4f"
+          "content": "b8f35be1e818cd8175342173ee15de7cb7eeeb8b199032eb89374a72276d8c3f"
         }
       ],
       "scope": "excluded",
@@ -361,7 +361,7 @@
       "type": "application",
       "bom-ref": "hardware/sim-model/generate_urdf.py",
       "name": "hardware/sim-model/generate_urdf.py",
-      "version": "sha256:dbf4304f6e29",
+      "version": "sha256:6d26dcd829ac",
       "description": "URDF generator and audit",
       "supplier": {
         "name": "Plone Mraz"
@@ -376,7 +376,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "dbf4304f6e29698798077d3b1fbbe3eb7dbc90fa907e2779a83eedddb532c7a5"
+          "content": "6d26dcd829ac28be877141e09775bb98d5f56569c8c6f8e42336c4ad1047d410"
         }
       ],
       "scope": "excluded",
@@ -421,7 +421,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:9c3532a8f5a8",
+      "version": "sha256:6f516de94cfa",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -436,7 +436,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "9c3532a8f5a8f87ed912fc12f8673ba8bb47af81976c5df187f1e8a631ab927f"
+          "content": "6f516de94cfa5f9253f55909478c8ff9b1b67ee1a708af16ced6c0e250e9a48c"
         }
       ],
       "scope": "excluded",

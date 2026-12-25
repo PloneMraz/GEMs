@@ -75,7 +75,6 @@ LOSS = {"EC-A4310-P2-36": 0.9, "EC-A4315-P2-36": 1.1, "EC-A10020-P1-12": 3.3,
 LOCKED = ("trunk_pitch", "trunk_roll", "hip_pitch", "hip_roll", "hip_yaw", "knee", "ankle_pitch", "ankle_roll")
 LOCK_SMALL = 0.05       # kg, of the locks' allowance: each of the five at hip yaw, ankle roll and trunk roll; the nine large ones share the rest
 SOLE_FRICTION = 0.8     # dry rubber on a floor (assumed)
-IMU_AT = (0.038, 0.0, 0.278)   # on the chest's top plate, as the BOM's GEM-13030; the place is a choice, the frame does not show it yet
 
 # The frame's links, as the URDF calls them.
 FRAME_LINK = {"pelvis": "pelvis", "waist_roll": "waist", "waist_pitch": "trunk_pitch_link", "torso": "torso", "neck": "neck_yaw_link", "head": "head",
@@ -109,13 +108,13 @@ def offsets(robot):
 
 
 def drawn_parts(off):
-    """The frame's modules, cells, computers and fans, both sides: name, category,
+    """The frame's modules, locks, cells, computers, sensors and fans, both sides: name, category,
     link, centre in the link's frame, size, all in m."""
     stand = sum(gu.SEG[k]["h"] for k in ("pelvis", "thigh", "shank", "foot"))
     out = []
     with open(ROOT / "hardware/mechanical/frame/frame.csv", newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            if r["kind"] not in ("module", "pack", "box", "fan"):
+            if r["kind"] not in ("module", "lock", "pack", "box", "fan", "sensor"):
                 continue
             size = [float(v) / 1000 for v in r["size_mm"].replace(" dia", "").split(" x ")]
             x, y, z = (float(r[k]) / 1000 for k in ("x_mm", "y_mm", "z_mm"))
@@ -191,10 +190,10 @@ def parts():
             if name == what:
                 out.append((link, name, kg, c, "box", size))
 
-    for p in ("l_", "r_"):      # between ankle and sole; its place is not drawn
-        out.append((p + "foot", "force sensor", by_rule["feet"] / 2, gu.seg_centre("foot"), *seg_shape("foot")))
+        if name.endswith("foot force sensor"):
+            out.append((link, "force sensor", by_rule["feet"] / 2, c, "cyl", (size[0] / 2, size[1], 2)))
 
-    # the modules, fourteen with an allowance for a lock, on the link that holds the housing
+    # the modules and the allowance for the fourteen locks, on the link that holds the housing
     dims = {}
     axes = {j.get("name"): [abs(int(v)) for v in j.find("axis").get("xyz").split()].index(1) for j in robot.findall("joint")}
     for name, kind, link, c, size, model in frame:
@@ -203,10 +202,15 @@ def parts():
             row = asz.module(base(joint))
             if row[1] != model:
                 raise SystemExit("frame.csv has %s at %s, the sizing %s" % (model, joint, row[1]))
-            small = row[5] < 1.0         # a brake adds 0.02 to 0.15 kg to a module of 52 to 70 mm, 0.19 to 0.82 to one of 110 to 120 (hardware/mechanical 2)
-            lock = 0.0 if base(joint) not in LOCKED else LOCK_SMALL if small else (by_rule["locks"] - 5 * LOCK_SMALL) / 9
-            out.append((link, joint, row[5] + lock, c, "cyl", (size[0] / 2, size[1], axes[joint])))
+            out.append((link, joint, row[5], c, "cyl", (size[0] / 2, size[1], axes[joint])))
             dims[joint] = row
+    locks = [f for f in frame if f[1] == "lock"]
+    if {base(n[:-5].replace(" ", "_")) for n, *_ in locks} != set(LOCKED):
+        raise SystemExit("frame.csv has locks at %s" % sorted(n for n, *_ in locks))
+    for name, _, link, c, size, _ in locks:
+        joint = name[:-5].replace(" ", "_")
+        small = dims[joint][5] < 1.0     # a brake adds 0.02 to 0.15 kg to a module of 52 to 70 mm, 0.19 to 0.82 to one of 110 to 120 (hardware/mechanical 2)
+        out.append((link, name, LOCK_SMALL if small else (by_rule["locks"] - 5 * LOCK_SMALL) / 9, c, "cyl", (size[0] / 2, size[1], axes[joint])))
     return robot, out, dims
 
 
@@ -299,7 +303,7 @@ def generate():
                               fromto=f(*(a - b for a, b in zip(c, e)), *(a + b for a, b in zip(c, e))),
                               rgba="0.18 0.19 0.21 1", friction=f(SOLE_FRICTION, 0.005, 0.0001), contype="2", conaffinity="3", group="2")
         if link == "torso":
-            ET.SubElement(el, "site", name="imu", pos=f(*IMU_AT), size="0.01")
+            ET.SubElement(el, "site", name="imu", pos=f(*next(c for n, _, _, c, *_ in drawn_parts(offsets(robot)) if n == "IMU")), size="0.01")
         if seg == "foot":
             ET.SubElement(el, "site", name=link + "_sole", pos=f(gu.seg_centre("foot")[0], 0, -gu.SEG["foot"]["h"]), size="0.01")
             ET.SubElement(el, "site", name=link + "_pad", type="box", pos=f(gu.seg_centre("foot")[0], 0, -gu.SEG["foot"]["h"]), rgba="0 0 0 0",

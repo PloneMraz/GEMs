@@ -109,7 +109,7 @@ PASS_S, LIFT_S = 2.0, 10.0
 # from which they hang: the mass above that axis as a share of the body, its
 # centre above and ahead of it, and the shoulders above it, m. LENGTHS holds every
 # length of the version's own body.
-LENGTHS = {"TRUNK_FRAC": 0.4488, "TRUNK_COM": 0.2335, "TRUNK_AHEAD": 0.0247, "SHOULDER_HEIGHT": 0.211}
+LENGTHS = {"TRUNK_FRAC": 0.4488, "TRUNK_COM": 0.2235, "TRUNK_AHEAD": 0.0247, "SHOULDER_HEIGHT": 0.201}
 LIFT_LEAN_DEG = 30.0       # trunk lean allowed with PAYLOAD_KG in the hands
 HUG_KG, HUG_SHOULDER, HUG_ELBOW = 12.0, 0.30, 0.20   # LOAD_CASES, two hands; 12 kg is GEMs-v0's most (Plone, 2026-12-24)
 # A load hanging from one hand bends the trunk sideways, and it is carried, so

@@ -59,7 +59,7 @@ Cycloidal reducers are heavier and bulkier with more parts [5], which is accepta
 | 12 | 41 of 45 | 242 Nm | 82 | 133 | 127 | 72 | 54 | 41 | free |
 | **14** | **45 of 45** | **101 Nm** | 56 | 39 | 33 | 32 | 50 | 17 | 20 |
 
-In 48 draws besides, on other floors, a knee was asked up to 124 Nm. The figure given here before, 76 Nm at the most, was for a posture met exactly.
+In 48 draws besides, on other floors, a knee was asked up to 124 Nm. With the locks' masses in [their places](frame/README.md#the-parts-placed-last) the 45 draws give a knee 96 Nm at most and hip pitch 47, and all are kept; the larger figures stay as what a lock has to hold. The figure given here before, 76 Nm at the most, was for a posture met exactly.
 
 **It has to sit inside the module.** Slim holding brakes made for robot joints give up to about 11 Nm spring-applied and 17 by permanent magnet [47], so they stand on the motor's shaft, ahead of the reducer: at the knee, 101 Nm behind 24:1 is 4.2 Nm there, before losses. A brake at the joint's own side would have to give the whole torque. What is bought is then a module with its brake, not a brake.
 
@@ -69,6 +69,7 @@ In 48 draws besides, on other floors, a knee was asked up to 124 Nm. The figure 
 | VEICHI RB200 and Salma HRA, planetary | Both have a version with a brake in the order code [48][49][50]. Their figures are the version's without: neither gives the brake's torque, the mass and length with it, or a time under load |
 | What like brakes hold | Juxie's modules, 101:1 and 161:1, 0.42 to 3 Nm or more [51]; Liangzhi's planetary ones, up to 360 Nm at the output, 4.5 Nm, from a press release [52] |
 | What a brake adds | Modules of 50:1 and up whose makers print both: 0.19 to 0.82 kg at 110 to 120 mm, 0.02 to 0.15 kg at 52 to 70 mm [53][54]; 20 to 23 mm of length at 110 to 120 mm [54]. For the fourteen, nine large and five small, some 2 to 8 kg; the model allows 2.4 |
+| The room kept for them in the frame | 20 mm behind each module, 12 at hip yaw, all assumed ([the frame](frame/README.md#the-parts-placed-last)): it makes the knee 1.35 and the calf 1.41 to 1.56 times as wide as the concept |
 | Power to keep them open | 40 to 50 W for twelve, by KEB's figure as quoted in [47], so 47 to 58 for fourteen: about 5 to 6% of the 0.94 kW the body draws at 12 W/kg |
 
 **Three candidates (Plone, 2026-12-24).** The declared modules stay. The candidates are in the [AVL](../bom/avl.csv) under GEM-13040; the figures are without the brake, and the torque asked of the brake is at the motor, before losses and with no margin.

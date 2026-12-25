@@ -28,6 +28,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "modules"), str(HERE.parents[1] / "electrical"), str(HERE.parents[2] / "scripts")]
 import bearings as br  # noqa: E402
+br.place("v0")
 
 BOX, CYL, TUBE, BAR = "box", "cyl", "tube", "bar"
 
@@ -37,7 +38,7 @@ KNEE_Z, ANKLE_Z = 494.0, 70.0
 SHOULDER = (0.0, 170.0, 1405.0)
 ELBOW_Z = 1140.0
 WRIST_PITCH_Z, WRIST_ROLL_Z = 934.0, 875.0
-TRUNK_ROLL_Z, TRUNK_PITCH_Z = 1092.0, 1194.0
+TRUNK_ROLL_Z, TRUNK_PITCH_Z = 1092.0, 1204.0
 NECK_PITCH_Z = 1590.0
 FINGERTIP_Z = WRIST_ROLL_Z - 34.0 - 177.0        # the O6 below its mount
 
@@ -131,8 +132,9 @@ def bar(name, link, cat, a, b, w, t, **k):
     add(name, link, cat, BAR, tuple(map(float, a)), tuple(map(float, b)), float(w), float(t), **k)
 
 
-def module(name, link, typ, ax, centre, out):
-    """A joint module: its type, the axis it lies along, its middle, which way its output faces."""
+def module(name, link, typ, ax, centre, out, lock=0.0):
+    """A joint module: its type, the axis it lies along, its middle, which way its output faces, and
+    the length kept for a lock behind it."""
     od, l = SIZE[typ]
     c = [centre[i] for i in range(3) if i != ax]
     lo, hi = SLIM.get(typ, ((0, 0), (0, 0)))
@@ -143,8 +145,14 @@ def module(name, link, typ, ax, centre, out):
     for n, p, q, e in (("lower end", a, a + lo[0], lo), ("upper end", b - hi[0], b, hi)):
         if e[0]:
             cyl(name + ", " + n, link, "module", ax, p, q, e[1], tuple(c), end=True)
+    if lock:
+        r = max(lo[1], hi[1]) if typ == "EC-A10020-P2-24" else od / 2
+        cyl(name + " lock", link, "lock", ax, *((a - lock, a) if out > 0 else (b, b + lock)), r, tuple(c), note=LOCK_NOTE)
 
 
+# No maker prints the size of a module with a brake that fits here. Two that print both lengths for modules of 110 to
+# 120 mm add 20 to 23 mm; for one of 56 to 78 mm there is no figure, and the 20 is carried over.
+LOCK, LOCK_NOTE = 20.0, "assumed size"
 SIZE = {"EC-A10020-P2-24": (124.0, 85.0), "EC-A10020-P1-12": (124.0, 60.0), "EC-A4315-P2-36": (56.0, 69.5), "EC-A4310-P2-36": (56.0, 60.5),
         "EC-A3814-H14-107": (53.0, 78.5), "SEAF70A16NG02": (78.0, 65.0)}
 
@@ -182,10 +190,10 @@ def leg():
                 cyl("hip " + n, who[link], cat(n), *a, (o[0] + c[0], o[1] + c[1]))
     for s, x in (("front", br.LAYER - 8), ("rear", -br.HIP_X)):
         cyl("hip roll shaft " + s, "hip_roll", "plate", 0, x, x + br.BEARINGS[br.HIP][2] + 8, 12.4, (hy, hz))
-    module("hip pitch", "hip_roll", "EC-A10020-P2-24", 1, (0, hy + br.PITCH_IN, hz), 1)
+    module("hip pitch", "hip_roll", "EC-A10020-P2-24", 1, (0, hy + br.PITCH_IN, hz), 1, br.LOCK)
     rm = tuple(a + b for a, b in zip(HIP, br.ROLL_MODULE))
-    module("hip roll", "pelvis", "EC-A10020-P2-24", 0, rm, -1)
-    module("hip yaw", "hip_pitch", "EC-A4315-P2-36", 2, (0, hy, hz - br.R0 - br.YAW_L / 2), -1)
+    module("hip roll", "pelvis", "EC-A10020-P2-24", 0, rm, -1, LOCK)
+    module("hip yaw", "hip_pitch", "EC-A4315-P2-36", 2, (0, hy, hz - br.R0 - br.LOCK_YAW - br.YAW_L / 2), -1, br.LOCK_YAW)
     tube("hip yaw sleeve", "hip_pitch", "plate", 2, hz + br.YAW_OUT + 6, hz - br.R0 - 2, br.SLEEVE[1], br.SLEEVE[0], (0, hy))
     xe = -(br.LAYER + HIP_SPACER + br.EYE_W / 2)
     for n, (y, z) in zip("ab", br.rod_eyes(0)):
@@ -209,7 +217,7 @@ def leg():
     box("knee housing plate, root", "thigh", "plate", (-25, y(-34), KNEE_Z + 58), (50, y(-27.2), KNEE_Z + 63))
     box("leg fan", "thigh", "fan", (44, y(-40), KNEE_Z + 74), (69, y(40), KNEE_Z + 154), typ="fan 80 x 80 x 25")
     block("pack, thigh", "thigh", (-18.5, y(-51), KNEE_Z + 69.5), (1, 2, 0), 12)
-    module("knee", "thigh", "EC-A10020-P2-24", 1, (0, hy, KNEE_Z), 1)
+    module("knee", "thigh", "EC-A10020-P2-24", 1, (0, hy, KNEE_Z), 1, LOCK)
 
     # shank
     cx, cz = CALF_MODULE
@@ -218,7 +226,7 @@ def leg():
     box("shank bridge", "shank", "plate", (4, y(-37), 412), (34, y(51), 419))
     tube("calf housing plate", "shank", "plate", 1, y(-37), y(-31.2), 62, 50.5, (cx, cz))
     box("calf housing plate, head", "shank", "plate", (4, y(-37), cz + 55), (48, y(-31.2), 419))
-    module("ankle pitch", "shank", "EC-A10020-P2-24", 1, (cx, y(-4), cz), 1)
+    module("ankle pitch", "shank", "EC-A10020-P2-24", 1, (cx, y(-4), cz), 1, LOCK)
     box("shank flange", "shank", "plate", (-14, y(-37), 270), (48, y(20), 277))
     box("calf housing plate, foot", "shank", "plate", (-10, y(-37), 270), (48, y(-31.2), 295))
     box("shank tube", "shank", "plate", (-14, y(-17), 146), (14, y(17), 270))
@@ -245,13 +253,18 @@ def leg():
     cyl("ankle roll flange", "ankle", "plate", 0, 26.3, 28, 29.5, (hy, ANKLE_Z))
     ring("ankle roll ring", "foot", 0, 28.5, br.YAW, (hy, ANKLE_Z), 3)
     cyl("ankle roll coupling", "ankle", "plate", 0, 28, 42.5, 26.5, (hy, ANKLE_Z))
-    module("ankle roll", "foot", "EC-A4315-P2-36", 0, (43.0 + 34.75, hy, ANKLE_Z), -1)
+    module("ankle roll", "foot", "EC-A4315-P2-36", 0, (43.0 + 34.75, hy, ANKLE_Z), -1, LOCK)
     tube("ankle roll sleeve", "foot", "plate", 0, 44, 113, 31, 28.5, (hy, ANKLE_Z))
-    box("sole plate", "foot", "plate", (-85, y(-45), 8), (166, y(45), 14))
-    box("ring foot", "foot", "plate", (28.5, y(-40), 14), (41.5, y(40), 24))
-    box("module foot, front", "foot", "plate", (100, y(-28), 14), (112, y(28), 41))
-    box("module foot, rear", "foot", "plate", (46, y(-28), 14), (56, y(28), 41))
-    box("force sensing under the sole", "foot", "sensor", (-85, y(-45), 3), (166, y(45), 7.5), note="assumed thickness")
+    box("ring foot", "foot", "plate", (28.5, y(-40), 22), (41.5, y(40), 26))
+    box("module foot, front", "foot", "plate", (100, y(-28), 22), (112, y(28), 41))
+    box("module foot, rear", "foot", "plate", (46, y(-28), 22), (56, y(28), 41))
+    # the force sensor between the two: all that the ground gives the foot goes through it
+    box("foot carrier", "foot", "plate", (-4, y(-40), 18.2), (112, y(40), 22))
+    cyl("foot force sensor", "foot", "sensor", 2, 9, 18.2, 32.5, (30, hy), typ="M3564F")
+    box("sole plate", "foot", "plate", (-85, y(-45), 3), (166, y(45), 9))
+    for s in (1, -1):
+        box("sole rail %+d" % s, "foot", "plate", (-85, y(min(s * 38, s * 45)), 9), (166, y(max(s * 38, s * 45)), 17))
+    cyl("foot sensor board", "foot", "sensor", 2, 9.5, 22.8, 27, (-55, hy), typ="M8123B2")
 
 
 def arm():
@@ -303,42 +316,42 @@ def arm():
 
 def trunk():
     # pelvis
-    module("trunk roll", "pelvis", "SEAF70A16NG02", 0, (56.5, 0, TRUNK_ROLL_Z), -1)
+    module("trunk roll", "pelvis", "SEAF70A16NG02", 0, (56.5, 0, TRUNK_ROLL_Z), -1, LOCK)
     ring("waist roll bearing, front", "pelvis", 0, 4, "61905", (0, TRUNK_ROLL_Z), 2)
     ring("waist roll bearing, rear", "pelvis", 0, -60, "61905", (0, TRUNK_ROLL_Z), 2)
     cyl("waist roll hub", "waist_roll", "plate", 0, 21, 23.5, 30, (0, TRUNK_ROLL_Z))
     cyl("waist roll shaft", "waist_roll", "plate", 0, -74, 21, 12.4, (0, TRUNK_ROLL_Z))
-    box("pelvis plate, front", "pelvis", "plate", (24, -39, 993), (30, 39, 1050))
+    box("pelvis plate, front", "pelvis", "plate", (24, -27, 993), (30, 27, 1050))
     box("pelvis web, front", "pelvis", "plate", (4, -14, 993), (13, 14, 1068))
     box("pelvis web, rear", "pelvis", "plate", (-60, -14, 993), (-51, 14, 1068))
-    # waist: the pitch module 6 mm to the right, its fuller half being the left one, so that the trunk leans as far either way
-    o = -6.0
-    box("waist back plate, foot", "waist_roll", "plate", (-74, -17, 1076), (-67, 17, 1130))
-    box("waist back plate", "waist_roll", "plate", (-74, o - 50, 1130), (-67, o + 42, 1222))
-    module("trunk pitch", "waist_roll", "EC-A10020-P2-24", 1, (0, o, TRUNK_PITCH_Z), 1)
-    box("waist ear, rear", "waist_roll", "plate", (-74, o - 50, 1160), (40, o - 43.5, 1222))
-    cyl("trunk pitch journal", "waist_roll", "plate", 1, o - 61, o - 50, 12.4, (0, TRUNK_PITCH_Z))
-    ring("trunk pitch bearing", "waist_pitch", 1, o - 61, "61905", (0, TRUNK_PITCH_Z), 4)
-    box("waist arm, output", "waist_pitch", "plate", (-26, o + 43.5, 1168), (26, o + 50, 1265))
-    box("waist arm, bearing", "waist_pitch", "plate", (-26, o - 61, 1218), (26, o - 52, 1265))
-    box("waist arm, bearing's sides", "waist_pitch", "plate", (-26, o - 67, 1172), (26, o - 62, 1265))
-    box("waist top plate", "waist_pitch", "plate", (-34, o - 67, 1258), (34, o + 50, 1265))
+    # waist: the pitch module 2 mm to the left, so that the trunk leans about as far either way with the lock at its right end
+    o, e = 2.0, LOCK
+    box("waist back plate, foot", "waist_roll", "plate", (-74, -17, 1076), (-67, 17, 1140))
+    box("waist back plate", "waist_roll", "plate", (-74, o - 50 - e, 1140), (-67, o + 42, 1232))
+    module("trunk pitch", "waist_roll", "EC-A10020-P2-24", 1, (0, o, TRUNK_PITCH_Z), 1, LOCK)
+    box("waist ear, rear", "waist_roll", "plate", (-74, o - 50 - e, 1170), (40, o - 43.5 - e, 1232))
+    cyl("trunk pitch journal", "waist_roll", "plate", 1, o - 61 - e, o - 50 - e, 12.4, (0, TRUNK_PITCH_Z))
+    ring("trunk pitch bearing", "waist_pitch", 1, o - 61 - e, "61905", (0, TRUNK_PITCH_Z), 4)
+    box("waist arm, output", "waist_pitch", "plate", (-26, o + 43.5, 1178), (26, o + 50, 1275))
+    box("waist arm, bearing", "waist_pitch", "plate", (-26, o - 61 - e, 1228), (26, o - 52 - e, 1275))
+    box("waist arm, bearing's sides", "waist_pitch", "plate", (-26, o - 67 - e, 1182), (26, o - 62 - e, 1275))
+    box("waist top plate", "waist_pitch", "plate", (-34, o - 67 - e, 1268), (34, o + 50, 1275))
     # yaw
-    module("trunk yaw", "waist_pitch", "EC-A4315-P2-36", 2, (0, 0, 1266 + 34.75), 1)
-    tube("trunk yaw sleeve", "waist_pitch", "plate", 2, 1265, 1282, 34.8, 28.5, (0, 0))
-    ring("trunk yaw ring", "torso", 2, 1267, br.PITCH, (0, 0), 4)
-    cyl("trunk yaw hub", "torso", "plate", 2, 1336, 1340, 26, (0, 0))
+    module("trunk yaw", "waist_pitch", "EC-A4315-P2-36", 2, (0, 0, 1276 + 34.75), 1)
+    tube("trunk yaw sleeve", "waist_pitch", "plate", 2, 1275, 1292, 34.8, 28.5, (0, 0))
+    ring("trunk yaw ring", "torso", 2, 1277, br.PITCH, (0, 0), 4)
+    cyl("trunk yaw hub", "torso", "plate", 2, 1346, 1350, 26, (0, 0))
     # chest
-    box("chest floor, front", "torso", "plate", (54, -70, 1267), (90, 70, 1273))
-    box("chest floor, rear", "torso", "plate", (-78, -70, 1267), (-54, 70, 1273))
+    box("chest floor, front", "torso", "plate", (54, -69, 1277), (90, 69, 1283))
+    box("chest floor, rear", "torso", "plate", (-64, -69, 1277), (-54, 69, 1283))
     for s in (1, -1):
-        box("chest floor, side %+d" % s, "torso", "plate", (-78, min(s * 54, s * 71), 1267), (78, max(s * 54, s * 71), 1273))
-        box("chest side plate %+d" % s, "torso", "plate", (-60, min(s * 64, s * 69), 1273), (60, max(s * 64, s * 69), 1467))
-    box("chest top plate", "torso", "plate", (-45, -69, 1461), (45, 69, 1467))
-    box("chest yaw bridge", "torso", "plate", (-60, -64, 1336), (60, 64, 1340))
+        box("chest floor, side %+d" % s, "torso", "plate", (-64, min(s * 54, s * 69), 1277), (78, max(s * 54, s * 69), 1283))
+        box("chest side plate %+d" % s, "torso", "plate", (-60, min(s * 64, s * 69), 1283), (60, max(s * 64, s * 69), 1477))
+    box("chest top plate", "torso", "plate", (-45, -69, 1471), (62, 69, 1477))
+    box("chest yaw bridge", "torso", "plate", (-60, -64, 1346), (60, 64, 1350))
     # neck
     module("neck yaw", "torso", "EC-A3814-H14-107", 2, (0, 0, 1479 + 39.25), 1)
-    tube("neck sleeve", "torso", "plate", 2, 1467, 1535, 30, 27, (0, 0))
+    tube("neck sleeve", "torso", "plate", 2, 1477, 1535, 30, 27, (0, 0))
     cyl("neck hub", "neck", "plate", 2, 1558.5, 1562, 18, (0, 0))
     module("neck pitch", "neck", "EC-A3814-H14-107", 1, (0, 0, NECK_PITCH_Z), 1)
     box("neck cradle", "neck", "plate", (-16, -45, 1559), (16, 32, 1562.5))
@@ -363,29 +376,127 @@ def block(name, link, lo, axes, n):
     BLOCKS.append(dict(name=name, link=link, lo=lo, size=tuple(d), axes=axes, n=n))
 
 
+# -- the harness -------------------------------------------------------------------------
+# Where a bundle lies on each link, straight and clamped; between two links it hangs in a loop, which
+# is not drawn: harness_loops() says how far apart its two ends get. No wire is sized, so the
+# bundles' radii are assumed: 8 mm in the trunk, 6 in the legs, 5 in the arms, 4 in the foot.
+RUNS = {
+    "pelvis, to the leg": ("pelvis", (95, 45, 1006), (95, 45, 955), 6, True),
+    "hip": ("hip_roll", (56, 45, 961), (56, 145, 961), 6, True),
+    "hip arm": ("hip_pitch", (68, 157, 895), (68, 157, 800), 6, True),
+    "thigh": ("thigh", (56, 31, 700), (56, 31, 566), 6, True),
+    "calf, upper": ("shank", (57, 36, 400), (57, 36, 300), 6, True),
+    "calf, lower": ("shank", (21, 90, 262), (21, 90, 150), 6, True),
+    "foot": ("foot", (50, 126, 33), (98, 126, 33), 4, True),
+    "pelvis, to the trunk": ("pelvis", (-25, 0, 1000), (-25, 0, 1060), 8, False),
+    "waist": ("waist_roll", (-58, 54, 1165), (-58, 54, 1228), 8, False),
+    "waist arm": ("waist_pitch", (0, 61, 1188), (0, 61, 1262), 8, False),
+    "chest": ("torso", (0, 45, 1294), (0, 45, 1342), 8, False),
+    "neck": ("torso", (0, 37, 1482), (0, 37, 1533), 5, False),
+    "head": ("head", (-36, 0, 1588), (-36, 0, 1620), 5, False),
+    "shoulder": ("arm_roll", (22, 143, 1358), (22, 143, 1297), 5, True),
+    "upper arm": ("upper_arm", (0, 142, 1240), (0, 142, 1178), 5, True),
+    "forearm": ("forearm", (0, 195, 1096), (0, 195, 1048), 5, True),
+}
+# from which end to which, and the joints between; the ends as (run, 0 or 1), or a place on a link
+LOOPS = {
+    "hip roll": (("pelvis, to the leg", 1), ("hip", 0), ("hip_roll",)),
+    "hip pitch": (("hip", 1), ("hip arm", 0), ("hip_pitch",)),
+    "hip yaw": (("hip arm", 1), ("thigh", 0), ("hip_yaw",)),
+    "knee": (("thigh", 1), ("calf, upper", 0), ("knee",)),
+    "ankle": (("calf, lower", 1), ("foot", 0), ("ankle_pitch", "ankle_roll")),
+    "trunk roll": (("pelvis, to the trunk", 1), ("waist", 0), ("trunk_roll",)),
+    "trunk pitch": (("waist", 1), ("waist arm", 0), ("trunk_pitch",)),
+    "trunk yaw": (("waist arm", 1), ("chest", 0), ("trunk_yaw",)),
+    "neck": (("neck", 1), ("head", 0), ("neck_yaw", "neck_pitch")),
+    "shoulder yaw": (("shoulder", 1), ("upper arm", 0), ("shoulder_yaw",)),
+    "elbow": (("upper arm", 1), ("forearm", 0), ("elbow",)),
+}
+
+
+def harness():
+    for n, (link, a, b, r, _) in RUNS.items():
+        add("harness, " + n, link, "harness", "rod", tuple(map(float, a)), tuple(map(float, b)), float(r), 0.0, note="assumed size")
+
+
+def harness_loops():
+    """For each joint a bundle crosses: the least and the greatest distance between the two ends, mm, over the joint's travel."""
+    import itertools
+    np = _np()
+    out = []
+    for n, ((ra, i), (rb, j), js) in LOOPS.items():
+        a, b = RUNS[ra], RUNS[rb]
+        pa, pb = np.array((*a[1 + i], 1.0)), np.array((*b[1 + j], 1.0))
+        d = []
+        for q in itertools.product(*[np.linspace(*LIMITS[k], 13) for k in js]):
+            m = pose(dict(zip(js, q)))
+            d.append(np.linalg.norm((m[a[0]] @ pa - m[b[0]] @ pb)[:3]))
+        out.append((n, min(d), max(d)))
+    return out
+
+
+def strip(name, link, length, w, z, a, b, cx, front, p=2.4):
+    """A flat antenna lying along the inside of a cover, its middle at the front or the back: chords of
+    20 mm round an oval of half-axes a, b about (cx, 0), its width up."""
+    def at(deg):
+        c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+        return cx + a * math.copysign(abs(c) ** (2 / p), c), b * math.copysign(abs(s) ** (2 / p), s)
+    run = []
+    for s in (1, -1):
+        mid = 0.0 if front else 180.0
+        got, k, left = [at(mid)], mid, length / 2
+        while left > 0.5:
+            k += s * 0.25
+            d = math.dist(at(k), got[-1])
+            if d >= min(20.0, left):
+                left -= d
+                got.append(at(k))
+        run = got[::-1] if s > 0 else run + got[1:]
+    for q, (u, v) in enumerate(zip(run, run[1:])):
+        add("antenna, %s %d" % (name, q + 1), link, "antenna", BAR, (*u, z), (*v, z), w, 0.4, upright=True, note="none chosen")
+
+
+def antennas():
+    """The router's eight ports. None is chosen: the strips are the sizes of Taoglas's FXUB71.A.07.C.001, 240 x 21 mm with
+    two mobile antennas, and FXP523.A.07.A.001, 80 x 20 with three for Wi-Fi. The first asks for 10 mm from metal,
+    better 20. The head is full of metal at the router's height, so the mobile ones lie in the
+    chest's cover, above the shoulders' axis, one before and one behind."""
+    strip("mobile, front", "torso", 240.0, 21.0, 1465.0, 88.0, 138.0, 0.0, True, 4.0)
+    strip("mobile, back", "torso", 240.0, 21.0, 1465.0, 88.0, 138.0, 0.0, False, 4.0)
+    strip("Wi-Fi", "head", 80.0, 20.0, 1598.0, 78.0, 70.0, 31.0, False)
+    box("antenna, GNSS", "head", "antenna", (-40, -16, 1718), (-12, 16, 1731), note="none chosen, assumed size")
+
+
 def boxes():
     """The pack in the chest, computers, power parts, fans, the head's contents. The makers' sizes, but where `note` says assumed."""
-    block("pack, chest middle", "torso", (-60.5, -59, 1342), (1, 0, 2), 14)
+    block("pack, chest middle", "torso", (-60.5, -59, 1352), (1, 0, 2), 14)
     for s in (1, -1):
         block("pack, chest side %+d" % s, "torso", (-60, 69.5 if s > 0 else -115.5, 1275.5), (1, 0, 2), 5)
     T, H, V, A = "torso", "head", "pelvis", "assumed size"
     box("BMS", T, "box", (88, -90.5, 1283), (126, 90.5, 1385), typ="Orion Jr 2")
     box("OBC and carrier", T, "box", (128.5, -54.5, 1288), (153.5, 54.5, 1380), note=A)
-    box("compute module and carrier", T, "box", (-64, -46, 1404.5), (44, 46, 1459.5), note=A)
-    box("power board, front", T, "box", (36, -60, 1282), (85, 60, 1334), note=A)
-    box("power board, rear", T, "box", (-60, -60, 1282), (-37, 60, 1334), note=A)
+    box("compute module and carrier", T, "box", (-64, -46, 1414.5), (44, 46, 1469.5), note=A)
+    box("power board, front", T, "box", (36, -60, 1292), (85, 60, 1344), note=A)
+    box("power board, rear", T, "box", (-60, -60, 1292), (-37, 60, 1344), note=A)
     for s in (1, -1):
         box("fan, upper back %+d" % s, T, "fan", (-90, min(s * 2, s * 82), 1276), (-65, max(s * 2, s * 82), 1356), typ="fan 80 x 80 x 25")
         box("fan, pelvis %+d" % s, V, "fan", (-116.5, min(s * 2, s * 82), 975), (-91.5, max(s * 2, s * 82), 1055), typ="fan 80 x 80 x 25")
     box("fan, computers", T, "fan", (-91, -40, 1360), (-66, 40, 1440), typ="fan 80 x 80 x 25")
     box("contactor and relays", V, "box", (50, 27, 1014), (104, 97, 1062), note=A)
-    box("CAN bridges", V, "box", (32, -118, 1010), (88, -18, 1045), note=A)
+    box("CAN bridges", V, "box", (41, -118, 1010), (97, -18, 1045), note=A)
     box("real-time PC", H, "box", (-46, -51, 1632), (56, 51, 1672), note=A)
     box("router", H, "box", (-40, -51.7, 1674), (90.4, 51.7, 1716.6), typ="RUTC50")
     box("depth camera", H, "sensor", (60, -62, 1632), (89, 62, 1668), typ="Gemini 335Lg")
     box("reading camera", H, "sensor", (76, -40, 1612), (91, 40, 1622), note=A)
     cyl("microphones", H, "sensor", 2, 1720, 1732, 35, (30, 0), note=A)
     box("loudspeaker", H, "sensor", (55, -20, 1580), (80, 20, 1604), note=A)
+    box("IMU", T, "sensor", (32, -15.75, 1477), (60, 15.75, 1490), typ="MTi-630")
+    cyl("stop request button", T, "sensor", 0, 52, 85.5, 11, (0, 1425), typ="82-5153.1124")
+    box("charging inlet", T, "box", (90, 94, 1296), (118.5, 112.8, 1324.5), typ="C003-B1")
+    box("current sensor", V, "box", (38, -14, 1008), (63, 26, 1048), note=A)
+    box("partition between the two air paths", T, "duct", (-91, -64, 1356.8), (-61, 64, 1359.2))
+    antennas()
+    harness()
 
 
 
@@ -462,6 +573,34 @@ def outline(b):
     return shoulders, out
 
 
+AIR = 1.44 / 60.0            # m3/s, the most the main path is asked for (hardware/electrical 6p)
+
+
+def air(b, step=3.0):
+    """The trunk's cover is the main path's duct: at each height, cm2 left open between the parts inside
+    an oval as wide and as deep as the drawing or the frame, whichever is more, and the air's mean speed, m/s."""
+    np = _np()
+    w = b.at(REST)
+    ext = {z: x for g, z, _, _, _, x in outline(b)[1] if g == "trunk"}
+    out = []
+    for z in range(940, 1341, 4):                       # close enough together not to step over a plate
+        x0, x1, y0, y1 = ext[min(ext, key=lambda k: abs(k - z))]
+        across, deep = between(CONCEPT["trunk"], z)
+        ry, rx = max(across / 2 - COVER, y1, -y0), max(deep / 2 - COVER, (x1 - x0) / 2)
+        cx = (x0 + x1) / 2
+        gx, gy = np.meshgrid(np.arange(cx - rx, cx + rx, step), np.arange(-ry, ry, step))
+        p = np.stack([gx.ravel(), gy.ravel(), np.full(gx.size, float(z))], 1)
+        p = p[(np.abs((p[:, 0] - cx) / rx) ** 2.6 + np.abs(p[:, 1] / ry) ** 2.6) <= 1]
+        free = np.ones(len(p), bool)
+        for i, q in enumerate(b.parts):
+            if q["link"] not in ARM_LINKS:
+                c, r = w[i]
+                free &= distance(b.data[i][2], (p - c) @ r) > 0
+        a = free.sum() * step * step / 100.0
+        out.append((z, a, AIR / (a / 1e4)))
+    return out
+
+
 # -- how the links move ------------------------------------------------------------
 
 def _np():
@@ -531,6 +670,9 @@ def frame_of(p):
         y = np.array([0, 1.0, 0])
         x = np.cross(y, z)
         return (a + b) / 2, np.stack([x, y, z], 1), ("box", np.array([w / 2, t / 2, l / 2 + w / 2 * 0.8]))
+    if p.get("upright"):                # a strip lying along a wall, its width up
+        x = np.array([0, 0, 1.0])
+        return (a + b) / 2, np.stack([x, np.cross(z, x), z], 1), ("box", np.array([w / 2, t / 2, l / 2]))
     x = np.array([1.0, 0, 0]) - z[0] * z
     x /= np.linalg.norm(x)
     return (a + b) / 2, np.stack([x, np.cross(z, x), z], 1), ("box", np.array([w / 2, t / 2, l / 2]))
@@ -615,6 +757,10 @@ def touching(a, b):
     na, nb = a["name"], b["name"]
     if a["side"] and b["side"] and a["side"] != b["side"]:
         return False
+    if {a["cat"], b["cat"]} == {"lock", "module"} and (na + " lock" == nb.split(",")[0] or nb + " lock" == na or na.split(",")[0] + " lock" == nb or nb.split(",")[0] + " lock" == na):
+        return True
+    if a["cat"] == b["cat"] == "antenna" or {na, nb} == {"hip yaw lock", "hip bridge"}:       # the bridge is bored through for the module, and so for its lock
+        return True
     if a["link"] == b["link"]:
         return a["cat"] == b["cat"] == "module" and na.split(",")[0] == nb.split(",")[0] or {a["cat"], b["cat"]} <= {"plate", "crank", "bearing", "module"} and ("plate" in (a["cat"], b["cat"]) or "crank" in (a["cat"], b["cat"])) or a["cat"] == b["cat"] == "rod"
     pair = lambda x, y: (x in na and y in nb) or (x in nb and y in na)
@@ -740,9 +886,20 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--joints", nargs="*", help="only these")
     ap.add_argument("--loads", action="store_true", help="what the added bearings and the rod carry")
+    ap.add_argument("--air", action="store_true", help="the room between the trunk's parts for the cooling air")
+    ap.add_argument("--harness", action="store_true", help="how far apart the ends of the harness's loops get")
     ap.add_argument("--outline", action="store_true", help="the frame against the concept's outline")
     a = ap.parse_args()
     b = Body()
+    if a.air:
+        rows = air(b)
+        for k in range(0, len(rows), 10):
+            print("  %4d to %4d mm: at least %4.0f cm2 open, at %d; %.1f m/s" % (rows[k][0], rows[min(k + 9, len(rows) - 1)][0], *(lambda r: (r[1], r[0], r[2]))(min(rows[k:k + 10], key=lambda r: r[1]))))
+        return
+    if a.harness:
+        for n, lo, hi in harness_loops():
+            print("  %-14s ends %3.0f to %3.0f mm apart" % (n, lo, hi))
+        return
     if a.outline:
         print("the frame with %.0f mm of cover a side, over the drawing's: across, front to back" % COVER)
         wide, found = outline(b)

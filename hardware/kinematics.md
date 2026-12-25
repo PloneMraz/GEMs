@@ -52,7 +52,7 @@ Even the largest configuration is **0.5%** of GEMs-v0's link of about 1 Gbps ([s
 
 ### 1.4 The trunk is a spine, not a waist
 
-**This is GEMs-v1's trunk.** Since 2026-12-25 GEMs-v0 has one waist joint instead (Plone, [plan D-23](../plan/PLAN.md#3-decisions-that-block-everything-else)): lateral bend in the pelvis' front, 15 mm above the pelvis frame, pitch 102 mm higher, and yaw under a rigid chest, each with its own module on its own axis. It gives up the spine's spread of the motion for a trunk that can be laid out with bought parts and holds the pack, the computers and the fans in one chest. Everything below is the three-segment spine.
+**This is GEMs-v1's trunk.** Since 2026-12-25 GEMs-v0 has one waist joint instead (Plone, [plan D-23](../plan/PLAN.md#3-decisions-that-block-everything-else)): lateral bend in the pelvis' front, 15 mm above the pelvis frame, pitch 112 mm higher, and yaw under a rigid chest, each with its own module on its own axis. It gives up the spine's spread of the motion for a trunk that can be laid out with bought parts and holds the pack, the computers and the fans in one chest. Everything below is the three-segment spine.
 
 In a human the trunk does not turn at one joint. Rotation is spread over many vertebrae, most of it through the thoracic spine; the lumbar spine barely turns at all, its facet joints set against it ([Anatomy Standard](https://www.anatomystandard.com/biomechanics/spine/rom-of-spine.html)). A single yaw joint at the waist turns the body exactly where a human does not, and at large angles reads as a figure twisted at one seam.
 

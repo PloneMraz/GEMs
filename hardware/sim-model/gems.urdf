@@ -63,19 +63,19 @@
   <joint name="trunk_pitch" type="revolute">
     <parent link="waist"/>
     <child link="trunk_pitch_link"/>
-    <origin xyz="0 0 0.1020" rpy="0 0 0"/>
+    <origin xyz="0 0 0.1120" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
     <limit lower="-0.5200" upper="1.0500" effort="200.0" velocity="8.0"/>
     <safety_controller soft_lower_limit="-0.5200" soft_upper_limit="1.0500" k_position="100.0" k_velocity="1.5"/>
   </joint>
   <link name="torso">
     <inertial>
-      <origin xyz="0.0320 0 0.1770" rpy="0 0 0"/>
+      <origin xyz="0.0320 0 0.1670" rpy="0 0 0"/>
       <mass value="20.8791"/>
       <inertia ixx="0.203571" iyy="0.188983" izz="0.239093" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
-      <origin xyz="0.0320 0 0.1770" rpy="0 0 0"/>
+      <origin xyz="0.0320 0 0.1670" rpy="0 0 0"/>
       <geometry>
         <box size="0.2540 0.2700 0.2100"/>
       </geometry>
@@ -84,7 +84,7 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.0320 0 0.1770" rpy="0 0 0"/>
+      <origin xyz="0.0320 0 0.1670" rpy="0 0 0"/>
       <geometry>
         <box size="0.2540 0.2700 0.2100"/>
       </geometry>
@@ -108,7 +108,7 @@
   <joint name="neck_yaw" type="revolute">
     <parent link="torso"/>
     <child link="neck_yaw_link"/>
-    <origin xyz="0 0 0.2820" rpy="0 0 0"/>
+    <origin xyz="0 0 0.2720" rpy="0 0 0"/>
     <axis xyz="0 0 1"/>
     <limit lower="-1.3100" upper="1.3100" effort="200.0" velocity="8.0"/>
     <safety_controller soft_lower_limit="-1.3100" soft_upper_limit="1.3100" k_position="100.0" k_velocity="1.5"/>
@@ -153,7 +153,7 @@
   <joint name="l_shoulder_pitch" type="revolute">
     <parent link="torso"/>
     <child link="l_shoulder_pitch_link"/>
-    <origin xyz="0 0.1700 0.2110" rpy="0 0 0"/>
+    <origin xyz="0 0.1700 0.2010" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
     <limit lower="-3.1400" upper="1.2200" effort="200.0" velocity="8.0"/>
     <safety_controller soft_lower_limit="-3.1400" soft_upper_limit="1.0500" k_position="100.0" k_velocity="1.5"/>
@@ -438,7 +438,7 @@
   <joint name="r_shoulder_pitch" type="revolute">
     <parent link="torso"/>
     <child link="r_shoulder_pitch_link"/>
-    <origin xyz="0 -0.1700 0.2110" rpy="0 0 0"/>
+    <origin xyz="0 -0.1700 0.2010" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
     <limit lower="-3.1400" upper="1.2200" effort="200.0" velocity="8.0"/>
     <safety_controller soft_lower_limit="-3.1400" soft_upper_limit="1.0500" k_position="100.0" k_velocity="1.5"/>

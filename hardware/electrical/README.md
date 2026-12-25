@@ -219,7 +219,7 @@ The joint modules of ENCOS speak CAN at 1 Mbps, so ENCOS's own bridge joins them
 
 **Left.** 60 GHz: no module found gives the 8 Gbps this version named before; it is GEMs-v1's. A radio card inside a computer is lighter, but it gives no switch, and the link would fall with that computer.
 
-**Open.** What the Wi-Fi carries inside a building and its delay; the places of the router and its eight antennas, whose cables add mass not counted here; whether the router's own processor, two cores at 1.3 GHz, passes 1 Gbps.
+**Open.** What the Wi-Fi carries inside a building and its delay; which eight antennas, whose [places](../mechanical/frame/README.md#the-parts-placed-last) are drawn and whose cables add mass not counted here; whether the router's own processor, two cores at 1.3 GHz, passes 1 Gbps.
 
 ## 6. The decision
 
@@ -911,7 +911,7 @@ The legs' and trunk's housings would need 7 to 34 W/m²K, 34 also on the 1.65 m 
 - **Noise**: 45 + 10·log₁₀ 7 = **53.5 dB(A)** at full speed, under the 57 of spec 04.8.
 - **Supply**: 35 W, 1.5 A, on the regulated 24 V rail before the contactor. A fan on the pack would slow down as it empties, and stop with the motors.
 
-**What it does not settle.** The pressure that ducts and louvres take. What makes the PWM that sets the speed. Room for 80 mm in the shank. **Bent knees**: our own test driver walks with them, and its knees need 1.06 to 1.20 times the bench's cooling, and in the fast walk 1.87, hip pitch then 2.59 and hip yaw 1.33; that is the controller's to better. **The elbow with 12 kg in warm air**, above.
+**What it does not settle.** The pressure that ducts and louvres take. What makes the PWM that sets the speed. **The calf's module**: its fan stands in the thigh, and [no way was found for the air past the knee](../mechanical/frame/README.md#the-parts-placed-last). **Bent knees**: our own test driver walks with them, and its knees need 1.06 to 1.20 times the bench's cooling, and in the fast walk 1.87, hip pitch then 2.59 and hip yaw 1.33; that is the controller's to better. **The elbow with 12 kg in warm air**, above.
 
 ## 7. References
 

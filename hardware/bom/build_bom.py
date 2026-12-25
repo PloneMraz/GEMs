@@ -415,7 +415,7 @@ def build(version="v0"):
 
     b.use(torso, b.part("GEM-13040", "Joint lock", "OTS", "BUY", level="L0", ref="spec 03.2; spec 07.8; hardware/mechanical 2",
                         req="closed without power" + ("" if v1 else "; at the joint, kneeling with each joint 1 deg off, up to 101 Nm (knee), 56 (hip pitch), 50 (trunk pitch), 39 or less elsewhere"),
-                        notes="OPEN: no part chosen; it belongs inside the joint module, and the modules declared are not sold with one; three modules that are, as candidates in avl.csv"),
+                        notes="OPEN: no part chosen; it belongs inside the joint module, and the modules declared are not sold with one; three modules that are, as candidates in avl.csv; GEMs-v0's frame keeps 20 mm of length for each, assumed, and 12 at hip yaw"),
           *(("", "which joints: IMPL") if v1 else ("14", "trunk pitch and roll; hip pitch, roll and yaw, knee, ankle pitch and roll of each leg")))
 
     power = b.part("GEM-13100", "Power assembly", "ASSY", "MAKE", level="L1", ref="plan E-2")
@@ -432,7 +432,7 @@ def build(version="v0"):
         ("GEM-13120", "Battery management system", "OTS", "plan E-2", "monitoring, balancing, protection",
          "bought, configured (plan F-9); 12 cells in series (D-4)"),
         ("GEM-13121", "Current sensor of the BMS", "OTS", "plan E-2", "Hall effect, 200 A either way",
-         "sold with the BMS by its maker, which asks for 10% over the peak; without it no state of charge; mass not read"),
+         "sold with the BMS by its maker, which asks for 10% over the peak; without it no state of charge; mass and size not read; in GEMs-v0 in the pelvis, beside the contactor"),
         ("GEM-13130", "Pack enclosure", "MFG", "plan M-2", "", "" if v1 else
          "in three places: 24 cells in the chest, 12 in each thigh (plan D-23); the wiring between them through the hips, their fuses and what a fall on a thigh does: IMPL"),
         ("GEM-13140", "Supercapacitor bank", "OTS", "spec 03.2 measure 3", "burst power", ""),
@@ -464,7 +464,7 @@ def build(version="v0"):
         ("GEM-13180", "Power connection board", "PCBA", "plan D-14, E-4", "carries the converters, the regulator, the capacitors their makers ask for and a fuse to each branch",
          "does nothing but connect (CLAUDE.md 2); not drawn"),
         ("GEM-13190", "Charging inlet", "OTS", "spec 03.5", "about %.0f A at 0.3C" % (0.3 * CELL_AH * at["parallel"]),
-         "magnetic, two power and four signal contacts; its contacts are dead until the charging relay closes; where on the body: IMPL"),
+         "magnetic, two power and four signal contacts; its contacts are dead until the charging relay closes; on the chest's left side, low (hardware/mechanical/frame)"),
     ]:
         if pn in (ONLY_V0 if v1 else ONLY_V1):
             continue
@@ -489,7 +489,7 @@ def build(version="v0"):
         ("GEM-13260", "On-board computer (OBC), link-loss kernel", "OTS", "L0", "spec 07.5; plan D-13", "",
          "a small computer of its own, bought; stands by while the IPC is online; mass not found"),
         ("GEM-13280", "Stop request button", "OTS", "L0", "spec 07.8; plan D-15, D-20", "two contacts, one opening as the other closes, wired to the real-time computer apart from the microphones; cuts no power",
-         "its place on the body: IMPL; not an emergency stop device in the sense of ISO 13850"),
+         "on the breastbone (hardware/mechanical/frame); not an emergency stop device in the sense of ISO 13850"),
         ("GEM-13261", "Carrier board of the OBC", "OTS", "L0", "spec 07.5; plan D-13", "two network ports; 12 V",
          "mass not found"),
     ]:
@@ -507,7 +507,7 @@ def build(version="v0"):
     for pn, d, ref, req, lvl, n in [
         ("GEM-13310", "mmWave uplink radio, 60 GHz", "spec 01 Link", "~8 Gbps, ~1 ms PHY", "L1", ""),
         ("GEM-13311", "Router, Wi-Fi 6 uplink and 5G fallback", "spec 01 Link; plan D-16", "about 1 Gbps at best; 24 V, 20.2 W at most", "L1",
-         "also the switch that joins the three computers; the places of its eight antennas: IMPL"),
+         "also the switch that joins the three computers; in the head; its eight antennas are not chosen, their places are in hardware/mechanical/frame"),
         ("GEM-13320", "Fallback link module, LEO / cellular", "spec 01 Link", "", "L1", ""),
         ("GEM-13330", "Low-power beacon radio", "spec 06.5; plan D-7", "quiescent power; RSIL C5", "L0", "on the power connection board; signs with a key of its own"),
         ("GEM-13340", "Spatial RF sensing front-end", "spec 05.3", "Wi-Fi / mmWave CSI", "L1", ""),
@@ -574,10 +574,10 @@ def build(version="v0"):
         b.use(leg, b.part("GEM-%d" % (16040 + o), "Force sensor under the ankle, six-axis, %s" % side, "OTS", "BUY",
                           mass=m, basis=mb_, level="L1", ref="spec 05.3; spec 06.6; plan D-12, F-4",
                           req="GEMs-v0: 2.5 kN down in a recovery step, in simulation, on the body before D-23",
-                          notes="OPEN: the moment at its place in that step; its place in the foot, not drawn"))
+                          notes="OPEN: the moment at its place in that step; between two plates, 30 mm before the ankle in GEMs-v0 (hardware/mechanical/frame)"))
         b.use(leg, b.part("GEM-%d" % (16041 + o), "Signal board of the foot's force sensor, %s" % side, "OTS", "BUY",
                           level="L0", ref="plan D-12, E-6", req="1 kHz or more, CAN or EtherCAT",
-                          notes="mass not stated by the maker; its place in the shank, not drawn"))
+                          notes="mass not stated by the maker; in GEMs-v0's heel (hardware/mechanical/frame)"))
 
     shell = b.part("GEM-18000", "Shell and protection assembly", "ASSY", "MAKE", level="L1",
                    ref="spec 04; spec 02.4")
@@ -663,7 +663,7 @@ def build(version="v0"):
     b.use(vent, b.part("GEM-18530", "Duct and module shroud set", "MFG", "MAKE", uom="SET",
                        level="L0", ref="spec 04.8; plan M-11",
                        req="spine duct along the coupled trunk segments; shrouds at the hip, knee and ankle modules" if v1 else
-                           ("trunk duct past the waist joint; the flow led straight onto the hip, knee and ankle modules, which have no fans of their own (plan D-18)"),
+                           ("a sheet between the trunk's two air paths, whose duct is the cover (hardware/mechanical/frame); the flow led straight onto the hip, knee and ankle modules, which have no fans of their own (plan D-18); OPEN: the calf"),
                        notes="geometry from plan M-2 and M-11; drawn by GEMs, made by a bought service"))
 
     # Upgrades (versions/upgrades.md): in GEMs-v1's item master, not in the structure.

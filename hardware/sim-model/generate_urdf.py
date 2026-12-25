@@ -55,9 +55,9 @@ SEG = {
     "pelvis":    dict(kind="box", w=0.297, d=0.18, h=0.159),
     # GEMs-v0's trunk (plan D-23, hardware/mechanical/frame): the waist turns with
     # trunk roll and holds the pitch module, the chest stands on yaw. The chest's
-    # link begins at the pitch axis, its box 72 mm above.
+    # link begins at the pitch axis, its box 62 mm above.
     "waist":     dict(kind="box", w=0.18, d=0.150, h=0.174),
-    "torso":     dict(kind="box", w=0.270, d=0.254, h=0.210, at=(0.032, 0.072)),
+    "torso":     dict(kind="box", w=0.270, d=0.254, h=0.210, at=(0.032, 0.062)),
     "head":      dict(kind="box", w=0.159, d=0.191, h=0.216, at=(0.031, -0.056)),      # nods about the ears' height
     "upper_arm": dict(kind="cyl", r=0.038, h=0.265),  # declared 0.265
     "forearm":   dict(kind="cyl", r=0.036, h=0.265),  # declared 0.265
@@ -74,8 +74,8 @@ TRUNK = ("waist", "torso")
 # GEMs-v0's one waist joint: the roll and pitch axes above the pelvis' frame, m; yaw
 # is upright through the pitch axis. None: the trunk is D-9's three coupled segments,
 # lumbar, lower thoracic and upper thorax, which GEMs-v1 keeps.
-WAIST = dict(roll=0.015, pitch=0.117)
-NECK_PITCH = 0.396          # declared: the neck's pitch axis above the waist's, 1.59 m above the ground; 0 with a coupled trunk, where it is the chest's top
+WAIST = dict(roll=0.015, pitch=0.127)
+NECK_PITCH = 0.386          # declared: the neck's pitch axis above the waist's, 1.59 m above the ground; 0 with a coupled trunk, where it is the chest's top
 TRUNK_HEIGHT = sum(SEG[k]["h"] for k in TRUNK)
 SHOULDER_WIDTH = 0.340      # declared
 SHOULDER_DROP = 0.071      # declared: shoulder below the top of the torso, 1.405 m above the ground (kinematics §2)

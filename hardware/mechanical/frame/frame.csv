@@ -1,36 +1,38 @@
 part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "trunk roll",middle,pelvis,module,"SEAF70A16NG02",56.5,0.0,1092.0,78.0 dia x 65.0
+"trunk roll lock",middle,pelvis,lock,"assumed size",99.0,0.0,1092.0,78.0 dia x 20.0
 "waist roll bearing, front",middle,pelvis,bearing,"61905",8.5,0.0,1092.0,46.0 dia x 9.0
 "waist roll bearing, rear",middle,pelvis,bearing,"61905",-55.5,0.0,1092.0,46.0 dia x 9.0
 "waist roll hub",middle,waist_roll,plate,"",22.2,0.0,1092.0,60.0 dia x 2.5
 "waist roll shaft",middle,waist_roll,plate,"",-26.5,0.0,1092.0,24.8 dia x 95.0
-"pelvis plate, front",middle,pelvis,plate,"",27.0,0.0,1021.5,6.0 x 78.0 x 57.0
+"pelvis plate, front",middle,pelvis,plate,"",27.0,0.0,1021.5,6.0 x 54.0 x 57.0
 "pelvis web, front",middle,pelvis,plate,"",8.5,0.0,1030.5,9.0 x 28.0 x 75.0
 "pelvis web, rear",middle,pelvis,plate,"",-55.5,0.0,1030.5,9.0 x 28.0 x 75.0
-"waist back plate, foot",middle,waist_roll,plate,"",-70.5,0.0,1103.0,7.0 x 34.0 x 54.0
-"waist back plate",middle,waist_roll,plate,"",-70.5,-10.0,1176.0,7.0 x 92.0 x 92.0
-"trunk pitch",middle,waist_roll,module,"EC-A10020-P2-24",0.0,0.0,1194.0,124.0 dia x 66.0
-"waist ear, rear",middle,waist_roll,plate,"",-17.0,-52.8,1191.0,114.0 x 6.5 x 62.0
-"trunk pitch journal",middle,waist_roll,plate,"",0.0,-61.5,1194.0,24.8 dia x 11.0
-"trunk pitch bearing",middle,waist_pitch,bearing,"61905",0.0,-62.5,1194.0,50.0 dia x 9.0
-"waist arm, output",middle,waist_pitch,plate,"",0.0,40.8,1216.5,52.0 x 6.5 x 97.0
-"waist arm, bearing",middle,waist_pitch,plate,"",0.0,-62.5,1241.5,52.0 x 9.0 x 47.0
-"waist arm, bearing's sides",middle,waist_pitch,plate,"",0.0,-70.5,1218.5,52.0 x 5.0 x 93.0
-"waist top plate",middle,waist_pitch,plate,"",0.0,-14.5,1261.5,68.0 x 117.0 x 7.0
-"trunk yaw",middle,waist_pitch,module,"EC-A4315-P2-36",0.0,0.0,1300.8,56.0 dia x 69.5
-"trunk yaw sleeve",middle,waist_pitch,plate,"",0.0,0.0,1273.5,69.6 dia x 17.0
-"trunk yaw ring",middle,torso,bearing,"RB7013",0.0,0.0,1273.5,108.0 dia x 13.0
-"trunk yaw hub",middle,torso,plate,"",0.0,0.0,1338.0,52.0 dia x 4.0
-"chest floor, front",middle,torso,plate,"",72.0,0.0,1270.0,36.0 x 140.0 x 6.0
-"chest floor, rear",middle,torso,plate,"",-66.0,0.0,1270.0,24.0 x 140.0 x 6.0
-"chest floor, side +1",middle,torso,plate,"",0.0,62.5,1270.0,156.0 x 17.0 x 6.0
-"chest side plate +1",middle,torso,plate,"",0.0,66.5,1370.0,120.0 x 5.0 x 194.0
-"chest floor, side -1",middle,torso,plate,"",0.0,-62.5,1270.0,156.0 x 17.0 x 6.0
-"chest side plate -1",middle,torso,plate,"",0.0,-66.5,1370.0,120.0 x 5.0 x 194.0
-"chest top plate",middle,torso,plate,"",0.0,0.0,1464.0,90.0 x 138.0 x 6.0
-"chest yaw bridge",middle,torso,plate,"",0.0,0.0,1338.0,120.0 x 128.0 x 4.0
+"waist back plate, foot",middle,waist_roll,plate,"",-70.5,0.0,1108.0,7.0 x 34.0 x 64.0
+"waist back plate",middle,waist_roll,plate,"",-70.5,-12.0,1186.0,7.0 x 112.0 x 92.0
+"trunk pitch",middle,waist_roll,module,"EC-A10020-P2-24",0.0,8.0,1204.0,124.0 dia x 66.0
+"trunk pitch lock",middle,waist_roll,lock,"assumed size",0.0,-50.5,1204.0,100.0 dia x 20.0
+"waist ear, rear",middle,waist_roll,plate,"",-17.0,-64.8,1201.0,114.0 x 6.5 x 62.0
+"trunk pitch journal",middle,waist_roll,plate,"",0.0,-73.5,1204.0,24.8 dia x 11.0
+"trunk pitch bearing",middle,waist_pitch,bearing,"61905",0.0,-74.5,1204.0,50.0 dia x 9.0
+"waist arm, output",middle,waist_pitch,plate,"",0.0,48.8,1226.5,52.0 x 6.5 x 97.0
+"waist arm, bearing",middle,waist_pitch,plate,"",0.0,-74.5,1251.5,52.0 x 9.0 x 47.0
+"waist arm, bearing's sides",middle,waist_pitch,plate,"",0.0,-82.5,1228.5,52.0 x 5.0 x 93.0
+"waist top plate",middle,waist_pitch,plate,"",0.0,-16.5,1271.5,68.0 x 137.0 x 7.0
+"trunk yaw",middle,waist_pitch,module,"EC-A4315-P2-36",0.0,0.0,1310.8,56.0 dia x 69.5
+"trunk yaw sleeve",middle,waist_pitch,plate,"",0.0,0.0,1283.5,69.6 dia x 17.0
+"trunk yaw ring",middle,torso,bearing,"RB7013",0.0,0.0,1283.5,108.0 dia x 13.0
+"trunk yaw hub",middle,torso,plate,"",0.0,0.0,1348.0,52.0 dia x 4.0
+"chest floor, front",middle,torso,plate,"",72.0,0.0,1280.0,36.0 x 138.0 x 6.0
+"chest floor, rear",middle,torso,plate,"",-59.0,0.0,1280.0,10.0 x 138.0 x 6.0
+"chest floor, side +1",middle,torso,plate,"",7.0,61.5,1280.0,142.0 x 15.0 x 6.0
+"chest side plate +1",middle,torso,plate,"",0.0,66.5,1380.0,120.0 x 5.0 x 194.0
+"chest floor, side -1",middle,torso,plate,"",7.0,-61.5,1280.0,142.0 x 15.0 x 6.0
+"chest side plate -1",middle,torso,plate,"",0.0,-66.5,1380.0,120.0 x 5.0 x 194.0
+"chest top plate",middle,torso,plate,"",8.5,0.0,1474.0,107.0 x 138.0 x 6.0
+"chest yaw bridge",middle,torso,plate,"",0.0,0.0,1348.0,120.0 x 128.0 x 4.0
 "neck yaw",middle,torso,module,"EC-A3814-H14-107",0.0,0.0,1518.2,53.0 dia x 78.5
-"neck sleeve",middle,torso,plate,"",0.0,0.0,1501.0,60.0 dia x 68.0
+"neck sleeve",middle,torso,plate,"",0.0,0.0,1506.0,60.0 dia x 58.0
 "neck hub",middle,neck,plate,"",0.0,0.0,1560.2,36.0 dia x 3.5
 "neck pitch",middle,neck,module,"EC-A3814-H14-107",0.0,0.0,1590.0,53.0 dia x 78.5
 "neck cradle",middle,neck,plate,"",0.0,-6.5,1560.8,32.0 x 77.0 x 3.5
@@ -39,51 +41,56 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "head floor",middle,head,plate,"",20.0,0.0,1627.5,160.0 x 124.0 x 5.0
 "hip rear bearing",each,pelvis,bearing,"6005",-79.0,90.0,918.0,55.0 dia x 12.0
 "hip front bearing",each,pelvis,bearing,"6005",79.0,90.0,918.0,55.0 dia x 12.0
-"hip rear bracket",each,pelvis,plate,"",-79.0,86.8,955.4,12.0 x 38.0 x 75.0
-"hip front bracket",each,pelvis,plate,"",79.0,51.0,918.0,12.0 x 78.0 x 44.0
-"hip keel",each,pelvis,plate,"",0.0,0.0,941.8,170.0 x 24.0 x 102.5
-"hip front plate",each,hip_roll,plate,"",68.5,80.0,918.0,7.0 x 105.0 x 70.0
-"hip rear plate",each,hip_roll,plate,"",-68.5,80.0,918.0,7.0 x 105.0 x 70.0
+"hip rear bracket",each,pelvis,plate,"",-79.0,89.2,955.5,12.0 x 38.0 x 75.0
+"hip front bracket",each,pelvis,plate,"",79.0,50.0,918.0,12.0 x 80.0 x 44.0
+"hip keel",each,pelvis,plate,"",0.0,0.0,941.8,170.0 x 20.0 x 102.5
+"hip front plate",each,hip_roll,plate,"",68.5,86.0,918.0,7.0 x 125.0 x 70.0
+"hip rear plate",each,hip_roll,plate,"",-68.5,86.0,918.0,7.0 x 125.0 x 70.0
 "hip crank plate",each,hip_roll,plate,"",-68.5,90.0,918.0,7.0 x 115.0 x 25.0
-"hip inner plate",each,hip_roll,plate,"",0.0,31.0,918.0,130.0 x 7.0 x 70.0
-"hip outer plate",each,hip_roll,plate,"",0.0,127.8,918.0,130.0 x 9.5 x 70.0
-"hip pitch ring",each,hip_roll,bearing,"RB7013",0.0,128.0,918.0,108.0 dia x 13.0
-"hip arm head",each,hip_pitch,plate,"",0.0,141.5,918.0,60.0 dia x 12.0
-"hip arm",each,hip_pitch,plate,"",17.5,141.5,858.5,85.0 x 12.0 x 119.0
-"hip bridge",each,hip_pitch,plate,"",0.0,112.8,809.0,62.0 x 45.5 x 20.0
-"hip yaw ring",each,hip_pitch,bearing,"RB6013",0.0,90.0,741.5,98.0 dia x 20.0
+"hip inner plate",each,hip_roll,plate,"",0.0,27.0,918.0,130.0 x 7.0 x 70.0
+"hip outer plate",each,hip_roll,plate,"",0.0,143.8,918.0,130.0 x 9.5 x 70.0
+"hip pitch ring",each,hip_roll,bearing,"RB7013",0.0,144.0,918.0,108.0 dia x 13.0
+"hip arm head",each,hip_pitch,plate,"",0.0,157.5,918.0,60.0 dia x 12.0
+"hip arm",each,hip_pitch,plate,"",17.5,157.5,858.5,85.0 x 12.0 x 119.0
+"hip bridge",each,hip_pitch,plate,"",0.0,120.8,809.0,62.0 x 61.5 x 20.0
+"hip yaw ring",each,hip_pitch,bearing,"RB6013",0.0,90.0,729.5,98.0 dia x 20.0
 "hip roll shaft front",each,hip_roll,plate,"",75.0,90.0,918.0,24.8 dia x 20.0
 "hip roll shaft rear",each,hip_roll,plate,"",-75.0,90.0,918.0,24.8 dia x 20.0
-"hip pitch",each,hip_roll,module,"EC-A10020-P2-24",0.0,84.0,918.0,124.0 dia x 66.0
-"hip roll",each,pelvis,module,"EC-A10020-P2-24",-28.5,78.0,1056.0,124.0 dia x 66.0
-"hip yaw",each,hip_pitch,module,"EC-A4315-P2-36",0.0,90.0,784.2,56.0 dia x 69.5
-"hip yaw sleeve",each,hip_pitch,plate,"",0.0,90.0,786.2,62.0 dia x 61.5
-"hip rod a eye",each,hip_rod_a,rod,"",-80.5,135.0,916.0,25.0 dia x 8.0
-"hip rod a eye",each,hip_rod_a,rod,"",-80.5,123.0,1054.0,25.0 dia x 8.0
-"hip rod a",each,hip_rod_a,rod,"",-80.5,129.0,985.0,15.0 dia x 78.5
-"hip rod a threads",each,hip_rod_a,rod,"",-80.5,129.0,985.0,8.0 dia x 116.5
-"hip rod b eye",each,hip_rod_b,rod,"",-80.5,45.0,920.0,25.0 dia x 8.0
-"hip rod b eye",each,hip_rod_b,rod,"",-80.5,33.0,1058.0,25.0 dia x 8.0
-"hip rod b",each,hip_rod_b,rod,"",-80.5,39.0,989.0,15.0 dia x 78.5
-"hip rod b threads",each,hip_rod_b,rod,"",-80.5,39.0,989.0,8.0 dia x 116.5
-"hip crank",each,hip_crank,crank,"",-68.5,78.0,1056.0,7.0 x 115.0 x 25.0
-"yaw coupling",each,thigh,plate,"",0.0,90.0,739.5,53.0 dia x 18.0
-"thigh flange",each,thigh,plate,"",21.5,90.0,726.2,93.0 x 104.0 x 7.5
-"thigh plate, rear",each,thigh,plate,"",-22.5,90.0,639.8,5.0 x 102.0 x 165.5
-"thigh rail, inner",each,thigh,plate,"",56.0,43.0,639.8,24.0 x 10.0 x 165.5
-"thigh rail, outer",each,thigh,plate,"",56.0,137.0,639.8,24.0 x 10.0 x 165.5
+"hip pitch",each,hip_roll,module,"EC-A10020-P2-24",0.0,100.0,918.0,124.0 dia x 66.0
+"hip pitch lock",each,hip_roll,lock,"assumed size",0.0,41.5,918.0,100.0 dia x 20.0
+"hip roll",each,pelvis,module,"EC-A10020-P2-24",-28.5,87.0,1064.0,124.0 dia x 66.0
+"hip roll lock",each,pelvis,lock,"assumed size",30.0,87.0,1064.0,100.0 dia x 20.0
+"hip yaw",each,hip_pitch,module,"EC-A4315-P2-36",0.0,90.0,772.2,56.0 dia x 69.5
+"hip yaw lock",each,hip_pitch,lock,"assumed size",0.0,90.0,813.0,56.0 dia x 12.0
+"hip yaw sleeve",each,hip_pitch,plate,"",0.0,90.0,780.2,62.0 dia x 73.5
+"hip rod a eye",each,hip_rod_a,rod,"",-80.5,134.7,913.0,25.0 dia x 8.0
+"hip rod a eye",each,hip_rod_a,rod,"",-80.5,131.7,1059.0,25.0 dia x 8.0
+"hip rod a",each,hip_rod_a,rod,"",-80.5,133.2,986.0,15.0 dia x 86.0
+"hip rod a threads",each,hip_rod_a,rod,"",-80.5,133.2,986.0,8.0 dia x 124.0
+"hip rod b eye",each,hip_rod_b,rod,"",-80.5,45.3,923.0,25.0 dia x 8.0
+"hip rod b eye",each,hip_rod_b,rod,"",-80.5,42.3,1069.0,25.0 dia x 8.0
+"hip rod b",each,hip_rod_b,rod,"",-80.5,43.8,996.0,15.0 dia x 86.0
+"hip rod b threads",each,hip_rod_b,rod,"",-80.5,43.8,996.0,8.0 dia x 124.0
+"hip crank",each,hip_crank,crank,"",-68.5,87.0,1064.0,7.0 x 115.0 x 25.0
+"yaw coupling",each,thigh,plate,"",0.0,90.0,727.5,53.0 dia x 18.0
+"thigh flange",each,thigh,plate,"",21.5,90.0,714.2,93.0 x 104.0 x 7.5
+"thigh plate, rear",each,thigh,plate,"",-22.5,90.0,633.8,5.0 x 102.0 x 153.5
+"thigh rail, inner",each,thigh,plate,"",56.0,43.0,633.8,24.0 x 10.0 x 153.5
+"thigh rail, outer",each,thigh,plate,"",56.0,137.0,633.8,24.0 x 10.0 x 153.5
 "thigh floor",each,thigh,plate,"",21.5,90.0,559.5,93.0 x 104.0 x 5.0
 "knee housing plate",each,thigh,plate,"",0.0,59.4,494.0,124.0 dia x 6.8
 "knee housing plate, root",each,thigh,plate,"",12.5,59.4,554.5,75.0 x 6.8 x 5.0
 "leg fan",each,thigh,fan,"fan 80 x 80 x 25",56.5,90.0,608.0,25.0 x 80.0 x 80.0
 "pack, thigh",each,thigh,pack,"12 SA03 cells",11.5,90.0,636.3,60.0 x 102.0 x 145.6
 "knee",each,thigh,module,"EC-A10020-P2-24",0.0,96.0,494.0,124.0 dia x 66.0
+"knee lock",each,thigh,lock,"assumed size",0.0,37.5,494.0,100.0 dia x 20.0
 "knee hub",each,shank,plate,"",0.0,137.2,494.0,68.0 dia x 7.5
 "shank arm",each,shank,plate,"",12.0,137.2,453.0,44.0 x 7.5 x 82.0
 "shank bridge",each,shank,plate,"",19.0,97.0,415.5,30.0 x 88.0 x 7.0
 "calf housing plate",each,shank,plate,"",0.0,55.9,345.0,124.0 dia x 5.8
 "calf housing plate, head",each,shank,plate,"",26.0,55.9,409.5,44.0 x 5.8 x 19.0
 "ankle pitch",each,shank,module,"EC-A10020-P2-24",0.0,92.0,345.0,124.0 dia x 66.0
+"ankle pitch lock",each,shank,lock,"assumed size",0.0,33.5,345.0,100.0 dia x 20.0
 "shank flange",each,shank,plate,"",17.0,81.5,273.5,62.0 x 57.0 x 7.0
 "calf housing plate, foot",each,shank,plate,"",19.0,55.9,282.5,58.0 x 5.8 x 25.0
 "shank tube",each,shank,plate,"",0.0,90.0,208.0,28.0 x 34.0 x 124.0
@@ -108,12 +115,17 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "ankle roll ring",each,foot,bearing,"RB6013",35.0,90.0,70.0,96.0 dia x 13.0
 "ankle roll coupling",each,ankle,plate,"",35.2,90.0,70.0,53.0 dia x 14.5
 "ankle roll",each,foot,module,"EC-A4315-P2-36",77.8,90.0,70.0,56.0 dia x 69.5
+"ankle roll lock",each,foot,lock,"assumed size",122.5,90.0,70.0,56.0 dia x 20.0
 "ankle roll sleeve",each,foot,plate,"",78.5,90.0,70.0,62.0 dia x 69.0
-"sole plate",each,foot,plate,"",40.5,90.0,11.0,251.0 x 90.0 x 6.0
-"ring foot",each,foot,plate,"",35.0,90.0,19.0,13.0 x 80.0 x 10.0
-"module foot, front",each,foot,plate,"",106.0,90.0,27.5,12.0 x 56.0 x 27.0
-"module foot, rear",each,foot,plate,"",51.0,90.0,27.5,10.0 x 56.0 x 27.0
-"force sensing under the sole",each,foot,sensor,"assumed thickness",40.5,90.0,5.2,251.0 x 90.0 x 4.5
+"ring foot",each,foot,plate,"",35.0,90.0,24.0,13.0 x 80.0 x 4.0
+"module foot, front",each,foot,plate,"",106.0,90.0,31.5,12.0 x 56.0 x 19.0
+"module foot, rear",each,foot,plate,"",51.0,90.0,31.5,10.0 x 56.0 x 19.0
+"foot carrier",each,foot,plate,"",54.0,90.0,20.1,116.0 x 80.0 x 3.8
+"foot force sensor",each,foot,sensor,"M3564F",30.0,90.0,13.6,65.0 dia x 9.2
+"sole plate",each,foot,plate,"",40.5,90.0,6.0,251.0 x 90.0 x 6.0
+"sole rail +1",each,foot,plate,"",40.5,131.5,13.0,251.0 x 7.0 x 8.0
+"sole rail -1",each,foot,plate,"",40.5,48.5,13.0,251.0 x 7.0 x 8.0
+"foot sensor board",each,foot,sensor,"M8123B2",-55.0,90.0,16.1,54.0 dia x 13.3
 "shoulder pitch",each,torso,module,"EC-A10020-P1-12",0.0,101.2,1405.0,124.0 dia x 43.5
 "shoulder hub",each,shoulder,plate,"",0.0,134.8,1405.0,46.0 dia x 7.5
 "shoulder roll sleeve",each,shoulder,plate,"",-3.0,170.0,1405.0,62.0 dia x 62.0
@@ -149,24 +161,74 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "hand mount, front",each,hand,plate,"",33.6,170.0,864.0,4.7 x 28.0 x 46.0
 "hand mount",each,hand,plate,"",7.0,170.0,843.5,58.0 x 36.0 x 5.0
 "hand",each,hand,box,"Linker Hand O6",0.0,170.0,752.5,76.0 x 40.0 x 177.0
-"pack, chest middle",middle,torso,pack,"14 SA03 cells",12.3,0.0,1372.0,145.6 x 118.0 x 60.0
+"pack, chest middle",middle,torso,pack,"14 SA03 cells",12.3,0.0,1382.0,145.6 x 118.0 x 60.0
 "pack, chest side +1",middle,torso,pack,"5 SA03 cells",12.8,92.5,1305.5,145.6 x 46.0 x 60.0
 "pack, chest side -1",middle,torso,pack,"5 SA03 cells",12.8,-92.5,1305.5,145.6 x 46.0 x 60.0
 "BMS",middle,torso,box,"Orion Jr 2",107.0,0.0,1334.0,38.0 x 181.0 x 102.0
 "OBC and carrier",middle,torso,box,"assumed size",141.0,0.0,1334.0,25.0 x 109.0 x 92.0
-"compute module and carrier",middle,torso,box,"assumed size",-10.0,0.0,1432.0,108.0 x 92.0 x 55.0
-"power board, front",middle,torso,box,"assumed size",60.5,0.0,1308.0,49.0 x 120.0 x 52.0
-"power board, rear",middle,torso,box,"assumed size",-48.5,0.0,1308.0,23.0 x 120.0 x 52.0
+"compute module and carrier",middle,torso,box,"assumed size",-10.0,0.0,1442.0,108.0 x 92.0 x 55.0
+"power board, front",middle,torso,box,"assumed size",60.5,0.0,1318.0,49.0 x 120.0 x 52.0
+"power board, rear",middle,torso,box,"assumed size",-48.5,0.0,1318.0,23.0 x 120.0 x 52.0
 "fan, upper back +1",middle,torso,fan,"fan 80 x 80 x 25",-77.5,42.0,1316.0,25.0 x 80.0 x 80.0
 "fan, pelvis +1",middle,pelvis,fan,"fan 80 x 80 x 25",-104.0,42.0,1015.0,25.0 x 80.0 x 80.0
 "fan, upper back -1",middle,torso,fan,"fan 80 x 80 x 25",-77.5,-42.0,1316.0,25.0 x 80.0 x 80.0
 "fan, pelvis -1",middle,pelvis,fan,"fan 80 x 80 x 25",-104.0,-42.0,1015.0,25.0 x 80.0 x 80.0
 "fan, computers",middle,torso,fan,"fan 80 x 80 x 25",-78.5,0.0,1400.0,25.0 x 80.0 x 80.0
 "contactor and relays",middle,pelvis,box,"assumed size",77.0,62.0,1038.0,54.0 x 70.0 x 48.0
-"CAN bridges",middle,pelvis,box,"assumed size",60.0,-68.0,1027.5,56.0 x 100.0 x 35.0
+"CAN bridges",middle,pelvis,box,"assumed size",69.0,-68.0,1027.5,56.0 x 100.0 x 35.0
 "real-time PC",middle,head,box,"assumed size",5.0,0.0,1652.0,102.0 x 102.0 x 40.0
 "router",middle,head,box,"RUTC50",25.2,0.0,1695.3,130.4 x 103.4 x 42.6
 "depth camera",middle,head,sensor,"Gemini 335Lg",74.5,0.0,1650.0,29.0 x 124.0 x 36.0
 "reading camera",middle,head,sensor,"assumed size",83.5,0.0,1617.0,15.0 x 80.0 x 10.0
 "microphones",middle,head,sensor,"assumed size",30.0,0.0,1726.0,70.0 dia x 12.0
 "loudspeaker",middle,head,sensor,"assumed size",67.5,0.0,1592.0,25.0 x 40.0 x 24.0
+"IMU",middle,torso,sensor,"MTi-630",46.0,0.0,1483.5,28.0 x 31.5 x 13.0
+"stop request button",middle,torso,sensor,"82-5153.1124",68.8,0.0,1425.0,22.0 dia x 33.5
+"charging inlet",middle,torso,box,"C003-B1",104.2,103.4,1310.2,28.5 x 18.8 x 28.5
+"current sensor",middle,pelvis,box,"assumed size",50.5,6.0,1028.0,25.0 x 40.0 x 40.0
+"partition between the two air paths",middle,torso,duct,"",-76.0,0.0,1358.0,30.0 x 128.0 x 2.4
+"antenna, mobile, front 1",middle,torso,antenna,"none chosen",76.9,109.3,1465.0,21.0 x 0.4 x 18.8
+"antenna, mobile, front 2",middle,torso,antenna,"none chosen",83.1,91.0,1465.0,21.0 x 0.4 x 20.1
+"antenna, mobile, front 3",middle,torso,antenna,"none chosen",86.2,71.1,1465.0,21.0 x 0.4 x 20.3
+"antenna, mobile, front 4",middle,torso,antenna,"none chosen",87.5,50.8,1465.0,21.0 x 0.4 x 20.2
+"antenna, mobile, front 5",middle,torso,antenna,"none chosen",87.9,30.6,1465.0,21.0 x 0.4 x 20.4
+"antenna, mobile, front 6",middle,torso,antenna,"none chosen",88.0,10.2,1465.0,21.0 x 0.4 x 20.4
+"antenna, mobile, front 7",middle,torso,antenna,"none chosen",88.0,-10.2,1465.0,21.0 x 0.4 x 20.4
+"antenna, mobile, front 8",middle,torso,antenna,"none chosen",87.9,-30.6,1465.0,21.0 x 0.4 x 20.4
+"antenna, mobile, front 9",middle,torso,antenna,"none chosen",87.5,-50.8,1465.0,21.0 x 0.4 x 20.2
+"antenna, mobile, front 10",middle,torso,antenna,"none chosen",86.2,-71.1,1465.0,21.0 x 0.4 x 20.3
+"antenna, mobile, front 11",middle,torso,antenna,"none chosen",83.1,-91.0,1465.0,21.0 x 0.4 x 20.1
+"antenna, mobile, front 12",middle,torso,antenna,"none chosen",76.9,-109.3,1465.0,21.0 x 0.4 x 18.8
+"antenna, mobile, back 1",middle,torso,antenna,"none chosen",-76.9,-109.3,1465.0,21.0 x 0.4 x 18.8
+"antenna, mobile, back 2",middle,torso,antenna,"none chosen",-83.1,-91.0,1465.0,21.0 x 0.4 x 20.1
+"antenna, mobile, back 3",middle,torso,antenna,"none chosen",-86.2,-71.1,1465.0,21.0 x 0.4 x 20.3
+"antenna, mobile, back 4",middle,torso,antenna,"none chosen",-87.5,-50.8,1465.0,21.0 x 0.4 x 20.2
+"antenna, mobile, back 5",middle,torso,antenna,"none chosen",-87.9,-30.6,1465.0,21.0 x 0.4 x 20.4
+"antenna, mobile, back 6",middle,torso,antenna,"none chosen",-88.0,-10.2,1465.0,21.0 x 0.4 x 20.4
+"antenna, mobile, back 7",middle,torso,antenna,"none chosen",-88.0,10.2,1465.0,21.0 x 0.4 x 20.4
+"antenna, mobile, back 8",middle,torso,antenna,"none chosen",-87.9,30.6,1465.0,21.0 x 0.4 x 20.4
+"antenna, mobile, back 9",middle,torso,antenna,"none chosen",-87.5,50.8,1465.0,21.0 x 0.4 x 20.2
+"antenna, mobile, back 10",middle,torso,antenna,"none chosen",-86.2,71.1,1465.0,21.0 x 0.4 x 20.3
+"antenna, mobile, back 11",middle,torso,antenna,"none chosen",-83.1,91.0,1465.0,21.0 x 0.4 x 20.1
+"antenna, mobile, back 12",middle,torso,antenna,"none chosen",-76.9,109.3,1465.0,21.0 x 0.4 x 18.8
+"antenna, Wi-Fi 1",middle,head,antenna,"none chosen",-41.9,-29.5,1598.0,20.0 x 0.4 x 19.8
+"antenna, Wi-Fi 2",middle,head,antenna,"none chosen",-46.2,-10.1,1598.0,20.0 x 0.4 x 20.3
+"antenna, Wi-Fi 3",middle,head,antenna,"none chosen",-46.2,10.1,1598.0,20.0 x 0.4 x 20.3
+"antenna, Wi-Fi 4",middle,head,antenna,"none chosen",-41.9,29.5,1598.0,20.0 x 0.4 x 19.8
+"antenna, GNSS",middle,head,antenna,"none chosen, assumed size",-26.0,0.0,1724.5,28.0 x 32.0 x 13.0
+"harness, pelvis, to the leg",middle,pelvis,harness,"assumed size",95.0,45.0,980.5,12.0 dia x 51.0
+"harness, hip",each,hip_roll,harness,"assumed size",56.0,95.0,961.0,12.0 dia x 100.0
+"harness, hip arm",each,hip_pitch,harness,"assumed size",68.0,157.0,847.5,12.0 dia x 95.0
+"harness, thigh",each,thigh,harness,"assumed size",56.0,31.0,633.0,12.0 dia x 134.0
+"harness, calf, upper",each,shank,harness,"assumed size",57.0,36.0,350.0,12.0 dia x 100.0
+"harness, calf, lower",each,shank,harness,"assumed size",21.0,90.0,206.0,12.0 dia x 112.0
+"harness, foot",each,foot,harness,"assumed size",74.0,126.0,33.0,8.0 dia x 48.0
+"harness, pelvis, to the trunk",middle,pelvis,harness,"assumed size",-25.0,0.0,1030.0,16.0 dia x 60.0
+"harness, waist",middle,waist_roll,harness,"assumed size",-58.0,54.0,1196.5,16.0 dia x 63.0
+"harness, waist arm",middle,waist_pitch,harness,"assumed size",0.0,61.0,1225.0,16.0 dia x 74.0
+"harness, chest",middle,torso,harness,"assumed size",0.0,45.0,1318.0,16.0 dia x 48.0
+"harness, neck",middle,torso,harness,"assumed size",0.0,37.0,1507.5,10.0 dia x 51.0
+"harness, head",middle,head,harness,"assumed size",-36.0,0.0,1604.0,10.0 dia x 32.0
+"harness, shoulder",each,arm_roll,harness,"assumed size",22.0,143.0,1327.5,10.0 dia x 61.0
+"harness, upper arm",each,upper_arm,harness,"assumed size",0.0,142.0,1209.0,10.0 dia x 62.0
+"harness, forearm",each,forearm,harness,"assumed size",0.0,195.0,1072.0,10.0 dia x 48.0

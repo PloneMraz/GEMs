@@ -2,7 +2,7 @@
 
 The joint modules of GEMs-v0, six models that [spec 02.6](../../../spec/02-structure-and-motion.md#26-actuation-and-manipulation) declares, drawn from their makers' installation drawings; the bearings of the legs, how a module is joined to its joint, and its screws — plan [M-1 and M-2](../../../plan/PLAN.md#m--mechanical).
 
-> **Where the modules stand in GEMs-v0 is in the [frame](../frame/README.md) since 2026-12-25** ([plan D-23](../../../plan/PLAN.md#3-decisions-that-block-everything-else)). The first layout, of 2026-11-24, is told here as well: GEMs-v1 keeps it, and its files are in [that version's CAD](../../../versions/v1/cad/README.md). The hip is the same in both. The sections on the wrist, the ankle, what the layout shows and the pack are of that layout, on bodies of 1.65 and 1.75 m; the pictures are of the 1.65 m one. What is said here without naming a version holds for both.
+> **Where the modules stand in GEMs-v0 is in the [frame](../frame/README.md) since 2026-12-25** ([plan D-23](../../../plan/PLAN.md#3-decisions-that-block-everything-else)). The first layout, of 2026-11-24, is told here as well: GEMs-v1 keeps it, and its files are in [that version's CAD](../../../versions/v1/cad/README.md). The hip was the same in both until the same day, when GEMs-v0's was given [room for the joint locks](../frame/README.md#the-parts-placed-last): its hip pitch module stands 16 mm further out than drawn on this page, its hip yaw module 12 lower, its hip roll module 9 further out and 8 higher. The loads and the travel below are of that hip; GEMs-v1's come with `--version v1`. The sections on the wrist, the ankle, what the layout shows and the pack are of that layout, on bodies of 1.65 and 1.75 m; the pictures are of the 1.65 m one. What is said here without naming a version holds for both.
 
 ![The 31 joint modules on the segment envelopes](media/gems-modules-whole.webp)
 
@@ -72,8 +72,8 @@ A module on its own axis brings a bearing with it. Hip roll and ankle pitch are 
 | Axis | Where | Load, static | Bearing | Rated | Margin, least asked |
 |---|---|---|---|---|---|
 | Hip roll | 79 mm before and behind the hip | 3.13 kN on one | SKF 6005, 25 × 47 × 12 mm | 6.55 kN | 2.1, 1.5 |
-| Hip pitch | one ring at the module's output, 38 mm outward of the hip's middle | 11.82 kN equivalent | THK RB7013, crossed rollers, 70 × 100 × 13 mm | 27.7 kN | 2.3, 2.0 |
-| Hip yaw | one ring under the module, 178 mm below the hip | 9.83 kN equivalent | THK RB6013, crossed rollers, 60 × 90 × 13 mm | 24.3 kN | 2.5, 2.0 |
+| Hip pitch | one ring at the module's output, 54 mm outward of the hip's middle | 12.61 kN equivalent | THK RB7013, crossed rollers, 70 × 100 × 13 mm | 27.7 kN | 2.2, 2.0 |
+| Hip yaw | one ring under the module, 190 mm below the hip | 9.83 kN equivalent | THK RB6013, crossed rollers, 60 × 90 × 13 mm | 24.3 kN | 2.5, 2.0 |
 | Ankle pitch, before D-23 | 43.5 mm inside and 48 mm outside the ankle | 1.99 kN on one | SKF 61905, 25 × 42 × 9 mm | 4.30 kN | 2.2, 1.5 |
 | Ankle roll, before D-23 | 58 mm before and 43 mm behind the ankle | 4.54 kN on one | SKF 6205, 25 × 52 × 15 mm | 7.80 kN | 1.7, 1.5 |
 
@@ -87,25 +87,25 @@ The ankle's two rows are GEMs-v0's at 83.7 kg; its own are now in the [frame](..
 
 **Around the hip:**
 
-- **Hip roll's rear bearing hangs between the two rods.** The front one is held by a bracket from the middle, off a keel 24 mm thick between the legs: a bracket from above would stand in the way of the thigh.
+- **Hip roll's rear bearing hangs between the two rods.** The front one is held by a bracket from the middle, off a keel between the legs, 20 mm thick in GEMs-v0 and 24 in GEMs-v1: a bracket from above would stand in the way of the thigh.
 - **The thigh starts lower.** So that it passes in front of and behind the bearings, nothing of it but its arm comes within 99 mm of the hip, and down to 166 mm it is no wider than 80. Hip yaw's module sits 34 mm lower for it, in a sleeve that carries the ring at its lower end; the ring's housing is 98 mm across, inside the thigh's envelope of 116.
-- **The thigh hangs from the pitch module's output by an arm on the outer side**, 3 mm from the wrist of an arm hanging straight down. The hips are 295 mm across there, against 356 in ANSUR II.
+- **The thigh hangs from the pitch module's output by an arm on the outer side**, 3 mm from the wrist of an arm hanging straight down. The hips are 295 mm across there, against 356 in ANSUR II. In GEMs-v0, since the locks were given room, 327 mm, and its arms have to hang at least 4° out; they do hang 7.
 - **The ring takes 14 mm between the pitch module and that arm.** The module moved 12 mm inward for it and the arm 3 mm outward, which halved the gap to the wrist, from 6 mm. Hip roll's module moved 4 mm outward and 2 up, so that the two pass 3.3 mm apart, 1.7 before. How far the hip turns did not change.
 
 **Around the ankle**, the width does not change. The foot is a yoke, hung on a bearing before the roll module and one behind it; their housings reach 30 mm below the ankle and leave 36 for the foot and its sole.
 
-**In bending**, as solid sections under the static load: the front bracket sees 63 MPa, hip yaw's sleeve 49, and **the thigh's arm 119**, 85 × 12 mm carrying 242 Nm sideways; the recovery step sideways puts up to 336 through it, about 165 MPa. No material is chosen and fatigue is not checked.
+**In bending**, as solid sections under the static load: the front bracket sees 65 MPa, hip yaw's sleeve 49, and **the thigh's arm 135**, 85 × 12 mm carrying 275 Nm sideways, 119 and 242 before it moved out for the locks; the recovery step sideways puts up to 336 through it, about 165 MPa. No material is chosen and fatigue is not checked.
 
 **How far the hip turns**, with 3 mm kept to the bearings, their brackets, the keel, the link and the rods, in steps of 2.5°:
 
 | Leg out (+) or in (−) | Flexion, of 120° | Extension, of 50° |
 |---|---|---|
-| −30° | 50° | 52° |
-| −20° to +20° | 120° | 52° |
-| +30° | 110° | 52° |
-| +45° | 102° | 52° |
+| −30° | 50° | 60° |
+| −20° to +20° | 120° | 60° |
+| +30° | 110° | 60° |
+| +45° | 102° | 60° |
 
-**Extension stops at 52°**, where the thigh's arm meets hip roll's outer crank. The declared target was 90 and is 50 since (Plone, 2026-12-24): with flexion 170° in all, against about 150 in a person ([kinematics](../../kinematics.md)). An arm outside the rods would reach 90, and cut 12 mm into the hanging wrist. In the simulation's tasks and falls the hip never extends past 26°.
+Extension was not looked at past 60°. **In GEMs-v1 it stops at 52°**, where the thigh's arm meets hip roll's outer crank; GEMs-v0's arm passes outside it since the locks were given room. The declared target was 90 and is 50 since (Plone, 2026-12-24): with flexion 170° in all, against about 150 in a person ([kinematics](../../kinematics.md)). An arm outside the rods would reach 90, and cut 12 mm into the hanging wrist. In the simulation's tasks and falls the hip never extends past 26°.
 
 **The knee's module still carries the leg on its own bearing**, asked at its output face for the ground's force and the frontal moment of running, 0.97 Nm/kg as the runners' mean, 1.70 the highest:
 
@@ -140,7 +140,7 @@ At hip pitch, hip yaw and ankle roll two bearings sit on one axis, the joint's a
 
 | Module | Rated | Bolted fast | As joined | On its bearing |
 |---|---|---|---|---|
-| Hip pitch, EC-A10020-P2-24 | 6.76 kN, 300 Nm | 145% | **70%** | 4.34 kN, 18 Nm |
+| Hip pitch, EC-A10020-P2-24 | 6.76 kN, 300 Nm | 154% | **72%** | 4.44 kN, 18 Nm |
 | Hip yaw, EC-A4315-P2-36 | 1.89 kN, 28 Nm | 538% | **17%** | 0.16 kN, 3 Nm |
 | Ankle roll, EC-A4315-P2-36 | 1.89 kN, 28 Nm | 598% | **33%** | 0.29 kN, 5 Nm |
 

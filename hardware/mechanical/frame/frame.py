@@ -215,7 +215,7 @@ def leg():
     box("thigh floor", "thigh", "plate", (-25, y(-52), KNEE_Z + 63), (68, y(52), KNEE_Z + 68))
     tube("knee housing plate", "thigh", "plate", 1, y(-34), y(-27.2), 62, 50.5, (0, KNEE_Z))     # on the module's rear bolts, round its slimmer end
     box("knee housing plate, root", "thigh", "plate", (-25, y(-34), KNEE_Z + 58), (50, y(-27.2), KNEE_Z + 63))
-    box("leg fan", "thigh", "fan", (44, y(-40), KNEE_Z + 74), (69, y(40), KNEE_Z + 154), typ="fan 80 x 80 x 25")
+    box("fan, thigh", "thigh", "fan", (44, y(-40), KNEE_Z + 74), (69, y(40), KNEE_Z + 154), typ="fan 80 x 80 x 25")
     block("pack, thigh", "thigh", (-18.5, y(-51), KNEE_Z + 69.5), (1, 2, 0), 12)
     module("knee", "thigh", "EC-A10020-P2-24", 1, (0, hy, KNEE_Z), 1, LOCK)
 
@@ -227,9 +227,10 @@ def leg():
     tube("calf housing plate", "shank", "plate", 1, y(-37), y(-31.2), 62, 50.5, (cx, cz))
     box("calf housing plate, head", "shank", "plate", (4, y(-37), cz + 55), (48, y(-31.2), 419))
     module("ankle pitch", "shank", "EC-A10020-P2-24", 1, (cx, y(-4), cz), 1, LOCK)
-    box("shank flange", "shank", "plate", (-14, y(-37), 270), (48, y(20), 277))
+    box("shank flange", "shank", "plate", (-20, y(-37), 270), (48, y(20), 277))
     box("calf housing plate, foot", "shank", "plate", (-10, y(-37), 270), (48, y(-31.2), 295))
-    box("shank tube", "shank", "plate", (-14, y(-17), 146), (14, y(17), 270))
+    box("shank tube", "shank", "plate", (-20, y(-17), 146), (8, y(17), 270))
+    box("fan, calf", "shank", "fan", (24, y(-30), 188), (49, y(50), 268), typ="fan 80 x 80 x 25")     # before the shank, under the module: no air passes the knee. 10 mm outward: flush with the ankle inside, no wider than the rod outside
     for s in (1, -1):
         box("ankle fork %+d" % s, "shank", "plate", (-17, y(min(s * 17, s * 29)), 95), (1, y(max(s * 17, s * 29)), 146))
         ring("ankle bearing %+d" % s, "shank", 1, y(17 if s > 0 else -29), "6005", (0, ANKLE_Z), 2)
@@ -386,7 +387,7 @@ RUNS = {
     "hip arm": ("hip_pitch", (68, 157, 895), (68, 157, 800), 6, True),
     "thigh": ("thigh", (56, 31, 700), (56, 31, 566), 6, True),
     "calf, upper": ("shank", (57, 36, 400), (57, 36, 300), 6, True),
-    "calf, lower": ("shank", (21, 90, 262), (21, 90, 150), 6, True),
+    "calf, lower": ("shank", (15, 90, 262), (15, 90, 150), 6, True),
     "foot": ("foot", (50, 126, 33), (98, 126, 33), 4, True),
     "pelvis, to the trunk": ("pelvis", (-25, 0, 1000), (-25, 0, 1060), 8, False),
     "waist": ("waist_roll", (-58, 54, 1165), (-58, 54, 1228), 8, False),
@@ -573,31 +574,34 @@ def outline(b):
     return shoulders, out
 
 
-AIR = 1.44 / 60.0            # m3/s, the most the main path is asked for (hardware/electrical 6p)
+# where the cover is the duct: heights, and the most air asked there, m3/s (hardware/electrical 6p)
+AIR = {"trunk": (940, 1341, 1.44 / 60.0), "leg": (180, 413, 0.24 / 60.0)}
 
 
-def air(b, step=3.0):
-    """The trunk's cover is the main path's duct: at each height, cm2 left open between the parts inside
+def air(b, where="trunk", step=3.0):
+    """The cover is the duct, the trunk's of the main path and the calf's of its own fan: at each height, cm2 left open between the parts inside
     an oval as wide and as deep as the drawing or the frame, whichever is more, and the air's mean speed, m/s."""
     np = _np()
     w = b.at(REST)
-    ext = {z: x for g, z, _, _, _, x in outline(b)[1] if g == "trunk"}
+    ext = {z: x for g, z, _, _, _, x in outline(b)[1] if g == where}
+    lo, hi, flow = AIR[where]
     out = []
-    for z in range(940, 1341, 4):                       # close enough together not to step over a plate
+    for z in range(lo, hi, 4):                       # close enough together not to step over a plate
         x0, x1, y0, y1 = ext[min(ext, key=lambda k: abs(k - z))]
-        across, deep = between(CONCEPT["trunk"], z)
-        ry, rx = max(across / 2 - COVER, y1, -y0), max(deep / 2 - COVER, (x1 - x0) / 2)
+        across, deep = between(CONCEPT[where], z)
+        cy = 0.0 if where == "trunk" else (y0 + y1) / 2
+        ry, rx = max(across / 2 - COVER, y1 - cy, cy - y0), max(deep / 2 - COVER, (x1 - x0) / 2)
         cx = (x0 + x1) / 2
-        gx, gy = np.meshgrid(np.arange(cx - rx, cx + rx, step), np.arange(-ry, ry, step))
+        gx, gy = np.meshgrid(np.arange(cx - rx, cx + rx, step), np.arange(cy - ry, cy + ry, step))
         p = np.stack([gx.ravel(), gy.ravel(), np.full(gx.size, float(z))], 1)
-        p = p[(np.abs((p[:, 0] - cx) / rx) ** 2.6 + np.abs(p[:, 1] / ry) ** 2.6) <= 1]
+        p = p[(np.abs((p[:, 0] - cx) / rx) ** 2.6 + np.abs((p[:, 1] - cy) / ry) ** 2.6) <= 1]
         free = np.ones(len(p), bool)
         for i, q in enumerate(b.parts):
             if q["link"] not in ARM_LINKS:
                 c, r = w[i]
                 free &= distance(b.data[i][2], (p - c) @ r) > 0
         a = free.sum() * step * step / 100.0
-        out.append((z, a, AIR / (a / 1e4)))
+        out.append((z, a, flow / (a / 1e4)))
     return out
 
 
@@ -886,15 +890,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--joints", nargs="*", help="only these")
     ap.add_argument("--loads", action="store_true", help="what the added bearings and the rod carry")
-    ap.add_argument("--air", action="store_true", help="the room between the trunk's parts for the cooling air")
+    ap.add_argument("--air", action="store_true", help="the room between the trunk's and the calf's parts for the cooling air")
     ap.add_argument("--harness", action="store_true", help="how far apart the ends of the harness's loops get")
     ap.add_argument("--outline", action="store_true", help="the frame against the concept's outline")
     a = ap.parse_args()
     b = Body()
     if a.air:
-        rows = air(b)
-        for k in range(0, len(rows), 10):
-            print("  %4d to %4d mm: at least %4.0f cm2 open, at %d; %.1f m/s" % (rows[k][0], rows[min(k + 9, len(rows) - 1)][0], *(lambda r: (r[1], r[0], r[2]))(min(rows[k:k + 10], key=lambda r: r[1]))))
+        for g in AIR:
+            rows = air(b, g)
+            print({"trunk": "the trunk", "leg": "a calf"}[g])
+            for k in range(0, len(rows), 10):
+                print("  %4d to %4d mm: at least %4.0f cm2 open, at %d; %.1f m/s" % (rows[k][0], rows[min(k + 9, len(rows) - 1)][0], *(lambda r: (r[1], r[0], r[2]))(min(rows[k:k + 10], key=lambda r: r[1]))))
         return
     if a.harness:
         for n, lo, hi in harness_loops():

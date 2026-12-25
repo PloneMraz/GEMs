@@ -2,7 +2,7 @@
 
 ![The frame from the front, the side, the back and three-quarters, with the concept's outline as blue rings](media/gems-frame-views.webp)
 
-Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plone, 2026-12-25; plan D-21 and [D-23](../../../plan/PLAN.md#3-decisions-that-block-everything-else)): 31 joint modules, the bearings and the linkages, 48 cells, the computers and power parts, seven fans, the sensors, room for the 14 joint locks (red), the antennas (yellow) and the harness (black). The blue rings are the concept's outline at 1.75 m, its foot set flat.
+Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plone, 2026-12-25; plan D-21 and [D-23](../../../plan/PLAN.md#3-decisions-that-block-everything-else)): 31 joint modules, the bearings and the linkages, 48 cells, the computers and power parts, nine fans, the sensors, room for the 14 joint locks (red), the antennas (yellow) and the harness (black). The blue rings are the concept's outline at 1.75 m, its foot set flat.
 
 > **What this is, and what it is not yet.** It is a layout, checked for what overlaps and how far each joint turns. The URDF, the sizing of the modules, the simulation and the bill of materials follow it since 2026-12-25. Plates, tubes and brackets are illustration: they show where the structure can pass, not parts to make, and none has been reckoned for strength.
 
@@ -10,7 +10,7 @@ Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plon
 |---|---|
 | [`frame.py`](frame.py) | The list of parts, the joints, the checks: `python3 frame.py`, `--loads`, `--outline`, `--harness`, `--air`. Needs numpy |
 | [`generate_frame.py`](generate_frame.py) | Builds the list in FreeCAD, checks the solids against each other again, writes the two files below |
-| [`gems-frame.step`](gems-frame.step) | The frame in CAD, 364 solids, modules as their envelopes |
+| [`gems-frame.step`](gems-frame.step) | The frame in CAD, 366 solids, modules as their envelopes |
 | [`frame.csv`](frame.csv) | Where each part stands, millimetres above the floor, and its size |
 | [`render_frame.py`](render_frame.py) | The pictures, in Blender |
 
@@ -37,7 +37,8 @@ Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plon
 - **In the chest:** the BMS, the compute module, the OBC, the power board in two parts, three fans at the back.
 - **In the pelvis:** the contactor and relays, the CAN bridges, two fans at the rear.
 - **In the head:** the router, the real-time PC, both cameras, the microphones, the loudspeaker. Neck pitch sits at the height of the ears and neck yaw inside the neck.
-- **In each thigh:** 12 cells and the leg's fan, which had been meant for the calf.
+- **In each thigh:** 12 cells and a fan for the knee.
+- **In each calf:** the ankle pitch module and [its own fan](#the-parts-placed-last), before the shank and under the module.
 
 Sizes marked *assumed* in `frame.csv` have no source: the carriers of the compute module and the OBC, the real-time PC, the power board, the contactor with its relays, the bridges, the reading camera, the microphones' board, the loudspeaker.
 
@@ -69,11 +70,11 @@ Placed on 2026-12-25 at Plone's word, so that the shell is drawn round everythin
 | Antennas, eight ports | Four for mobile on two strips of 240 × 21 mm across the top of the chest, before and behind, 19 and 14 mm from the nearest metal; three for Wi-Fi on one of 80 × 20 behind the head, 12 mm; the GNSS puck on the router | **None chosen.** The strips are the size of Taoglas's [FXUB71.A.07.C.001](https://www.taoglas.com/datasheets/FXUB71.A.07.C.001.pdf), which asks for 10 mm from metal and better 20, and [FXP523.A.07.A.001](https://www.taoglas.com/datasheets/FXP523.A.07.A.001.pdf). In the head, at the router's height, there is no such distance |
 | Harness | A clamped run on each link, 8 to 16 mm thick | *assumed*: no wire is sized |
 
-**Between two links the harness hangs in a loop**, not drawn. `frame.py --harness` says how far apart its ends get: at the knee 88 to 201 mm, at the hip 15 to 192, at the ankle 94 to 152, elsewhere up to 127. The loop has to be longer than the most and find room at the least; that room is not checked.
+**Between two links the harness hangs in a loop**, not drawn. `frame.py --harness` says how far apart its ends get: at the knee 88 to 201 mm, at the hip 15 to 192, at the ankle 96 to 151, elsewhere up to 127. The loop has to be longer than the most and find room at the least; that room is not checked.
 
 **The trunk needs no duct.** Its cover is one: between the parts at least 89 cm² stay open at every height from the pelvis to the chest, the least at the chest's floor, and the 1.44 m³/min asked there passes at up to 2.7 m/s (`--air`). One sheet parts it from the computers' branch, and the chest's own plates close that one. Covers' gaps, and the turns between, are not reckoned.
 
-**The calf is not cooled as drawn.** The leg's fan stands in the thigh, and no way was found for its air past the knee: the module fills the joint from side to side, a hose behind it is pinched as the knee bends, one before it stands out of the knee. A second fan of the same kind does fit in the calf, before the shank and under its module, with 2 mm to spare. It would make the calf there about 100 mm wide where 62 to 78 are drawn. Open, for Plone.
+**Each calf has a fan of its own** (Plone, 2026-12-25). The leg's one fan stood in the thigh, and no way was found for its air past the knee: the module fills the joint from side to side, a hose behind it is pinched as the knee bends, one before it stands out of the knee. So the thigh's fan now serves the knee, and a second of the same kind stands in the calf, before the shank and under the ankle pitch module, 2 mm below the plate that carries it. It draws in at the shin; its air goes round the shank and up past the module, and is to leave behind, below the knee. The cover is the duct here too: at least 12 cm² stay open beside the module, where the 0.24 m³/min asked at most passes at 3.3 m/s, and 16 mm are left behind the fan. The calf is 90 to 106 mm wide there where 60 to 79 are drawn; the fan stands 10 mm outward of the leg's middle, so that inside it is flush with the ankle and outside hardly passes the rod. The shank's tube was set 6 mm back to let the fan stand less far out at the shin, still 7 to 14 mm before the drawn front; 10 mm would have cost the ankle 5° of its 50. What holds it is not drawn, and the ankle roll module, in the instep, gets none of this air.
 
 ## Against the concept's outline
 
@@ -90,6 +91,7 @@ With 5 mm of cover a side:
 | Thigh, above the knee | up to 1.12 | inside |
 | **Knee** | 1.35, 1.13 before the locks | 1.23 |
 | **Calf, at its module** | 1.41–1.56, 1.22–1.34 before | 1.23 |
+| Calf, at its fan | 1.28–1.49, 1.12–1.34 before it | 1.15–1.38 |
 | Ankle | 1.21–1.34 | 1.31 |
 | Head, neck | inside | inside |
 
@@ -178,7 +180,7 @@ H1's sole touches the floor from 53 mm behind the ankle, 23%, its heel being rou
 - **The calf at its module, the wrist and the knee stand furthest outside the drawing**, and at the calf and the knee it is the locks: whether they stay so wide depends on what a brake really adds.
 - The elbow's own bearing, 0.6% over its rating at the peak, reckoned with the lighter wrists: accepted as it is, or given a second bearing.
 - **Trunk roll reaches 25° one way and 20° the other**, where the URDF allows 30 and the posture for falling backward goes to 28 in simulation: the limit is to be lowered and that posture searched again, or the room found.
-- **The calf's air**: a second fan in each calf, or another way past the knee.
+- The calf's fan: what holds it, and the slots in front of the shin and below the knee, which are the shell's.
 - The joint locks' part, and with it their real length; hip yaw's has 12 mm.
 - Antennas not chosen; the current sensor's size; the wires' gauge, and the room for their loops at the joints.
 - Not placed: the slots and their filters, which are the shell's.

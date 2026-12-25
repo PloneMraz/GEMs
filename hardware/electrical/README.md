@@ -211,7 +211,7 @@ The joint modules of ENCOS speak CAN at 1 Mbps, so ENCOS's own bridge joins them
 | Secure element | The TPM 2.0 on the real-time computer's board | Already there, on the computer that keeps the log [52] |
 | Beacon | Raytac AN54LQ-15, chip antenna | nRF54L15: keys kept in a unit of their own, a clock that runs while the rest is off; certified, 13.7 × 9.5 mm, with a demo board to measure on [53][54] |
 
-**Its supply.** The router takes 9–50 V and the full pack is 50.4, so it is not fed from the pack. It takes the 24 V rail, which has the more room: about 8 A of 12.5 with it, 9.5 with the fans since 2026-12-25.
+**Its supply.** The router takes 9–50 V and the full pack is 50.4, so it is not fed from the pack. It takes the 24 V rail, which has the more room: about 8 A of 12.5 with it, 9.9 with the nine fans since 2026-12-25.
 
 **How the computers are joined.** The edge module, the real-time computer and the OBC each take a port of the router's switch. The real-time computer's other port is the joints' EtherCAT. The OBC so reaches the real-time computer when the edge module fails. When the router itself fails, the real-time computer is cut from both sources of commands, and its supervisor brings the body to a supported posture ([spec 07.3](../../spec/07-firmware-and-software.md#73-what-the-real-time-code-must-guarantee)); a second way, by a serial port or a network adapter on USB, is open.
 
@@ -900,18 +900,19 @@ The rows of our own walks were reckoned again when the foot was moved back, the 
 
 The legs' and trunk's housings would need 7 to 34 W/m²K, 34 also on the 1.65 m body for which this was decided, the low end of forced convection in gases. **So there are none** (Plone, 2026-12-25): the branch fans blow on the modules through ducts. It is a reckoning, not a measurement, and rests on benches whose mounting and ambient are not stated.
 
-**The fan** is Sanyo Denki's 9GA0824P4G001 [57], all seven: 80 × 80 × 25 mm, 24 V, 5.04 W, 110 g. Against the Delta that GEMs-v1 holds [mechanical ref 45](../mechanical/README.md#6-references) it gives 150 Pa and not 80, 45 dB(A) and not 48.2, and its maker prints its curve [58]:
+**The fan** is Sanyo Denki's 9GA0824P4G001 [57], all nine: 80 × 80 × 25 mm, 24 V, 5.04 W, 110 g. Against the Delta that GEMs-v1 holds [mechanical ref 45](../mechanical/README.md#6-references) it gives 150 Pa and not 80, 45 dB(A) and not 48.2, and its maker prints its curve [58]:
 
 | Flow through one fan, m³/min | 0.25 | 0.5 | 0.75 | 1.0 | 1.25 | 1.5 | 1.75 | 1.91 |
 |---|---|---|---|---|---|---|---|---|
 | Pressure at full speed, Pa, read off the graph | 127 | 105 | 85 | 82 | 70 | 53 | 25 | 0 |
 
 - **Main path**: two fans side by side at each end, 0.71 m³/min each in the stress case, where one gives about 88 Pa. A clean filter takes about 8.5 at 0.71 m/s; a full one 65 more.
-- **Lower leg**: about 109 Pa at 0.46. **Computers**: about 78 at 1.09.
-- **Noise**: 45 + 10·log₁₀ 7 = **53.5 dB(A)** at full speed, under the 57 of spec 04.8.
-- **Supply**: 35 W, 1.5 A, on the regulated 24 V rail before the contactor. A fan on the pack would slow down as it empties, and stop with the motors.
+- **Each leg has two**, since no air passes the knee ([the frame](../mechanical/frame/README.md#the-parts-placed-last); Plone, 2026-12-25): the thigh's fan for the knee, 70 W and 0.23 m³/min in the stress case, 0.33 in our own fast walk; the calf's for the ankle's two modules, 72 W and 0.24, and 69 W and 0.23 on people's gait, where they are the leg's hottest. Each gives over 120 Pa there, where the one fan for the whole leg gave 109 at 0.46.
+- **Computers**: about 78 Pa at 1.09.
+- **Noise**: 45 + 10·log₁₀ 9 = **54.5 dB(A)** at full speed, 53.5 with seven, under the 57 of spec 04.8.
+- **Supply**: 45 W, 1.9 A, on the regulated 24 V rail before the contactor. A fan on the pack would slow down as it empties, and stop with the motors.
 
-**What it does not settle.** The pressure that ducts and louvres take. What makes the PWM that sets the speed. **The calf's module**: its fan stands in the thigh, and [no way was found for the air past the knee](../mechanical/frame/README.md#the-parts-placed-last). **Bent knees**: our own test driver walks with them, and its knees need 1.06 to 1.20 times the bench's cooling, and in the fast walk 1.87, hip pitch then 2.59 and hip yaw 1.33; that is the controller's to better. **The elbow with 12 kg in warm air**, above.
+**What it does not settle.** The pressure that ducts and louvres take. What makes the PWM that sets the speed. **Ankle roll's module** stands in the instep, where neither of the leg's fans reaches; by the table above it needs 0.33 to 0.70 times its bench's cooling. **Bent knees**: our own test driver walks with them, and its knees need 1.06 to 1.20 times the bench's cooling, and in the fast walk 1.87, hip pitch then 2.59 and hip yaw 1.33; that is the controller's to better. **The elbow with 12 kg in warm air**, above.
 
 ## 7. References
 

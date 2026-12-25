@@ -56,27 +56,27 @@ python3 hardware/simulation/locks.py                  # which joints need a lock
 
 **The body is that of the [frame](../mechanical/frame/README.md) since 2026-12-25** ([plan D-23](../../plan/PLAN.md#3-decisions-that-block-everything-else)): 1.75 m, one waist joint, slimmer arms, the foot forward of the ankle, 85 mm behind it and 166 ahead (Plone, the same day; [why](../mechanical/frame/README.md#the-heel)), 12 cells in each thigh. This section's first table, `results.csv`, `falls.csv`, the falls' first table, the recovery steps' table and the locks are of that body. The controller is the one tuned for 1.65 m; only where the feet land and the postures for falling and kneeling were set again. **What is said to be from sweeps, from other draws or before the joints had friction is of earlier bodies, and so is the film.**
 
-In the tabled run eleven of the thirteen tasks are done, **the steps forward and backward are not**, the one taking two steps, the other falling, and all three falls end lying still (MuJoCo 4.0.1, 2026-12-25). The three right-hand columns are the joint that came nearest its module's limit. A task fails if the body falls, if any joint turns faster than its module can at 40.8 V, or if anything but a sole touches something, the hand and what it holds aside. One with a load also fails if the handle moves 20 mm in the hand. The three that ask for a recovery step fail if it takes more than one.
+In the tabled run twelve of the thirteen tasks are done, **the step backward is not**, taking five, and all three falls end lying still (MuJoCo 4.0.1, 2026-12-25). The three right-hand columns are the joint that came nearest its module's limit. A task fails if the body falls, if any joint turns faster than its module can at 40.8 V, or if anything but a sole touches something, the hand and what it holds aside. One with a load also fails if the handle moves 20 mm in the hand. The three that ask for a recovery step fail if it takes more than one.
 
 | Task | Peak torque | RMS over continuous torque | Speed |
 |---|---|---|---|
 | Stand still | knee 14% | knee 36% | — |
-| 6 kg in one hand, raised to arm's length, held, lowered | elbow 40% | trunk roll 79% | wrist yaw 21% |
+| 6 kg in one hand, raised to arm's length, held, lowered | elbow 40% | trunk roll 79% | wrist yaw 22% |
 | Squat 0.30 m with a 12 kg crate, and up | trunk pitch 33% | elbow 84% | knee 9% |
 | Standing, 200 N forward on the chest for 0.1 s | ankle pitch 28% | knee 34% | neck pitch 21% |
-| Standing, 250 N sideways for 0.1 s | ankle roll 44% | trunk roll 46% | ankle roll 29% |
-| Standing, a sudden 0.6 m/s forward: **not done, it took two steps** | hip roll 73% | ankle roll 45% | neck pitch 69% |
-| Standing, a sudden 0.6 m/s backward: **not done, it fell** | **trunk yaw 100%** | trunk roll 158% | elbow 96% |
-| Standing, a sudden 0.5 m/s sideways | **trunk yaw 100%** | trunk roll 86% | trunk yaw 92% |
-| Walk 16 steps at 0.40 m/s, stop | ankle roll 58% | knee 55% | knee 36% |
-| The same walk, 80 N sideways for 0.1 s | hip yaw 62% | knee 55% | knee 39% |
-| Walk 16 steps at 0.71 m/s, stop | hip yaw 92% | hip pitch 76% | knee 65% |
+| Standing, 250 N sideways for 0.1 s | ankle roll 44% | trunk roll 47% | ankle roll 28% |
+| Standing, a sudden 0.6 m/s forward | hip roll 80% | ankle roll 56% | neck pitch 69% |
+| Standing, a sudden 0.6 m/s backward: **not done, it took five steps** | **trunk yaw 100%** | hip pitch 92% | knee 97% |
+| Standing, a sudden 0.5 m/s sideways | **trunk yaw 100%** | trunk roll 90% | trunk yaw 96% |
+| Walk 16 steps at 0.40 m/s, stop | ankle roll 56% | knee 55% | knee 36% |
+| The same walk, 80 N sideways for 0.1 s | hip yaw 62% | knee 55% | knee 38% |
+| Walk 16 steps at 0.71 m/s, stop | hip yaw 93% | hip pitch 77% | knee 65% |
 | Walk at 0.40 m/s, a 6 kg bag in the left hand | ankle roll 59% | knee 60% | knee 36% |
-| Walk at 0.39 m/s, a 12 kg crate in both hands | ankle roll 63% | elbow 87% | knee 33% |
+| Walk at 0.39 m/s, a 12 kg crate in both hands | ankle roll 63% | elbow 86% | knee 33% |
 
 **The crate is carried with the forearms raised** since 2026-12-25 (Plone). On level forearms it asked the elbow 28.3 to 28.6 Nm RMS of the 25 it can give without end; [now 19 to 22](#how-it-holds-things).
 
-**Modelled since 2026-12-24 with what the chosen parts bring**: friction in every joint, torque off by up to 10% since no joint measures it ([below](#what-it-senses)), the force sensors in the feet and an allowance for the fourteen joint locks, 0.24 kg at each large module and 0.05 at each small one, 2.4 in all. Since the locks, the inertial unit and the feet's sensors have [their places in the frame](../mechanical/frame/README.md#the-parts-placed-last), they weigh there in the simulation too; this section's first table, the recovery steps, the falls' first table and the locks were run again on that body, the six draws of the other tasks were not.
+**Modelled since 2026-12-24 with what the chosen parts bring**: friction in every joint, torque off by up to 10% since no joint measures it ([below](#what-it-senses)), the force sensors in the feet and an allowance for the fourteen joint locks, 0.24 kg at each large module and 0.05 at each small one, 2.4 in all. Since the locks, the inertial unit and the feet's sensors have [their places in the frame](../mechanical/frame/README.md#the-parts-placed-last), they weigh there in the simulation too, and so do the calves' two fans; this section's first table, the recovery steps, the falls' first table and the locks were run again on that body, the six draws of the other tasks were not.
 
 The errors of the sensors, the masses, the torques and the friction are drawn from a seed. `results.csv` is one draw. The three that ask for a recovery step were run with sixty draws and are [not all done](#how-it-catches-itself). Fast walking, the squat and the walk with the crate were done in six draws of six, the other tasks in three of three. On the foot as first drawn for this body, 56 mm behind the ankle, fast walking fell in three of six.
 
@@ -151,13 +151,13 @@ The table is of the body before D-23. On this one the tabled run moved the dumbb
 
 | Sudden change of velocity, 0.1 s on the chest | Caught by one step | The others | Step | Foot down, from the push | Knee, fastest |
 |---|---|---|---|---|---|
-| 0.6 m/s forward | 50 of 60 | 5 by more steps, **5 fell** | 0.37–0.50 m | 0.36–0.44 s | 72 rpm, 117 in one that fell |
-| 0.6 m/s backward | 48 of 60 | 5 by more steps, **7 fell** | 0.44–0.63 m | 0.31–0.44 s | 104 rpm |
-| 0.5 m/s to the left | 55 of 60 | 4 by a second step, 1 with trunk yaw faster than its module turns, none fell | 0.42–0.46 m | 0.30–0.33 s | 68 rpm |
+| 0.6 m/s forward | 52 of 60 | 1 by more steps, **7 fell** | 0.37–0.50 m | 0.36–0.44 s | 73 rpm, 142 in one that fell |
+| 0.6 m/s backward | 45 of 60 | 10 by more steps, **5 fell** | 0.44–0.60 m | 0.31–0.44 s | 103 rpm, 136 in one that fell |
+| 0.5 m/s to the left | 51 of 60 | 5 by more steps, 2 with trunk yaw faster than its module turns, **2 fell** | 0.43–0.46 m | 0.30–0.33 s | 69 rpm, 112 in one that fell |
 
 - **The requirement, one step every time, is not met to any side**, and this is still worse than the body before D-23, which caught itself by one step in 19, 19 and 20 of 20 and never fell. What changed since is the foot's place, the trunk with one joint, the lighter arms, and the mass.
 - **The heel was the worst of it.** With 56 mm of it behind the ankle, as the foot was first drawn, one step was enough backward in 2 of 20 and the body fell in 10; Plone then moved the foot 29 mm back ([the heel](../mechanical/frame/README.md#the-heel)). On that foot forward gave 16 of 20 and sideways 15. What still fails forward and sideways has another cause, not found.
-- **Twenty draws are too few to tell small changes apart.** On this foot, two bodies that differ only by some tens of grams in where the joint locks' allowance sits caught themselves backward in 17 and in 14 of the same twenty. So the table was run with sixty, and the older counts of twenty, here and on [the heel](../mechanical/frame/README.md#the-heel), are to be read with that in mind: 2 of 20 against 47 of 60 is a difference, 14 against 17 is not. Before the locks and the other last parts were given their places the sixty gave 52, 47 and 52, with 3, 9 and 1 falls: no difference that sixty draws can show.
+- **Twenty draws are too few to tell small changes apart.** On this foot, two bodies that differ only by some tens of grams in where the joint locks' allowance sits caught themselves backward in 17 and in 14 of the same twenty. So the table was run with sixty, and the older counts of twenty, here and on [the heel](../mechanical/frame/README.md#the-heel), are to be read with that in mind: 2 of 20 against 47 of 60 is a difference, 14 against 17 is not. Before the locks and the other last parts were given their places the sixty gave 52, 47 and 52, with 3, 9 and 1 falls, and before the calves had fans 50, 48 and 55, with 5, 7 and none: no difference that sixty draws can show.
 - **Backward it holds up to 0.5 m/s**: at 0.2 and 0.3 without a step, at 0.4 and 0.5 by one step, in six draws of six each.
 - To the right was not run. How the arms, the trunk or a quicker step could help is the controller's, which comes after the parts (Plone).
 
@@ -187,11 +187,11 @@ How fast each part met the floor, m/s, against the same push with the motors dea
 
 | Pushed over | Head | Trunk | Hands |
 |---|---|---|---|
-| Forward, 350 N | **0.00** against 2.57 | 0.53 against 0.00 | 3.77 against 1.47 |
-| Backward, 400 N | **0.00** against 5.42 | 0.89 against 4.86 | 2.97 against 2.58 |
-| Sideways, 450 N | **0.00** against 1.01 | 2.65 against 0.06 | 2.80 against 2.24 |
+| Forward, 350 N | **0.00** against 2.71 | 0.24 against 0.00 | 3.75 against 1.68 |
+| Backward, 400 N | **0.00** against 5.43 | 0.78 against 4.86 | 3.04 against 2.58 |
+| Sideways, 450 N | **0.00** against 0.99 | 2.68 against 0.00 | 3.11 against 2.23 |
 
-**The head does not strike in these three falls.** Limp, pushed forward, how the body ends is chance: in this draw its head struck at 2.57 m/s, in two others at 4.1 and 1.6, and in one, before the last parts had their places, it sank onto both knees and stayed there. The postures for falling forward and backward were searched again on 2026-12-25 for the 1.75 m body, and the forward one once more for the foot moved back, on which the former let the head touch in three draws of six, at up to 0.63 m/s; the one for the side is unchanged. The chest or the hip takes the blow in the head's place. Over six draws each the head is at 0 in all eighteen; the trunk meets the floor at up to 1.47 m/s forward, 0.95 backward and 2.65 to 2.67 sideways. Before the last parts had their places the head touched in one draw of six forward, at 0.41, and one backward, at 0.11. The chest holds 24 of the cells and each thigh 12, and what such a blow does to them is not known.
+**The head does not strike in these three falls.** Limp, pushed forward, how the body ends is chance: in this draw its head struck at 2.71 m/s, in two others at 4.1 and 1.6, and in one, before the last parts had their places, it sank onto both knees and stayed there. The postures for falling forward and backward were searched again on 2026-12-25 for the 1.75 m body, and the forward one once more for the foot moved back, on which the former let the head touch in three draws of six, at up to 0.63 m/s; the one for the side is unchanged. The chest or the hip takes the blow in the head's place. Over six draws each the head is at 0 in sixteen of the eighteen: it touched once forward, at 0.66 m/s, and once backward, at 0.15; the trunk meets the floor at up to 1.56 m/s forward, 1.52 backward and 2.59 to 2.71 sideways. Before the calves had fans it touched in none of eighteen, and before the other last parts had their places in two, at 0.41 and 0.11. The chest holds 24 of the cells and each thigh 12, and what such a blow does to them is not known.
 
 **Not run again on this body:** other strengths of push, diagonal falls, falls while walking. What follows is of the 1.65 m body and its postures.
 
@@ -224,12 +224,12 @@ The posture was searched again on 2026-12-25, for the foot moved back and then f
 
 | Locked | Before the locks close | Kept | Largest torque on a lock, median | Largest of all |
 |---|---|---|---|---|
-| 12 | legs held stiffly | 43 of 45 | 134 Nm | 273 Nm, a knee |
-| 12 | legs let go | 40 of 45 | 113 Nm | 244 Nm, a knee |
+| 12 | legs held stiffly | 43 of 45 | 137 Nm | 275 Nm, a knee |
+| 12 | legs let go | 42 of 45 | 125 Nm | 242 Nm, a knee |
 | 14 | legs held stiffly | 45 of 45 | 78 Nm | 152 Nm, an ankle's pitch |
-| **14** | **legs let go** | **45 of 45** | **74 Nm** | **96 Nm, a knee** |
+| **14** | **legs let go** | **45 of 45** | **74 Nm** | **104 Nm, a knee** |
 
-- **What each lock holds** at the most, with fourteen and the legs let go: the knees 96 Nm, 101 before the last parts had their places, hip pitch 47, trunk pitch 49, hip roll 39, hip yaw 34, ankle pitch 32, ankle roll 21, trunk roll 17. In 48 other draws, before that, at a friction of 0.8 and 0.3, a knee was asked up to 124.
+- **What each lock holds** at the most, with fourteen and the legs let go: the knees 104 Nm, 96 before the calves had fans and 101 before the other last parts had their places, hip pitch 46, trunk pitch 49, hip roll 39, hip yaw 33, ankle pitch 32, ankle roll 20, trunk roll 17. In 48 other draws, before that, at a friction of 0.8 and 0.3, a knee was asked up to 124.
 - **It has to kneel to within about a degree.** With 2° of standard deviation 37 of 48 draws were kept, with 3° 13 of 24.
 - **It takes little push.** A steady force at the chest topples it at more than 70 N forward, 160 backward, 100 to the right and 60 to the left, and locking every joint adds nothing. The body locked standing takes 70, 40, 60 and 60. Being low makes the fall shorter, not the body steadier. A hand on the floor is to be looked for with the descent.
 - **Not shown:** the descent; a lock's play and give, and the blow when it closes; the other knee, taken as the mirror image. How the load is shared between the locks follows from the floor and the locks being equally stiff here.

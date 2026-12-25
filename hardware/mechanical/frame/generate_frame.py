@@ -99,7 +99,7 @@ def build(mode, mesh):
     ok("overlaps at rest", len(z), 0, not z)
     n = {k: sum(p["cat"] == k for p, *_ in shapes) for k in ("module", "fan", "lock")}
     ok("modules", n["module"], 31, n["module"] == 31)
-    ok("fans", n["fan"], 7, n["fan"] == 7)
+    ok("fans", n["fan"], 9, n["fan"] == 9)
     ok("joint locks", n["lock"], 14, n["lock"] == 14)
     cells = sum(p.get("cells", 0) for p, *_ in shapes)
     ok("cells", cells, gm.gb.PACK_SERIES * gm.AT["parallel"], cells == gm.gb.PACK_SERIES * gm.AT["parallel"])

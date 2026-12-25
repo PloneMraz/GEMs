@@ -414,7 +414,7 @@ def build(version="v0"):
           *(("", "count IMPL; at least 1") if v1 else ("1",)))
 
     b.use(torso, b.part("GEM-13040", "Joint lock", "OTS", "BUY", level="L0", ref="spec 03.2; spec 07.8; hardware/mechanical 2",
-                        req="closed without power" + ("" if v1 else "; at the joint, kneeling with each joint 1 deg off, up to 101 Nm (knee), 56 (hip pitch), 50 (trunk pitch), 39 or less elsewhere"),
+                        req="closed without power" + ("" if v1 else "; at the joint, kneeling with each joint 1 deg off, up to 104 Nm (knee), 56 (hip pitch), 50 (trunk pitch), 39 or less elsewhere"),
                         notes="OPEN: no part chosen; it belongs inside the joint module, and the modules declared are not sold with one; three modules that are, as candidates in avl.csv; GEMs-v0's frame keeps 20 mm of length for each, assumed, and 12 at hip yaw"),
           *(("", "which joints: IMPL") if v1 else ("14", "trunk pitch and roll; hip pitch, roll and yaw, knee, ankle pitch and roll of each leg")))
 
@@ -454,7 +454,7 @@ def build(version="v0"):
         ("GEM-13161", "DC-DC converter, 12 V", "OTS", "plan D-14, E-4", "30.0-50.4 V in; about 230 W at most",
          "the three computers, the depth camera, the microphone board, the 5 V converter; cooled through its base plate"),
         ("GEM-13162", "DC-DC converter, 24 V", "OTS", "plan D-14, E-4", "30.0-50.4 V in; about 9.5 A at most",
-         "two hands, 3 A each; two boards of the sole sensors, 0.25 A each; the coils; the router, 20.2 W; the seven fans, 35 W; cooled through its base plate"),
+         "two hands, 3 A each; two boards of the sole sensors, 0.25 A each; the coils; the router, 20.2 W; the nine fans, 45 W; cooled through its base plate"),
         ("GEM-13163", "DC-DC converter, 5 V", "OTS", "plan D-14, E-4", "12 V in; 1.75 A",
          "five CAN bridges, 0.35 A each"),
         ("GEM-13170", "Always-on rail regulator", "OTS", "spec 03.6", "tens of microwatts",
@@ -649,11 +649,12 @@ def build(version="v0"):
                 b.part("GEM-18511", "Cooling fan, axial, 24 V, speed set by PWM", "OTS", "BUY", mass="0.110",
                        basis="Sanyo Denki 9GA0824P4G001, 110 g, maker's page",
                        level="L1", ref="spec 04.8; plan D-18; hardware/electrical 6p",
-                       req="1.53 m3/min through the hips and trunk, 0.52 through a lower leg, 1.08 through the computers' branch; "
-                           "all seven together <= 57 dB(A) at 1 m at full speed (spec 04.8)",
+                       req="1.53 m3/min through the hips and trunk, 0.33 past a knee, 0.24 through a calf, 1.08 through the computers' branch; "
+                           "all nine together <= 57 dB(A) at 1 m at full speed (spec 04.8)",
                        notes="D-18, 2026-12-25. No fans of the modules' own: ducts blow on them. OPEN: what sets the speed; "
-                             "the ducts' and louvres' pressure drop; how the lower leg's air crosses the knee from the fan in the thigh"),
-          "7", "2 intake, 2 exhaust, 1 per lower leg, 1 for the compute branch")
+                             "the ducts' and louvres' pressure drop; what holds the calf's fan"),
+          "7" if v1 else "9", "2 intake, 2 exhaust, 1 per lower leg, 1 for the compute branch" if v1 else
+          "2 intake, 2 exhaust, 1 in each thigh for the knee, 1 in each calf for the ankle, 1 for the compute branch")
     b.use(vent, b.part("GEM-18520", "Air filter media, slot filters", "MATL", "BUY", uom="M2",
                        level="L1", ref="spec 04.8",
                        req="on every intake and exhaust slot; flame retardant; ~1 m/s face velocity",
@@ -663,7 +664,7 @@ def build(version="v0"):
     b.use(vent, b.part("GEM-18530", "Duct and module shroud set", "MFG", "MAKE", uom="SET",
                        level="L0", ref="spec 04.8; plan M-11",
                        req="spine duct along the coupled trunk segments; shrouds at the hip, knee and ankle modules" if v1 else
-                           ("a sheet between the trunk's two air paths, whose duct is the cover (hardware/mechanical/frame); the flow led straight onto the hip, knee and ankle modules, which have no fans of their own (plan D-18); OPEN: the calf"),
+                           ("a sheet between the trunk's two air paths, whose duct is the cover (hardware/mechanical/frame); the flow led straight onto the hip, knee and ankle modules, which have no fans of their own (plan D-18)"),
                        notes="geometry from plan M-2 and M-11; drawn by GEMs, made by a bought service"))
 
     # Upgrades (versions/upgrades.md): in GEMs-v1's item master, not in the structure.

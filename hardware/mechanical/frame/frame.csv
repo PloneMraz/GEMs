@@ -80,7 +80,7 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "thigh floor",each,thigh,plate,"",21.5,90.0,559.5,93.0 x 104.0 x 5.0
 "knee housing plate",each,thigh,plate,"",0.0,59.4,494.0,124.0 dia x 6.8
 "knee housing plate, root",each,thigh,plate,"",12.5,59.4,554.5,75.0 x 6.8 x 5.0
-"leg fan",each,thigh,fan,"fan 80 x 80 x 25",56.5,90.0,608.0,25.0 x 80.0 x 80.0
+"fan, thigh",each,thigh,fan,"fan 80 x 80 x 25",56.5,90.0,608.0,25.0 x 80.0 x 80.0
 "pack, thigh",each,thigh,pack,"12 SA03 cells",11.5,90.0,636.3,60.0 x 102.0 x 145.6
 "knee",each,thigh,module,"EC-A10020-P2-24",0.0,96.0,494.0,124.0 dia x 66.0
 "knee lock",each,thigh,lock,"assumed size",0.0,37.5,494.0,100.0 dia x 20.0
@@ -91,9 +91,10 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "calf housing plate, head",each,shank,plate,"",26.0,55.9,409.5,44.0 x 5.8 x 19.0
 "ankle pitch",each,shank,module,"EC-A10020-P2-24",0.0,92.0,345.0,124.0 dia x 66.0
 "ankle pitch lock",each,shank,lock,"assumed size",0.0,33.5,345.0,100.0 dia x 20.0
-"shank flange",each,shank,plate,"",17.0,81.5,273.5,62.0 x 57.0 x 7.0
+"shank flange",each,shank,plate,"",14.0,81.5,273.5,68.0 x 57.0 x 7.0
 "calf housing plate, foot",each,shank,plate,"",19.0,55.9,282.5,58.0 x 5.8 x 25.0
-"shank tube",each,shank,plate,"",0.0,90.0,208.0,28.0 x 34.0 x 124.0
+"shank tube",each,shank,plate,"",-6.0,90.0,208.0,28.0 x 34.0 x 124.0
+"fan, calf",each,shank,fan,"fan 80 x 80 x 25",36.5,100.0,228.0,25.0 x 80.0 x 80.0
 "ankle fork +1",each,shank,plate,"",-8.0,113.0,120.5,18.0 x 12.0 x 51.0
 "ankle bearing +1",each,shank,bearing,"6005",0.0,113.0,70.0,51.0 dia x 12.0
 "ankle shaft +1",each,ankle,plate,"",0.0,112.0,70.0,24.8 dia x 14.0
@@ -221,7 +222,7 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "harness, hip arm",each,hip_pitch,harness,"assumed size",68.0,157.0,847.5,12.0 dia x 95.0
 "harness, thigh",each,thigh,harness,"assumed size",56.0,31.0,633.0,12.0 dia x 134.0
 "harness, calf, upper",each,shank,harness,"assumed size",57.0,36.0,350.0,12.0 dia x 100.0
-"harness, calf, lower",each,shank,harness,"assumed size",21.0,90.0,206.0,12.0 dia x 112.0
+"harness, calf, lower",each,shank,harness,"assumed size",15.0,90.0,206.0,12.0 dia x 112.0
 "harness, foot",each,foot,harness,"assumed size",74.0,126.0,33.0,8.0 dia x 48.0
 "harness, pelvis, to the trunk",middle,pelvis,harness,"assumed size",-25.0,0.0,1030.0,16.0 dia x 60.0
 "harness, waist",middle,waist_roll,harness,"assumed size",-58.0,54.0,1196.5,16.0 dia x 63.0

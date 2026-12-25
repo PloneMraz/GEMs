@@ -51,10 +51,9 @@ FIXED = [
     ("force sensors of the feet, 2 x 190 g", 0.38, "feet"),
     ("(a) joint locks, 12", 2.40, "locks"),
     ("impact protectors", 1.10, "segments"),
-    ("textile", 0.32, "segments"),
     ("fans 0.77, (a) ducts and heat sinks", 1.50, "torso"),
     ("computers 0.73, power 0.65, router 0.45, IMU 0.01, (a) OBC, boards, relays, fuse, heat sinks", 3.24, "torso"),
-    ("(a) harness, foam, hand mounts, fasteners", 4.12, "segments"),
+    ("(a) harness, foam, hand mounts, fasteners", 4.44, "segments"),
 ]
 
 # Rotor inertia, kg mm2: ENCOS manual V3.13. SEmotor's sheet gives none, so
@@ -153,7 +152,7 @@ def parts():
         share = frac[seg] / total
         out.append((link, "structure", F_STR * BODY_KG * share, c, kind, size))
         out.append((link, "cover", COVER_KG * seg_area(seg) / area, c, kind, size))
-        out.append((link, "protectors, textile, harness", by_rule["segments"] * share, c, kind, size))
+        out.append((link, "protectors, harness", by_rule["segments"] * share, c, kind, size))
     out.append(("head", "sensors", by_rule["head"], (0.0, 0.0, gu.seg_centre_z("head")), *seg_shape("head")))
     for p in ("l_", "r_"):
         out.append((p + "hand", "hand", by_rule["hands"] / 2, (0.0, 0.0, gu.seg_centre_z("hand")), *seg_shape("hand")))

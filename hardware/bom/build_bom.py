@@ -556,8 +556,8 @@ def build(version="v0"):
     shell = b.part("GEM-18000", "Shell and protection assembly", "ASSY", "MAKE", level="L1",
                    ref="spec 04; spec 02.4")
     b.use(top, shell)
-    # Inside out: padding; GEMs-v0's plastic cover, or GEMs-v1's armour shell
-    # and tactile skin; outer textile (spec 04). Every layer is bought or
+    # Inside out: padding; GEMs-v0's plastic cover, or GEMs-v1's armour shell,
+    # tactile skin and outer textile (spec 04). Every layer is bought or
     # GEMs-designed integration (CLAUDE.md §2).
     b.use(shell, b.part("GEM-18110", "Impact padding, foam, pinch points and heat break", "MATL", "BUY",
                         uom="M2", level="L2", ref="spec 04.1",
@@ -597,14 +597,15 @@ def build(version="v0"):
                             req="keeps fingers out of the joints; UL 94 V-0 from 1.5 mm; kept off modules at up to 100 C, for it bends under load at 90 to 100",
                             notes="injection-moulded by a bought service to the GEMs drawing (plan D-19, M-8); not drawn; the material in avl.csv"),
               "%.2f" % armour_mass(at["coverage"], 1.0), "65% of 1.6 m2")
-    b.use(shell, b.part("GEM-18130", "Outer textile cover set, aramid fabric", "MFG", "MAKE",
-                        uom="SET", mass="%.2f" % (0.200 * SKIN_M2),
-                        basis="fabric only: 200 g/m2 over %.1f m2, seams and fastenings not counted" % SKIN_M2,
-                        level="L2", ref="spec 04.3; spec 04.4" if v1 else "spec 04.3",
-                        req=("fabric to EN ISO 15025 limited flame spread (spec 04.4; NFPA 1970 is UPG); " if v1 else "") + "removable; "
-                            "joints in textile; colour fixed",
-                        notes="patterned by GEMs on the surfaces of ID-2, sewn to drawing from bought "
-                              "fabric (plan M-8); candidate fabric in avl.csv meets EN ISO 15025 and holds EN 469"))
+    if v1:      # GEMs-v0's cover is its outermost surface (plan D-21)
+        b.use(shell, b.part("GEM-18130", "Outer textile cover set, aramid fabric", "MFG", "MAKE",
+                            uom="SET", mass="%.2f" % (0.200 * SKIN_M2),
+                            basis="fabric only: 200 g/m2 over %.1f m2, seams and fastenings not counted" % SKIN_M2,
+                            level="L2", ref="spec 04.3; spec 04.4",
+                            req="fabric to EN ISO 15025 limited flame spread (spec 04.4; NFPA 1970 is UPG); removable; "
+                                "joints in textile; colour fixed",
+                            notes="patterned by GEMs on the surfaces of ID-2, sewn to drawing from bought "
+                                  "fabric (plan M-8); candidate fabric in avl.csv meets EN ISO 15025 and holds EN 469"))
 
     # Ventilation (spec 04.8, 2026-11-24): forced air, no liquid. Flows from the
     # thermal network of hardware/electrical 6i at 35 C; fans and filters bought,

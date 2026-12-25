@@ -1,6 +1,6 @@
 # 04 — Shell
 
-GEMs-v0's shell protects the body from its own falls and protects people from its hot and moving parts. Every layer is bought, or is integration GEMs designs and a bought service makes ([`CLAUDE.md`](../CLAUDE.md) §2). Inside out: **impact padding, a plastic cover, a textile**. It carries no armour, no tactile skin and no fire protection; those are what [GEMs-v1](../versions/v1/spec/04-shell.md) raises.
+GEMs-v0's shell protects the body from its own falls and protects people from its hot and moving parts. Every layer is bought, or is integration GEMs designs and a bought service makes ([`CLAUDE.md`](../CLAUDE.md) §2). Inside out: **impact padding and a plastic cover, which is the outermost surface**. It carries no armour, no tactile skin, no textile and no fire protection; those are what [GEMs-v1](../versions/v1/spec/04-shell.md) raises.
 
 Sources are numbered as in [`hardware/mechanical`](../hardware/mechanical/README.md#6-references).
 
@@ -34,9 +34,15 @@ A **1.8 mm plastic cover** gives the body its form and keeps fingers out of the 
 
 **It must not lie on a hot module.** It bends under load at 90 to 100 °C and softens at 108 to 110, and a module's housing may reach 100, so a gap or foam stands between them. How wide, the temperature it bears for years, whether it cracks in a fall, the drawing and the moulds, one for each shape, are open.
 
-## 4.3 Textile
+## 4.3 Outer surface
 
-The outermost layer, removable, over the padding at the joints and over the cover elsewhere; about 0.32 kg. A candidate read for GEMs-v1, TenCate's Nomex Advance Truecolor AV 9400, 200 g/m² [27], fits; this version does not ask for its flame resistance.
+**The cover is what is seen and touched.** GEMs-v0 has no textile over it (Plone, 2026-12-25, [plan D-21](../plan/PLAN.md#3-decisions-that-block-everything-else)): it has no skin that senses over the whole body for a textile to protect, and it does not go into harsh places. The textile comes with [GEMs-v1's skin](../versions/v1/spec/04-shell.md#43-outer-layer-tactile-skin-and-textile).
+
+**The form follows the author's [concept art](../hardware/design/concept/README.md)**: a smooth, glossy white shell with thin panel lines, carried over the joints as well. Its proportions are slimmer than the bought parts allow, most of all at the waist and the shoulders ([measured](../hardware/design/concept/README.md#measured-against-gems-v0)). It asks three things of the cover which it does not have yet:
+
+- **It closes the joints itself.** The gaps between panels are to be too small for a finger, or closed another way, at every angle of the joint.
+- **It covers more.** The mass loop counts 65% of the skin area. The whole of it would be about 3.4 kg in place of 2.2, and the body 86.1 kg in place of 82.9.
+- **It holds the padding.** The protectors of 4.1 lie under the panels at the joints, and what holds them there is not drawn.
 
 ## 4.6 Touch
 

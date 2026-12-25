@@ -1,6 +1,6 @@
 # GEMs-v1: 04 — Shell
 
-> What GEMs-v1 raises: the cover becomes an armour shell, a tactile skin lies on it, and the textile resists flame. Section numbers are those of [the root specification](../../../spec/04-shell.md); a figure here is GEMs-v1's. "The baseline" and "the reference" mean GEMs-v1.
+> What GEMs-v1 raises: the cover becomes an armour shell, a tactile skin lies on it, and over both comes a textile that resists flame, which GEMs-v0 does without. Section numbers are those of [the root specification](../../../spec/04-shell.md); a figure here is GEMs-v1's. "The baseline" and "the reference" mean GEMs-v1.
 
 The shell is set at what robotics can build today (2026-11-22): every layer is bought, or is integration GEMs designs and a bought service makes ([`CLAUDE.md`](../../../CLAUDE.md) §2). It has **three layers**, inside out — impact padding, an armour shell, and an outer layer of tactile skin under textile — and all three enter the same mass loop as everything else on the body. What is demonstrated only in the laboratory is not in it: it waits on the [upgrade path](../../upgrades.md), which replaces a layer outright when the technology can meet it, and the baseline reserves no place for it.
 

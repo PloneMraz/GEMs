@@ -17,7 +17,7 @@ The author's concept art for the GEMs body: the original visual idea, before any
 
 A slender gynoid form of human proportion; a smooth, high-gloss white shell with visible panel lines; a bald head with glowing blue eyes and a pod over each ear; a glowing circular emblem at the sternum with the marking "P's Gem" above it; articulated five-finger hands; ankle rings and separate toes.
 
-These are inputs to the design brief (ID-1) and to colour, material and finish (ID-4).
+These are inputs to the design brief (ID-1) and to colour, material and finish (ID-4), but for one: **the glowing emblem with its six-pointed star is left out of the design** (Plone, 2026-12-25). The images are kept as they were generated and still show it.
 
 ## Where it meets the specification
 
@@ -31,7 +31,7 @@ Read against GEMs-v1 at the declared operating point — 1.65 m, ~102 kg, 2 h wi
 | Articulated five-finger hands | GEMs-v0's hand is a bought one, the Linker Hand O6: five fingers, six actuated joints, no spreading (D-6) | The drawn hands look closer to the moderate or anthropomorphic tier |
 | Separate toes | The kinematics has no toe joints | Toes would be sculpted, not actuated, unless the kinematics changes |
 | Glowing eyes; ear pods | GEMs-v0: a depth camera 124 mm wide and 29 high, a reading camera, four microphones on a circle and a loudspeaker need apertures in the head ([spec 05.3](../../../spec/05-sensing.md#53-channels), plan M-9). GEMs-v1: stereo 4K cameras, thermal IR, LiDAR and a 16-channel microphone array | The eyes suit GEMs-v1's stereo pair; GEMs-v0's depth camera is one bar, wider than the space between two eyes; the pods are candidate housings for the rest |
-| Glowing sternum emblem | No illuminated element is specified | An addition to decide in ID-4 — decorative, or a status indicator |
+| Glowing sternum emblem | Left out (Plone, 2026-12-25) | None: nothing takes its place |
 
 ## Measured against GEMs-v0
 
@@ -49,7 +49,9 @@ The outer form of GEMs-v0 follows the concept (Plone, 2026-12-25, plan D-21). Th
 | Wrist, across, 0.91 m | 46 | 89 | the wrist pitch module, 78.5 long |
 | Neck, across, 1.54 m | 71 | 89 | the neck pitch module, 78.5 long |
 
-The hips fit, and the head's width of about 150 mm takes the 124 mm depth camera. **The concept's proportions are to be kept; the size of the cover may change, and the figure may be a little wider than drawn as long as it stays rather slender** (Plone, 2026-12-25). Height alone does not close the gap: to hold the parts as they lie today, the calf would need a body of 2.9 m and the ankle one of 3.7.
+The hips fit, and the head's width of about 150 mm takes the 124 mm depth camera. **The concept's proportions are to be kept; the size of the cover may change, and the figure may be a little wider than drawn as long as it stays rather slender; the chest, the upper arms, the calves, the elbows and the knees may be made a little larger** (Plone, 2026-12-25). Height alone does not close the gap: to hold the parts as they lie today, the calf would need a body of 2.9 m and the ankle one of 3.7.
+
+**Two things about the images that change the reading** (2026-12-25). The figure stands on its toes, its heels some 70 mm up; with the foot set flat and the crown at 1.75 m everything above the ankle is drawn about 4% larger than the table has it, and its knee and ankle then lie within about 10 mm of GEMs-v0's. And in the side view the arm hides the back from the hips to the ribs, so the depth of the trunk there is read from shading, not from an outline: about 145 mm at the waist. The drawn arm is also shorter: about 0.68 m from shoulder to fingertip, where GEMs-v0's is 0.79.
 
 So the frame has to be laid out inside the concept's outline: parts placed elsewhere, or slimmer ones chosen. That belongs to the packaging study (plan M-2), which comes before the cover.
 

@@ -39,7 +39,7 @@ blender -b FORM.blend -P hardware/design/industrial/render_form.py -- HAND.npz O
 | Calf, front to back, 0.27 m | 77 | 155 |
 | Ankle, across | 50 | 137 |
 
-- **Kept from the concept:** the waist between ribs and hips, the V of the hips, the kneecaps, the ring at the ankle, the bald head with lit eyes and a pod over each ear, the emblem and the name, glossy white with thin lines.
+- **Kept from the concept:** the waist between ribs and hips, the V of the hips, the kneecaps, the ring at the ankle, the bald head with lit eyes and a pod over each ear, the emblem and the name, glossy white with thin lines. The emblem has since been left out of the design (Plone, 2026-12-25); the pictures of this study, which was set aside, still show it.
 - **Not kept:** slender limbs, and separate toes, which the body does not have. The chest is one smooth shell; trunk roll's module lies behind it.
 - **Every part drawn lies at least 6.2 mm inside**, which leaves room for 1.8 mm of cover and 3.18 of foam. That is not a gap for air over a hot module.
 

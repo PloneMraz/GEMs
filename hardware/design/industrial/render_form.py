@@ -161,39 +161,13 @@ if VIEW == "inside":
         o.data.shade_flat()
 else:
     bpy.data.collections["parts"].hide_render = True
-    # The emblem at the breastbone and the words over it, laid on the surface
+    # The words on the chest, laid on the surface
     dg = bpy.context.evaluated_depsgraph_get()
 
     def on_front(y, h, lift=0.0006):
         ok, loc, nor, _ = form.ray_cast((y * 0.001, -1.0, h * 0.001), (0, 1, 0))
         return loc + nor * lift if ok else None
 
-    def strip(name, pts, r, mat):
-        cu = bpy.data.curves.new(name, "CURVE")
-        cu.dimensions, cu.bevel_depth = "3D", r * 0.001
-        sp = cu.splines.new("POLY")
-        sp.points.add(len(pts) - 1)
-        sp.use_cyclic_u = True
-        for q, v in zip(sp.points, pts):
-            q.co = (*v, 1)
-        cu.materials.append(mat)
-        sc.collection.objects.link(bpy.data.objects.new(name, cu))
-
-    def poly(c, r, n, turn, dense):
-        k = [(c[0] + r * math.sin(2 * math.pi * i / n + turn), c[1] + r * math.cos(2 * math.pi * i / n + turn)) for i in range(n)]
-        return [on_front(*(np.array(a) * (1 - u) + np.array(b) * u)) for a, b in zip(k, k[1:] + k[:1]) for u in np.linspace(0, 1, dense, endpoint=False)]
-    E_AT = (0.0, 1188.0)
-    disc = [on_front(E_AT[0] + r * math.cos(t), E_AT[1] + r * math.sin(t), 0.0004) for r in np.linspace(0.1, 25, 12) for t in np.linspace(0, 2 * math.pi, 64, endpoint=False)]
-    dm = bpy.data.meshes.new("emblem")
-    dm.from_pydata([tuple(v) for v in disc], [], [(i * 64 + j, i * 64 + (j + 1) % 64, (i + 1) * 64 + (j + 1) % 64, (i + 1) * 64 + j) for i in range(11) for j in range(64)])
-    dm.materials.append(principled("emblem", (0.01, 0.05, 0.09), 0.25, glow=((0.02, 0.22, 0.45), 0.7))[0])
-    dm.shade_smooth()
-    sc.collection.objects.link(bpy.data.objects.new("emblem", dm))
-    strip("emblem rim", poly(E_AT, 25.5, 64, 0, 1), 1.3, grey)
-    strip("emblem ring", poly(E_AT, 21, 64, 0, 1), 0.5, blue)
-    for t in (0, math.pi):
-        strip("emblem triangle", poly(E_AT, 18.5, 3, t, 10), 0.6, blue)
-    strip("emblem heart", poly(E_AT, 6, 32, 0, 1), 0.5, blue)
     fc = bpy.data.curves.new("name", "FONT")
     fc.body, fc.size, fc.align_x = "P's Gem", 0.025, "CENTER"
     fo = bpy.data.objects.new("name", fc)

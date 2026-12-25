@@ -53,9 +53,9 @@ By **cable**, the body seated or lying. At the 0.3C its cell's cycle life is sta
 | Rail | Feeds | At most |
 |---|---|---|
 | Pack, 30.0–50.4 V, behind the contactor | The 31 joint modules | 46 A continuously, 139 A for 30 s |
-| 12 V | The three computers, the depth camera, the microphones' board, the 5 V rail | about 230 W |
+| 12 V | The edge module, the real-time computer, the depth camera, the microphones' board, the 5 V rail | about 230 W |
 | 24 V | The two hands, the boards of the feet's force sensors, the coils of the contactor and relays, the router, the nine fans | about 9.9 A |
-| 5 V | The five CAN bridges | 1.75 A |
+| 5 V, two converters | One for the five CAN bridges, one for the OBC | 1.75 A; the OBC about 0.9 A typically, its most not read |
 | 3.3 V, always on | The beacon, which is the wake-up receiver too | about 0.1 mW with no load |
 
 The parts and what decided them are in [electrical §3](../hardware/electrical/README.md#gems-v0s-power-2026-12-24-plan-d-14).

@@ -129,7 +129,7 @@ thigh string ─ fuse ─ its BMS, with its own switches ─┐   (one in each t
 chest string ─ fuse ─┬────────────────────────────────┘
                      │
                      ├─ BMS, always-on 3.3 V
-                     ├─ 12 V ─ computers, cameras, microphones ─ 5 V ─ CAN bridges
+                     ├─ 12 V ─ computers, cameras, microphones ─ 5 V ─ CAN bridges, OBC
                      ├─ 24 V ─ hands, foot sensors, coils, router, fans
                      ├─ contactor (pre-charge relay and resistor beside it) ─ 31 joint modules
                      └─ charging relay ─ inlet ┄ cable ┄ charger
@@ -147,7 +147,7 @@ chest string ─ fuse ─┬─────────────────�
 | Fuse, each thigh's string | *Candidate*: Littelfuse JLLN040, Class T | Its share is 35 A for 30 s; the same series breaks 20 kA at 160 V DC up to 60 A [69] |
 | Fuse, the chest's string | Littelfuse JLLN125, Class T | Breaks 20 kA of direct current. Bolt-down 70 V fuses break 2.5 kA, and the pack's short circuit is at least 0.84 kA — 50.4 V over 60 mΩ, the most the cells' maker allows [4] — with no upper bound known |
 | 12 V and 24 V | XP Power QSB30048S12 and QSB30048S24 | 18–75 V in, 300 W, 89 and 91%, isolated, so that a failed switch does not put the pack on the computers' rail; 114 g each [47] |
-| 5 V | Pololu D24V22F5 | From the 12 V rail; 2.5 A against 1.75 |
+| 5 V | 2 × Pololu D24V22F5 | From the 12 V rail, 2.5 A each: one for the bridges, 1.75 A; one for the OBC, whose carrier takes 5 V only since 2026-12-25 (Plone), about 0.9 A typically, its most not read |
 | Always-on 3.3 V | TI TPSM365R3 | 3–65 V in, 4 µA with no load at 24 V [48] |
 | Charger | Delta-Q IC650, 48 V, CAN | Up to 72 V and 13.5 A, starts from any voltage the pack can have, IP66, 2.4 kg [49]. Mean Well's NPB-750-48 charges only from 42 V and comes set to 57.6 |
 | Inlet and cable | Rosenberger RoPD C003-B1 and C003-03 | 25 A, 60 V, magnetic, four signal contacts: CAN and the 12 V that tells the BMS it is charging [50] |
@@ -953,6 +953,7 @@ The hip's motor cores are asked 3% over, on the fast walk with the pack at its l
 - The wires that let the locks go: no lock is chosen, so their current is not known. They are given two cores.
 - The neck's cables: two network lines, the cameras', the microphones' and two antennas' go through it, and only half are in the table.
 - Thinner cables for the wrist and the neck. Dyden's [RM205](https://en.dyden.co.jp/products/robotic-cable-rm205/) has four cores of 0.1 mm² in 3.8 mm, bent to 19, where CF98 is 5.5 mm and 22; four of 0.2 mm² in 4.5 mm, bent to 23, 2.4 A a core at 40 °C; and two screened pairs of 0.1 mm² in 5.4 mm, bent to 27, where the EtherCAT cable is 7 mm and 53. Its maker prints no impedance and does not call the pairs a network cable. A candidate; nothing is changed.
+- **A slip ring at shoulder pitch**, in place of a loop: a [candidate](../mechanical/frame/README.md#the-harness-at-the-joints) (Plone, 2026-12-25). Motor current would need several of its circuits of 10 A side by side, and whether they bear 68 A in pulses and carry CAN at 1 Mbps is not printed.
 - Connectors. The modules' drawings show one plug for power and CAN, whose type the maker does not name.
 - The harness's mass: the loops alone are 0.6 kg; the rest has no length yet, and stays in the fixed mass's allowance.
 

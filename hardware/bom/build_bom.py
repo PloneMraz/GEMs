@@ -212,7 +212,7 @@ UPG_PARENTS = {"GEM-18080", "GEM-18090"}
 
 # Parts only one version has, among those listed in tables below.
 ONLY_V1 = {"GEM-13020", "GEM-13021", "GEM-13022", "GEM-13023", "GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13310", "GEM-13320", "GEM-13340", "GEM-13350", "GEM-40050", "GEM-50040"}
-ONLY_V0 = {"GEM-13122", "GEM-13157", "GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155", "GEM-13156",
+ONLY_V0 = {"GEM-19050", "GEM-13122", "GEM-13157", "GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155", "GEM-13156",
            "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13171", "GEM-13180", "GEM-13190", "GEM-13311",
            "GEM-13312", "GEM-13313", "GEM-13314"}
 
@@ -459,11 +459,11 @@ def build(version="v0"):
         ("GEM-13160", "DC-DC converter set, HV to logic rails", "OTS", "plan E-4", "HV to logic rails",
          "bought modules, one per rail: rails and count IMPL (plan E-4)"),
         ("GEM-13161", "DC-DC converter, 12 V", "OTS", "plan D-14, E-4", "30.0-50.4 V in; about 230 W at most",
-         "the three computers, the depth camera, the microphone board, the 5 V converter; cooled through its base plate"),
+         "the edge module, the real-time computer, the depth camera, the microphone board, the two 5 V converters; cooled through its base plate"),
         ("GEM-13162", "DC-DC converter, 24 V", "OTS", "plan D-14, E-4", "30.0-50.4 V in; about 9.5 A at most",
          "two hands, 3 A each; two boards of the sole sensors, 0.25 A each; the coils; the router, 20.2 W; the nine fans, 45 W; cooled through its base plate"),
-        ("GEM-13163", "DC-DC converter, 5 V", "OTS", "plan D-14, E-4", "12 V in; 1.75 A",
-         "five CAN bridges, 0.35 A each"),
+        ("GEM-13163", "DC-DC converter, 5 V", "OTS", "plan D-14, E-4", "12 V in; 1.75 A for the bridges, 0.9 A typically for the OBC",
+         "one for the five CAN bridges, 0.35 A each, one for the OBC, whose carrier takes 5 V only; the OBC's most is not read"),
         ("GEM-13170", "Always-on rail regulator", "OTS", "spec 03.6", "tens of microwatts",
          "no bought part checked against the quiescent budget yet (2026-11-05)"),
         ("GEM-13171", "Always-on rail regulator, 3.3 V", "OTS", "spec 03.4; spec 06.5", "30.0-50.4 V in; about 0.1 mW with no load",
@@ -478,7 +478,7 @@ def build(version="v0"):
         m, mb_ = SOURCED_MASS.get(pn, ("", ""))
         b.use(power, b.part(pn, d, cat, "MAKE" if cat != "OTS" else "BUY",
                             uom="SET" if pn in ("GEM-13150", "GEM-13160") else "EA", level="L1",
-                            mass=m, basis=mb_, ref=ref, req=req, notes=n), "2" if pn in ("GEM-13122", "GEM-13152", "GEM-13156", "GEM-13157") else "1")
+                            mass=m, basis=mb_, ref=ref, req=req, notes=n), "2" if pn in ("GEM-13122", "GEM-13152", "GEM-13156", "GEM-13157", "GEM-13163") else "1")
 
     compute = b.part("GEM-13200", "Compute assembly", "ASSY", "MAKE", level="L1", ref="plan E-5")
     b.use(torso, compute)
@@ -497,7 +497,7 @@ def build(version="v0"):
          "a small computer of its own, bought; stands by while the IPC is online; mass not found"),
         ("GEM-13280", "Stop request button", "OTS", "L0", "spec 07.8; plan D-15, D-20", "two contacts, one opening as the other closes, wired to the real-time computer apart from the microphones; cuts no power",
          "on the breastbone (hardware/mechanical/frame); not an emergency stop device in the sense of ISO 13850"),
-        ("GEM-13261", "Carrier board of the OBC", "OTS", "L0", "spec 07.5; plan D-13", "two network ports; 12 V",
+        ("GEM-13261", "Carrier board of the OBC", "OTS", "L0", "spec 07.5; plan D-13", "two network ports; " + ("12 V" if v1 else "5 V; 68 x 55 mm, in the chest's left form"),
          "mass not found"),
     ]:
         if pn in ONLY_V1 and not v1:
@@ -706,6 +706,10 @@ def build(version="v0"):
                               ref="hardware/electrical 5",
                               notes="" if v1 or pn not in ("GEM-19010", "GEM-19030") else
                               "gauges and rows: hardware/electrical 6q, hardware/mechanical/frame/wires.py; lengths and connectors IMPL"))
+    if not v1:
+        b.use(harness, b.part("GEM-19050", "Slip ring, shoulder pitch", "OTS", "BUY", level="L0", ref="plan D-23, E-12",
+                              req="flat, about 5 mm thick, bore 92 mm or more; the arm's motors, 2.5 A steady, 26 A over 1 s, 68 A in pulses; 24 V 3 A; CAN at 1 Mbps; 250 deg either way",
+                              notes="OPEN: a candidate, not drawn (hardware/mechanical/frame); in place of a loop of cables, for which there is no room"), "2")
 
     if v1:
         ground = b.part("GEM-30000", "Dock, seat form, with charging contacts", "ASSY", "MAKE",

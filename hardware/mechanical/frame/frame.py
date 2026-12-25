@@ -438,7 +438,9 @@ def boxes():
         block("pack, chest side %+d" % s, "torso", (-60, 69.5 if s > 0 else -115.5, 1275.5), (1, 0, 2), 5)
     T, H, V, A = "torso", "head", "pelvis", "assumed size"
     box("BMS", T, "box", (88, -90.5, 1283), (126, 90.5, 1385), typ="Orion Jr 2")
-    box("OBC and carrier", T, "box", (128.5, -54.5, 1288), (153.5, 54.5, 1380), note=A)
+    # the chest's front has two forms, left and right, as the concept draws it, and is hollow between them (Plone, 2026-12-25)
+    box("OBC and carrier", T, "box", (128.5, 35.5, 1303), (153.5, 90.5, 1371), typ="CM5-DUAL-ETH-MINI", note="68 x 55 mm; its height assumed")
+    box("CAN bridges, chest", T, "box", (128.5, -90.5, 1303), (153.5, -35.5, 1371), note=A)
     box("compute module and carrier", T, "box", (-64, -46, 1414.5), (44, 46, 1469.5), note=A)
     box("power board, front", T, "box", (36, -60, 1292), (85, 60, 1344), note=A)
     box("power board, rear", T, "box", (-60, -60, 1292), (-37, 60, 1344), note=A)
@@ -447,7 +449,7 @@ def boxes():
         box("fan, pelvis %+d" % s, V, "fan", (-116.5, min(s * 2, s * 82), 975), (-91.5, max(s * 2, s * 82), 1055), typ="fan 80 x 80 x 25")
     box("fan, computers", T, "fan", (-91, -40, 1360), (-66, 40, 1440), typ="fan 80 x 80 x 25")
     box("contactor and relays", V, "box", (50, 27, 1014), (104, 97, 1062), note=A)
-    box("CAN bridges", V, "box", (41, -118, 1010), (97, -18, 1045), note=A)
+    box("CAN bridges, pelvis", V, "box", (41, -58, 1010), (97, -18, 1045), note=A)
     box("real-time PC", H, "box", (-46, -51, 1632), (56, 51, 1672), note=A)
     # its sockets are on the two long faces: the network's to the front, the antennas' to the back; 5 mm under it for flat cables
     box("router", H, "box", (-13.5, -65.2, 1677), (81.5, 65.2, 1719.6), typ="RUTC50")

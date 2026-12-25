@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-25T10:44:52Z",
+    "timestamp": "2026-12-25T11:08:54Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -241,7 +241,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/frame.py",
       "name": "hardware/mechanical/frame/frame.py",
-      "version": "sha256:de2323dd8459",
+      "version": "sha256:758fb9c70384",
       "description": "GEMs-v0's frame: parts, joints, clearances and loads",
       "supplier": {
         "name": "Plone Mraz"
@@ -256,7 +256,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "de2323dd8459180c3a022a51e79a23a9650a01eb97302278151a55c9d3884f89"
+          "content": "758fb9c7038429af1d68dcfa517b38abc43f66a32fc9294ca7c2625964065a65"
         }
       ],
       "scope": "excluded",
@@ -271,7 +271,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/wires.py",
       "name": "hardware/mechanical/frame/wires.py",
-      "version": "sha256:5958de8788d7",
+      "version": "sha256:f848d85fdc48",
       "description": "GEMs-v0's harness: cables, loops at the joints, what they clear",
       "supplier": {
         "name": "Plone Mraz"
@@ -286,7 +286,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "5958de8788d725a892a9f12ac0c717926bab7ef6326c4654b09bd0250849cf95"
+          "content": "f848d85fdc4859c6d40a202beb78ffd1e863171fbbc98c7c709c87b489fcae50"
         }
       ],
       "scope": "excluded",
@@ -451,7 +451,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:ecc11b0a5df1",
+      "version": "sha256:b3d9cb4d0ca2",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -466,7 +466,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ecc11b0a5df1ff6a61be1308abf549bff2275f0c5d73aac5916e34cd98eba9b6"
+          "content": "b3d9cb4d0ca2bc60f7e1b1e7f41f251e2e3a6f52d66d8a6a15a2a6bd443682ab"
         }
       ],
       "scope": "excluded",

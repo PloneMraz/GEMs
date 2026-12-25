@@ -168,7 +168,8 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "pack, chest side +1",middle,torso,pack,"5 SA03 cells",12.8,92.5,1305.5,145.6 x 46.0 x 60.0
 "pack, chest side -1",middle,torso,pack,"5 SA03 cells",12.8,-92.5,1305.5,145.6 x 46.0 x 60.0
 "BMS",middle,torso,box,"Orion Jr 2",107.0,0.0,1334.0,38.0 x 181.0 x 102.0
-"OBC and carrier",middle,torso,box,"assumed size",141.0,0.0,1334.0,25.0 x 109.0 x 92.0
+"OBC and carrier",middle,torso,box,"CM5-DUAL-ETH-MINI",141.0,63.0,1337.0,25.0 x 55.0 x 68.0
+"CAN bridges, chest",middle,torso,box,"assumed size",141.0,-63.0,1337.0,25.0 x 55.0 x 68.0
 "compute module and carrier",middle,torso,box,"assumed size",-10.0,0.0,1442.0,108.0 x 92.0 x 55.0
 "power board, front",middle,torso,box,"assumed size",60.5,0.0,1318.0,49.0 x 120.0 x 52.0
 "power board, rear",middle,torso,box,"assumed size",-48.5,0.0,1318.0,23.0 x 120.0 x 52.0
@@ -178,7 +179,7 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "fan, pelvis -1",middle,pelvis,fan,"fan 80 x 80 x 25",-104.0,-42.0,1015.0,25.0 x 80.0 x 80.0
 "fan, computers",middle,torso,fan,"fan 80 x 80 x 25",-78.5,0.0,1400.0,25.0 x 80.0 x 80.0
 "contactor and relays",middle,pelvis,box,"assumed size",77.0,62.0,1038.0,54.0 x 70.0 x 48.0
-"CAN bridges",middle,pelvis,box,"assumed size",69.0,-68.0,1027.5,56.0 x 100.0 x 35.0
+"CAN bridges, pelvis",middle,pelvis,box,"assumed size",69.0,-38.0,1027.5,56.0 x 40.0 x 35.0
 "real-time PC",middle,head,box,"assumed size",5.0,0.0,1652.0,102.0 x 102.0 x 40.0
 "router",middle,head,box,"RUTC50",34.0,0.0,1698.3,95.0 x 130.4 x 42.6
 "router, antenna sockets",middle,head,box,"RUTC50",-17.7,0.0,1699.0,8.4 x 112.0 x 32.0
@@ -294,20 +295,20 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "loop, trunk pitch, right 5",middle,waist_roll,loop,"",16.0,-92.0,1219.1,33.0 x 7.5 x 19.3
 "loop, trunk pitch, right 6",middle,waist_roll,loop,"",29.9,-92.0,1234.0,33.0 x 7.5 x 21.7
 "loop, trunk pitch, right 7",middle,waist_roll,loop,"",40.7,-92.0,1251.3,33.0 x 7.5 x 19.3
-"loop, shoulder yaw 1",each,arm_roll,loop,"",38.8,174.0,1348.0,22.5 x 6.0 x 22.6
-"loop, shoulder yaw 2",each,arm_roll,loop,"",35.5,155.1,1334.3,22.5 x 6.0 x 25.4
-"loop, shoulder yaw 3",each,arm_roll,loop,"",25.5,140.2,1319.3,22.5 x 6.0 x 22.6
-"loop, shoulder yaw 4",each,arm_roll,loop,"",17.3,134.0,1298.7,22.5 x 6.0 x 25.2
-"loop, shoulder yaw 5",each,arm_roll,loop,"",18.3,134.6,1275.7,22.5 x 6.0 x 22.6
-"loop, shoulder yaw 6",each,arm_roll,loop,"",27.0,141.5,1254.7,22.5 x 6.0 x 25.6
-"loop, shoulder yaw 7",each,arm_roll,loop,"",35.2,151.9,1234.7,22.5 x 6.0 x 22.7
-"loop, elbow 1",each,upper_arm,loop,"",2.0,212.0,1236.8,22.5 x 6.0 x 23.1
-"loop, elbow 2",each,upper_arm,loop,"",-17.7,212.0,1224.0,22.5 x 6.0 x 25.8
-"loop, elbow 3",each,upper_arm,loop,"",-27.8,212.0,1202.9,22.5 x 6.0 x 23.1
-"loop, elbow 4",each,upper_arm,loop,"",-25.4,212.0,1179.0,22.5 x 6.0 x 26.1
-"loop, elbow 5",each,upper_arm,loop,"",-15.9,212.0,1156.3,22.5 x 6.0 x 23.3
-"loop, elbow 6",each,upper_arm,loop,"",-5.0,212.0,1134.1,22.5 x 6.0 x 26.2
-"loop, elbow 7",each,upper_arm,loop,"",1.1,212.0,1110.5,22.5 x 6.0 x 23.1
+"loop, shoulder yaw 1",each,arm_roll,loop,"",38.8,174.0,1348.0,17.0 x 6.0 x 22.6
+"loop, shoulder yaw 2",each,arm_roll,loop,"",35.5,155.1,1334.3,17.0 x 6.0 x 25.4
+"loop, shoulder yaw 3",each,arm_roll,loop,"",25.5,140.2,1319.3,17.0 x 6.0 x 22.6
+"loop, shoulder yaw 4",each,arm_roll,loop,"",17.3,134.0,1298.7,17.0 x 6.0 x 25.2
+"loop, shoulder yaw 5",each,arm_roll,loop,"",18.3,134.6,1275.7,17.0 x 6.0 x 22.6
+"loop, shoulder yaw 6",each,arm_roll,loop,"",27.0,141.5,1254.7,17.0 x 6.0 x 25.6
+"loop, shoulder yaw 7",each,arm_roll,loop,"",35.2,151.9,1234.7,17.0 x 6.0 x 22.7
+"loop, elbow 1",each,upper_arm,loop,"",2.0,212.0,1236.8,17.0 x 6.0 x 23.1
+"loop, elbow 2",each,upper_arm,loop,"",-17.7,212.0,1224.0,17.0 x 6.0 x 25.8
+"loop, elbow 3",each,upper_arm,loop,"",-27.8,212.0,1202.9,17.0 x 6.0 x 23.1
+"loop, elbow 4",each,upper_arm,loop,"",-25.4,212.0,1179.0,17.0 x 6.0 x 26.1
+"loop, elbow 5",each,upper_arm,loop,"",-15.9,212.0,1156.3,17.0 x 6.0 x 23.3
+"loop, elbow 6",each,upper_arm,loop,"",-5.0,212.0,1134.1,17.0 x 6.0 x 26.2
+"loop, elbow 7",each,upper_arm,loop,"",1.1,212.0,1110.5,17.0 x 6.0 x 23.1
 "loop, wrist yaw 1",each,forearm,loop,"",36.4,172.2,1056.0,16.5 x 5.5 x 16.7
 "loop, wrist yaw 2",each,forearm,loop,"",34.6,159.1,1044.4,16.5 x 5.5 x 18.8
 "loop, wrist yaw 3",each,forearm,loop,"",30.2,149.0,1031.0,16.5 x 5.5 x 16.6

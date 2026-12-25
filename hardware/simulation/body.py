@@ -54,7 +54,7 @@ FIXED = [
     ("fans, nine of 110 g", 0.99, "fans"),
     ("(a) ducts and heat sinks", 0.51, "torso"),        # 0.73 before the calves' two fans; the trunk's cover is its duct
     ("router 0.45, real-time computer 0.20", 0.65, "router, real-time PC"),
-    ("contactor 0.19, CAN bridges 0.075", 0.265, "contactor and relays, CAN bridges"),
+    ("contactor 0.19, CAN bridges 0.075: two of the five in the pelvis, three in the chest", 0.265, "contactor and relays, CAN bridges"),
     ("compute module and carrier 0.45, BMS 0.21, converters 0.23, IMU 0.01, (a) OBC, boards, relays, fuse, heat sinks", 2.325, "torso"),
     ("(a) harness, foam, hand mounts, fasteners", 4.74, "segments"),
 ]
@@ -197,7 +197,7 @@ def parts():
             out.append((link, "pack", PACK_KG * int(t.split()[0]) / cells, c, "box", size))
         elif kind == "fan":
             out.append((link, "fan", by_rule["fans"] / fans, c, "box", size))
-        for what, kg in {"router": 0.45, "real-time PC": 0.20, "contactor and relays": 0.19, "CAN bridges": 0.075}.items():
+        for what, kg in {"router": 0.45, "real-time PC": 0.20, "contactor and relays": 0.19, "CAN bridges, pelvis": 0.030, "CAN bridges, chest": 0.045}.items():
             if name == what:
                 out.append((link, name, kg, c, "box", size))
 

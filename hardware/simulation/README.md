@@ -56,7 +56,7 @@ python3 hardware/simulation/locks.py                  # which joints need a lock
 
 **The body is that of the [frame](../mechanical/frame/README.md) since 2026-12-25** ([plan D-23](../../plan/PLAN.md#3-decisions-that-block-everything-else)): 1.75 m, one waist joint, slimmer arms, the foot forward of the ankle, 85 mm behind it and 166 ahead (Plone, the same day; [why](../mechanical/frame/README.md#the-heel)), 12 cells in each thigh. This section's first table, `results.csv`, `falls.csv`, the falls' first table, the recovery steps' table and the locks are of that body. The controller is the one tuned for 1.65 m; only where the feet land and the postures for falling and kneeling were set again. **What is said to be from sweeps, from other draws or before the joints had friction is of earlier bodies, and so is the film.**
 
-In the tabled run twelve of the thirteen tasks are done, **the step backward is not**, taking four, and all three falls end lying still (MuJoCo 4.0.1, 2026-12-25). The three right-hand columns are the joint that came nearest its module's limit. A task fails if the body falls, if any joint turns faster than its module can at 40.8 V, or if anything but a sole touches something, the hand and what it holds aside. One with a load also fails if the handle moves 20 mm in the hand. The three that ask for a recovery step fail if it takes more than one.
+In the tabled run twelve of the thirteen tasks are done, **the step backward is not**, taking three, and all three falls end lying still (MuJoCo 4.0.1, 2026-12-25). The three right-hand columns are the joint that came nearest its module's limit. A task fails if the body falls, if any joint turns faster than its module can at 40.8 V, or if anything but a sole touches something, the hand and what it holds aside. One with a load also fails if the handle moves 20 mm in the hand. The three that ask for a recovery step fail if it takes more than one.
 
 | Task | Peak torque | RMS over continuous torque | Speed |
 |---|---|---|---|
@@ -65,8 +65,8 @@ In the tabled run twelve of the thirteen tasks are done, **the step backward is 
 | Squat 0.30 m with a 12 kg crate, and up | trunk pitch 33% | elbow 84% | knee 9% |
 | Standing, 200 N forward on the chest for 0.1 s | ankle pitch 28% | knee 34% | neck pitch 21% |
 | Standing, 250 N sideways for 0.1 s | ankle roll 44% | trunk roll 47% | ankle roll 28% |
-| Standing, a sudden 0.6 m/s forward | hip roll 80% | ankle roll 54% | neck pitch 69% |
-| Standing, a sudden 0.6 m/s backward: **not done, it took four steps** | **trunk yaw 100%** | trunk roll 81% | knee 96% |
+| Standing, a sudden 0.6 m/s forward | hip roll 82% | ankle roll 61% | neck pitch 69% |
+| Standing, a sudden 0.6 m/s backward: **not done, it took three steps** | **hip pitch 100%** | hip pitch 59% | hip yaw 95% |
 | Standing, a sudden 0.5 m/s sideways | **hip pitch 100%** | trunk roll 82% | trunk yaw 96% |
 | Walk 16 steps at 0.40 m/s, stop | ankle roll 57% | knee 55% | knee 36% |
 | The same walk, 80 N sideways for 0.1 s | hip yaw 62% | knee 55% | knee 38% |
@@ -108,7 +108,7 @@ The controller reads the sensors and nothing else of the simulated world. The bo
 | Force under each sole | up to 5% in scale; noise 5 N | Assumed. The chosen sensor, SRI's M3564F, states 1% nonlinearity and hysteresis and 3% crosstalk; its board resolves 1/5000 of the range, 1 N |
 | Delay | 4 ms: 1 to acquire, 2 for the balance loop, 1 for the drive | The first two from [`firmware/`](../../firmware/ARCHITECTURE.md); the drive's is assumed |
 
-A Kalman filter carries the chest's motion on the inertial unit and corrects it by the feet that stand, after [Bloesch et al., RSS 2012](https://www.roboticsproceedings.org/rss08/p03.pdf). In the tabled run tilt stays within 0.4° of the truth in every task with neither a fall nor a recovery step, and the speed of the pelvis within 0.14 m/s; in the recovery steps they are off by up to 1.1° and, for a moment as a foot lands, 0.67 m/s. Where the body is on the floor drifts, as it must without eyes: up to 67 mm after 4.2 m, and 159 mm after the four steps of the one backward.
+A Kalman filter carries the chest's motion on the inertial unit and corrects it by the feet that stand, after [Bloesch et al., RSS 2012](https://www.roboticsproceedings.org/rss08/p03.pdf). In the tabled run tilt stays within 0.4° of the truth in every task with neither a fall nor a recovery step, and the speed of the pelvis within 0.14 m/s; in the recovery steps they are off by up to 1.0° and, for a moment as a foot lands, 0.59 m/s. Where the body is on the floor drifts, as it must without eyes: up to 68 mm after 4.2 m, and 48 mm after the three steps of the one backward.
 
 **Friction in the joints.** Each reducer keeps some of its module's torque: 1.1 to 10.7 Nm by module, [read out of ENCOS's tables](../electrical/README.md#6o-torque-from-the-motors-current--d-17-2026-12-24), and 4.7 assumed at trunk roll, of which nothing is known. In the world each joint loses half as much or half again as that, by chance. The controller gives back half of the declared loss, the way the joint turns.
 
@@ -127,7 +127,7 @@ Segments, module drums and held loads collide with one another and with the floo
 
 The hands are the maker's own model of the Linker Hand O6, with its six motors to a hand and the worm gears that do not turn back. What they hold is a body by itself, which only the fingers, the palm and friction keep from falling. Before a run begins the thing is kept in place while the open hand closes on its handle, and is then let go.
 
-The table is of the body before D-23. On this one the tabled run moved the dumbbell 5.1 mm; the bag moved 0.3 to 0.9 mm over three draws, and the crate 0.4 to 1.9 over six of each task.
+The table is of the body before D-23. On this one the tabled run moved the dumbbell 5.0 mm; the bag moved 0.3 to 0.9 mm over three draws, and the crate 0.4 to 1.9 over six of each task.
 
 | Held | How | Moved in the hand, over six draws |
 |---|---|---|
@@ -151,14 +151,14 @@ The table is of the body before D-23. On this one the tabled run moved the dumbb
 
 | Sudden change of velocity, 0.1 s on the chest | Caught by one step | The others | Step | Foot down, from the push | Knee, fastest |
 |---|---|---|---|---|---|
-| 0.6 m/s forward | 52 of 60 | 1 by more steps, **7 fell** | 0.39–0.50 m | 0.36–0.43 s | 73 rpm, 143 in one that fell |
-| 0.6 m/s backward | 46 of 60 | 9 by more steps, **5 fell** | 0.44–0.60 m | 0.31–0.44 s | 103 rpm, 136 in one that fell |
-| 0.5 m/s to the left | 51 of 60 | 6 by more steps, 1 with trunk yaw faster than its module turns, **2 fell** | 0.43–0.45 m | 0.30–0.33 s | 68 rpm, 109 in one that fell |
+| 0.6 m/s forward | 52 of 60 | 2 by more steps, **6 fell** | 0.39–0.50 m | 0.36–0.43 s | 73 rpm, 143 in one that fell |
+| 0.6 m/s backward | 47 of 60 | 9 by more steps, **4 fell** | 0.44–0.60 m | 0.31–0.44 s | 103 rpm, 136 in one that fell |
+| 0.5 m/s to the left | 50 of 60 | 6 by more steps, 2 with trunk yaw faster than its module turns, **2 fell** | 0.43–0.45 m | 0.30–0.33 s | 68 rpm, 109 in one that fell |
 
-- **The pack's limit costs nothing here.** The counts are those with [the whole body's current held to 139 A](#what-the-pack-gives); without it they were 52, 46 and 51 too. The last three columns were read without it.
+- **The pack's limit costs nothing here.** The counts are those with [the whole body's current held to 139 A](#what-the-pack-gives); before three of the CAN bridges moved from the pelvis to the chest they were 52, 46 and 51, with it and without. The last three columns were read before that, and without it.
 - **The requirement, one step every time, is not met to any side**, and this is still worse than the body before D-23, which caught itself by one step in 19, 19 and 20 of 20 and never fell. What changed since is the foot's place, the trunk with one joint, the lighter arms, and the mass.
 - **The heel was the worst of it.** With 56 mm of it behind the ankle, as the foot was first drawn, one step was enough backward in 2 of 20 and the body fell in 10; Plone then moved the foot 29 mm back ([the heel](../mechanical/frame/README.md#the-heel)). On that foot forward gave 16 of 20 and sideways 15. What still fails forward and sideways has another cause, not found.
-- **Twenty draws are too few to tell small changes apart.** On this foot, two bodies that differ only by some tens of grams in where the joint locks' allowance sits caught themselves backward in 17 and in 14 of the same twenty. So the table was run with sixty, and the older counts of twenty, here and on [the heel](../mechanical/frame/README.md#the-heel), are to be read with that in mind: 2 of 20 against 47 of 60 is a difference, 14 against 17 is not. Before the locks and the other last parts were given their places the sixty gave 52, 47 and 52, with 3, 9 and 1 falls, before the calves had fans 50, 48 and 55, with 5, 7 and none, and before the router was turned 52, 45 and 51, with 7, 5 and 2: no difference that sixty draws can show.
+- **Twenty draws are too few to tell small changes apart.** On this foot, two bodies that differ only by some tens of grams in where the joint locks' allowance sits caught themselves backward in 17 and in 14 of the same twenty. So the table was run with sixty, and the older counts of twenty, here and on [the heel](../mechanical/frame/README.md#the-heel), are to be read with that in mind: 2 of 20 against 47 of 60 is a difference, 14 against 17 is not. Before the locks and the other last parts were given their places the sixty gave 52, 47 and 52, with 3, 9 and 1 falls, before the calves had fans 50, 48 and 55, with 5, 7 and none, before the router was turned 52, 45 and 51, with 7, 5 and 2, and before three CAN bridges of 15 g each moved into the chest 52, 46 and 51, with 7, 5 and 2: no difference that sixty draws can show.
 - **Backward it holds up to 0.5 m/s**: at 0.2 and 0.3 without a step, at 0.4 and 0.5 by one step, in six draws of six each.
 - To the right was not run. How the arms, the trunk or a quicker step could help is the controller's, which comes after the parts (Plone).
 
@@ -188,9 +188,9 @@ How fast each part met the floor, m/s, against the same push with the motors dea
 
 | Pushed over | Head | Trunk | Hands |
 |---|---|---|---|
-| Forward, 350 N | **0.00** against 2.73 | 0.03 against 0.00 | 2.65 against 1.69 |
-| Backward, 400 N | **0.00** against 5.43 | 0.18 against 4.85 | 2.53 against 2.58 |
-| Sideways, 450 N | **0.00** against 0.80 | 0.36 against 0.00 | 0.87 against 2.00 |
+| Forward, 350 N | **0.00** against 2.76 | 0.03 against 0.00 | 2.66 against 1.63 |
+| Backward, 400 N | **0.00** against 5.43 | 0.16 against 4.85 | 2.53 against 2.58 |
+| Sideways, 450 N | **0.00** against 0.89 | 0.35 against 0.00 | 0.85 against 2.00 |
 
 **That is one draw. Over sixty to each side the head is mostly spared, not always** (2026-12-25), with the current held to [what the pack gives](#what-the-pack-gives):
 

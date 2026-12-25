@@ -36,7 +36,7 @@ BUNDLES = {
     "leg, to the thigh": (C, P4, S5, C),                     # motors and the thigh's string; 24 V and the locks; four lines of CAN: two of the joints, the foot's, the thigh's BMS
     "leg, past the knee": (C, P2, S5),
     "leg, to the foot": (S5, C),
-    "arm": (P7, C, C, S5),                                   # motors and the hand's 24 V; two of CAN, the hand's among them; locks
+    "arm": (P7, C, C),                                       # motors and the hand's 24 V; two of CAN, the hand's among them; the arm has no locks
     "wrist": (S5, C, C),                                     # the last two motors and the hand's 24 V; CAN
     "neck, one side of two": (P7, E, E, S5),                 # 12 and 24 V; the joints' EtherCAT and one network; neck pitch. The other side: cameras, sound, antennas, one network
     "waist, power and EtherCAT": (P15, E),                   # the stiffest of the waist's cables in a row of its own

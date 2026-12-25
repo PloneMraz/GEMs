@@ -142,7 +142,7 @@ chest string ─ fuse ─┬─────────────────�
 | Battery management, the chest's string | Orion Jr 2 with CAN | 1–16 cells; 1.1 W at work, about 0.1 shut down; its maker publishes the charger's configuration [44][45] |
 | Battery management, each thigh's string | *Candidate*: Enepaq Tiny BMS s516, 30 A | 95 × 65 × 9 mm, 4–16 cells, switches built in, CAN: beside its cells, so that no sense wire crosses the hip. 30 A continuously, 60 A at peak, for how long is not said [68] |
 | Contactor | Altran ALEV100-CN | 100 A, 200 A for 3 minutes, current both ways, 0.19 kg. Its 24 V coil: the 48 V one closes from 38.4 V, and the pack falls to 30 [46] |
-| Current sensor | Orion BMS, 200 A, for the Jr 2 | The BMS counts charge only with its maker's Hall sensor. Its maker asks for 10% over the peak: 153 A against 139 [59] |
+| Current sensor | Orion BMS CS134200, ±200 A, for the Jr 2 | The BMS counts charge only with its maker's Hall sensor. Its maker asks for 10% over the peak: 153 A against 139 [59]. By its number and its two ranges it is taken for LEM's DHAB S/134, 82 g [73]; its seller does not say so |
 | Coils' driver | TI TPS274160B, and 2 × Omron G5NB-1A-E DC24 | The BMS's outputs carry 0.175 A and the contactor's coil takes 0.25. Four channels, 5–36 V, inputs from 2 V, the current of each coil read back, a clamp for the coil when it is let go [60]; how they are joined is below |
 | Pre-charge resistor | Arcol HS50, 50 W, 3.3 Ω | 15 A at the first moment, under the relay's 20; the value is held, not final |
 | Pre-charge and charging relays | 2 × Littelfuse DCNHF20NH24-Q | 20 A both ways; the maker's page read only as a search excerpt |
@@ -922,6 +922,7 @@ The legs' and trunk's housings would need 7 to 34 W/m²K, 34 also on the 1.65 m 
 | Pressure at full speed, Pa, read off the graph | 127 | 105 | 85 | 82 | 70 | 53 | 25 | 0 |
 
 - **Main path**: two fans side by side at each end, 0.71 m³/min each in the stress case, where one gives about 88 Pa. A clean filter takes about 8.5 at 0.71 m/s; a full one 65 more.
+- **What stands before the fans** (2026-12-26), by an estimate and not a flow simulation: a potential flow through the trunk's cover on grids of 4 and 5 mm, the dynamic pressure at the narrowest place taken as lost. The upper back's fans stood 5 mm behind the power board and the chest's plates, which shut four fifths of their ring: 80 to 110 Pa of the 176 that two fans in a row give, so that with a full filter next to nothing was left for ducts and louvres. **10 mm further back it is about 20** (Plone). The pelvis' fans went 42 mm outward, for [the hips' cables](../mechanical/frame/README.md#the-harness-at-the-joints), at no cost: 4 Pa at the fan and not 3, and the air past the hip modules slightly faster, 1.4 m/s at hip roll and 0.44 at hip pitch.
 - **Each leg has two**, since no air passes the knee ([the frame](../mechanical/frame/README.md#the-parts-placed-last); Plone, 2026-12-25): the thigh's fan for the knee, 70 W and 0.23 m³/min in the stress case, 0.33 in our own fast walk; the calf's for the ankle's two modules, 72 W and 0.24, and 69 W and 0.23 on people's gait, where they are the leg's hottest. Each gives over 120 Pa there, where the one fan for the whole leg gave 109 at 0.46.
 - **Computers**: about 78 Pa at 1.09.
 - **Noise**: 45 + 10·log₁₀ 9 = **54.5 dB(A)** at full speed, 53.5 with seven, under the 57 of spec 04.8.
@@ -956,7 +957,7 @@ CAN runs in CF98, 4 × 0.25 mm², which is no bus cable: at 1 Mbps over a body's
 
 **Open.**
 - For the thigh's battery management: how long its 60 A may last, on which side its switch is, whether its maker lets packs stand in parallel, and what parts two strings of unequal voltage until they are level: closing a switch between them has nothing to limit the current.
-- The chest's current sensor stands in the pelvis, but the converters take their 17 A in the chest, before it. It has to sit on the chest string's own lead, or the BMS counts wrong.
+- **The chest string's lead and its fuse are not drawn**, but for the piece of the lead that passes the current sensor. The sensor stood in the pelvis, where the converters' 17 A, taken in the chest, would have gone past it uncounted; since 2026-12-26 it sits [in the chest, on that string's own lead](../mechanical/frame/README.md#the-parts-placed-last) (Plone).
 - The wires that let the locks go: no lock is chosen, so their current is not known. They are given two cores.
 - The neck's cables: two network lines, the cameras', the microphones' and two antennas' go through it, and only half are in the table.
 - Thinner cables for the neck. The wrist's RM205 also comes with four cores of 0.2 mm² in 4.5 mm, bent to 23, 2.4 A a core at 40 °C, and with two screened pairs of 0.1 mm² in 5.4 mm, bent to 27, where the EtherCAT cable is 7 mm and 53. Its maker prints no impedance and does not call the pairs a network cable. A candidate; nothing is changed at the neck.
@@ -1032,7 +1033,7 @@ Joint torque requirements used by the sizing script: ankle peak 1.4 Nm/kg at pus
 | 56 | Shi et al., [Minimalist Compliance Control](https://www.roboticsproceedings.org/rss22/p123.pdf), RSS 2026 |
 | 57 | Sanyo Denki, [San Ace 80, 9GA0824P4G001](https://products.sanyodenki.com/en/sanace/dc/dc-fan/9GA0824P4G001/), as read 2026-12-25: 21.6–26.4 V, 5.04 W, 1.91 m³/min = 67.4 CFM free, 150 Pa at no flow, 45 dB(A) at 1 m, 110 g, 60,000 h at 60 °C, −20 to +70 °C, speed by PWM |
 | 58 | Sanyo Denki, *DC fan, 80 × 80 × 25 mm, San Ace 80 9GA type*, catalogue pages, [as kept by CERN](https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20%28converters%29/9GA0824P4J001-24VDC%20Axial%20Fan%2080x25-Sanyo%20Denki.pdf): pressure against flow, a graph for each model |
-| 59 | Orion BMS, [*Selecting the right current sensor*](https://www.orionbms.com/manuals/pdf/selecting_current_sensor.pdf); the 200 A sensor for the Jr 2 [at a dealer](https://evolveelectrics.com/products/orion-02-bms-current-sensor), read as a search excerpt on 2026-12-25 |
+| 59 | Orion BMS, [*Selecting the right current sensor*](https://www.orionbms.com/manuals/pdf/selecting_current_sensor.pdf); the 200 A sensor for the Jr 2 [at a dealer](https://evolveelectrics.com/products/orion-02-bms-current-sensor), read as a search excerpt on 2026-12-25; its number, CS134200, in the maker's [*Orion Jr. 2 purchasing guide*](https://www.orionbms.com/manuals/pdf/jr2_purchasing_guide.pdf) |
 | 60 | Texas Instruments, [TPS274160 datasheet](https://www.ti.com/lit/ds/symlink/tps274160.pdf); Omron G5NB-1A-E DC24, 8.3 mA at 24 V and 5 A at 30 V DC, by [a distributor's table](https://www.datasheets.com/omron/g5nb-1a-e-dc24), read as a search excerpt on 2026-12-25 |
 | 61 | Mean Well, [NGE12 datasheet](https://www.meanwell.com/Upload/PDF/NGE12/NGE12-SPEC.PDF) |
 | 62 | Fraunhofer IIS, [RFicient FH101RF factsheet](https://iis.fraunhofer.de/content/dam/iis/de/doc/sse/factsheets/factsheet-rficient-fh101rf.pdf): 433, 868/915 MHz and 2.4 GHz, under 3.5 µA, typically −75 dBm. Nordic states −96 dBm and 3.4 mA in reception for the beacon's nRF54L15 [54] |
@@ -1046,3 +1047,4 @@ Joint torque requirements used by the sizing script: ankle peak 1.4 Nm/kg at pus
 | 70 | igus, [chainflex catalogue, US edition, 2022](https://blog.igus.ca/wp-content/uploads/2024/04/US_CF2022_catalogue_US-size_screen.pdf): CF9, CF98 and CFBUS-LB, and its table of load-carrying capacity |
 | 71 | DAMIAO (达妙), joint motor selection manual, 2025-06-30, p. 11, DM-J4340-2EC, 48 V — the copy in [32], `datasheets/4_达妙_关节电机_20250630.pdf` |
 | 72 | Dyden, [Robotic cable RM205](https://en.dyden.co.jp/products/robotic-cable-rm205/), read on 2026-12-25 |
+| 73 | LEM, [DHAB S/134 datasheet](https://www.lem.com/sites/default/files/products_datasheets/dhab_s_134.pdf): Hall effect, two ranges, the second ±200 A; 82 g; outline drawing |

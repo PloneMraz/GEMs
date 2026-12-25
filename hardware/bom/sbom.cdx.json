@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-25T14:15:17Z",
+    "timestamp": "2026-12-25T23:27:09Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -241,7 +241,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/frame.py",
       "name": "hardware/mechanical/frame/frame.py",
-      "version": "sha256:bc53aff60d9b",
+      "version": "sha256:9a12f650ef98",
       "description": "GEMs-v0's frame: parts, joints, clearances and loads",
       "supplier": {
         "name": "Plone Mraz"
@@ -256,7 +256,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "bc53aff60d9bb3c55c6ae37953da585f3d514a97e22e32ba3d8a17265f646e80"
+          "content": "9a12f650ef98292ebca8ada68a5600c709b545805072d592f5c6227b1480ac24"
         }
       ],
       "scope": "excluded",
@@ -271,7 +271,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/wires.py",
       "name": "hardware/mechanical/frame/wires.py",
-      "version": "sha256:f27bc35d4e20",
+      "version": "sha256:8c797e811da4",
       "description": "GEMs-v0's harness: cables, loops at the joints, what they clear",
       "supplier": {
         "name": "Plone Mraz"
@@ -286,7 +286,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f27bc35d4e208a09c9c38b6fd84a7d0d029729e9f7b21ec968e83bd61b84ded7"
+          "content": "8c797e811da4ed9729961e76a6c6be69e29c56f8bd6185593dbb9a3bf96e2247"
         }
       ],
       "scope": "excluded",
@@ -301,7 +301,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/generate_frame.py",
       "name": "hardware/mechanical/frame/generate_frame.py",
-      "version": "sha256:0fe2fa2b0455",
+      "version": "sha256:7ad1935c3fbb",
       "description": "GEMs-v0's frame in CAD (FreeCAD)",
       "supplier": {
         "name": "Plone Mraz"
@@ -316,7 +316,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0fe2fa2b045555e88422b824cc04ec611801d2761a1b726cb709447728054e6c"
+          "content": "7ad1935c3fbb8c5b56506f355344d4f03d4a8797b09c4f686cde221d83c71c4c"
         }
       ],
       "scope": "excluded",
@@ -451,7 +451,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:af67aa057788",
+      "version": "sha256:5c7caa1b2229",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -466,7 +466,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "af67aa057788e8716ad4ced794deee1fa05f2a77584c0a0d3fb6038058219d24"
+          "content": "5c7caa1b2229d810332f6e27ed0d77208a896a32ebc5e26c0612402d7a8bd0ea"
         }
       ],
       "scope": "excluded",

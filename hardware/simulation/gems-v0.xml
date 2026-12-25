@@ -17,7 +17,7 @@
     <geom name="floor" type="plane" size="20 20 0.1" material="floor" friction="0.8 0.005 0.0001" contype="1" conaffinity="2"/>
     <body name="pelvis" pos="0 0 1.077">
       <freejoint name="root"/>
-      <inertial pos="-0.00641212 0.0010074 -0.0398662" mass="10.5618" fullinertia="0.102759 0.0513676 0.0995003 -0.000896625 -0.000249907 -2.11865e-05"/>
+      <inertial pos="-0.00641212 0.0010074 -0.0398662" mass="10.5618" fullinertia="0.103923 0.0513676 0.100665 -0.000896625 -0.000249907 -2.11865e-05"/>
       <geom name="pelvis" pos="0 0 -0.0795" rgba="0.25 0.25 0.28 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="box" size="0.09 0.1485 0.0795"/>
       <geom name="module_trunk_roll" type="cylinder" size="0.039" fromto="0.024 0 0.015 0.089 0 0.015" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
       <geom name="module_l_hip_roll" type="cylinder" size="0.062" fromto="-0.0615 0.087 -0.013 0.0045 0.087 -0.013" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
@@ -33,7 +33,7 @@
           <geom name="module_trunk_yaw" type="cylinder" size="0.028" fromto="0 0 0.07205 0 0 0.14155" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
           <body name="torso" pos="0 0 0">
             <joint name="trunk_yaw" type="hinge" axis="0 0 1" range="-1.57 1.57" damping="0.5" armature="0.0324" frictionloss="1.1"/>
-            <inertial pos="0.0210192 -0.000166933 0.168128" mass="16.9829" fullinertia="0.152584 0.122582 0.155662 0.000340146 0.00288947 -9.95887e-05"/>
+            <inertial pos="0.0208897 -0.000166933 0.168128" mass="16.9829" fullinertia="0.152584 0.123038 0.156118 0.000340513 0.00276599 -9.95887e-05"/>
             <geom name="torso" pos="0.032 0 0.167" rgba="0.4 0.44 0.52 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="box" size="0.127 0.135 0.105"/>
             <geom name="module_neck_yaw" type="cylinder" size="0.0265" fromto="0 0 0.27495 0 0 0.35345" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
             <geom name="module_l_shoulder_pitch" type="cylinder" size="0.062" fromto="0 0.07945 0.201 0 0.12295 0.201" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>

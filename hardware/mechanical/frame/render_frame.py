@@ -79,7 +79,7 @@ area((2.6, -3.0, 3.4), 2.0, 130); area((-3.2, -1.6, 2.2), 2.4, 70); area((0.6, 3
 cd = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cd); sc.collection.objects.link(cam); sc.camera = cam
 r = sc.render; r.engine = "BLENDER_EEVEE"; sc.eevee.taa_render_samples = 32; r.film_transparent = False; sc.view_settings.view_transform = "Khronos PBR Neutral"; r.image_settings.file_format = "PNG"
 V = dict(front=(0, 0, 1.86, (0, 0, .885), 1), side=(90, 0, 1.86, (0, 0, .885), 1), back=(180, 0, 1.86, (0, 0, .885), 1), whole=(32, 8, 1.86, (0, 0, .885), 1),
-         chest=(32, 16, .62, (0, 0, 1.33), 0), chestback=(208, 16, .62, (0, 0, 1.33), 0), waist=(150, 8, .55, (0, 0, 1.12), 0), leg=(118, 6, .86, (.09, 0, .42), 0), ankle=(130, 14, .34, (.09, -.04, .12), 0), wrist=(196, 6, .36, (.225, 0, .965), 0), wristout=(120, 8, .36, (.225, 0, .965), 0))
+         chest=(32, 16, .62, (0, 0, 1.33), 0), chestback=(208, 16, .62, (0, 0, 1.33), 0), waist=(150, 8, .55, (0, 0, 1.12), 0), hips=(212, 14, .66, (0, 0, .87), 0), leg=(118, 6, .86, (.09, 0, .42), 0), ankle=(130, 14, .34, (.09, -.04, .12), 0), wrist=(196, 6, .36, (.225, 0, .965), 0), wristout=(120, 8, .36, (.225, 0, .965), 0))
 for n, (az, el, h, t, full) in V.items():
     if ONLY and n not in ONLY: continue
     cd.type = "ORTHO"; r.resolution_x, r.resolution_y = (760, 1500) if full else (1300, 1100); cd.ortho_scale = h if full else h * 1300 / 1100

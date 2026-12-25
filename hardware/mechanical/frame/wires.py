@@ -65,14 +65,15 @@ def need(bundle):
 # turn: which way a positive angle takes the child; up -1: the parent is below; also: a second joint and where it stands while this one turns.
 _K, _A, _E, _W = (0, 90, f.KNEE_Z), (0, 90, f.ANKLE_Z), (0, 170, f.ELBOW_Z), (0, 0, f.TRUNK_PITCH_Z)
 LOOPS = {
-    "hip roll": dict(joint="hip_roll", child="hip_roll", axis="x", at=f.HIP, turn=1, bundle="leg, to the thigh", a=(-46, 59, -15), b=(35, -16, 91), L=139, plane=93),
-    "hip pitch": dict(joint="hip_pitch", child="hip_pitch", axis="y", at=f.HIP, turn=-1, bundle="leg, to the thigh", a=(21, 38, -66), b=(10, -79, 85), L=171, plane=170),
-    "hip yaw": dict(joint="hip_yaw", child="thigh", at=(0, 90, 770), r=83, side=90, turn=1, bundle="leg, to the thigh", a=(22, 48, -47), b=(8, -87, 15), L=162),
+    # The hip's three lie behind the joint, where the raised thigh does not come, one leading on to the next.
+    "hip roll": dict(joint="hip_roll", child="hip_roll", axis="x", at=f.HIP, turn=1, bundle="leg, to the thigh", a=(-62, 53.5, 4.5), b=(45.5, -13.01, 108), L=141.6, plane=-97),
+    "hip pitch": dict(joint="hip_pitch", child="hip_pitch", axis="y", at=f.HIP, turn=-1, bundle="leg, to the thigh", a=(-31.6, 4.8, 66.4), b=(-26.3, -109.2, -83.8), L=164.4, plane=170.2),
+    "hip yaw": dict(joint="hip_yaw", child="thigh", at=(0, 90, 770), r=87.3, side=120.2, turn=1, bundle="leg, to the thigh", a=(0, 36.85, 83.8), b=(-18.5, -107.5, -40), L=225),
     "knee": dict(joint="knee", child="shank", axis="y", at=_K, turn=-1, bundle="leg, past the knee", a=(13, 121, 46), b=(-3, -35, -16), L=181, plane=146),
     "ankle pitch": dict(joint="ankle_pitch", child="ankle", axis="y", at=_A, turn=-1, bundle="leg, to the foot", a=(-8, 66, -26), b=(20, -15, 50), L=95, plane=125),
     "ankle roll": dict(joint="ankle_roll", child="foot", axis="x", at=_A, turn=1, bundle="leg, to the foot", a=(-25, 19, 340), b=(35, -4, 521), L=104, plane=-58, also={"ankle_pitch": (-30, 0, 50)}),
-    "trunk roll, left": dict(joint="trunk_roll", child="waist_roll", axis="x", at=(0, 0, f.TRUNK_ROLL_Z), turn=-1, up=-1, bundle="waist, power and EtherCAT", a=(24, 70, -29), b=(50, -66, 60), L=155, plane=-82),
-    "trunk roll, right": dict(joint="trunk_roll", child="waist_roll", axis="x", at=(0, 0, f.TRUNK_ROLL_Z), turn=-1, up=-1, bundle="waist, power and EtherCAT", a=(-28, 86, 25), b=(-51, -62, -55), L=166, plane=-82),
+    "trunk roll, left": dict(joint="trunk_roll", child="waist_roll", axis="x", at=(0, 0, f.TRUNK_ROLL_Z), turn=-1, up=-1, bundle="waist, power and EtherCAT", a=(24.3, 41.4, -35.8), b=(47, -76.3, 50.4), L=133.1, plane=-81.8),
+    "trunk roll, right": dict(joint="trunk_roll", child="waist_roll", axis="x", at=(0, 0, f.TRUNK_ROLL_Z), turn=-1, up=-1, bundle="waist, power and EtherCAT", a=(-22.2, 45.7, 28.9), b=(-55.8, -74.7, -54.7), L=139, plane=-81.6),
     "trunk pitch, left": dict(joint="trunk_pitch", child="waist_pitch", axis="y", at=_W, turn=1, up=-1, bundle="waist, one side of two", a=(61, 28, -77), b=(-67, -45, -33), L=152, plane=60),
     "trunk pitch, right": dict(joint="trunk_pitch", child="waist_pitch", axis="y", at=_W, turn=1, up=-1, bundle="waist, one side of two", a=(-72, 4, 107), b=(45, -56, 21), L=145, plane=-92),
     "shoulder yaw": dict(joint="shoulder_yaw", child="upper_arm", at=(0, 170, 1300), r=40.5, side=135, turn=1, bundle="arm", a=(-38, 40, 93), b=(-6, -78, -24), L=169.5),
@@ -276,8 +277,45 @@ def swept(n, j, pts=4, step=10):
     return sorted((*v, k) for k, v in out.items())
 
 
+HIPS = "hip roll", "hip pitch", "hip yaw"
+
+
+def raised(q, pts=4):
+    """The hip's loops and the rows between them with all three of its joints turned at once, by q: what each comes nearest to, mm;
+    nothing where two parts of the body meet already."""
+    body = f.Body()
+    q = {**f.REST, "shoulder_roll": 60.0, **q}
+    at, t = body.at(q), f.pose(q)
+    if meet(body, at):
+        return None
+    rows = []
+    solid = [i for i, p in enumerate(body.parts) if p["cat"] not in ("harness", "loop")]
+    for n in HIPS:
+        o = LOOPS[n]
+        ang, _, lines = shape(o, 16)
+        w, d = need(o["bundle"])[:2]
+        m = t[(f.TREE.get(o["child"]) or f.SIDE.get(o["child"]))[0]]
+        line = lines[int(np.argmin(np.abs(ang - q[o["joint"]])))]
+        rows.append((n, np.concatenate([place(o, line, e) for e in np.linspace(d / 2 - w / 2, w / 2 - d / 2, pts)]) @ m[:3, :3].T + m[:3, 3], d))
+    for n, link, line, wide, row in bends():
+        if link in ("hip_roll", "hip_pitch"):
+            w, d = need(row)[:2]
+            wide = np.broadcast_to(wide, (len(line) - 1, 3)) / np.linalg.norm(wide, axis=-1, keepdims=True)
+            x = np.concatenate([a + (b - a) * u + g * e for a, b, g in zip(line, line[1:], wide) for u in (0, 0.33, 0.67, 1) for e in np.linspace(d / 2 - w / 2, w / 2 - d / 2, pts)[:, None]]).reshape(-1, 3)
+            rows.append((n, x @ t[link][:3, :3].T + t[link][:3, 3], d))
+    for k, (c, line) in enumerate(pelvis()):
+        rows += [("pelvis, %s, cable %d" % (side, k + 1), line[line[:, 0] <= first][::3] * (1, -1 if side == "right" else 1, 1), CABLES[c][1]) for side, first in FROM.items()]
+    out = {}
+    for n, x, d in rows:
+        c = x.mean(0)
+        r = np.linalg.norm(x - c, axis=1).max()
+        out[n] = min((float(f.distance(body.data[i][2], (x - at[i][0]) @ at[i][1]).min() - d / 2), body.parts[i]["name"]) for i in solid
+                     if (body.parts[i]["side"] != "r" or n.startswith("pelvis")) and np.linalg.norm(at[i][0] - c) < r + body.data[i][4] + 40)
+    return out
+
+
 # The clamped rows between two loops whose way is known: link, the loop that ends there, the loop that begins, the row
-RUNS = {"pelvis": ("pelvis", (92, 44, 1010), "hip roll", "leg, to the thigh"), "pelvis, right": ("pelvis", (92, -44, 1010), "hip roll, right", "leg, to the thigh"), "thigh": ("thigh", "hip yaw", "knee", "leg, to the thigh"), "calf": ("shank", "knee", (-6, 146, 290), "leg, past the knee"),       # outside the ankle module's crank, then in to the ankle
+RUNS = {"thigh": ("thigh", "hip yaw", "knee", "leg, to the thigh"), "calf": ("shank", "knee", (-6, 146, 290), "leg, past the knee"),       # outside the ankle module's crank, then in to the ankle
         "calf, lower": ("shank", (-6, 146, 290), "ankle pitch", "leg, past the knee")}
 
 
@@ -297,8 +335,108 @@ BEND = 24.5, 19.5            # mm: the arm's row bent flat behind the forearm, a
 SPLICE = ((-39.0, 162.5, 1065.3), (-21.0, 186.5, 1081.3))      # where the arm's cables pass into the wrist's thinner ones; its size is assumed
 
 
+# The leg's row between hip roll's loop and hip pitch's: flat round the rear corner of the hip roll link, below its rod, then on edge
+# up and over to the next clamp. Radii of the two bends, mm; how steeply it climbs at the corner's end and halfway, deg; how far out it lies.
+CORNER, EDGE, CLIMB, OUT = 35.0, 37.5, (18.0, 20.9), 80.2
+JOIN = 30.2                  # deg: from hip pitch's loop the row bends inward by this, at the corner's radius, to hip yaw's
+
+
+def corner():
+    """That row: its middle line, and for each piece the way it is wide in."""
+    o, r = LOOPS["hip pitch"], LOOPS["hip roll"]
+    t0, tm, t1 = (math.radians(v) for v in (*CLIMB, o["a"][2] - 90))
+    x0 = r["plane"] + CORNER
+    run = (o["a"][0] - x0 - EDGE * (2 * math.sin(tm) - math.sin(t0) - math.sin(t1))) / math.cos(tm)
+    z0 = o["a"][1] - EDGE * (math.cos(t0) + math.cos(t1) - 2 * math.cos(tm)) - run * math.sin(tm)
+    al = np.linspace(0, math.pi / 2, 9)
+    flat = np.stack([x0 - CORNER * np.cos(al), OUT - CORNER + CORNER * np.sin(al), z0 - math.tan(t0) * CORNER * (math.pi / 2 - al)], 1)
+    line = [(r["plane"], r["b"][0], flat[0, 2] - math.tan(t0) * (OUT - CORNER - r["b"][0])), *flat]
+    for h0, h1, way in ((t0, tm, 1), (tm, t1, -1)):
+        x, _, z = line[-1]
+        line += [(x + EDGE * way * (math.sin(h) - math.sin(h0)), OUT, z + EDGE * way * (math.cos(h0) - math.cos(h))) for h in np.linspace(h0, h1, 9)[1 if way < 0 else 8:]]
+        if way > 0:
+            line.append((line[-1][0] + run * math.cos(tm), OUT, line[-1][2] + run * math.sin(tm)))
+    line = np.array(line)
+    mid = np.concatenate([[0.0], (al[1:] + al[:-1]) / 2, np.full(len(line) - 10, math.pi / 2)])
+    return line + f.HIP, np.cross(np.diff(line, axis=0), np.stack([-np.cos(mid), np.sin(mid), 0 * mid], 1))
+
+
+# In the pelvis the four cables run two over two, tied, 15 mm square, over the frame from the contactor to the rear, and there each bends
+# down into its place in the flat row behind the hip. Knots of the bundle's middle, mm from the hip's joint; the bend at the rear, its
+# radius; the last stretch, in which the cables first go apart and then down into the row, and the part of it each takes; each cable, its
+# place in the bundle (across, up) and in the row.
+OVER = dict(x=(-58.3, -44, -22, 2, 24, 48), y=(-66.4, -66.6, -68.6, -60.8, -52.1, -49.6), z=(107.5, 108.7, 107.5, 100.5, 92.1, 87.3), r=38.7, spread=63.6, part=0.8,
+            row=((C, -4.0, -6.6, -9.75), (P4, -2.3, 2.1, -2.75), (S5, 5.2, 2.9, 4.25), (C, 4.5, -5.5, 9.75)))
+FROM = {"left": 48.0, "right": 34.0}     # mm: where the drawn part begins; the CAN bridges stand before the right one, and its way round them to the contactor is not known
+
+
+def smooth(k, v, x):
+    """A cubic through the knots, level at both ends."""
+    k, v = np.array(k, float), np.array(v, float)
+    h, n = np.diff(k), len(k)
+    m, r = np.eye(n), np.zeros(n)
+    for i in range(1, n - 1):
+        m[i, i - 1:i + 2] = 1 / h[i - 1], 2 / h[i - 1] + 2 / h[i], 1 / h[i]
+        r[i] = 3 * ((v[i] - v[i - 1]) / h[i - 1] ** 2 + (v[i + 1] - v[i]) / h[i] ** 2)
+    g = np.linalg.solve(m, r)
+    i = np.clip(np.searchsorted(k, x, side="right") - 1, 0, n - 2)
+    t = (x - k[i]) / h[i]
+    return v[i] * (1 + 2 * t) * (1 - t) ** 2 + v[i + 1] * t * t * (3 - 2 * t) + h[i] * (g[i] * t * (1 - t) ** 2 - g[i + 1] * t * t * (1 - t))
+
+
+def pelvis(n=281):
+    """The four cables over the pelvis on the left: each one's core count, and its middle line from the contactor to hip roll's loop."""
+    a, plane, r = LOOPS["hip roll"]["a"], LOOPS["hip roll"]["plane"], OVER["r"]
+    x = np.linspace(OVER["x"][-1], OVER["x"][0], 170)
+    y, z = (smooth(OVER["x"], OVER[k], x) for k in "yz")
+    al, fall = np.linspace(0, math.pi / 2, 50)[1:], np.linspace(0, 1, 30)[1:]
+    line = np.concatenate([np.stack([x, y, z], 1), np.stack([x[-1] - r * np.sin(al), 0 * al + y[-1], z[-1] - r * (1 - np.cos(al))], 1),
+                           np.stack([0 * fall + plane, 0 * fall + y[-1], z[-1] - r - (z[-1] - r - a[1]) * fall], 1)])
+    at = np.concatenate([[0.0], np.linalg.norm(np.diff(line, axis=0), axis=1).cumsum()])
+    s = np.linspace(0, at[-1], n)
+    line = np.stack([np.interp(s, at, line[:, i]) for i in range(3)], 1)
+    go = np.gradient(line, axis=0)
+    go /= np.linalg.norm(go, axis=1)[:, None]
+    side = np.array([0, 1.0, 0]) - go[:, 1:2] * go
+    side /= np.linalg.norm(side, axis=1)[:, None]
+    top = np.cross(side, go)
+    u = (s - s[-1]) / OVER["spread"] + 1
+    ease = lambda v: np.where(v < 0.5, 2 * np.clip(v, 0, 1) ** 2, 1 - 2 * (1 - np.clip(v, 0, 1)) ** 2)[:, None]
+    out, down = ease(u / OVER["part"]), ease((u - 1) / OVER["part"] + 1)         # so that no cable passes through another
+    for c, across, up, row in OVER["row"]:
+        yield c, line + side * (across * (1 - out) + (a[0] + row - y[-1]) * out) + top * up * (1 - down) + f.HIP
+
+
+def bundle():
+    """How near the pelvis' cables come to each other, mm, and the least radius of each against what its maker asks where it does not move often."""
+    rows = [(CABLES[c][1], CABLES[c][4], q) for c, q in pelvis()]
+    gap = min(np.linalg.norm(a[2][:, None] - b[2][None], axis=2).min() - (a[0] + b[0]) / 2 for i, a in enumerate(rows) for b in rows[:i])
+    rad = []
+    for d, k, q in rows:
+        ds = np.linalg.norm(np.gradient(q, axis=0), axis=1)[:, None]
+        bent = np.linalg.norm(np.gradient(np.gradient(q, axis=0) / ds, axis=0) / ds, axis=1)
+        rad.append("%.0f of %.0f" % (1 / np.convolve(bent, np.ones(5) / 5, "same")[4:-4].max(), k * d))
+    return gap, ", ".join(rad)
+
+
+def cables():
+    """The pelvis' cables as short round pieces, for the frame: name, ends, radius."""
+    for side, first in FROM.items():
+        for k, (c, line) in enumerate(pelvis()):
+            line = line[line[:, 0] <= first][::-1][::14][::-1]
+            for i, (a, b) in enumerate(zip(line, line[1:])):
+                m = (1, -1 if side == "right" else 1, 1)
+                yield "harness, pelvis %s, cable %d, %d" % (side, k + 1, i + 1), tuple(map(float, a * m)), tuple(map(float, b * m)), CABLES[c][1] / 2
+
+
 def bends():
-    """The ways between the arm's last loops, clamped, so that they do not bend: name, link, the row's middle line, the way it is wide in, the row."""
+    """The ways between two loops, clamped, so that they do not bend: name, link, the row's middle line, the way it is wide in, the row."""
+    o = LOOPS["hip pitch"]
+    line, wide = corner()
+    yield "hip roll to hip pitch", "hip_roll", line, wide, o["bundle"]
+    a = np.radians(np.linspace(0, JOIN, 5))
+    z = o["b"][1] - CORNER * a * math.tan(math.radians(90 + o["b"][2]))
+    yield "hip pitch to hip yaw", "hip_pitch", np.stack([o["b"][0] - CORNER * np.sin(a), o["plane"] - f.HIP[1] - CORNER * (1 - np.cos(a)), z], 1) + f.HIP, (0.0, 0.0, 1.0), o["bundle"]
     e, y, p, r = (LOOPS[n] for n in ("elbow", "wrist yaw", "wrist pitch", "wrist roll"))
     at = np.array([e["b"][0], e["plane"], e["at"][2] + e["b"][1]])
     low = np.array([at[0], at[1], y["at"][2] + y["a"][1] + BEND[0]])
@@ -318,8 +456,8 @@ def drawn(pieces=7):
         a, b = clamp(a, "b") if isinstance(a, str) else np.array(a, float), clamp(b, "a") if isinstance(b, str) else np.array(b, float)
         yield "harness, " + n, link, tuple(map(float, a)), tuple(map(float, b)), *need(row)[:2], (1.0, 0.0, 0.0) if link == "pelvis" else (0.0, 1.0, 0.0), False
     for n, link, line, wide, row in bends():
-        for i, (a, b) in enumerate(zip(line, line[1:])):
-            yield "harness, %s %d" % (n, i + 1), link, tuple(map(float, a)), tuple(map(float, b)), *need(row)[:2], tuple(map(float, np.cross(b - a, wide))), False
+        for i, (a, b, w) in enumerate(zip(line, line[1:], np.cross(np.diff(line, axis=0), wide))):
+            yield "harness, %s %d" % (n, i + 1), link, tuple(map(float, a)), tuple(map(float, b)), *need(row)[:2], tuple(map(float, w)), False
     for n, o in LOOPS.items():
         ang, _, lines = shape(o, 13)
         p = place(o, lines[int(np.argmin(np.abs(ang)))])
@@ -359,6 +497,16 @@ def main():
             for j in beside(n):
                 for g, a, end, lo, hi, who in cuts[n, j]:
                     print("      %5.1f mm into %s, at %.0f deg with %s at %.0f; from %.0f to %.0f of it" % (-g, who, a, j, end, lo, hi))
+        print("the hip's three joints turned at once: the nearest to anything")
+        grid = [dict(hip_roll=float(r), hip_pitch=float(p_), hip_yaw=float(y)) for r in range(-30, 46, 15) for p_ in range(-120, 51, 10) for y in (-45, 0, 45)]
+        found = [(q, x) for q, x in zip(grid, pool.map(raised, grid, chunksize=4)) if x]
+        print("  %d of %d postures are clear of the body itself" % (len(found), len(grid)))
+        print("  the pelvis' four cables: %.1f mm between the nearest two; least radius, of what each asks: %s" % bundle())
+        bad += bundle()[0] < -0.2
+        for n in found[0][1]:
+            q, (g, who) = min(((q, x[n]) for q, x in found), key=lambda v: v[1][0])
+            print("  %-24s %5.1f mm, %s, at roll %.0f, pitch %.0f, yaw %.0f" % (n, g, who, *q.values()))
+            bad += g < 0
         print("all loops at once, bent as in a posture: the nearest to anything")
         body = f.Body()
         for n, q in {"standing": f.REST, **f.POSTURES}.items():

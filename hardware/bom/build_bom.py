@@ -435,7 +435,7 @@ def build(version="v0"):
         ("GEM-13120", "Battery management system", "OTS", "plan E-2", "monitoring, balancing, protection",
          "bought, configured (plan F-9); 12 cells in series (D-4)"),
         ("GEM-13121", "Current sensor of the BMS", "OTS", "plan E-2", "Hall effect, 200 A either way",
-         "sold with the BMS by its maker, which asks for 10% over the peak; without it no state of charge; mass and size not read; OPEN in GEMs-v0: drawn in the pelvis, and it has to sit on the chest string's own lead"),
+         "sold with the BMS by its maker, which asks for 10% over the peak; without it no state of charge; its maker prints neither mass nor size; in GEMs-v0 it sits on the chest string's own lead, drawn by LEM's DHAB S/134, 82 g, for which it is taken by its number and ranges: IMPL"),
         ("GEM-13122", "Battery management system, thigh string", "OTS", "plan D-14, E-2", "12 cells in series; 11.8 A continuous, 35 A for 30 s; switches the string off by itself; CAN",
          "one in each thigh, beside its 12 cells (Plone, 2026-12-25): the chest's allows one string only; OPEN: how long its peak may last, and whether its maker lets packs stand in parallel"),
         ("GEM-13130", "Pack enclosure", "MFG", "plan M-2", "", "" if v1 else

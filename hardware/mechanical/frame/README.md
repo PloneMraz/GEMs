@@ -11,7 +11,7 @@ Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plon
 | [`frame.py`](frame.py) | The list of parts, the joints, the checks: `python3 frame.py`, `--loads`, `--outline`, `--air`. Needs numpy |
 | [`wires.py`](wires.py) | The harness: what its cables carry, each loop's bending radius and what stands nearest to it. Needs numpy |
 | [`generate_frame.py`](generate_frame.py) | Builds the list in FreeCAD, checks the solids against each other again, writes the two files below |
-| [`gems-frame.step`](gems-frame.step) | The frame in CAD, 573 solids, modules as their envelopes |
+| [`gems-frame.step`](gems-frame.step) | The frame in CAD, 771 solids, modules as their envelopes |
 | [`frame.csv`](frame.csv) | Where each part stands, millimetres above the floor, and its size |
 | [`render_frame.py`](render_frame.py) | The pictures, in Blender |
 
@@ -51,7 +51,7 @@ With an ENCOS module at wrist pitch and the cables laid past it, the wrist came 
 
 - **All 48 cells**, 24 in the chest and 12 in each thigh, where the knee's module left a bay free. In the chest alone, with walls, brackets and electronics counted, only 24 go in. Fewer cells would not only shorten the run: at the 3C the cell may give for 30 s, four in parallel make 142 A, against a peak of 139 A, and two would make 71.
 - **In the chest:** the BMS, the compute module, the OBC, three of the five CAN bridges, the power board in two parts, three fans at the back.
-- **In the pelvis:** the contactor and relays, the other two CAN bridges, two fans at the rear.
+- **In the pelvis:** the contactor and relays, the other two CAN bridges, two fans at the rear, 88 mm apart, with the hips' cables between them.
 - **In the head:** the router, the real-time PC, both cameras, the microphones, the loudspeaker. Neck pitch sits at the height of the ears and neck yaw inside the neck.
 - **In each thigh:** 12 cells, a fan for the knee, and before the cells the battery management and the fuse of that string (Plone, 2026-12-25; [electrical §6q](../../electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)).
 - **In each calf:** the ankle pitch module and [its own fan](#the-parts-placed-last), before the shank and under the module.
@@ -84,7 +84,7 @@ Placed on 2026-12-25 at Plone's word, so that the shell is drawn round everythin
 | Charging inlet | On the chest's left side, low, 1.31 m up, before the arm: free whether the body sits or lies on its back | Rosenberger's drawing, 28.5 mm square, 18.8 deep |
 | Inertial unit | On the chest's top plate, before the neck | Xsens' |
 | Force sensor of the foot, and its board | The sensor between two plates, 30 mm before the ankle, so that all the foot carries goes through it; the board in the heel. Before, a layer 4.5 mm thick stood for both | Sunrise Instruments' |
-| Current sensor of the BMS | In the pelvis, beside the contactor | *assumed*: its maker says only that a 4/0 AWG cable passes through it |
+| Current sensor of the BMS | In the chest, on the right, behind the BMS and over the pack at that side, 1.361 m up: round the lead of the chest's own string, which passes it from front to back (Plone, 2026-12-26); in the pelvis before, where it would have [counted wrong](../../electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25). 1.8 to 2 mm are left round it | LEM's drawing of the [DHAB S/134](https://www.lem.com/sites/default/files/products_datasheets/dhab_s_134.pdf), 62 × 53.5 × 24 mm without its plug: that it is the part the BMS's maker sells as CS134200 is inferred from the number and the two ranges, not stated. The lead, 7 mm thick, is *assumed* |
 | Antennas | Two for mobile, one across the top of the chest before and one behind, 1.47 m up, 17 and 19 mm from the nearest metal; three for Wi-Fi on one strip behind the head, 12 mm from neck pitch's module and 6 from the harness (Plone, 2026-12-25) | Taoglas's [FXUB85](https://www.taoglas.com/datasheets/FXUB85.07.0150C.pdf), 164 × 21 mm, which asks for typically 20 mm from a ground, and [FXP523](https://www.taoglas.com/datasheets/FXP523.A.07.A.001.pdf), 80 × 20. In the head, at the router's height, there is no such distance |
 | Router | In the head, above the real-time PC, its network sockets to the front and its antenna sockets to the back since 2026-12-25; before, they faced the head's sides, 25 mm from the cover | Teltonika's drawing: 130.4 mm across, 42.6 high, 95 deep and 103.4 with the sockets |
 | Battery management and fuse of each thigh's string | At the front of the thigh, before its cells, 9 mm thick and 95 across | Enepaq's; the fuse with its holder *assumed*, 22 × 40 × 22 mm |
@@ -92,7 +92,7 @@ Placed on 2026-12-25 at Plone's word, so that the shell is drawn round everythin
 
 **Between two links the harness hangs in a loop**: see [the next section](#the-harness-at-the-joints).
 
-**The trunk needs no duct.** Its cover is one: between the parts at least 80 cm² stay open at every height from the pelvis to the chest, the least at the chest's floor, and the 1.44 m³/min asked there passes at up to 3.0 m/s (`--air`). One sheet parts it from the computers' branch, and the chest's own plates close that one. Covers' gaps, and the turns between, are not reckoned.
+**The trunk needs no duct.** Its cover is one: between the parts at least 104 cm² stay open at every height from the pelvis to the chest, the least at the chest's floor and at the waist, and the 1.44 m³/min asked there passes at up to 2.3 m/s (`--air`). **The two fans at the upper back stand 10 mm further back since 2026-12-26** (Plone), 15 mm behind the power board: before, the board and the chest's plates shut four fifths of each fan's ring from 5 mm away, which would have taken [most of the pressure there is](../../electrical/README.md#6p-gems-v0s-heat-and-its-fans--d-18-2026-12-25). It makes the chest 10 mm deeper. One sheet parts the main path from the computers' branch, and the chest's own plates close that one. Covers' gaps, and the turns between, are not reckoned.
 
 **Each calf has a fan of its own** (Plone, 2026-12-25). The leg's one fan stood in the thigh, and no way was found for its air past the knee: the module fills the joint from side to side, a hose behind it is pinched as the knee bends, one before it stands out of the knee. So the thigh's fan now serves the knee, and a second of the same kind stands in the calf, before the shank and under the ankle pitch module, 2 mm below the plate that carries it. It draws in at the shin; its air goes round the shank and up past the module, and is to leave behind, below the knee. The cover is the duct here too: at least 14 cm² stay open beside the module, where the 0.24 m³/min asked at most passes at 2.8 m/s, and 16 mm are left behind the fan. The calf is 90 to 106 mm wide there where 60 to 79 are drawn; the fan stands 10 mm outward of the leg's middle, so that inside it is flush with the ankle and outside hardly passes the rod. The shank's tube was set 6 mm back to let the fan stand less far out at the shin, still 7 to 14 mm before the drawn front; 10 mm would have cost the ankle 5° of its 50. What holds it is not drawn, and the ankle roll module, in the instep, gets none of this air.
 
@@ -100,17 +100,19 @@ Placed on 2026-12-25 at Plone's word, so that the shell is drawn round everythin
 
 The cables are chosen by what they carry ([electrical §6q](../../electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)) and lie side by side in a flat row, 11 to 33 mm wide and one cable thick. Across a joint the row hangs in a loop between two clamps. [`wires.py`](wires.py) bends each loop over the joint's travel, looks for the tightest place, and measures how near it comes to every other part (2026-12-25).
 
+![The hips from behind: the cables come down between the two fans, hang in a loop behind each hip, go round its outer corner and down behind the thigh](media/gems-frame-hips.webp)
+
 **Thirteen of the eighteen kinds of joint have a loop**; at trunk roll and trunk pitch the cables are split into two:
 
 | Loop | Length | Least radius while walking, of what its cables ask | Over the whole travel, of what they ask now and then | Nearest part |
 |---|---|---|---|---|
-| Hip roll, one on each side of the pelvis | 139 mm | 45 of 45 mm | 39 of 37 | 3.8 mm |
-| **Hip pitch** | 171 | 44 of 45 | **28 of 37** | 2.2; 0.8 with the leg out to the side |
-| Hip yaw | 162 | 45 of 45 | 41 of 37 | 1.2 |
+| Hip roll, one on each side of the pelvis | 142 mm | 49 of 45 mm | 41 of 37 | 3.2 mm |
+| Hip pitch | 164 | 44 of 45 | 37 of 37 | 2.4 |
+| Hip yaw | 225 | 46 of 45 | 38 of 37 | 15 |
 | Knee | 181 | 60 of 34 | 30 of 28 | 0.8 |
 | Ankle pitch | 95 | 34 of 30 | 34 of 25 | 3.2 |
 | Ankle roll, behind the heel, at every angle of ankle pitch | 104 | 30 of 30 | 27 of 25 | 2.6 |
-| Trunk roll, left and right | 155, 166 | 67 and 67 of 56 | 51 and 54 of 46 | 2.2 |
+| Trunk roll, left and right | 133, 139 | 58 and 58 of 56 | 46 and 47 of 46 | 3.8 |
 | Trunk pitch, left and right | 152, 145 | 110 and 65 of 54 | 52 and 48 of 44 | 3.2 |
 | Shoulder yaw, behind the upper arm | 170 | 41 of 36 | 33 of 30 | 1.3 |
 | Elbow | 179 | 47 of 36 | 30 of 30 | 1.2 |
@@ -118,15 +120,16 @@ The cables are chosen by what they carry ([electrical §6q](../../electrical/REA
 | Wrist pitch, on the module's rear face | 79 | 26 of 25 | 25 of 25 | 0.8 |
 | Wrist roll, behind the hand | 130 | 32 of 21 | 22 of 21 | 2.1 |
 
-- **Hip pitch keeps its radius from 85° of flexion to 50° of extension**, not to the 120° of a deep squat. Squatting deep bends the cables tighter than their maker allows; how many squats they last so is not known.
+- **The leg's cables pass behind the hip** (Plone, 2026-12-26), from the contactor to the thigh in one drawn way. In the pelvis the four run two over two, tied, about 15 mm square, to the rear, and spread and bend down there between the two fans, which stand 42 mm further out for it. Behind the hip they lie flat in hip roll's loop, go round the rear corner of the hip roll link under its rod, and on into hip pitch's loop on the outer side and hip yaw's behind the thigh. In front there was no way: the raised thigh sweeps all that lies more than 99 mm before the joint. On the right the first 14 mm, round the CAN bridges and to the contactor, are not drawn.
+- **They are tried with the hip's three joints turned at once**, 324 postures, of which 306 are clear of the body itself: nothing meets the cables, and the least room is 1.7 mm, to hip roll's rod. **Hip pitch keeps its radius over all its travel**, a deep squat among it; the loop before kept it only to 85° of flexion.
+- **What it cost**: the loop behind the thigh. The thigh's top [stands outside the drawing](#against-the-concepts-outline) at the back and to the side, where it was inside before.
 - **Several loops pass a part at less than a millimetre.** That is clear on paper and too little for a real one, whose cables sag and are not all alike.
-- **A neighbouring joint can bring a part into a loop.** So each loop is also tried while every joint next to it goes through the whole of its travel, in steps of 10°, one limb moving alone. Until 2026-12-25 the neighbours were tried only at the ends, where two parts often meet already; that hid the first place below. Three are left where the cables meet a part and the parts do not meet each other:
-  - **hip roll's loop, each time the thigh is raised past 65° or so.** The bridge under the hip pitch module, which turns with the thigh, passes 1.2 mm into it at 70 to 80°, with the leg straight below the hip: a body that sits down goes through this. At 90° the two are 1.7 mm apart. With the legs drawn together it is 5.0 mm, and with the leg 15 to 25° out and the thigh raised past 100°, up to 7.5 mm, into hip yaw's module. **The loop has to be drawn again**;
+- **A neighbouring joint can bring a part into a loop.** So each loop is also tried while every joint next to it goes through the whole of its travel, in steps of 10°, one limb moving alone. Until 2026-12-25 the neighbours were tried only at the ends, where two parts often meet already; that hid that the raised thigh cut into hip roll's loop, up to 7.5 mm deep, before it was moved behind the hip. Two are left where the cables meet a part and the parts do not meet each other:
   - shoulder yaw's, with the arm 10° inward, raised 60° forward and the upper arm turned near 90°: 2.8 mm into the charging inlet. At 7° inward nothing is met;
-  - wrist yaw's, in the last half degree of the elbow's 150: 0.9 mm.
-- **Hip pitch's and shoulder yaw's loops were drawn again** (Plone, 2026-12-25). Hip pitch's had met the hip roll module, 9.9 mm deep, with the leg out to the side and back at once; its upper clamp now stands near the joint's axis, it is 31 mm shorter and lies 2 mm further out. Shoulder yaw's had met the folded forearm, 5.5 mm deep, and the chest's side as soon as the arm swung about 5° inward; it now lies behind the upper arm and to its outer side, no longer before it. In the postures where the old ones met something the new ones pass at 0.8 mm and 1.3.
-- **The loops make the limbs thicker**: the elbow, the knee and the ankle [stand further outside the drawing](#against-the-concepts-outline) than before.
-- **No loop was found for the other five**: trunk yaw, neck yaw with neck pitch, shoulder pitch and shoulder roll, for which no loop kept its cables' radius, touched nothing and left room for the next. The rows are not drawn either between hip roll and hip pitch, between hip pitch and hip yaw, along the upper arm, and up the waist and the neck.
+  - wrist yaw's, in the last half degree of the elbow's 150: 0.8 mm.
+- **Shoulder yaw's loop was drawn again** (Plone, 2026-12-25). It had met the folded forearm, 5.5 mm deep, and the chest's side as soon as the arm swung about 5° inward; it now lies behind the upper arm and to its outer side, no longer before it, and passes at 1.3 mm.
+- **The loops make the limbs thicker**: the elbow, the thigh's top, the knee and the ankle [stand further outside the drawing](#against-the-concepts-outline) than before.
+- **No loop was found for the other five**: trunk yaw, neck yaw with neck pitch, shoulder pitch and shoulder roll, for which no loop kept its cables' radius, touched nothing and left room for the next. The rows are not drawn either along the upper arm and up the waist and the neck; nor is the lead of the chest's string but where it passes the current sensor, nor its fuse.
 - **The cables cannot go through the middle of the modules there** (makers' drawings, 2026-12-25). Of the modules chosen for those five, for the wrist and for ankle roll, only the neck's, EC-A3814-H14-107, has a hole, 8 mm wide: one cable, where eight or more cross. No hole is drawn in EC-A4315-P2-36, EC-A4310-P2-36, EC-A10020-P1-12 or DM-J4340-2EC. ENCOS's hollow planetary modules have holes of 4 to 14 mm; the 14 mm one is 88 mm across where the present one is 56. A straight cable would also have to twist with the joint: igus allows its CF9 cables 90° either way over a metre, which over a module 60 to 80 mm long is 5 to 7°, and all these joints but the ankle's turn 40° or more.
 - **Wound round the axis like a clock's spring, the cables were tried at the shoulder** (2026-12-25), and are not drawn. Shoulder pitch turns 250°, and such a coil needs a ring out to about 83 mm in the gap between chest and arm. The gap stays free only while the arm hangs or lifts: drawn 10° inward, the upper arm sweeps through it from 50 mm out. Shoulder roll turns 220° and does have room, behind the shoulder: a drum 104 mm across and 23 long, which would stand 26 mm further back than the shoulder pitch module does now. How the cables enter and leave the drum is not worked out.
 - **A flat slip ring is the candidate for shoulder pitch** (Plone, 2026-12-25): a ring that passes the current through sliding contacts, so that no cable has to bend. It is not drawn. Round the module's end, 86 mm across, the gap between chest and arm leaves 8 mm as long as the arm swings inward no further than 10°; JARCH's [JSR-PS108-14S](https://www.throughboreslipring.com/sale-10900191-ultra-thin-pcb-slip-ring-14-circuits.html) is 5 mm thick, with a bore of 108 mm and 14 circuits of 10 A. Tried with a ring 116 mm across, shoulder roll stops 8° inward, 13 without it. Its maker does not print the outside diameter, the life of this model, what a circuit bears in pulses, or whether CAN passes; the arm asks 2.5 A steadily, 26 over a second and 68 in pulses.
@@ -139,15 +142,16 @@ With 5 mm of cover a side:
 | | Across | Front to back |
 |---|---|---|
 | Shoulders | 1.12 | |
-| Chest | 0.94–1.04 | 0.97–1.22 |
-| Hips, at the joint | up to 1.07 | 1.17 |
+| Chest | 0.94–1.04 | 0.97–1.22; 1.11–1.21 at the upper back's fans, 1.07–1.17 before they moved back |
+| Hips, at the joint | up to 1.03, 1.07 before the cables went behind | 1.17 |
 | Hips, above the joint | up to 1.28, 1.17 before the locks | up to 1.30 |
-| Waist | inside | up to 1.36, 1.28 before the harness |
+| Waist | inside | up to 1.35, 1.28 before the harness |
 | Upper arm | 1.14, as before the harness; 1.30 with the first loop at shoulder yaw | 1.05, 0.90 before |
 | Elbow | 1.24, 1.14 before | 1.24, 1.10 before the elbow's loop was turned for the wrist |
 | Forearm | 1.25, 1.17 before | 1.16 |
 | Wrist | 1.44, 1.64 before | 1.33, 1.42 before |
 | Thigh, above the knee | up to 1.19 | inside |
+| Thigh, at its top | up to 1.25, 1.18 before its cables went behind the hip | up to 1.15, inside before |
 | **Knee** | 1.44, 1.35 before the harness, 1.13 before the locks | 1.23 |
 | **Calf, at its module** | 1.41–1.56, 1.22–1.34 before | 1.23 |
 | Calf, at its fan | 1.28–1.49, 1.12–1.34 before it | 1.15–1.38 |
@@ -158,11 +162,11 @@ With 5 mm of cover a side:
 
 ## How far the joints turn
 
-One joint at a time, the others out of its way, in steps of 5°, everything in the frame against everything else. All reach what is declared but one:
+One joint at a time, the others out of its way, in steps of 5°, everything in the frame against everything else, the limbs' joints on both sides, since the trunk's parts are not the same left and right. All reach what is declared but one:
 
 | Joint | Declared | Clear | What stops it |
 |---|---|---|---|
-| Shoulder roll, inward | −40° | −13° | the upper arm against the shoulder pitch module in the chest, and the charging inlet; [the cables behind it](#the-harness-at-the-joints) already at about −7° in one posture |
+| Shoulder roll, inward, with the arm raised 60° forward | −40° | left −13°, right −10° by steps of 1° | on the left the charging inlet, and [the cables behind the arm](#the-harness-at-the-joints) already at about −7° in one posture; on the right the BMS's current sensor, −13° before it stood there |
 
 **Trunk roll is declared ±20°** since 2026-12-25 (Plone), 30 and at most 45 before. The frame is clear to 25° one way and 20 the other, where the trunk pitch module and its lock meet the hip roll modules; 30 would take 5 mm more room one way and 10 the other. In [simulation](../../simulation/README.md) catching a push from the side takes 12° of it and a bag in one hand 10°.
 
@@ -242,8 +246,8 @@ H1's sole touches the floor from 53 mm behind the ankle, 23%, its heel being rou
 - The joint locks' part, and with it their real length; hip yaw's has 12 mm.
 - **The room at the router's sockets.** Inside an oval as wide and deep as drawn, with a cover of 5 mm, 38 to 42 mm are free behind the middle antenna sockets and 20 behind the outer ones; 30 to 36 before the network sockets and about 15 before the power socket. Its maker keeps 45 and 30. The outer ones need angled plugs, and the power plug's fit is not shown.
 - What the antennas give so close to metal. The mobile antennas' cables, 500 mm, need 370 to 430 from the chest to the router with the neck at its furthest, so 70 at least are left; how they lie in the neck's loop is not drawn.
-- The harness at the [five kinds of joint without a loop](#the-harness-at-the-joints), and whether a slip ring serves shoulder pitch; hip roll's loop, which the thigh meets when it is raised, hip pitch's bent past 85°, and the rows between two loops that are not drawn.
-- The current sensor's size, and its place: it has to sit on the chest string's own lead, in the chest ([electrical §6q](../../electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)).
+- The harness at the [five kinds of joint without a loop](#the-harness-at-the-joints), and whether a slip ring serves shoulder pitch; and the rows between two loops that are not drawn.
+- The lead of the chest's string and its fuse, which are not drawn; whether the current sensor is the part whose drawing was taken.
 - Not placed: the slots and their filters, which are the shell's.
 - **The head's boxes have square corners.** Inside an oval as wide and deep as drawn, the router's would stand out by about 3% of its width and the real-time PC's, whose size is assumed, by 8; the plate under them by a third, and it can be cut round.
 - Bolted joints, screws and pins of the new modules; the structure itself.

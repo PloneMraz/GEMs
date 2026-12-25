@@ -407,6 +407,10 @@ def harness():
     for n, (link, a, b, r) in RUNS.items():
         add("harness, " + n, link, "harness", "rod", tuple(map(float, a)), tuple(map(float, b)), float(r), 0.0, note="assumed size")
     box("harness, splice box in the forearm", "forearm", "harness", *wires.SPLICE, note="assumed size")
+    for n, a, b, r in wires.cables():
+        add(n, "pelvis", "harness", "rod", a, b, r, 0.0)
+    # the chest string's lead where it passes the current sensor; its thickness is assumed, and the rest of its way is not known
+    add("harness, chest string's lead", "torso", "harness", "rod", (46.0, -102.0, 1354.5), (102.0, -102.0, 1354.5), 3.5, 0.0, note="assumed size")
     for n, link, a, b, w, t, thin, loop in wires.drawn():
         add(n, link, "loop" if loop else "harness", BAR, a, b, w, t, thin=thin)
 
@@ -456,8 +460,10 @@ def boxes():
     box("power board, front", T, "box", (36, -60, 1292), (85, 60, 1344), note=A)
     box("power board, rear", T, "box", (-60, -60, 1292), (-37, 60, 1344), note=A)
     for s in (1, -1):
-        box("fan, upper back %+d" % s, T, "fan", (-90, min(s * 2, s * 82), 1276), (-65, max(s * 2, s * 82), 1356), typ="fan 80 x 80 x 25")
-        box("fan, pelvis %+d" % s, V, "fan", (-116.5, min(s * 2, s * 82), 975), (-91.5, max(s * 2, s * 82), 1055), typ="fan 80 x 80 x 25")
+        # 15 mm behind the power board, 11 behind the chest's floor: 10 nearer, they shut four fifths of the fan's ring (hardware/electrical 6p)
+        box("fan, upper back %+d" % s, T, "fan", (-100, min(s * 2, s * 82), 1276), (-75, max(s * 2, s * 82), 1356), typ="fan 80 x 80 x 25")
+        # apart, to leave the hips' cables the room between them
+        box("fan, pelvis %+d" % s, V, "fan", (-116.5, min(s * 44, s * 124), 975), (-91.5, max(s * 44, s * 124), 1055), typ="fan 80 x 80 x 25")
     box("fan, computers", T, "fan", (-91, -40, 1360), (-66, 40, 1440), typ="fan 80 x 80 x 25")
     box("contactor and relays", V, "box", (50, 27, 1014), (104, 97, 1062), note=A)
     box("CAN bridges, pelvis", V, "box", (41, -58, 1010), (97, -18, 1045), note=A)
@@ -472,8 +478,13 @@ def boxes():
     box("IMU", T, "sensor", (32, -15.75, 1477), (60, 15.75, 1490), typ="MTi-630")
     cyl("stop request button", T, "sensor", 0, 52, 85.5, 11, (0, 1425), typ="82-5153.1124")
     box("charging inlet", T, "box", (90, 94, 1296), (118.5, 112.8, 1324.5), typ="C003-B1")
-    box("current sensor", V, "box", (38, -14, 1008), (63, 26, 1048), note=A)
-    box("partition between the two air paths", T, "duct", (-91, -64, 1356.8), (-61, 64, 1359.2))
+    # on the chest string's own lead: the ring round it, the block with the electronics inward, the plug up; its width along the lead 24
+    S = dict(typ="CS134200", note="LEM DHAB S/134's drawing, taken for the same part")
+    tube("current sensor, ring", T, "box", 0, 62, 86, 21.75, 10.77, (-102, 1361), **S)
+    box("current sensor, block", T, "box", (62, -83, 1344), (86, -61.75, 1387.75), **S)
+    box("current sensor, plug", T, "box", (66, -87.5, 1387.75), (82, -71, 1407.75), **S)
+    cyl("current sensor, lug", T, "box", 0, 65, 83, 5, (-110.5, 1387.75), **S)
+    box("partition between the two air paths", T, "duct", (-101, -64, 1356.8), (-61, 64, 1359.2))
     antennas()
     harness()
 
@@ -691,6 +702,27 @@ def surface(s, st=5.0):
     return np.concatenate([np.stack([q * np.cos(a), q * np.sin(a), np.full(n, z)], 1) for z, q in rows])
 
 
+def mirrored(parts):
+    """The parts of the trunk's middle from the other side: with them the left limbs' travel is the right ones'."""
+    f = lambda v: (v[0], -v[1], v[2])
+    out = []
+    for p in parts:
+        if not p["side"]:
+            k, d = p["kind"], p["d"]
+            if k == BOX:
+                (x0, y0, z0), (x1, y1, z1), t, about = d
+                d = ((x0, -y1, z0), (x1, -y0, z1), -t, about and f(about))
+            elif k in (CYL, TUBE):
+                ax, lo, hi = d[:3]
+                (u, v) = d[-1]
+                d = (ax, *((-hi, -lo) if ax == 1 else (lo, hi)), *d[3:-1], (-u, v) if ax == 0 else (u, -v) if ax == 2 else (u, v))
+            else:
+                d = (f(d[0]), f(d[1]), *d[2:])
+            p = dict(p, d=d, **({"thin": f(p["thin"])} if p.get("thin") else {}))
+        out.append(p)
+    return out
+
+
 class Body:
     """Every part once per side, ready to be posed."""
 
@@ -747,7 +779,7 @@ def touching(a, b):
         return True
     if a["cat"] == b["cat"] == "harness" and a["link"] == b["link"]:       # one row, in pieces
         return True
-    if a["cat"] == b["cat"] == "antenna" or {na, nb} == {"hip yaw lock", "hip bridge"}:       # the bridge is bored through for the module, and so for its lock
+    if a["cat"] == b["cat"] == "antenna" or na.startswith("current sensor") and nb.startswith("current sensor") or {na, nb} == {"hip yaw lock", "hip bridge"}:       # the bridge is bored through for the module, and so for its lock
         return True
     if a["link"] == b["link"]:
         return a["cat"] == b["cat"] == "module" and na.split(",")[0] == nb.split(",")[0] or {a["cat"], b["cat"]} <= {"plate", "crank", "bearing", "module"} and ("plate" in (a["cat"], b["cat"]) or "crank" in (a["cat"], b["cat"])) or a["cat"] == b["cat"] == "rod"
@@ -866,8 +898,8 @@ POSTURES = {
 }
 
 
-def _one(joint):
-    return travel(Body(), joint)
+def _one(joint, right=False):
+    return travel(Body(mirrored(everything())) if right else Body(), joint)
 
 
 def main():
@@ -906,10 +938,12 @@ def main():
         return
     js = a.joints if a.joints is not None else list(LIMITS)
     import concurrent.futures as cf
-    with cf.ProcessPoolExecutor(min(6, len(js) or 1)) as pool:
-        found = list(pool.map(_one, js))
-    for j, ((lo, wl), (hi, wh)) in zip(js, found):
-        print("  %-15s asked %4d..%4d  clear %4d..%4d  %s" % (j, *LIMITS[j], lo, hi, "; ".join(x for x in (wl, wh) if x)))
+    limb = {v[1] for v in SIDE.values()}                # turned on both sides, for the trunk's parts are not the same on each
+    todo = [(j, r) for j in js for r in ((False, True) if j in limb else (False,))]
+    with cf.ProcessPoolExecutor(min(12, len(todo) or 1)) as pool:
+        found = list(pool.map(_one, *zip(*todo))) if todo else []
+    for (j, right), ((lo, wl), (hi, wh)) in zip(todo, found):
+        print("  %-22s asked %4d..%4d  clear %4d..%4d  %s" % (j + (", right" if right else ""), *LIMITS[j], lo, hi, "; ".join(x for x in (wl, wh) if x)))
 
 
 if __name__ == "__main__":

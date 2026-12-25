@@ -110,6 +110,9 @@ def build(mode, mesh):
     big = [(p, o, o.BoundBox) for p, o, *_ in shapes if p["cat"] in ("module", "lock", "pack", "box", "fan", "sensor", "antenna", "duct", "harness", "rod")]
     for i in range(len(big)):
         for j in range(i + 1, len(big)):
+            one = [big[k][0]["cat"] == "harness" or big[k][0]["name"].startswith("current sensor") for k in (i, j)]
+            if all(one) and fr.touching(big[i][0], big[j][0]):       # one row in pieces, whose ends overlap where it bends; one sensor drawn as four
+                continue
             if big[i][2].intersect(big[j][2]) and big[i][0]["link"] != big[j][0]["link"] or big[i][2].intersect(big[j][2]) and "rod" not in (big[i][0]["cat"], big[j][0]["cat"]):
                 v = big[i][1].common(big[j][1]).Volume
                 if v > 50:

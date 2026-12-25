@@ -180,10 +180,10 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "compute module and carrier",middle,torso,box,"assumed size",-10.0,0.0,1442.0,108.0 x 92.0 x 55.0
 "power board, front",middle,torso,box,"assumed size",60.5,0.0,1318.0,49.0 x 120.0 x 52.0
 "power board, rear",middle,torso,box,"assumed size",-48.5,0.0,1318.0,23.0 x 120.0 x 52.0
-"fan, upper back +1",middle,torso,fan,"fan 80 x 80 x 25",-77.5,42.0,1316.0,25.0 x 80.0 x 80.0
-"fan, pelvis +1",middle,pelvis,fan,"fan 80 x 80 x 25",-104.0,42.0,1015.0,25.0 x 80.0 x 80.0
-"fan, upper back -1",middle,torso,fan,"fan 80 x 80 x 25",-77.5,-42.0,1316.0,25.0 x 80.0 x 80.0
-"fan, pelvis -1",middle,pelvis,fan,"fan 80 x 80 x 25",-104.0,-42.0,1015.0,25.0 x 80.0 x 80.0
+"fan, upper back +1",middle,torso,fan,"fan 80 x 80 x 25",-87.5,42.0,1316.0,25.0 x 80.0 x 80.0
+"fan, pelvis +1",middle,pelvis,fan,"fan 80 x 80 x 25",-104.0,84.0,1015.0,25.0 x 80.0 x 80.0
+"fan, upper back -1",middle,torso,fan,"fan 80 x 80 x 25",-87.5,-42.0,1316.0,25.0 x 80.0 x 80.0
+"fan, pelvis -1",middle,pelvis,fan,"fan 80 x 80 x 25",-104.0,-84.0,1015.0,25.0 x 80.0 x 80.0
 "fan, computers",middle,torso,fan,"fan 80 x 80 x 25",-78.5,0.0,1400.0,25.0 x 80.0 x 80.0
 "contactor and relays",middle,pelvis,box,"assumed size",77.0,62.0,1038.0,54.0 x 70.0 x 48.0
 "CAN bridges, pelvis",middle,pelvis,box,"assumed size",69.0,-38.0,1027.5,56.0 x 40.0 x 35.0
@@ -197,8 +197,11 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "IMU",middle,torso,sensor,"MTi-630",46.0,0.0,1483.5,28.0 x 31.5 x 13.0
 "stop request button",middle,torso,sensor,"82-5153.1124",68.8,0.0,1425.0,22.0 dia x 33.5
 "charging inlet",middle,torso,box,"C003-B1",104.2,103.4,1310.2,28.5 x 18.8 x 28.5
-"current sensor",middle,pelvis,box,"assumed size",50.5,6.0,1028.0,25.0 x 40.0 x 40.0
-"partition between the two air paths",middle,torso,duct,"",-76.0,0.0,1358.0,30.0 x 128.0 x 2.4
+"current sensor, ring",middle,torso,box,"CS134200",74.0,-102.0,1361.0,43.5 dia x 24.0
+"current sensor, block",middle,torso,box,"CS134200",74.0,-72.4,1365.9,24.0 x 21.2 x 43.8
+"current sensor, plug",middle,torso,box,"CS134200",74.0,-79.2,1397.8,16.0 x 16.5 x 20.0
+"current sensor, lug",middle,torso,box,"CS134200",74.0,-110.5,1387.8,10.0 dia x 18.0
+"partition between the two air paths",middle,torso,duct,"",-81.0,0.0,1358.0,40.0 x 128.0 x 2.4
 "antenna, mobile, front 1",middle,torso,antenna,"FXUB85",77.1,80.3,1470.0,21.0 x 0.4 x 1.0
 "antenna, mobile, front 2",middle,torso,antenna,"FXUB85",80.0,70.1,1470.0,21.0 x 0.4 x 20.3
 "antenna, mobile, front 3",middle,torso,antenna,"FXUB85",84.4,50.4,1470.0,21.0 x 0.4 x 20.2
@@ -228,11 +231,183 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "harness, neck",middle,torso,harness,"assumed size",0.0,37.0,1507.5,10.0 dia x 51.0
 "harness, head",middle,head,harness,"assumed size",-36.0,0.0,1604.0,10.0 dia x 32.0
 "harness, splice box in the forearm",each,forearm,harness,"assumed size",-30.0,174.5,1073.3,18.0 x 24.0 x 16.0
-"harness, pelvis",middle,pelvis,harness,"",92.5,44.0,993.5,25.0 x 8.5 x 33.0
-"harness, pelvis, right",middle,pelvis,harness,"",92.5,-44.0,993.5,25.0 x 8.5 x 33.0
-"harness, thigh",each,thigh,harness,"",2.5,159.3,649.0,25.0 x 8.5 x 76.0
+"harness, pelvis left, cable 1, 1",middle,pelvis,harness,"",42.8,36.3,999.2,5.5 dia x 10.3
+"harness, pelvis left, cable 1, 2",middle,pelvis,harness,"",33.0,35.7,1000.7,5.5 dia x 9.8
+"harness, pelvis left, cable 1, 3",middle,pelvis,harness,"",23.9,34.1,1003.2,5.5 dia x 9.3
+"harness, pelvis left, cable 1, 4",middle,pelvis,harness,"",15.5,31.6,1006.2,5.5 dia x 9.3
+"harness, pelvis left, cable 1, 5",middle,pelvis,harness,"",7.4,28.3,1009.3,5.5 dia x 9.3
+"harness, pelvis left, cable 1, 6",middle,pelvis,harness,"",-0.6,24.7,1012.4,5.5 dia x 9.3
+"harness, pelvis left, cable 1, 7",middle,pelvis,harness,"",-8.8,21.2,1015.2,5.5 dia x 9.5
+"harness, pelvis left, cable 1, 8",middle,pelvis,harness,"",-17.6,18.5,1017.7,5.5 dia x 9.7
+"harness, pelvis left, cable 1, 9",middle,pelvis,harness,"",-26.9,17.6,1019.5,5.5 dia x 9.5
+"harness, pelvis left, cable 1, 10",middle,pelvis,harness,"",-36.0,18.4,1020.2,5.5 dia x 8.8
+"harness, pelvis left, cable 1, 11",middle,pelvis,harness,"",-44.5,19.3,1019.9,5.5 dia x 8.4
+"harness, pelvis left, cable 1, 12",middle,pelvis,harness,"",-53.7,19.6,1019.2,5.5 dia x 10.0
+"harness, pelvis left, cable 1, 13",middle,pelvis,harness,"",-62.6,19.6,1018.4,5.5 dia x 7.8
+"harness, pelvis left, cable 1, 14",middle,pelvis,harness,"",-70.1,19.6,1016.4,5.5 dia x 7.8
+"harness, pelvis left, cable 1, 15",middle,pelvis,harness,"",-76.9,19.4,1012.7,5.5 dia x 7.8
+"harness, pelvis left, cable 1, 16",middle,pelvis,harness,"",-83.0,19.1,1007.7,5.5 dia x 8.0
+"harness, pelvis left, cable 1, 17",middle,pelvis,harness,"",-88.4,18.7,1001.6,5.5 dia x 8.4
+"harness, pelvis left, cable 1, 18",middle,pelvis,harness,"",-93.0,18.4,994.2,5.5 dia x 9.0
+"harness, pelvis left, cable 1, 19",middle,pelvis,harness,"",-95.8,18.3,985.6,5.5 dia x 9.4
+"harness, pelvis left, cable 1, 20",middle,pelvis,harness,"",-96.8,18.2,976.2,5.5 dia x 9.5
+"harness, pelvis left, cable 2, 1",middle,pelvis,harness,"",34.8,37.3,1009.2,8.5 dia x 9.0
+"harness, pelvis left, cable 2, 2",middle,pelvis,harness,"",26.3,35.8,1011.6,8.5 dia x 9.0
+"harness, pelvis left, cable 2, 3",middle,pelvis,harness,"",18.0,33.2,1014.5,8.5 dia x 9.2
+"harness, pelvis left, cable 2, 4",middle,pelvis,harness,"",9.9,29.9,1017.7,8.5 dia x 9.4
+"harness, pelvis left, cable 2, 5",middle,pelvis,harness,"",1.8,26.3,1020.8,8.5 dia x 9.6
+"harness, pelvis left, cable 2, 6",middle,pelvis,harness,"",-6.8,22.8,1023.7,8.5 dia x 9.8
+"harness, pelvis left, cable 2, 7",middle,pelvis,harness,"",-15.9,20.2,1026.2,8.5 dia x 10.1
+"harness, pelvis left, cable 2, 8",middle,pelvis,harness,"",-25.7,19.3,1028.1,8.5 dia x 10.1
+"harness, pelvis left, cable 2, 9",middle,pelvis,harness,"",-35.6,20.0,1028.9,8.5 dia x 9.7
+"harness, pelvis left, cable 2, 10",middle,pelvis,harness,"",-45.0,21.0,1028.6,8.5 dia x 9.3
+"harness, pelvis left, cable 2, 11",middle,pelvis,harness,"",-54.3,21.3,1027.9,8.5 dia x 9.2
+"harness, pelvis left, cable 2, 12",middle,pelvis,harness,"",-63.8,21.3,1026.9,8.5 dia x 9.9
+"harness, pelvis left, cable 2, 13",middle,pelvis,harness,"",-73.3,21.4,1024.4,8.5 dia x 9.9
+"harness, pelvis left, cable 2, 14",middle,pelvis,harness,"",-81.9,21.8,1019.7,8.5 dia x 10.0
+"harness, pelvis left, cable 2, 15",middle,pelvis,harness,"",-89.1,22.7,1012.9,8.5 dia x 10.0
+"harness, pelvis left, cable 2, 16",middle,pelvis,harness,"",-94.1,23.9,1004.5,8.5 dia x 9.9
+"harness, pelvis left, cable 2, 17",middle,pelvis,harness,"",-96.7,24.8,995.2,8.5 dia x 9.7
+"harness, pelvis left, cable 2, 18",middle,pelvis,harness,"",-97.3,25.2,985.7,8.5 dia x 9.5
+"harness, pelvis left, cable 2, 19",middle,pelvis,harness,"",-97.1,25.2,976.2,8.5 dia x 9.4
+"harness, pelvis left, cable 3, 1",middle,pelvis,harness,"",34.1,44.8,1010.2,5.5 dia x 9.6
+"harness, pelvis left, cable 3, 2",middle,pelvis,harness,"",24.9,43.1,1012.9,5.5 dia x 9.9
+"harness, pelvis left, cable 3, 3",middle,pelvis,harness,"",16.1,40.3,1016.2,5.5 dia x 9.8
+"harness, pelvis left, cable 3, 4",middle,pelvis,harness,"",7.6,36.9,1019.4,5.5 dia x 9.6
+"harness, pelvis left, cable 3, 5",middle,pelvis,harness,"",-0.7,33.2,1022.5,5.5 dia x 9.5
+"harness, pelvis left, cable 3, 6",middle,pelvis,harness,"",-8.9,29.9,1025.2,5.5 dia x 9.1
+"harness, pelvis left, cable 3, 7",middle,pelvis,harness,"",-17.1,27.5,1027.4,5.5 dia x 8.6
+"harness, pelvis left, cable 3, 8",middle,pelvis,harness,"",-25.6,26.7,1028.9,5.5 dia x 8.7
+"harness, pelvis left, cable 3, 9",middle,pelvis,harness,"",-34.6,27.5,1029.7,5.5 dia x 9.7
+"harness, pelvis left, cable 3, 10",middle,pelvis,harness,"",-44.5,28.5,1029.4,5.5 dia x 10.3
+"harness, pelvis left, cable 3, 11",middle,pelvis,harness,"",-54.3,28.8,1028.7,5.5 dia x 9.2
+"harness, pelvis left, cable 3, 12",middle,pelvis,harness,"",-63.9,28.8,1027.7,5.5 dia x 10.1
+"harness, pelvis left, cable 3, 13",middle,pelvis,harness,"",-73.6,28.9,1025.2,5.5 dia x 10.1
+"harness, pelvis left, cable 3, 14",middle,pelvis,harness,"",-82.4,29.2,1020.3,5.5 dia x 10.1
+"harness, pelvis left, cable 3, 15",middle,pelvis,harness,"",-89.6,30.0,1013.4,5.5 dia x 10.1
+"harness, pelvis left, cable 3, 16",middle,pelvis,harness,"",-94.6,31.1,1004.8,5.5 dia x 10.0
+"harness, pelvis left, cable 3, 17",middle,pelvis,harness,"",-97.1,31.9,995.3,5.5 dia x 9.8
+"harness, pelvis left, cable 3, 18",middle,pelvis,harness,"",-97.4,32.2,985.7,5.5 dia x 9.5
+"harness, pelvis left, cable 3, 19",middle,pelvis,harness,"",-97.1,32.2,976.2,5.5 dia x 9.4
+"harness, pelvis left, cable 4, 1",middle,pelvis,harness,"",42.7,44.8,1000.3,5.5 dia x 10.6
+"harness, pelvis left, cable 4, 2",middle,pelvis,harness,"",32.3,44.1,1002.0,5.5 dia x 10.5
+"harness, pelvis left, cable 4, 3",middle,pelvis,harness,"",22.4,42.4,1004.9,5.5 dia x 10.3
+"harness, pelvis left, cable 4, 4",middle,pelvis,harness,"",13.3,39.6,1008.2,5.5 dia x 9.9
+"harness, pelvis left, cable 4, 5",middle,pelvis,harness,"",4.8,36.2,1011.5,5.5 dia x 9.5
+"harness, pelvis left, cable 4, 6",middle,pelvis,harness,"",-3.3,32.6,1014.5,5.5 dia x 9.2
+"harness, pelvis left, cable 4, 7",middle,pelvis,harness,"",-11.2,29.2,1017.1,5.5 dia x 8.7
+"harness, pelvis left, cable 4, 8",middle,pelvis,harness,"",-18.9,26.8,1019.2,5.5 dia x 8.1
+"harness, pelvis left, cable 4, 9",middle,pelvis,harness,"",-26.7,26.0,1020.6,5.5 dia x 7.9
+"harness, pelvis left, cable 4, 10",middle,pelvis,harness,"",-34.9,26.8,1021.3,5.5 dia x 8.7
+"harness, pelvis left, cable 4, 11",middle,pelvis,harness,"",-44.0,27.8,1021.1,5.5 dia x 9.5
+"harness, pelvis left, cable 4, 12",middle,pelvis,harness,"",-53.7,28.1,1020.3,5.5 dia x 10.0
+"harness, pelvis left, cable 4, 13",middle,pelvis,harness,"",-62.7,28.1,1019.4,5.5 dia x 8.1
+"harness, pelvis left, cable 4, 14",middle,pelvis,harness,"",-70.5,28.3,1017.4,5.5 dia x 8.1
+"harness, pelvis left, cable 4, 15",middle,pelvis,harness,"",-77.6,29.3,1013.6,5.5 dia x 8.3
+"harness, pelvis left, cable 4, 16",middle,pelvis,harness,"",-83.8,31.6,1008.3,5.5 dia x 8.7
+"harness, pelvis left, cable 4, 17",middle,pelvis,harness,"",-89.2,34.5,1002.0,5.5 dia x 9.0
+"harness, pelvis left, cable 4, 18",middle,pelvis,harness,"",-93.5,36.7,994.4,5.5 dia x 9.1
+"harness, pelvis left, cable 4, 19",middle,pelvis,harness,"",-96.0,37.6,985.6,5.5 dia x 9.4
+"harness, pelvis left, cable 4, 20",middle,pelvis,harness,"",-96.8,37.8,976.2,5.5 dia x 9.5
+"harness, pelvis right, cable 1, 1",middle,pelvis,harness,"",23.9,-34.1,1003.2,5.5 dia x 9.3
+"harness, pelvis right, cable 1, 2",middle,pelvis,harness,"",15.5,-31.6,1006.2,5.5 dia x 9.3
+"harness, pelvis right, cable 1, 3",middle,pelvis,harness,"",7.4,-28.3,1009.3,5.5 dia x 9.3
+"harness, pelvis right, cable 1, 4",middle,pelvis,harness,"",-0.6,-24.7,1012.4,5.5 dia x 9.3
+"harness, pelvis right, cable 1, 5",middle,pelvis,harness,"",-8.8,-21.2,1015.2,5.5 dia x 9.5
+"harness, pelvis right, cable 1, 6",middle,pelvis,harness,"",-17.6,-18.5,1017.7,5.5 dia x 9.7
+"harness, pelvis right, cable 1, 7",middle,pelvis,harness,"",-26.9,-17.6,1019.5,5.5 dia x 9.5
+"harness, pelvis right, cable 1, 8",middle,pelvis,harness,"",-36.0,-18.4,1020.2,5.5 dia x 8.8
+"harness, pelvis right, cable 1, 9",middle,pelvis,harness,"",-44.5,-19.3,1019.9,5.5 dia x 8.4
+"harness, pelvis right, cable 1, 10",middle,pelvis,harness,"",-53.7,-19.6,1019.2,5.5 dia x 10.0
+"harness, pelvis right, cable 1, 11",middle,pelvis,harness,"",-62.6,-19.6,1018.4,5.5 dia x 7.8
+"harness, pelvis right, cable 1, 12",middle,pelvis,harness,"",-70.1,-19.6,1016.4,5.5 dia x 7.8
+"harness, pelvis right, cable 1, 13",middle,pelvis,harness,"",-76.9,-19.4,1012.7,5.5 dia x 7.8
+"harness, pelvis right, cable 1, 14",middle,pelvis,harness,"",-83.0,-19.1,1007.7,5.5 dia x 8.0
+"harness, pelvis right, cable 1, 15",middle,pelvis,harness,"",-88.4,-18.7,1001.6,5.5 dia x 8.4
+"harness, pelvis right, cable 1, 16",middle,pelvis,harness,"",-93.0,-18.4,994.2,5.5 dia x 9.0
+"harness, pelvis right, cable 1, 17",middle,pelvis,harness,"",-95.8,-18.3,985.6,5.5 dia x 9.4
+"harness, pelvis right, cable 1, 18",middle,pelvis,harness,"",-96.8,-18.2,976.2,5.5 dia x 9.5
+"harness, pelvis right, cable 2, 1",middle,pelvis,harness,"",26.3,-35.8,1011.6,8.5 dia x 9.0
+"harness, pelvis right, cable 2, 2",middle,pelvis,harness,"",18.0,-33.2,1014.5,8.5 dia x 9.2
+"harness, pelvis right, cable 2, 3",middle,pelvis,harness,"",9.9,-29.9,1017.7,8.5 dia x 9.4
+"harness, pelvis right, cable 2, 4",middle,pelvis,harness,"",1.8,-26.3,1020.8,8.5 dia x 9.6
+"harness, pelvis right, cable 2, 5",middle,pelvis,harness,"",-6.8,-22.8,1023.7,8.5 dia x 9.8
+"harness, pelvis right, cable 2, 6",middle,pelvis,harness,"",-15.9,-20.2,1026.2,8.5 dia x 10.1
+"harness, pelvis right, cable 2, 7",middle,pelvis,harness,"",-25.7,-19.3,1028.1,8.5 dia x 10.1
+"harness, pelvis right, cable 2, 8",middle,pelvis,harness,"",-35.6,-20.0,1028.9,8.5 dia x 9.7
+"harness, pelvis right, cable 2, 9",middle,pelvis,harness,"",-45.0,-21.0,1028.6,8.5 dia x 9.3
+"harness, pelvis right, cable 2, 10",middle,pelvis,harness,"",-54.3,-21.3,1027.9,8.5 dia x 9.2
+"harness, pelvis right, cable 2, 11",middle,pelvis,harness,"",-63.8,-21.3,1026.9,8.5 dia x 9.9
+"harness, pelvis right, cable 2, 12",middle,pelvis,harness,"",-73.3,-21.4,1024.4,8.5 dia x 9.9
+"harness, pelvis right, cable 2, 13",middle,pelvis,harness,"",-81.9,-21.8,1019.7,8.5 dia x 10.0
+"harness, pelvis right, cable 2, 14",middle,pelvis,harness,"",-89.1,-22.7,1012.9,8.5 dia x 10.0
+"harness, pelvis right, cable 2, 15",middle,pelvis,harness,"",-94.1,-23.9,1004.5,8.5 dia x 9.9
+"harness, pelvis right, cable 2, 16",middle,pelvis,harness,"",-96.7,-24.8,995.2,8.5 dia x 9.7
+"harness, pelvis right, cable 2, 17",middle,pelvis,harness,"",-97.3,-25.2,985.7,8.5 dia x 9.5
+"harness, pelvis right, cable 2, 18",middle,pelvis,harness,"",-97.1,-25.2,976.2,8.5 dia x 9.4
+"harness, pelvis right, cable 3, 1",middle,pelvis,harness,"",24.9,-43.1,1012.9,5.5 dia x 9.9
+"harness, pelvis right, cable 3, 2",middle,pelvis,harness,"",16.1,-40.3,1016.2,5.5 dia x 9.8
+"harness, pelvis right, cable 3, 3",middle,pelvis,harness,"",7.6,-36.9,1019.4,5.5 dia x 9.6
+"harness, pelvis right, cable 3, 4",middle,pelvis,harness,"",-0.7,-33.2,1022.5,5.5 dia x 9.5
+"harness, pelvis right, cable 3, 5",middle,pelvis,harness,"",-8.9,-29.9,1025.2,5.5 dia x 9.1
+"harness, pelvis right, cable 3, 6",middle,pelvis,harness,"",-17.1,-27.5,1027.4,5.5 dia x 8.6
+"harness, pelvis right, cable 3, 7",middle,pelvis,harness,"",-25.6,-26.7,1028.9,5.5 dia x 8.7
+"harness, pelvis right, cable 3, 8",middle,pelvis,harness,"",-34.6,-27.5,1029.7,5.5 dia x 9.7
+"harness, pelvis right, cable 3, 9",middle,pelvis,harness,"",-44.5,-28.5,1029.4,5.5 dia x 10.3
+"harness, pelvis right, cable 3, 10",middle,pelvis,harness,"",-54.3,-28.8,1028.7,5.5 dia x 9.2
+"harness, pelvis right, cable 3, 11",middle,pelvis,harness,"",-63.9,-28.8,1027.7,5.5 dia x 10.1
+"harness, pelvis right, cable 3, 12",middle,pelvis,harness,"",-73.6,-28.9,1025.2,5.5 dia x 10.1
+"harness, pelvis right, cable 3, 13",middle,pelvis,harness,"",-82.4,-29.2,1020.3,5.5 dia x 10.1
+"harness, pelvis right, cable 3, 14",middle,pelvis,harness,"",-89.6,-30.0,1013.4,5.5 dia x 10.1
+"harness, pelvis right, cable 3, 15",middle,pelvis,harness,"",-94.6,-31.1,1004.8,5.5 dia x 10.0
+"harness, pelvis right, cable 3, 16",middle,pelvis,harness,"",-97.1,-31.9,995.3,5.5 dia x 9.8
+"harness, pelvis right, cable 3, 17",middle,pelvis,harness,"",-97.4,-32.2,985.7,5.5 dia x 9.5
+"harness, pelvis right, cable 3, 18",middle,pelvis,harness,"",-97.1,-32.2,976.2,5.5 dia x 9.4
+"harness, pelvis right, cable 4, 1",middle,pelvis,harness,"",22.4,-42.4,1004.9,5.5 dia x 10.3
+"harness, pelvis right, cable 4, 2",middle,pelvis,harness,"",13.3,-39.6,1008.2,5.5 dia x 9.9
+"harness, pelvis right, cable 4, 3",middle,pelvis,harness,"",4.8,-36.2,1011.5,5.5 dia x 9.5
+"harness, pelvis right, cable 4, 4",middle,pelvis,harness,"",-3.3,-32.6,1014.5,5.5 dia x 9.2
+"harness, pelvis right, cable 4, 5",middle,pelvis,harness,"",-11.2,-29.2,1017.1,5.5 dia x 8.7
+"harness, pelvis right, cable 4, 6",middle,pelvis,harness,"",-18.9,-26.8,1019.2,5.5 dia x 8.1
+"harness, pelvis right, cable 4, 7",middle,pelvis,harness,"",-26.7,-26.0,1020.6,5.5 dia x 7.9
+"harness, pelvis right, cable 4, 8",middle,pelvis,harness,"",-34.9,-26.8,1021.3,5.5 dia x 8.7
+"harness, pelvis right, cable 4, 9",middle,pelvis,harness,"",-44.0,-27.8,1021.1,5.5 dia x 9.5
+"harness, pelvis right, cable 4, 10",middle,pelvis,harness,"",-53.7,-28.1,1020.3,5.5 dia x 10.0
+"harness, pelvis right, cable 4, 11",middle,pelvis,harness,"",-62.7,-28.1,1019.4,5.5 dia x 8.1
+"harness, pelvis right, cable 4, 12",middle,pelvis,harness,"",-70.5,-28.3,1017.4,5.5 dia x 8.1
+"harness, pelvis right, cable 4, 13",middle,pelvis,harness,"",-77.6,-29.3,1013.6,5.5 dia x 8.3
+"harness, pelvis right, cable 4, 14",middle,pelvis,harness,"",-83.8,-31.6,1008.3,5.5 dia x 8.7
+"harness, pelvis right, cable 4, 15",middle,pelvis,harness,"",-89.2,-34.5,1002.0,5.5 dia x 9.0
+"harness, pelvis right, cable 4, 16",middle,pelvis,harness,"",-93.5,-36.7,994.4,5.5 dia x 9.1
+"harness, pelvis right, cable 4, 17",middle,pelvis,harness,"",-96.0,-37.6,985.6,5.5 dia x 9.4
+"harness, pelvis right, cable 4, 18",middle,pelvis,harness,"",-96.8,-37.8,976.2,5.5 dia x 9.5
+"harness, chest string's lead",middle,torso,harness,"assumed size",74.0,-102.0,1354.5,7.0 dia x 56.0
+"harness, thigh",each,thigh,harness,"",-7.0,159.5,638.8,25.0 x 8.5 x 67.8
 "harness, calf",each,shank,harness,"",-4.5,146.0,374.5,17.5 x 6.5 x 169.0
 "harness, calf, lower",each,shank,harness,"",-7.0,135.5,213.0,17.5 x 6.5 x 155.4
+"harness, hip roll to hip pitch 1",each,hip_roll,harness,"",-97.0,135.3,904.9,25.0 x 8.5 x 0.3
+"harness, hip roll to hip pitch 2",each,hip_roll,harness,"",-96.7,138.6,906.0,25.0 x 8.5 x 7.2
+"harness, hip roll to hip pitch 3",each,hip_roll,harness,"",-95.3,145.3,908.2,25.0 x 8.5 x 7.2
+"harness, hip roll to hip pitch 4",each,hip_roll,harness,"",-92.7,151.6,910.5,25.0 x 8.5 x 7.2
+"harness, hip roll to hip pitch 5",each,hip_roll,harness,"",-88.9,157.3,912.7,25.0 x 8.5 x 7.2
+"harness, hip roll to hip pitch 6",each,hip_roll,harness,"",-84.1,162.1,914.9,25.0 x 8.5 x 7.2
+"harness, hip roll to hip pitch 7",each,hip_roll,harness,"",-78.4,165.9,917.2,25.0 x 8.5 x 7.2
+"harness, hip roll to hip pitch 8",each,hip_roll,harness,"",-72.1,168.5,919.4,25.0 x 8.5 x 7.2
+"harness, hip roll to hip pitch 9",each,hip_roll,harness,"",-65.4,169.9,921.6,25.0 x 8.5 x 7.2
+"harness, hip roll to hip pitch 10",each,hip_roll,harness,"",-61.1,170.2,923.1,25.0 x 8.5 x 1.9
+"harness, hip roll to hip pitch 11",each,hip_roll,harness,"",-60.1,170.2,923.4,25.0 x 8.5 x 0.2
+"harness, hip roll to hip pitch 12",each,hip_roll,harness,"",-58.3,170.2,924.0,25.0 x 8.5 x 3.6
+"harness, hip roll to hip pitch 13",each,hip_roll,harness,"",-54.8,170.2,925.0,25.0 x 8.5 x 3.6
+"harness, hip roll to hip pitch 14",each,hip_roll,harness,"",-51.2,170.2,925.6,25.0 x 8.5 x 3.6
+"harness, hip roll to hip pitch 15",each,hip_roll,harness,"",-47.5,170.2,925.9,25.0 x 8.5 x 3.6
+"harness, hip roll to hip pitch 16",each,hip_roll,harness,"",-43.9,170.2,925.8,25.0 x 8.5 x 3.6
+"harness, hip roll to hip pitch 17",each,hip_roll,harness,"",-40.3,170.2,925.4,25.0 x 8.5 x 3.6
+"harness, hip roll to hip pitch 18",each,hip_roll,harness,"",-36.8,170.2,924.6,25.0 x 8.5 x 3.6
+"harness, hip roll to hip pitch 19",each,hip_roll,harness,"",-33.3,170.2,923.4,25.0 x 8.5 x 3.6
+"harness, hip pitch to hip yaw 1",each,hip_pitch,harness,"",-28.6,170.0,808.5,25.0 x 8.5 x 4.6
+"harness, hip pitch to hip yaw 2",each,hip_pitch,harness,"",-33.2,169.4,808.0,25.0 x 8.5 x 4.6
+"harness, hip pitch to hip yaw 3",each,hip_pitch,harness,"",-37.6,168.2,807.5,25.0 x 8.5 x 4.6
+"harness, hip pitch to hip yaw 4",each,hip_pitch,harness,"",-41.8,166.5,807.0,25.0 x 8.5 x 4.6
 "harness, bend behind the forearm 1",each,forearm,harness,"",-26.6,212.0,1100.4,17.0 x 6.0 x 5.3
 "harness, bend behind the forearm 2",each,forearm,harness,"",-26.6,211.1,1093.1,17.0 x 6.0 x 9.6
 "harness, bend behind the forearm 3",each,forearm,harness,"",-26.6,207.5,1084.4,17.0 x 6.0 x 9.6
@@ -243,27 +418,27 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "harness, bend behind the wrist 2",each,wrist_pitch,harness,"",-33.8,142.2,905.1,7.6 x 3.8 x 7.6
 "harness, bend behind the wrist 3",each,wrist_pitch,harness,"",-38.7,147.5,903.1,7.6 x 3.8 x 7.6
 "harness, bend behind the wrist 4",each,wrist_pitch,harness,"",-41.4,154.4,902.1,7.6 x 3.8 x 7.6
-"loop, hip roll 1",middle,pelvis,loop,"",93.0,41.9,965.6,25.0 x 8.5 x 18.5
-"loop, hip roll 2",middle,pelvis,loop,"",93.0,41.6,946.2,25.0 x 8.5 x 20.7
-"loop, hip roll 3",middle,pelvis,loop,"",93.0,47.3,927.8,25.0 x 8.5 x 18.4
-"loop, hip roll 4",middle,pelvis,loop,"",93.0,60.0,913.6,25.0 x 8.5 x 20.7
-"loop, hip roll 5",middle,pelvis,loop,"",93.0,77.1,904.9,25.0 x 8.5 x 18.5
-"loop, hip roll 6",middle,pelvis,loop,"",93.0,96.4,902.1,25.0 x 8.5 x 20.8
-"loop, hip roll 7",middle,pelvis,loop,"",93.0,116.1,902.3,25.0 x 8.5 x 18.5
-"loop, hip pitch 1",each,hip_roll,loop,"",8.5,170.0,949.2,25.0 x 8.5 x 22.8
-"loop, hip pitch 2",each,hip_roll,loop,"",-10.7,170.0,934.9,25.0 x 8.5 x 25.6
-"loop, hip pitch 3",each,hip_roll,loop,"",-25.4,170.0,916.1,25.0 x 8.5 x 22.7
-"loop, hip pitch 4",each,hip_roll,loop,"",-31.6,170.0,893.4,25.0 x 8.5 x 25.4
-"loop, hip pitch 5",each,hip_roll,loop,"",-27.9,170.0,870.4,25.0 x 8.5 x 22.6
-"loop, hip pitch 6",each,hip_roll,loop,"",-13.2,170.0,852.4,25.0 x 8.5 x 25.4
-"loop, hip pitch 7",each,hip_roll,loop,"",8.0,170.0,842.7,25.0 x 8.5 x 22.6
-"loop, hip yaw 1",each,hip_pitch,loop,"",-11.5,171.8,809.5,25.0 x 8.5 x 21.6
-"loop, hip yaw 2",each,hip_pitch,loop,"",5.6,172.3,794.4,25.0 x 8.5 x 24.2
-"loop, hip yaw 3",each,hip_pitch,loop,"",18.9,170.7,776.3,25.0 x 8.5 x 21.4
-"loop, hip yaw 4",each,hip_pitch,loop,"",23.0,169.7,754.6,25.0 x 8.5 x 24.0
-"loop, hip yaw 5",each,hip_pitch,loop,"",18.3,170.8,732.8,25.0 x 8.5 x 21.5
-"loop, hip yaw 6",each,hip_pitch,loop,"",7.4,172.4,712.9,25.0 x 8.5 x 24.3
-"loop, hip yaw 7",each,hip_pitch,loop,"",-3.6,172.8,692.8,25.0 x 8.5 x 21.5
+"loop, hip roll 1",middle,pelvis,loop,"",-97.0,31.0,960.2,25.0 x 8.5 x 18.8
+"loop, hip roll 2",middle,pelvis,loop,"",-97.0,39.8,942.5,25.0 x 8.5 x 21.2
+"loop, hip roll 3",middle,pelvis,loop,"",-97.0,52.9,927.5,25.0 x 8.5 x 18.8
+"loop, hip roll 4",middle,pelvis,loop,"",-97.0,69.1,916.0,25.0 x 8.5 x 21.2
+"loop, hip roll 5",middle,pelvis,loop,"",-97.0,87.3,907.7,25.0 x 8.5 x 18.9
+"loop, hip roll 6",middle,pelvis,loop,"",-97.0,106.7,903.7,25.0 x 8.5 x 21.2
+"loop, hip roll 7",middle,pelvis,loop,"",-97.0,126.5,904.3,25.0 x 8.5 x 18.8
+"loop, hip pitch 1",each,hip_roll,loop,"",-19.3,170.2,916.7,25.0 x 8.5 x 21.9
+"loop, hip pitch 2",each,hip_roll,loop,"",0.1,170.2,904.1,25.0 x 8.5 x 24.6
+"loop, hip pitch 3",each,hip_roll,loop,"",16.0,170.2,887.6,25.0 x 8.5 x 21.8
+"loop, hip pitch 4",each,hip_roll,loop,"",25.0,170.2,866.7,25.0 x 8.5 x 24.4
+"loop, hip pitch 5",each,hip_roll,loop,"",25.0,170.2,844.2,25.0 x 8.5 x 21.7
+"loop, hip pitch 6",each,hip_roll,loop,"",14.5,170.2,824.5,25.0 x 8.5 x 24.4
+"loop, hip pitch 7",each,hip_roll,loop,"",-3.5,170.2,810.9,25.0 x 8.5 x 21.8
+"loop, hip yaw 1",each,hip_pitch,loop,"",-57.8,153.8,803.0,25.0 x 8.5 x 29.8
+"loop, hip yaw 2",each,hip_pitch,loop,"",-75.0,132.7,789.3,25.0 x 8.5 x 33.2
+"loop, hip yaw 3",each,hip_pitch,loop,"",-82.8,117.5,764.9,25.0 x 8.5 x 29.5
+"loop, hip yaw 4",each,hip_pitch,loop,"",-82.0,119.3,735.2,25.0 x 8.5 x 33.2
+"loop, hip yaw 5",each,hip_pitch,loop,"",-74.3,134.5,709.8,25.0 x 8.5 x 29.8
+"loop, hip yaw 6",each,hip_pitch,loop,"",-58.0,153.6,690.9,25.0 x 8.5 x 33.6
+"loop, hip yaw 7",each,hip_pitch,loop,"",-37.3,168.1,672.2,25.0 x 8.5 x 29.8
 "loop, knee 1",each,thigh,loop,"",23.2,146.0,603.9,17.5 x 6.5 x 24.1
 "loop, knee 2",each,thigh,loop,"",37.2,146.0,582.8,17.5 x 6.5 x 27.0
 "loop, knee 3",each,thigh,loop,"",44.0,146.0,558.8,17.5 x 6.5 x 24.0
@@ -285,20 +460,20 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "loop, ankle roll 5",each,ankle,loop,"",-58.0,98.4,44.6,11.0 x 5.5 x 13.8
 "loop, ankle roll 6",each,ankle,loop,"",-58.0,111.6,49.8,11.0 x 5.5 x 15.5
 "loop, ankle roll 7",each,ankle,loop,"",-58.0,121.5,60.1,11.0 x 5.5 x 13.8
-"loop, trunk roll, left 1",middle,pelvis,loop,"",-82.0,18.5,1033.7,14.5 x 7.5 x 20.7
-"loop, trunk roll, left 2",middle,pelvis,loop,"",-82.0,11.1,1054.2,14.5 x 7.5 x 23.2
-"loop, trunk roll, left 3",middle,pelvis,loop,"",-82.0,7.3,1075.7,14.5 x 7.5 x 20.6
-"loop, trunk roll, left 4",middle,pelvis,loop,"",-82.0,8.5,1097.4,14.5 x 7.5 x 23.2
-"loop, trunk roll, left 5",middle,pelvis,loop,"",-82.0,14.7,1118.3,14.5 x 7.5 x 20.6
-"loop, trunk roll, left 6",middle,pelvis,loop,"",-82.0,26.1,1136.7,14.5 x 7.5 x 23.2
-"loop, trunk roll, left 7",middle,pelvis,loop,"",-82.0,41.7,1151.9,14.5 x 7.5 x 20.6
-"loop, trunk roll, right 1",middle,pelvis,loop,"",-82.0,-22.5,1018.7,14.5 x 7.5 x 22.1
-"loop, trunk roll, right 2",middle,pelvis,loop,"",-82.0,-14.5,1040.7,14.5 x 7.5 x 24.9
-"loop, trunk roll, right 3",middle,pelvis,loop,"",-82.0,-9.6,1063.6,14.5 x 7.5 x 22.1
-"loop, trunk roll, right 4",middle,pelvis,loop,"",-82.0,-9.7,1086.9,14.5 x 7.5 x 24.8
-"loop, trunk roll, right 5",middle,pelvis,loop,"",-82.0,-15.3,1109.5,14.5 x 7.5 x 22.1
-"loop, trunk roll, right 6",middle,pelvis,loop,"",-82.0,-26.8,1129.7,14.5 x 7.5 x 24.8
-"loop, trunk roll, right 7",middle,pelvis,loop,"",-82.0,-42.6,1146.9,14.5 x 7.5 x 22.1
+"loop, trunk roll, left 1",middle,pelvis,loop,"",-81.8,18.8,1060.2,14.5 x 7.5 x 17.7
+"loop, trunk roll, left 2",middle,pelvis,loop,"",-81.8,12.2,1077.7,14.5 x 7.5 x 19.9
+"loop, trunk roll, left 3",middle,pelvis,loop,"",-81.8,9.6,1096.2,14.5 x 7.5 x 17.7
+"loop, trunk roll, left 4",middle,pelvis,loop,"",-81.8,11.9,1114.7,14.5 x 7.5 x 19.9
+"loop, trunk roll, left 5",middle,pelvis,loop,"",-81.8,18.1,1132.3,14.5 x 7.5 x 17.7
+"loop, trunk roll, left 6",middle,pelvis,loop,"",-81.8,28.0,1148.2,14.5 x 7.5 x 19.9
+"loop, trunk roll, left 7",middle,pelvis,loop,"",-81.8,40.5,1162.2,14.5 x 7.5 x 17.7
+"loop, trunk roll, right 1",middle,pelvis,loop,"",-81.6,-17.5,1056.9,14.5 x 7.5 x 18.5
+"loop, trunk roll, right 2",middle,pelvis,loop,"",-81.6,-12.0,1075.6,14.5 x 7.5 x 20.8
+"loop, trunk roll, right 3",middle,pelvis,loop,"",-81.6,-10.7,1095.1,14.5 x 7.5 x 18.5
+"loop, trunk roll, right 4",middle,pelvis,loop,"",-81.6,-14.4,1114.2,14.5 x 7.5 x 20.8
+"loop, trunk roll, right 5",middle,pelvis,loop,"",-81.6,-22.3,1132.0,14.5 x 7.5 x 18.5
+"loop, trunk roll, right 6",middle,pelvis,loop,"",-81.6,-34.2,1147.6,14.5 x 7.5 x 20.8
+"loop, trunk roll, right 7",middle,pelvis,loop,"",-81.6,-48.5,1160.9,14.5 x 7.5 x 18.5
 "loop, trunk pitch, left 1",middle,waist_roll,loop,"",48.7,60.0,1178.9,33.0 x 7.5 x 20.3
 "loop, trunk pitch, left 2",middle,waist_roll,loop,"",27.8,60.0,1184.2,33.0 x 7.5 x 22.8
 "loop, trunk pitch, left 3",middle,waist_roll,loop,"",7.3,60.0,1190.8,33.0 x 7.5 x 20.3
@@ -348,10 +523,10 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "loop, wrist roll 5",each,wrist_pitch,loop,"",-42.0,188.2,844.0,7.6 x 3.8 x 17.2
 "loop, wrist roll 6",each,wrist_pitch,loop,"",-42.0,174.6,832.1,7.6 x 3.8 x 19.4
 "loop, wrist roll 7",each,wrist_pitch,loop,"",-42.0,158.6,823.1,7.6 x 3.8 x 17.3
-"loop, hip roll, right 1",middle,pelvis,loop,"",93.0,-41.9,965.6,25.0 x 8.5 x 18.5
-"loop, hip roll, right 2",middle,pelvis,loop,"",93.0,-41.6,946.2,25.0 x 8.5 x 20.7
-"loop, hip roll, right 3",middle,pelvis,loop,"",93.0,-47.3,927.8,25.0 x 8.5 x 18.4
-"loop, hip roll, right 4",middle,pelvis,loop,"",93.0,-60.0,913.6,25.0 x 8.5 x 20.7
-"loop, hip roll, right 5",middle,pelvis,loop,"",93.0,-77.1,904.9,25.0 x 8.5 x 18.5
-"loop, hip roll, right 6",middle,pelvis,loop,"",93.0,-96.4,902.1,25.0 x 8.5 x 20.8
-"loop, hip roll, right 7",middle,pelvis,loop,"",93.0,-116.1,902.3,25.0 x 8.5 x 18.5
+"loop, hip roll, right 1",middle,pelvis,loop,"",-97.0,-31.0,960.2,25.0 x 8.5 x 18.8
+"loop, hip roll, right 2",middle,pelvis,loop,"",-97.0,-39.8,942.5,25.0 x 8.5 x 21.2
+"loop, hip roll, right 3",middle,pelvis,loop,"",-97.0,-52.9,927.5,25.0 x 8.5 x 18.8
+"loop, hip roll, right 4",middle,pelvis,loop,"",-97.0,-69.1,916.0,25.0 x 8.5 x 21.2
+"loop, hip roll, right 5",middle,pelvis,loop,"",-97.0,-87.3,907.7,25.0 x 8.5 x 18.9
+"loop, hip roll, right 6",middle,pelvis,loop,"",-97.0,-106.7,903.7,25.0 x 8.5 x 21.2
+"loop, hip roll, right 7",middle,pelvis,loop,"",-97.0,-126.5,904.3,25.0 x 8.5 x 18.8

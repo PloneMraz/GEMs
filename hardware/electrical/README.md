@@ -22,7 +22,7 @@ The joints, their torques and their modules are in [spec 02.6](../../spec/02-str
 | Shoulder pitch | The holds: SEmotor gives no time for any |
 | Hip yaw, ankle roll, trunk yaw, shoulder roll and yaw, elbow, wrists, neck | They already have the lightest that fits their reducer class or torque |
 
-The set holds up to 95.6 kg of body by its peaks and RMS. **The nearest limits are now the arm's**: shoulder yaw's 30 Nm for 10 s, 95 s on the maker's bench, the elbow's 28 Nm for 10 s, 132 s, and 12 kg carried on level forearms, which in simulation asks the elbow 28.3 to 28.6 Nm RMS against 25 continuous ([spec 02.6](../../spec/02-structure-and-motion.md#26-actuation-and-manipulation)). The squat with 12 kg asks the knee 98 Nm for 30 s, 316 s on the bench. The knee is held to 89.8 rpm, the speed a simulated robot used against a 1.0 m/s push (§6e); GEMs-v0's own [recovery step](../simulation/README.md#how-it-catches-itself) against 0.6 m/s takes up to 84 forward and sideways, and 93 backward in the one draw of twenty where one step was not enough. It needs at least 35.0 V, so in the last part of the discharge, down to 30 V, it is not reached. The level does not choose the leg modules: walking's RMS does, as the table says.
+The set holds up to 95.6 kg of body by its peaks and RMS. **The nearest limits are now the arm's**: shoulder yaw's 30 Nm for 10 s, 95 s on the maker's bench, the elbow's 28 Nm for 10 s, 132 s, and 12 kg carried in both hands, which in simulation asks the elbow 19 to 22 Nm RMS against 25 continuous with the forearms raised, 28 with them level ([spec 02.6](../../spec/02-structure-and-motion.md#26-actuation-and-manipulation)). The squat with 12 kg asks the knee 98 Nm for 30 s, 316 s on the bench. The knee is held to 89.8 rpm, the speed a simulated robot used against a 1.0 m/s push (§6e); GEMs-v0's own [recovery step](../simulation/README.md#how-it-catches-itself) against 0.6 m/s takes up to 84 forward and sideways, and 93 backward in the one draw of twenty where one step was not enough. It needs at least 35.0 V, so in the last part of the discharge, down to 30 V, it is not reached. The level does not choose the leg modules: walking's RMS does, as the table says.
 
 **The heat and the airflow** of §6h to §6j are for bodies of 98 to 107 kg; GEMs-v0's are in [§6p](#6p-gems-v0s-heat-and-its-fans--d-18-2026-12-25). **The wrist's module**, from the same manual: 36 Nm peak, 12 rated, 89 rpm with its sheet at 24 V and 48 V supported, 0.382 kg, Φ56 × 60.5 mm, 10 arcmin of play, 1.89 kN and 28 Nm on its own bearing.
 
@@ -880,7 +880,7 @@ GEMs-v0 has no torque sensor at its joints (Plone, [plan D-17](../../plan/PLAN.m
 | Oli's, 0.5 m/s | 421 W | 252 W, 0.83 | 83 W, 0.28 |
 | **Oli's, 1.0 m/s, the stress case** | 722 W | 429 W, **1.42** | 140 W, **0.46** |
 | Our own simulated walk | 364 W | 172 W, 0.57 | 87 W, 0.29 |
-| The same, 12 kg in both hands | 632 W | 323 W, 1.07 | 85 W, 0.28 |
+| The same, 12 kg in both hands, forearms raised | 682 W | 419 W, 1.39 | 84 W, 0.28 |
 | Our own fast walk | 642 W | 357 W, 1.19 | 134 W, 0.44 |
 
 The flow is for air that warms by 15 K. The computers' branch has about 218 W — the edge module 130, the real-time computer 35, the converters 28, the rest 25 — and asks **1.08 m³/min** at 10 K, where 23 CFM, 0.65, was counted before for the edge module alone.
@@ -896,7 +896,7 @@ The flow is for air that warms by 15 K. The computers' branch has about 218 W �
 | Trunk yaw | 0.92× | 0.92× | 1.00× |
 | Hip yaw, ankle roll | 0.35×, 0.33× | 0.72×, 0.64× | 0.79×, 0.70× |
 
-**The elbows are the exception, with a load.** Carrying 12 kg on level forearms each elbow gives off 67 W, twice what its module sheds on the bench while it stays under 100 °C, so that carry has to be short or held closer (above).
+**With 12 kg in both hands** each elbow gives off 44 W with the forearms raised, 67 with them level, where its maker's bench sustains 41. In air at 35 °C that asks 1.3 times the bench's cooling, and trunk pitch 1.2 times while walking so. The fans' path does not reach the elbow, so in warm air the carry is still not without end; how long it lasts there was not reckoned.
 
 The legs' and trunk's housings would need 7 to 34 W/m²K, 34 also on the 1.65 m body for which this was decided, the low end of forced convection in gases. **So there are none** (Plone, 2026-12-25): the branch fans blow on the modules through ducts. It is a reckoning, not a measurement, and rests on benches whose mounting and ambient are not stated.
 
@@ -911,7 +911,7 @@ The legs' and trunk's housings would need 7 to 34 W/m²K, 34 also on the 1.65 m 
 - **Noise**: 45 + 10·log₁₀ 7 = **53.5 dB(A)** at full speed, under the 57 of spec 04.8.
 - **Supply**: 35 W, 1.5 A, on the regulated 24 V rail before the contactor. A fan on the pack would slow down as it empties, and stop with the motors.
 
-**What it does not settle.** The pressure that ducts and louvres take. What makes the PWM that sets the speed. Room for 80 mm in the shank. **Bent knees**: our own test driver walks with them, and its knees need 1.23 to 1.42 times the bench's cooling, 2.42 in the fast walk; that is the controller's to better. **Holding a 12 kg crate** heats the elbow by 28 W against the 25 its bench sustains, 1.38 times what the bench cools at 35 °C, so it cannot be held without end.
+**What it does not settle.** The pressure that ducts and louvres take. What makes the PWM that sets the speed. Room for 80 mm in the shank. **Bent knees**: our own test driver walks with them, and its knees need 1.23 to 1.42 times the bench's cooling, 2.42 in the fast walk; that is the controller's to better. **The elbow with 12 kg in warm air**, above.
 
 ## 7. References
 

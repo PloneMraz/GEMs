@@ -626,8 +626,12 @@ def move_pose(r, start, targets, t, t0, dt):
 
 
 YAW = math.pi / 2 - 0.02
-HUG = {s + "_" + j: v for s in "lr" for j, v in (("shoulder_pitch", 0.2), ("elbow", -0.2 - math.pi / 2), ("shoulder_roll", 0.0))}
-HUG.update(l_wrist_yaw=YAW, r_wrist_yaw=-YAW)                                       # forearms level, palms up
+# The crate: forearms FOLD above level and the hands bent back to level, palms up,
+# which brings the load's lever at the elbow from 0.38 m to 0.28. The upper arms
+# reach forward so that the forearms clear the chest. Found by trial.
+FOLD, FORWARD = math.radians(50), math.radians(26)
+HUG = {s + "_" + j: v for s in "lr" for j, v in (("shoulder_pitch", -FORWARD), ("elbow", FORWARD - math.pi / 2 - FOLD), ("shoulder_roll", 0.0))}
+HUG.update(l_wrist_yaw=YAW, r_wrist_yaw=-YAW, l_wrist_roll=FOLD, r_wrist_roll=-FOLD)
 # A load in one hand: the trunk leans SIDE away from it, which spares trunk roll; the arms make up for it, the bag clear of the thigh
 SIDE = 0.15
 HANG = {"l_shoulder_pitch": 0.0, "l_shoulder_roll": 0.30 - SIDE, "l_elbow": 0.0, "r_shoulder_roll": -0.12 - SIDE}
@@ -656,6 +660,7 @@ def lift(**k):
     return r.go(plan, **k)
 
 
+REACH = math.radians(15)     # how much further forward the arms go as the squat leans the chest
 LEAN, BOW = 0.30, 0.30      # rad at the bottom of the squat: how far chest and pelvis lean forward, the trunk straight; found by trial
 
 
@@ -676,8 +681,9 @@ def squat(**k):
         r.ref["ddcom"][2] = -0.30 * (a1 - a2) / 2.5**2
         r.ref["lean"], r.ref["bow"] = LEAN * (s1 - s2), BOW * (s1 - s2)
         for s in "lr":              # the elbows give back what the trunk leans: the crate stays level, off the thighs
-            k = r.b.names.index(s + "_elbow")
-            r.ref["pose"][k], r.ref["dpose"][k] = r.pose[k] - r.ref["lean"], -LEAN * (v1 - v2) / 2.5
+            for j, by in ("elbow", REACH - LEAN), ("shoulder_pitch", -REACH):       # and the shoulders reach forward, the crate off the chest
+                k = r.b.names.index(s + "_" + j)
+                r.ref["pose"][k], r.ref["dpose"][k] = r.pose[k] + by * (s1 - s2), by * (v1 - v2) / 2.5
     return r.go(plan, **k)
 
 

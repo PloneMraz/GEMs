@@ -17,7 +17,7 @@ Moving, interacting and a few basic activities ([spec 01](../../spec/01-architec
 | **Move** | Stands, squats, takes a push, catches itself by a step forward and sideways most of the time, walks at 0.39 and 0.63 m/s, falls and ends lying still | **Catching itself backward at 0.6 m/s**; one step, every time; catching itself while walking or carrying, turning, stairs, rising from the floor |
 | **Interact** | Takes a push; senses its joints, its chest's motion and its soles | Sight, hearing, speech, touch at the hands: none is in the model |
 | **Grasp** | Closes the fingers of its [Linker Hand O6](../../spec/02-structure-and-motion.md#hands-and-fine-work) round a handle and [holds it by them alone](#how-it-holds-things) | Reaching for a thing and picking it up: the handle is put in the open hand. Anything without a handle. Feeling what it holds |
-| **Carry** | Its most, [6 kg in one hand and 12 in two](../../spec/02-structure-and-motion.md#load-cases): lifts 6 kg to arm's length; walks at 0.40 m/s with a 6 kg bag in one hand; squats, and walks, with a 12 kg crate in both, for minutes only: the elbows | Catching itself with a load; setting it down |
+| **Carry** | Its most, [6 kg in one hand and 12 in two](../../spec/02-structure-and-motion.md#load-cases): lifts 6 kg to arm's length; walks at 0.40 m/s with a 6 kg bag in one hand; squats, and walks, with a 12 kg crate in both | Catching itself with a load; setting it down |
 | **Read** | No: the model has no camera | A camera and lens that resolve print at reading distance, light, and holding the page or the gaze still. The body brings the image; the Main Controller reads it |
 | **Write** | No | Holding a pen, the pen's force on the paper, and how finely the arm places its tip, the modules' backlash included |
 
@@ -62,7 +62,7 @@ In the tabled run twelve of the thirteen tasks are done, **the step backward is 
 |---|---|---|---|
 | Stand still | knee 14% | knee 36% | — |
 | 6 kg in one hand, raised to arm's length, held, lowered | elbow 40% | trunk roll 79% | wrist yaw 22% |
-| Squat 0.30 m with a 12 kg crate, and up | elbow 43% | **elbow 114%** | hip pitch 10% |
+| Squat 0.30 m with a 12 kg crate, and up | trunk pitch 33% | elbow 84% | knee 9% |
 | Standing, 200 N forward on the chest for 0.1 s | ankle pitch 31% | knee 34% | neck pitch 21% |
 | Standing, 250 N sideways for 0.1 s | ankle roll 44% | trunk roll 47% | ankle roll 26% |
 | Standing, a sudden 0.6 m/s forward | hip roll 84% | knee 48% | neck pitch 67% |
@@ -72,13 +72,13 @@ In the tabled run twelve of the thirteen tasks are done, **the step backward is 
 | The same walk, 80 N sideways for 0.1 s | hip yaw 61% | knee 54% | knee 37% |
 | Walk 16 steps at 0.63 m/s, stop | hip yaw 96% | hip pitch 68% | knee 57% |
 | Walk at 0.40 m/s, a 6 kg bag in the left hand | ankle roll 59% | knee 60% | knee 36% |
-| Walk at 0.39 m/s, a 12 kg crate in both hands | ankle roll 63% | **elbow 113%** | knee 31% |
+| Walk at 0.39 m/s, a 12 kg crate in both hands | ankle roll 63% | elbow 86% | knee 33% |
 
-**The elbow is asked for more than it can give without end** when 12 kg lies on level forearms: 28.3 to 28.6 Nm RMS of 25. Its maker's stall table holds that for about two minutes. Closer to the chest it is less ([spec 02.6](../../spec/02-structure-and-motion.md#26-actuation-and-manipulation)); the posture is open.
+**The crate is carried with the forearms raised** since 2026-12-25 (Plone). On level forearms it asked the elbow 28.3 to 28.6 Nm RMS of the 25 it can give without end; [now 19 to 22](#how-it-holds-things).
 
 **Modelled since 2026-12-24 with what the chosen parts bring**: friction in every joint, torque off by up to 10% since no joint measures it ([below](#what-it-senses)), the force sensors in the feet and an allowance for the joint locks.
 
-The errors of the sensors, the masses, the torques and the friction are drawn from a seed. `results.csv` is one draw. The three that ask for a recovery step were run with twenty draws and are [not all done](#how-it-catches-itself). **Fast walking was done in three draws of six and fell in the other three; the squat with the crate in five of six**, not falling in the sixth. The other tasks were run with three draws, all done. The body before D-23, on the same six draws, did the squat, the fast walk and all three steps in every one.
+The errors of the sensors, the masses, the torques and the friction are drawn from a seed. `results.csv` is one draw. The three that ask for a recovery step were run with twenty draws and are [not all done](#how-it-catches-itself). **Fast walking was done in three draws of six and fell in the other three.** The squat and the walk with the crate, as it is carried now, were done in all six; the other tasks were run with three draws, all done. The body before D-23, on the same six draws, did the squat, the fast walk and all three steps in every one.
 
 **Where it stops without a step**, from sweeps of 2026-12-24 on the 1.65 m body, not in `results.csv`. Each push lasts 0.1 s, on the chest:
 
@@ -127,15 +127,17 @@ Segments, module drums and held loads collide with one another and with the floo
 
 The hands are the maker's own model of the Linker Hand O6, with its six motors to a hand and the worm gears that do not turn back. What they hold is a body by itself, which only the fingers, the palm and friction keep from falling. Before a run begins the thing is kept in place while the open hand closes on its handle, and is then let go.
 
-The table is of the body before D-23. On this one the tabled run moved the dumbbell 5.1 mm, the crate 1.7 squatting and 2.1 walking, and the bag 0.7.
+The table is of the body before D-23. On this one the tabled run moved the dumbbell 5.1 mm and the bag 0.7; the crate moved 0.5 to 1.9 mm over six draws of each task.
 
 | Held | How | Moved in the hand, over six draws |
 |---|---|---|
 | 6 kg dumbbell, raised to arm's length | one hand; the forearm turns the palm down on the way | 4.4–5.1 mm |
-| 12 kg crate, squatting | both palms under its two level handles, forearms level | 0.4–0.6 mm |
+| 12 kg crate, squatting | both palms under its two level handles, forearms level then, raised now | 0.4–0.6 mm |
 | 12 kg crate, walking | the same | 0.4–0.7 mm |
 | 6 kg bag, walking | hanging in the bent fingers of one hand | 0.2–1.1 mm |
 
+- **The forearms are raised 50° and the hands bent back to level** (Plone, 2026-12-25), so that the load stands 28 cm from the elbow and not 38. The crate, 24 cm deep, already stood close to the chest and comes no nearer; it stands higher, its handles at the height of the shoulders. The upper arms reach 26° forward so that the raised forearms clear the chest, and 15° more in the squat. Over six draws of each task the elbow gives 19 to 22 Nm RMS, shoulder pitch 31 to 33 of its 50, and trunk pitch 65 to 84 of its 100, where it gave 52 to 59 before.
+- **The handles have to stay level.** With the arms spread by 8° to clear the chest, or the hands 7° out of level, the crate slid out of the hands. The wrist's 90° of turning allows no spreading of the arms with raised forearms, which is why they reach forward instead.
 - **How hard it grips is the weakest figure here.** The hand's manual gives 25 N at a fingertip, and 70 for the five fingers together. In this model the first would press a bar with 312 to 492 N, so the two do not agree, and the lower is taken: 63 N round the 32 mm handles used here. A bar held so slides along itself at 79 N, 1.3 times the weight of 6 kg, and is pulled out of the bent fingers at 186, 3.2 times.
 - **Friction is taken as 0.5**, between hand and handle; the maker's model has 4, and nothing measured was found. Before the joints had friction, at 0.4 every task was still done, but the 6 kg dumbbell slid 18 mm of the 20 allowed. At 0.3 the crate still held, while the dumbbell slid 27 mm and the bag 21, which count as dropped: 6 kg leaves little to spare in one hand.
 - **A handle that stands upright is held by friction alone, and that is not enough to count on.** The crate was first given upright handles, between palms that faced each other: walking, it slid more than 20 mm in three draws of six, and at a friction of 0.4 always. A 5 kg dumbbell held with the thumb up slid 17 mm of the 20 allowed. The crate was then of 10 kg. So the palms go under the load, or the fingers hang it.
@@ -153,7 +155,7 @@ The table is of the body before D-23. On this one the tabled run moved the dumbb
 | 0.6 m/s backward | **2 of 20** | 6 by more steps, 2 struck one foot with the other, **10 fell** | 0.43–0.69 m | 0.28–0.45 s | 112 rpm |
 | 0.5 m/s to the left | 15 of 20 | 4 with trunk yaw, or it and a hip yaw, faster than the module turns; **1 fell** | 0.42–0.49 m | 0.30–0.33 s | 73 rpm |
 
-- **This is worse than the body before D-23**, which caught itself by one step in 19, 19 and 20 of 20 and never fell. **Backward the requirement is not met.** What changed at once is the foot, which now stands 56 mm behind the ankle and 195 ahead where it stood evenly, the trunk with one joint, the lighter arms, and the mass. The foot is the likeliest cause, a body toppling backward having less than half the heel to stand on; it was not tried apart from the others.
+- **This is worse than the body before D-23**, which caught itself by one step in 19, 19 and 20 of 20 and never fell. **Backward the requirement is not met.** What changed at once is the foot, which now stands 56 mm behind the ankle and 195 ahead where it stood evenly, the trunk with one joint, the lighter arms, and the mass. **The heel is the cause backward and in the fast walk**: tried by itself, 85 mm of it in place of 56 brings one step back to 17 of 20, and the fast walk to 12 of 12 ([the heel](../mechanical/frame/README.md#the-heel)). Sideways it changes nothing.
 - **Backward it holds up to 0.4 m/s**: at 0.2 without a step, at 0.3 and 0.4 by one step in six draws of six. At 0.5 one of six fell. At 0.6 no one of 24 settings of where and when to step held it by one step.
 - To the right was not run. How the arms, the trunk or a quicker step could help is the controller's, which comes after the parts (Plone).
 

@@ -96,7 +96,44 @@ Peaks of the sizing table, the ground at 2.72 body weights as in [`../modules/`]
 
 Plone approved three things the CAD had raised (2026-12-25): **24 of the 48 cells in the thighs**, 12 in each; **the knee's module on the knee**; **the foot forward of the ankle**.
 
-**What the foot costs.** In [simulation](../../simulation/README.md#how-it-catches-itself) the body pushed backward at 0.6 m/s now catches itself by one step in 2 draws of 20 and falls in 10, where the body before it managed 19. The foot is the likeliest cause, not a proven one.
+**What the foot costs.** In [simulation](../../simulation/README.md#how-it-catches-itself) the body pushed backward at 0.6 m/s now catches itself by one step in 2 draws of 20 and falls in 10, where the body before it managed 19. The short heel is the cause, [below](#the-heel).
+
+## The heel
+
+Looked into on 2026-12-25, at Plone's request: how a robot's heel can look like a person's and still hold the body. **Nothing is changed yet; the foot above is 56 mm behind the ankle and 195 ahead.**
+
+**How far feet reach behind the ankle.** The robots' are measured by us on the shapes in the models that [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) publishes, commit `0b8773a`: the part of the foot within 4 mm of a flat floor, against the axis of ankle pitch. The people's are from the markers of 51 people standing, in Fukuchi et al.'s [walking dataset](https://doi.org/10.7717/peerj.4640), the length of the foot reckoned from the ball of the foot by ANSUR II's proportion.
+
+| Foot | Behind the ankle | Ahead | Behind, of the whole |
+|---|---|---|---|
+| **People**, 102 feet | 58 ± 6 mm, to the marker on the heel | — | **22%** |
+| **GEMs-v0** | 56 | 195 | **22%** |
+| Unitree H1, the foot's outline | 65 | 175 | 27% |
+| Apptronik Apollo | 56 | 161 | 26% |
+| PNDbotics Adam Lite | 72 | 170 | 30% |
+| Unitree G1 | 66 | 142 | 32% |
+| Fourier N1 | 70 | 136 | 34% |
+| Booster T1 | 102 | 122 | 45% |
+| PAL TALOS | 111 | 100 | 53% |
+
+H1's sole touches the floor from 53 mm behind the ankle, 23%, its heel being rounded. **So GEMs-v0's heel is a person's, and robots mostly take a longer one.** People do not hold themselves by the heel either: in [Fujimoto et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC3735801) young adults could bring the pressure under their feet only 3.7% of the foot's length behind the ankle, and 65% ahead of it.
+
+**What other designs do besides**: a rounded heel, softened by a slit or a damper, takes the blow of the step and rolls the foot forward ([Mithra](https://www.mdpi.com/2313-7673/10/10/675), which names LOLA's heel damper too). That serves walking. Mithra's authors found that the foot's shape did little for leaning, 3° backward for theirs. A toe joint helps forward, not backward.
+
+**The same body on other feet**, in simulation, nothing else changed; the controller and the errors drawn are the same. Pushed backward at 0.6 m/s, one step enough; then the other tasks over the first twelve draws:
+
+| Behind, ahead, mm | Backward | Fell | Forward | Sideways | Fast walk |
+|---|---|---|---|---|---|
+| **56, 195**, as it is | **2 of 20** | 10 | 10 of 12 | 8 of 12 | 3 of 6 |
+| 75, 180 | 12 of 20 | 4 | 11 of 12 | 8 of 12 | 8 of 12 |
+| 85, 175 | 17 of 20 | 1 | 11 of 12 | 8 of 12 | 12 of 12 |
+| **85, 166**, as long as today's | **17 of 20** | 2 | 10 of 12 | 9 of 12 | 12 of 12 |
+| 100, 195 | 8 of 12 | 4 | 6 of 6 | 2 of 6 | 6 of 6 |
+
+- **The heel is the cause of most of what was lost with D-23**, backward and in the fast walk. About 30 mm more behind the ankle brings most of it back; at 100 mm it was no better. With a dozen draws or two a difference of two or three means nothing.
+- **Sideways it changes nothing**, so what was lost there comes from elsewhere.
+- **The foot need not grow**: it can move 29 mm back under the ankle. The roll module in the instep ends 113 mm ahead of the ankle and still fits. A heel of 85 mm is 34% of the foot, as in the N1, and stands out behind the calf by that much more than the concept draws.
+- **Not run**: the falls, the kneeling posture with the locks and the crate on such a foot; a rounded heel, which touches the floor over less than its outline.
 
 ## Open
 

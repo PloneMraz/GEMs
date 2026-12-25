@@ -151,11 +151,11 @@
                 <inertial pos="0 0 0" mass="0.001" fullinertia="1e-06 1e-06 1e-06 0 0 0"/>
                 <body name="l_foot" pos="0 0 0">
                   <joint name="l_ankle_roll" type="hinge" axis="1 0 0" range="-0.35 0.35" damping="0.5" armature="0.0324" frictionloss="1.1"/>
-                  <inertial pos="0.0729367 0 -0.0205079" mass="1.17133" fullinertia="0.00140193 0.00454152 0.00449659 0 -8.25547e-05 0"/>
-                  <geom name="l_foot" pos="0.0695 0 -0.035" rgba="0.65 0.33 0.1 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="box" size="0.1255 0.0505 0.035"/>
+                  <inertial pos="0.0559444 0 -0.0205079" mass="1.17133" fullinertia="0.00140193 0.00491732 0.00487239 0 -0.000370999 0"/>
+                  <geom name="l_foot" pos="0.0405 0 -0.035" rgba="0.65 0.33 0.1 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="box" size="0.1255 0.0505 0.035"/>
                   <geom name="module_l_ankle_roll" type="cylinder" size="0.028" fromto="0.04305 0 0 0.11255 0 0" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
-                  <site name="l_foot_sole" pos="0.0695 0 -0.07" size="0.01"/>
-                  <site name="l_foot_pad" type="box" pos="0.0695 0 -0.07" rgba="0 0 0 0" size="0.1355 0.0605 0.01"/>
+                  <site name="l_foot_sole" pos="0.0405 0 -0.07" size="0.01"/>
+                  <site name="l_foot_pad" type="box" pos="0.0405 0 -0.07" rgba="0 0 0 0" size="0.1355 0.0605 0.01"/>
                 </body>
               </body>
             </body>
@@ -185,11 +185,11 @@
                 <inertial pos="0 0 0" mass="0.001" fullinertia="1e-06 1e-06 1e-06 0 0 0"/>
                 <body name="r_foot" pos="0 0 0">
                   <joint name="r_ankle_roll" type="hinge" axis="1 0 0" range="-0.35 0.35" damping="0.5" armature="0.0324" frictionloss="1.1"/>
-                  <inertial pos="0.0729367 0 -0.0205079" mass="1.17133" fullinertia="0.00140193 0.00454152 0.00449659 0 -8.25547e-05 0"/>
-                  <geom name="r_foot" pos="0.0695 0 -0.035" rgba="0.1 0.38 0.55 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="box" size="0.1255 0.0505 0.035"/>
+                  <inertial pos="0.0559444 0 -0.0205079" mass="1.17133" fullinertia="0.00140193 0.00491732 0.00487239 0 -0.000370999 0"/>
+                  <geom name="r_foot" pos="0.0405 0 -0.035" rgba="0.1 0.38 0.55 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="box" size="0.1255 0.0505 0.035"/>
                   <geom name="module_r_ankle_roll" type="cylinder" size="0.028" fromto="0.04305 0 0 0.11255 0 0" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
-                  <site name="r_foot_sole" pos="0.0695 0 -0.07" size="0.01"/>
-                  <site name="r_foot_pad" type="box" pos="0.0695 0 -0.07" rgba="0 0 0 0" size="0.1355 0.0605 0.01"/>
+                  <site name="r_foot_sole" pos="0.0405 0 -0.07" size="0.01"/>
+                  <site name="r_foot_pad" type="box" pos="0.0405 0 -0.07" rgba="0 0 0 0" size="0.1355 0.0605 0.01"/>
                 </body>
               </body>
             </body>

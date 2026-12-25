@@ -192,8 +192,8 @@ FOOT = pt.gu.SEG["foot"]
 SOLE = np.array([FOOT["d"], FOOT["w"]])
 # The foot stands forward of the ankle (plan D-23), so the controller tells heel
 # from toe. What it calls a foot's place is a point level with the ankle and AHEAD
-# of it, m, over which it would have the body stand and step: near the ankle, as
-# people stand, since over the sole's middle the shank leans on the ankle's stop.
+# of it, m, over which it would have the body stand and step: near the sole's
+# middle, which lies 41 mm ahead of the ankle.
 # Found by trial in this simulation. BEHIND and BEFORE: from there to the sole's
 # corners, back right and front left.
 AHEAD = 0.035
@@ -206,8 +206,8 @@ TIPPED = 0.02               # rad, a sole no longer flat
 BRACE_IN, BRACE_HOLD, BRACE_OUT = 0.30, 1.5, 1.0       # s: into the posture, held, let go
 MIRRORED = ("hip_roll", "hip_yaw", "ankle_roll", "shoulder_roll", "shoulder_yaw", "wrist_roll")
 BRACE = {                   # rad; what is not named goes to zero
-    "front": {"trunk_pitch": 0.29, "hip_pitch": -0.24, "knee": 0.63, "ankle_pitch": 0.26,
-              "shoulder_pitch": -1.60, "shoulder_roll": 0.24, "elbow": -0.11, "neck_pitch": -0.28},
+    "front": {"trunk_pitch": 0.29, "hip_pitch": -0.35, "knee": 0.52, "ankle_pitch": -0.02,
+              "shoulder_pitch": -1.70, "shoulder_roll": 0.05, "elbow": -0.37, "neck_pitch": -0.25},
     "back": {"trunk_pitch": 0.90, "hip_pitch": -1.20, "knee": 1.50, "ankle_pitch": -0.30, "hip_roll": 0.10,
              "shoulder_pitch": 0.60, "shoulder_roll": 0.30, "elbow": -0.40, "neck_pitch": 0.50},
     "left": {"trunk_pitch": -0.08, "hip_pitch": -1.34, "knee": 0.93, "ankle_pitch": -0.26, "hip_roll": 0.18,

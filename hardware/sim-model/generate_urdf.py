@@ -67,7 +67,7 @@ SEG = {
     "hand":      dict(kind="box", w=0.04, d=0.0765, h=0.211),
     "thigh":     dict(kind="cyl", r=0.061, h=0.424),  # declared 0.424
     "shank":     dict(kind="cyl", r=0.050, h=0.424),  # declared 0.424
-    "foot":      dict(kind="box", w=0.101, d=0.251, h=0.070, at=(0.0695, 0.0)),        # 56 mm behind the ankle, 195 ahead
+    "foot":      dict(kind="box", w=0.101, d=0.251, h=0.070, at=(0.0405, 0.0)),        # 85 mm behind the ankle, 166 ahead
 }
 UPWARD = {"waist", "spine_lumbar", "spine_thoracic", "torso", "head"}
 TRUNK = ("waist", "torso")

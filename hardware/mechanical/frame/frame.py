@@ -247,11 +247,11 @@ def leg():
     cyl("ankle roll coupling", "ankle", "plate", 0, 28, 42.5, 26.5, (hy, ANKLE_Z))
     module("ankle roll", "foot", "EC-A4315-P2-36", 0, (43.0 + 34.75, hy, ANKLE_Z), -1)
     tube("ankle roll sleeve", "foot", "plate", 0, 44, 113, 31, 28.5, (hy, ANKLE_Z))
-    box("sole plate", "foot", "plate", (-56, y(-45), 8), (195, y(45), 14))
+    box("sole plate", "foot", "plate", (-85, y(-45), 8), (166, y(45), 14))
     box("ring foot", "foot", "plate", (28.5, y(-40), 14), (41.5, y(40), 24))
     box("module foot, front", "foot", "plate", (100, y(-28), 14), (112, y(28), 41))
     box("module foot, rear", "foot", "plate", (46, y(-28), 14), (56, y(28), 41))
-    box("force sensing under the sole", "foot", "sensor", (-56, y(-45), 3), (195, y(45), 7.5), note="assumed thickness")
+    box("force sensing under the sole", "foot", "sensor", (-85, y(-45), 3), (166, y(45), 7.5), note="assumed thickness")
 
 
 def arm():

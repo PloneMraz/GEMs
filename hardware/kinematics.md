@@ -119,7 +119,7 @@ For a ~1.75 m body (Plone, 2026-12-25, [plan D-22](../plan/PLAN.md#3-decisions-t
 | Hip joint spacing | **0.18 m**, centre to centre — held as a constraint since 2026-11-24, and not widened with the height: hip roll's torque in walking grows with it ([electrical §6h](electrical/README.md#6h-walking-heat-by-speed-and-the-hip-roll-lever--m-11-2026-11-24)) |
 | Hip to knee | ~0.424 m |
 | Knee to ankle | ~0.424 m |
-| Foot | 0.251 m, **0.056 behind the ankle and 0.195 ahead** (Plone, 2026-12-25, D-23); until then the ankle stood over its middle |
+| Foot | 0.251 m, **0.085 behind the ankle and 0.166 ahead** (Plone, 2026-12-25, D-23): the heel is what [holds the body when it is pushed backward](mechanical/frame/README.md#the-heel). It was 0.056 and 0.195 for part of that day, and before it the ankle stood over the foot's middle |
 
 The **0.74 m** figure is full reach. The arm-torque sizing of [spec 02.6](../spec/02-structure-and-motion.md#26-actuation-and-manipulation) uses the **0.64 m** grip-centre lever.
 

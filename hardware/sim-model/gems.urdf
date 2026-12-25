@@ -400,12 +400,12 @@
   </joint>
   <link name="l_foot">
     <inertial>
-      <origin xyz="0.0695 0 -0.0350" rpy="0 0 0"/>
+      <origin xyz="0.0405 0 -0.0350" rpy="0 0 0"/>
       <mass value="1.1310"/>
       <inertia ixx="0.001423" iyy="0.006400" izz="0.006899" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
-      <origin xyz="0.0695 0 -0.0350" rpy="0 0 0"/>
+      <origin xyz="0.0405 0 -0.0350" rpy="0 0 0"/>
       <geometry>
         <box size="0.2510 0.1010 0.0700"/>
       </geometry>
@@ -414,7 +414,7 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.0695 0 -0.0350" rpy="0 0 0"/>
+      <origin xyz="0.0405 0 -0.0350" rpy="0 0 0"/>
       <geometry>
         <box size="0.2510 0.1010 0.0700"/>
       </geometry>
@@ -685,12 +685,12 @@
   </joint>
   <link name="r_foot">
     <inertial>
-      <origin xyz="0.0695 0 -0.0350" rpy="0 0 0"/>
+      <origin xyz="0.0405 0 -0.0350" rpy="0 0 0"/>
       <mass value="1.1310"/>
       <inertia ixx="0.001423" iyy="0.006400" izz="0.006899" ixy="0" ixz="0" iyz="0"/>
     </inertial>
     <visual>
-      <origin xyz="0.0695 0 -0.0350" rpy="0 0 0"/>
+      <origin xyz="0.0405 0 -0.0350" rpy="0 0 0"/>
       <geometry>
         <box size="0.2510 0.1010 0.0700"/>
       </geometry>
@@ -699,7 +699,7 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.0695 0 -0.0350" rpy="0 0 0"/>
+      <origin xyz="0.0405 0 -0.0350" rpy="0 0 0"/>
       <geometry>
         <box size="0.2510 0.1010 0.0700"/>
       </geometry>

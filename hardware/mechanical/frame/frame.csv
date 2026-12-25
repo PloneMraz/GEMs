@@ -109,11 +109,11 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "ankle roll coupling",each,ankle,plate,"",35.2,90.0,70.0,53.0 dia x 14.5
 "ankle roll",each,foot,module,"EC-A4315-P2-36",77.8,90.0,70.0,56.0 dia x 69.5
 "ankle roll sleeve",each,foot,plate,"",78.5,90.0,70.0,62.0 dia x 69.0
-"sole plate",each,foot,plate,"",69.5,90.0,11.0,251.0 x 90.0 x 6.0
+"sole plate",each,foot,plate,"",40.5,90.0,11.0,251.0 x 90.0 x 6.0
 "ring foot",each,foot,plate,"",35.0,90.0,19.0,13.0 x 80.0 x 10.0
 "module foot, front",each,foot,plate,"",106.0,90.0,27.5,12.0 x 56.0 x 27.0
 "module foot, rear",each,foot,plate,"",51.0,90.0,27.5,10.0 x 56.0 x 27.0
-"force sensing under the sole",each,foot,sensor,"assumed thickness",69.5,90.0,5.2,251.0 x 90.0 x 4.5
+"force sensing under the sole",each,foot,sensor,"assumed thickness",40.5,90.0,5.2,251.0 x 90.0 x 4.5
 "shoulder pitch",each,torso,module,"EC-A10020-P1-12",0.0,101.2,1405.0,124.0 dia x 43.5
 "shoulder hub",each,shoulder,plate,"",0.0,134.8,1405.0,46.0 dia x 7.5
 "shoulder roll sleeve",each,shoulder,plate,"",-3.0,170.0,1405.0,62.0 dia x 62.0

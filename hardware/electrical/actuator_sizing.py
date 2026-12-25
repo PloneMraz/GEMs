@@ -127,7 +127,7 @@ LENGTHS.update(BAG_OUT=0.3537, BAG_UP=0.2611, BAG_ARMS=0.3545, ROLL_ARM=0.1447) 
 # Winter's mass fractions; shank tilt to the ankle's 30 deg, and the centre of
 # mass kept 3 cm inside the heel and 6 cm inside the toe.
 UPPER_FRAC = 0.536         # the mass above the pelvis, a share of the body
-LENGTHS.update(THIGH=0.424, SHANK=0.424, HEEL=0.056, TOE=0.195, UPPER_ABOVE_HIP=0.4690, SHOULDER_ABOVE_HIP=0.487)
+LENGTHS.update(THIGH=0.424, SHANK=0.424, HEEL=0.085, TOE=0.166, UPPER_ABOVE_HIP=0.4690, SHOULDER_ABOVE_HIP=0.487)
 PELVIS_FRAC, THIGH_FRAC, SHANK_FRAC = 0.142, 0.100, 0.0465
 # Speed a joint's module must reach, output rpm (README §6e): the knee's 9.4
 # rad/s in balance recovery, ankle pitch's 3.7 rad/s in walking. The 9.4 is of a

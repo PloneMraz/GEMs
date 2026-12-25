@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-25T04:52:40Z",
+    "timestamp": "2026-12-25T05:57:17Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -121,7 +121,7 @@
       "type": "application",
       "bom-ref": "hardware/electrical/actuator_sizing.py",
       "name": "hardware/electrical/actuator_sizing.py",
-      "version": "sha256:0c59070932e9",
+      "version": "sha256:82b90de0f999",
       "description": "Joint torque table and actuator sizing",
       "supplier": {
         "name": "Plone Mraz"
@@ -136,7 +136,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "0c59070932e9dc532aba7f3c72eabf45b6239d9eb7422731de3744ecaf038a01"
+          "content": "82b90de0f9997f479463c4d2a0525469d233fd56b3ab3a27cbb968bfdafbf7da"
         }
       ],
       "scope": "excluded",
@@ -241,7 +241,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/frame.py",
       "name": "hardware/mechanical/frame/frame.py",
-      "version": "sha256:271ac98df41d",
+      "version": "sha256:7b445430d491",
       "description": "GEMs-v0's frame: parts, joints, clearances and loads",
       "supplier": {
         "name": "Plone Mraz"
@@ -256,7 +256,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "271ac98df41d736554e18d239829db19084f5cc240571d5e76c3ab34faa04e18"
+          "content": "7b445430d49190786e9faa156fa0d09ba8e9c84b22789b0e2fe23102502c0155"
         }
       ],
       "scope": "excluded",
@@ -361,7 +361,7 @@
       "type": "application",
       "bom-ref": "hardware/sim-model/generate_urdf.py",
       "name": "hardware/sim-model/generate_urdf.py",
-      "version": "sha256:4e883b9ed9f0",
+      "version": "sha256:dbf4304f6e29",
       "description": "URDF generator and audit",
       "supplier": {
         "name": "Plone Mraz"
@@ -376,7 +376,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4e883b9ed9f08decc436a308825fa8a4e4fb302ff57fca97a208b7de1ee8689c"
+          "content": "dbf4304f6e29698798077d3b1fbbe3eb7dbc90fa907e2779a83eedddb532c7a5"
         }
       ],
       "scope": "excluded",
@@ -421,7 +421,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:56fad7c9f742",
+      "version": "sha256:2c29767be94b",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -436,7 +436,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "56fad7c9f7429e6efec3d60a946f459bfed77ee5237333f216e405935824cba5"
+          "content": "2c29767be94bd0ed5a8523cf4c70f4d113d8b4f669a5dba565c97e20ee7b0147"
         }
       ],
       "scope": "excluded",

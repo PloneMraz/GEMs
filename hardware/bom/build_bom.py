@@ -414,7 +414,7 @@ def build(version="v0"):
           *(("", "count IMPL; at least 1") if v1 else ("1",)))
 
     b.use(torso, b.part("GEM-13040", "Joint lock", "OTS", "BUY", level="L0", ref="spec 03.2; spec 07.8; hardware/mechanical 2",
-                        req="closed without power" + ("" if v1 else "; at the joint up to 76 Nm (hip pitch), 61 (knee), 34 (trunk pitch), 29 elsewhere"),
+                        req="closed without power" + ("" if v1 else "; at the joint, kneeling exactly or with each joint 1 deg off, up to 198 Nm (knee), 116 (hip roll), 111 (hip yaw), 103 (hip pitch), 61 or less elsewhere; with two more locks at ankle roll 130 (knee), 93 (hip pitch), 54 or less elsewhere"),
                         notes="OPEN: no part chosen; it belongs inside the joint module, and the modules declared are not sold with one; three modules that are, as candidates in avl.csv"),
           *(("", "which joints: IMPL") if v1 else ("12", "trunk pitch and roll; hip pitch, roll and yaw, knee and ankle pitch of each leg")))
 

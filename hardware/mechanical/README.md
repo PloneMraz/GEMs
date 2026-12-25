@@ -52,9 +52,18 @@ Cycloidal reducers are heavier and bulkier with more parts [5], which is accepta
 
 [Spec 03.2](../../spec/03-energy.md#32-energy-measures) measure 4, for GEMs-v0. A lock closes without power and holds its joint's angle, so that the body stays down when [the stop command](../../spec/07-firmware-and-software.md#78-the-stop-command) takes the motors' power.
 
-**Twelve joints need one**, from [`locks.py`](../simulation/locks.py), the body on one knee: trunk pitch and roll, and in each leg hip pitch, roll and yaw, knee and ankle pitch. With ten, the ankles free, it goes down; the neck, the arms, trunk yaw and ankle roll can hang free. The largest torques at the joint, in the posture found on 2026-12-25 for the body of D-23, are 76 and 65 Nm at the hip pitches, 61 at the front knee and 49 at the one that kneels, 34 at trunk pitch; the other seven stay at 29 or less. The posture before it asked up to 147.
+**Twelve joints need one**, from [`locks.py`](../simulation/locks.py), the body on one knee: trunk pitch and roll, and in each leg hip pitch, roll and yaw, knee and ankle pitch. With ten, the ankles free, it goes down; the neck, the arms and trunk yaw can hang free.
 
-**It has to sit inside the module.** Slim holding brakes made for robot joints give up to about 11 Nm spring-applied and 17 by permanent magnet [47], so they stand on the motor's shaft, ahead of the reducer: at the hip, 76 Nm behind 24:1 is 3.2 Nm there, before losses. A brake at the joint's own side would have to give the whole torque. What is bought is then a module with its brake, not a brake.
+**Two more, at ankle roll, are worth having** (found on 2026-12-25, not decided). A body never kneels exactly in its posture. The largest torques at the joint, in the exact posture and over twenty draws with each joint 1° off by chance, are:
+
+| Locks | Kept, 1° off | Knee | Hip pitch | Hip roll | Hip yaw | Ankle pitch | Trunk pitch | Trunk roll | Ankle roll |
+|---|---|---|---|---|---|---|---|---|---|
+| 12 | 17 of 20 | 198 Nm | 103 | 116 | 111 | 61 | 48 | 28 | free |
+| 14 | 18 of 20 | 130 Nm | 93 | 54 | 19 | 45 | 48 | 20 | 28 |
+
+The figures given here before, 76 Nm at the most, were for a posture met exactly, and stand too low. The legs press against each other through the floor, and the locks hold that too; a controller that lets the legs give before the locks close might take most of it away, which was not tried.
+
+**It has to sit inside the module.** Slim holding brakes made for robot joints give up to about 11 Nm spring-applied and 17 by permanent magnet [47], so they stand on the motor's shaft, ahead of the reducer: at the knee, 198 Nm behind 24:1 is 8.3 Nm there, before losses, and 130 is 5.4. A brake at the joint's own side would have to give the whole torque. What is bought is then a module with its brake, not a brake.
 
 | Found | What it says |
 |---|---|
@@ -68,11 +77,11 @@ Cycloidal reducers are heavier and bulkier with more parts [5], which is accepta
 
 | Joints | Declared | Candidate | Brake asked | Against [the rule](../electrical/README.md#6f-modules-declared-at-the-joint--d-2-2026-11-23) for a declared module |
 |---|---|---|---|---|
-| Hip pitch and roll, knee, ankle pitch, trunk pitch: 9 | EC-A10020-P2-24, 100/330 Nm, 2.21 kg, 124 × 85 mm | VEICHI RB200-G10024, 24:1, 100/360 Nm, 2.20 kg, 124 × 85 mm | 3.2 Nm at hip pitch, 2.5 at the knee, 1.4 at trunk pitch | No time under load, which knee, hip pitch and trunk pitch need; the knee's squat with 12 kg, 98 Nm for 30 s, is just under its rated torque |
-| Hip yaw: 2 | EC-A4315-P2-36, 25/75 Nm, 0.49 kg, 56 × 69.5 mm | Salma HRA55P-35, 35:1, 17.5/55 Nm, 0.52 kg, 56 × 68 mm | 0.6 Nm | Peak 55 Nm against 51 asked |
-| Trunk roll: 1 | SEAF70A16NG02, 16/104 Nm, 0.80 kg, 78 × 65 mm | Salma HRA60P-Pro, 57.6:1, 30/90 Nm, 0.59 kg, 60 × 70 mm | 0.2 Nm | Peak 90 Nm against 79 asked; 58 rpm rated, no speed being set for this joint |
+| Hip pitch and roll, knee, ankle pitch, trunk pitch: 9 | EC-A10020-P2-24, 100/330 Nm, 2.21 kg, 124 × 85 mm | VEICHI RB200-G10024, 24:1, 100/360 Nm, 2.20 kg, 124 × 85 mm | 8.3 Nm at the knee, 4.8 at hip roll, 4.3 at hip pitch, 2.5 at ankle pitch, 2.0 at trunk pitch; with 14 locks 5.4, 2.3, 3.9, 1.9 and 2.0 | No time under load, which knee, hip pitch and trunk pitch need; the knee's squat with 12 kg, 110 Nm for 30 s, is over its rated torque |
+| Hip yaw: 2 | EC-A4315-P2-36, 25/75 Nm, 0.49 kg, 56 × 69.5 mm | Salma HRA55P-35, 35:1, 17.5/55 Nm, 0.52 kg, 56 × 68 mm | 3.2 Nm; with 14 locks 0.5 | Peak 55 Nm against 51 asked |
+| Trunk roll: 1 | SEAF70A16NG02, 16/104 Nm, 0.80 kg, 78 × 65 mm | Salma HRA60P-Pro, 57.6:1, 30/90 Nm, 0.59 kg, 60 × 70 mm | 0.5 Nm; with 14 locks 0.3 | Peak 90 Nm against 79 asked; 58 rpm rated, no speed being set for this joint |
 
-**Open.** What the candidates' brakes hold: nobody publishes it. 4.5 Nm, the most found in a like module, is above the 3.2 that hip pitch now asks, with no margin counted; a posture that loads the joints less was what decided it. The part for each of the twelve, its mass, its size and its bus. Whether a latch at one angle would do in place of a brake, since the stop's posture is fixed. What a lock that closes by itself does to a body that loses its power while it stands or walks: it freezes the body's shape and does not stop the fall. The blow a fall gives a locked reducer.
+**Open.** What the candidates' brakes hold: nobody publishes it. **4.5 Nm, the most found in a like module, is less than the knee asks with either number of locks**, unless the legs are let give before the locks close, or the posture is met better than to 1°. Whether ankle roll gets its two locks: the module there, EC-A4315-P2-36, would hold 28 Nm by 0.8 at its motor, and has no candidate yet. The part for each of the twelve, its mass, its size and its bus. Whether a latch at one angle would do in place of a brake, since the stop's posture is fixed. What a lock that closes by itself does to a body that loses its power while it stands or walks: it freezes the body's shape and does not stop the fall. The blow a fall gives a locked reducer.
 
 ## 3. Protection
 

@@ -13,13 +13,16 @@ and is not counted: what is known of it is an estimate (body.LOSS). A posture is
 and the head end within 20 mm of where they were 6 s before.
 
 The descent to the posture is not here, nor a lock's play, its give or the
-blow when it closes. The rear leg's share of the load follows from the floor
+blow when it closes. The posture is also tried with every joint of legs and trunk
+off its angle by chance, as a body that has just knelt would be: the locks then hold
+the legs against each other and are asked for more. The rear leg's share of the load follows from the floor
 and the locks all being equally stiff, which real ones are not.
 """
 import argparse
 import concurrent.futures
 import os
 import pathlib
+import random
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 
@@ -28,12 +31,14 @@ import numpy as np
 
 MODEL = pathlib.Path(__file__).resolve().parent / "gems-v0.xml"
 SETTLE, HOLD, KEPT = 2.0, 6.0, 0.020     # s, s, m
+OFF, DRAWS = 1.0, 20                     # deg, one standard deviation of each joint of legs and trunk from its angle in the posture (assumed); draws
 GIVE, SHUT = 0.015, 0.004                # s, time constants of a joint held by its motor, which gives a little, and by its lock (assumed)
-# radians; what is not named is 0. The front foot flat, the rear foot laid back.
-# Found by trial in this simulation, some 900 postures drawn at random: the one that
-# asks least of the twelve locks among those they keep.
-KNEEL = {"l_hip_pitch": -1.53, "l_knee": 1.75, "l_ankle_pitch": -0.22,
-         "r_hip_pitch": 0.20, "r_knee": 1.55, "r_ankle_pitch": 0.85, "trunk_pitch": 0.15,
+# radians; what is not named is 0. The front foot flat, that leg out to the side, the
+# rear foot laid back, the trunk leaning forward. Found by trial in this simulation,
+# some 1700 postures drawn at random: the one best kept, for the torque it asks, when
+# every joint of legs and trunk is off its angle by chance.
+KNEEL = {"l_hip_pitch": -1.45, "l_hip_roll": 0.21, "l_knee": 1.91, "l_ankle_pitch": -0.42, "l_ankle_roll": -0.13,
+         "r_hip_pitch": -0.15, "r_knee": 2.08, "r_ankle_pitch": 0.16, "trunk_pitch": 0.30,
          "l_shoulder_roll": 0.12, "r_shoulder_roll": -0.12, "l_elbow": -0.35, "r_elbow": -0.35}
 GROUPS = {
     "neck": ["neck_yaw", "neck_pitch"],
@@ -161,6 +166,13 @@ def tip(job):
     return 10 * lo
 
 
+def errors():
+    """The posture with its joints off by chance, DRAWS times."""
+    rng = random.Random(1)
+    off = [n for g in LEGS + ["trunk pitch", "trunk roll", "trunk yaw"] for n in GROUPS[g]]
+    return [{n: KNEEL.get(n, 0.0) + np.radians(rng.gauss(0, OFF)) for n in off} for _ in range(DRAWS)]
+
+
 def main():
     argparse.ArgumentParser(description=__doc__.split("\n\n")[0]).parse_args()
     with concurrent.futures.ProcessPoolExecutor(max_workers=max(1, min(8, (os.cpu_count() or 2) // 2))) as ex:
@@ -170,7 +182,9 @@ def main():
         stand = {"change": dict.fromkeys(KNEEL, 0.0)}
         pushes = {(k, w): (x, {"free": without(g)}) for k, g in list(SETS.items())[2:3] + list(SETS.items())[4:] for w, x in WAYS.items()}
         pushes.update({("standing, every joint locked", w): (x, stand) for w, x in WAYS.items()})
-        a, b, c = ex.map(one, jobs.values()), ex.map(one, runs.values()), ex.map(tip, pushes.values())
+        near = [k for k in SETS if k.startswith(("12", "14"))]
+        off = [{"free": without(SETS[k]), "friction": 0.5, "change": e} for k in near for e in errors()]
+        a, b, c, e = ex.map(one, jobs.values()), ex.map(one, runs.values()), ex.map(tip, pushes.values()), list(ex.map(one, off))
         got, tried, tipped = dict(zip(jobs, a)), dict(zip(runs, b)), dict(zip(pushes, c))
     kept, moved, top, floor, com, margin = got["every joint locked"]
     print("kneeling: centre of mass %.2f m up, %.0f mm inside what touches the floor" % (com[2], margin * 1000))
@@ -185,6 +199,13 @@ def main():
     k = list(SETS)[2]
     load = {n: max(tried[k, f][2][n] for f in (0.8, 0.5)) for g in SETS[k] for n in GROUPS[g]}
     print("  " + ", ".join("%s %.0f" % x for x in sorted(load.items(), key=lambda x: -x[1])))
+    print("every joint of legs and trunk off by chance, %.0f deg of standard deviation, friction 0.5:" % OFF)
+    for i, k in enumerate(near):
+        r = [x for x in e[DRAWS * i:DRAWS * (i + 1)] if x[0]]
+        most = sorted(max(x[2].values()) for x in r)
+        by = {n: max(x[2][n] for x in r) for g in SETS[k] for n in GROUPS[g]}
+        print("  %-50s kept %d of %d; largest torque, median %.0f, most %.0f Nm" % (k, len(r), DRAWS, most[len(most) // 2], most[-1]))
+        print("    " + ", ".join("%s %.0f" % x for x in sorted(by.items(), key=lambda x: -x[1])))
     print("steady push at the torso it takes, N:")
     for k in dict.fromkeys(k for k, _ in pushes):
         print("  %-50s %s" % (k, ", ".join("%s %d" % (w, tipped[k, w]) for w in WAYS)))

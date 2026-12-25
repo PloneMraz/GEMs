@@ -177,7 +177,7 @@ A load is held as briefly as possible, and the body works low in two postures.
 | Squat to work | both feet flat, the trunk leaning at most 30° with no load, 10° with 12 kg hugged | **at least 5 min with no load, 30 s with 12 kg** |
 | Kneel to work | **on one knee, always preferred**; both only where one is not possible | no declared limit |
 
-The times are design choices with no source. Each is held by its module on its maker's stall table: the lift asks shoulder yaw 30 Nm for 10 s, which the table allows for 95 s, and the elbow 28 Nm, 132 s; the squat with 12 kg asks the knee 98 Nm for 30 s, 316 s. The 2 s at full reach ask shoulder roll 43 Nm, beyond the end of its module's table, though within its peak of 75. The tables are a bench's, not a body's under its cover.
+The times are design choices with no source. Each is held by its module on its maker's stall table: the lift asks shoulder yaw 30 Nm for 10 s, which the table allows for 95 s, and the elbow 28 Nm, 132 s; the squat with 12 kg asks the knee 110 Nm for 30 s, 152 s. The 2 s at full reach ask shoulder roll 43 Nm, beyond the end of its module's table, though within its peak of 75. The tables are a bench's, not a body's under its cover.
 
 ### Motion envelope
 
@@ -185,11 +185,11 @@ The hardware is sized for the heaviest row. How a motion is carried out is the c
 
 | # | Motion | Kind | Declared | Duration | Status |
 |---|---|---|---|---|---|
-| 1 | Walking | commanded | **0.5 m/s sustained, up to 1.0 m/s**; cadence and step length open | 0.5 m/s for the operating endurance; 1.0 m/s for up to 10 min at a time | in simulation, 0.39 m/s, and 0.63 in three draws of six, falling in the others |
+| 1 | Walking | commanded | **0.5 m/s sustained, up to 1.0 m/s**; cadence and step length open | 0.5 m/s for the operating endurance; 1.0 m/s for up to 10 min at a time | in simulation, 0.40 m/s, and 0.71 in six draws of six |
 | 2 | Walking backward and sideways, turning in place | commanded | open | short | not simulated |
 | 3 | Stairs and slopes | commanded | open | open | torque covered; not simulated |
 | 4 | Squatting, kneeling, rising from a seat and from the floor | commanded | depth open | as [Static holds](#static-holds) | a 0.30 m squat simulated; rising not |
-| 5 | Balance recovery, by one recovery step | reflex | **a sudden change of velocity of 0.6 m/s forward or backward, 0.5 m/s sideways** (Plone, 2026-12-24) | momentary | in simulation, standing with empty hands, by one step: **forward in 16 draws of 20, sideways in 15, backward in 2; not met.** It fell in 3, 1 and 10. Backward it holds 0.4 m/s. While walking or carrying, not simulated |
+| 5 | Balance recovery, by one recovery step | reflex | **a sudden change of velocity of 0.6 m/s forward or backward, 0.5 m/s sideways** (Plone, 2026-12-24) | momentary | in simulation, standing with empty hands, by one step: **forward in 14 draws of 20, sideways in 16, backward in 17; not met every time.** It fell in 4, 0 and 2. Backward it holds 0.5 m/s. While walking or carrying, not simulated |
 | 6 | Controlled fall, when recovery fails | reflex | knees, elbows, shoulders, hips and back protected ([04.1](04-shell.md#41-impact-padding)); fall height open | momentary | simulated forward, backward and sideways; the head does not strike in these |
 
 Running and jumping are not in GEMs-v0. **Commanded and reflex are different kinds**: rows 1–4 can be capped, confined to a space and refused; rows 5 and 6 are not chosen, and the body must be able to do them during any other row.
@@ -204,7 +204,7 @@ Running and jumping are not in GEMs-v0. **Commanded and reflex are different kin
 
 The leg is 0.85 m long, and was 0.80 when the table was reckoned. The estimate leaves out the leg's own mass, the joints' speed and torque, and the time to notice the push.
 
-**The simulated step does not confirm it for the body of D-23** (2026-12-25). In twenty draws of the errors to each side one step was enough 16 times forward, 15 to the left and **twice backward**, where the body fell ten times. The step is 0.28 to 0.41 m forward, 0.43 to 0.69 backward and 0.42 to 0.49 sideways, on the floor 0.28 to 0.47 s after the push began. The body before it, as tall, with its foot evenly about the ankle, did 19, 19 and 20 of 20 and never fell. Now the foot reaches 56 mm behind the ankle and 195 ahead ([plan D-23](../plan/PLAN.md#3-decisions-that-block-everything-else)), which is the cause: with 85 mm behind the ankle the same body does it 17 times of 20 ([the heel](../hardware/mechanical/frame/README.md#the-heel)). Backward 0.4 m/s is held by one step in six draws of six. The knee turns at up to 112 rpm backward, past the 104.6 its module can give; its speed is held to 89.8, which needs a pack above 35 V. **Open**: whether the foot is to change, or the figure, or a better controller reaches 0.6 on this one. The [simulation's page](../hardware/simulation/README.md#how-it-catches-itself) has the rest.
+**The simulated step does not confirm it for the body of D-23** (2026-12-25). In twenty draws of the errors to each side one step was enough 14 times forward, 16 to the left and 17 backward; the body fell in four, none and two, and took a second step in the rest. The step is 0.37 to 0.50 m forward, 0.44 to 0.58 backward and 0.42 to 0.45 sideways, on the floor 0.29 to 0.44 s after the push began. The body before it, as tall, with its foot evenly about the ankle, did 19, 19 and 20 of 20 and never fell. The foot reaches 85 mm behind the ankle and 166 ahead (Plone, 2026-12-25, [plan D-23](../plan/PLAN.md#3-decisions-that-block-everything-else)); with the 56 mm first drawn, one step was enough backward only twice in 20 ([the heel](../hardware/mechanical/frame/README.md#the-heel)). Backward 0.5 m/s is held by one step in six draws of six. The knee turns at up to 101 rpm backward, just inside the 104.6 its module gives at 40.8 V, and above the 89.8 it was sized to, which need a pack above 35 V. **Open**: whether the figure is to change, or a better controller does it every time. The [simulation's page](../hardware/simulation/README.md#how-it-catches-itself) has the rest.
 
 What the simulation did, and what it rests on, is in [`hardware/simulation/`](../hardware/simulation/README.md).
 

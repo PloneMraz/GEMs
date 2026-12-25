@@ -1,0 +1,774 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Plone Mraz
+# SPDX-License-Identifier: Apache-2.0
+"""
+GEMs-v0's frame, part by part: where each module, bearing, rod, computer, fan and
+cell sits, what holds it, and how far each joint turns before two parts touch
+(plan M-2, decision D-23).
+
+    python3 hardware/mechanical/frame/frame.py            # what overlaps at rest, each joint's clear travel; needs numpy
+    python3 hardware/mechanical/frame/frame.py --outline  # and how far the frame stands out of the concept's outline
+
+Millimetres above the floor: x forward, y to the left, z up, feet flat, arms
+hanging straight. Left side; the right is its mirror. generate_frame.py builds
+the same list in FreeCAD.
+
+Modules, bearings, rods, cells and computers have their makers' sizes; a size
+marked "assumed" has none. Plates, tubes and brackets are illustration: they show
+where the structure can pass, not parts to make. No shell is here.
+"""
+
+from __future__ import annotations
+
+import argparse
+import math
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parent / "modules"), str(HERE.parents[1] / "electrical"), str(HERE.parents[2] / "scripts")]
+import bearings as br  # noqa: E402
+
+BOX, CYL, TUBE, BAR = "box", "cyl", "tube", "bar"
+
+# -- the joints' places --------------------------------------------------------
+HIP = (0.0, 90.0, 918.0)
+KNEE_Z, ANKLE_Z = 494.0, 70.0
+SHOULDER = (0.0, 170.0, 1405.0)
+ELBOW_Z = 1140.0
+WRIST_PITCH_Z, WRIST_ROLL_Z = 934.0, 875.0
+TRUNK_ROLL_Z, TRUNK_PITCH_Z = 1092.0, 1194.0
+NECK_PITCH_Z = 1590.0
+FINGERTIP_Z = WRIST_ROLL_Z - 34.0 - 177.0        # the O6 below its mount
+
+# -- the ankle's linkage: one rod behind the leg -----------------------------------
+# SKF SA 10 C: eye 30 across, 9 wide, 18.3 kN static, tilt 12 deg. Half of the
+# static rating under a load that reverses, as SKF permits for the SA 8 C (catalogue read
+# 2026-12-25, tables of rod ends).
+EYE_W, EYE_D, ROD_R, STUD_R, STUD = 9.0, 30.0, 9.0, 5.0, 38.0      # the rod's half-width; the rod end's thread, and how far from the eye's middle the rod begins
+ROD_KN = 18.3 / 2
+ANKLE_R = 41.0
+CALF_MODULE = (0.0, 345.0)                       # x, z of the ankle pitch module's axis on the straight leg
+ANKLE_MID = 10.0                                 # deg, the middle of the ankle's travel: the arm square to the rod
+ANKLE_PLANES = (64.5, 7.0)                       # y of the rod's two eyes from the leg's middle
+
+HIP_SPACER = 3.5            # under the eyes of hip roll's rods: the rod, 15 across its corners, is wider than the eye and would meet the roll link
+
+LIMITS = {  # deg; signs of the left side in the URDF
+    "hip_roll": (-30, 45), "hip_pitch": (-120, 50), "hip_yaw": (-45, 45), "knee": (-60, 140),
+    "ankle_pitch": (-30, 50), "ankle_roll": (-20, 20),
+    "shoulder_pitch": (-180, 70), "shoulder_roll": (-40, 180), "shoulder_yaw": (-90, 90), "elbow": (-150, 50),
+    "wrist_yaw": (-90, 90), "wrist_pitch": (-70, 70), "wrist_roll": (-90, 90),
+    "trunk_roll": (-45, 45), "trunk_pitch": (-30, 60), "trunk_yaw": (-90, 90), "neck_yaw": (-75, 75), "neck_pitch": (-40, 40),
+}
+X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
+# link: parent, joint, a point of its axis, axis
+TREE = {
+    "pelvis": None,
+    "waist_roll": ("pelvis", "trunk_roll", (0, 0, TRUNK_ROLL_Z), X),
+    "waist_pitch": ("waist_roll", "trunk_pitch", (0, 0, TRUNK_PITCH_Z), Y),
+    "torso": ("waist_pitch", "trunk_yaw", (0, 0, 0), Z),
+    "neck": ("torso", "neck_yaw", (0, 0, 0), Z),
+    "head": ("neck", "neck_pitch", (0, 0, NECK_PITCH_Z), Y),
+}
+SIDE = {
+    "hip_roll": ("pelvis", "hip_roll", HIP, X),
+    "hip_pitch": ("hip_roll", "hip_pitch", HIP, Y),
+    "thigh": ("hip_pitch", "hip_yaw", HIP, Z),
+    "shank": ("thigh", "knee", (0, 90, KNEE_Z), Y),
+    "ankle": ("shank", "ankle_pitch", (0, 90, ANKLE_Z), Y),
+    "foot": ("ankle", "ankle_roll", (0, 90, ANKLE_Z), X),
+    "ankle_crank": ("shank", "ankle_pitch", (CALF_MODULE[0], 90, CALF_MODULE[1]), Y),
+    "shoulder": ("torso", "shoulder_pitch", SHOULDER, Y),
+    "arm_roll": ("shoulder", "shoulder_roll", SHOULDER, X),
+    "upper_arm": ("arm_roll", "shoulder_yaw", SHOULDER, Z),
+    "forearm": ("upper_arm", "elbow", (0, 170, ELBOW_Z), Y),
+    "wrist_yaw": ("forearm", "wrist_yaw", SHOULDER, Z),
+    "wrist_pitch": ("wrist_yaw", "wrist_pitch", (0, 170, WRIST_PITCH_Z), Y),
+    "hand": ("wrist_pitch", "wrist_roll", (0, 170, WRIST_ROLL_Z), X),
+}
+
+
+def pin(r, deg):
+    return r * math.cos(math.radians(deg)), r * math.sin(math.radians(deg))
+
+
+# A rod moves without turning: it follows its lower pin round the joint.
+# link: parent, joint, the joint's place, axis, the pin from it
+RODS = {
+    "ankle_rod": ("shank", "ankle_pitch", (0, 90, ANKLE_Z), Y, (pin(ANKLE_R, 180 + ANKLE_MID)[0], 0, pin(ANKLE_R, 180 + ANKLE_MID)[1])),
+    "hip_rod_a": ("pelvis", "hip_roll", HIP, X, None),
+    "hip_rod_b": ("pelvis", "hip_roll", HIP, X, None),
+}
+for _n, (_y, _z) in zip(("hip_rod_a", "hip_rod_b"), br.rod_eyes(0)):
+    RODS[_n] = RODS[_n][:4] + ((0, _y, _z),)
+SIDE["hip_crank"] = ("pelvis", "hip_roll", tuple(a + b for a, b in zip(HIP, br.ROLL_MODULE)), X)
+
+PARTS = []
+
+
+def add(name, link, cat, kind, *d, **k):
+    """cat: module, bearing, rod, crank, plate, cell, box, fan, sensor."""
+    PARTS.append(dict(name=name, link=link, cat=cat, kind=kind, d=d, **k))
+
+
+def cyl(name, link, cat, ax, lo, hi, r, c, **k):
+    """A cylinder along axis 0, 1 or 2 from lo to hi; c is its centre in the other two."""
+    add(name, link, cat, CYL, ax, float(lo), float(hi), float(r), c, **k)
+
+
+def tube(name, link, cat, ax, lo, hi, r, ri, c, **k):
+    add(name, link, cat, TUBE, ax, float(lo), float(hi), float(r), float(ri), c, **k)
+
+
+def box(name, link, cat, lo, hi, turn=0.0, about=None, **k):
+    """A box from lo to hi, turned `turn` rad about x through `about`."""
+    add(name, link, cat, BOX, tuple(map(float, lo)), tuple(map(float, hi)), turn, about, **k)
+
+
+def bar(name, link, cat, a, b, w, t, **k):
+    """A flat bar between two points, w wide along x and t thick; ends square."""
+    add(name, link, cat, BAR, tuple(map(float, a)), tuple(map(float, b)), float(w), float(t), **k)
+
+
+def module(name, link, typ, ax, centre, out):
+    """A joint module: its type, the axis it lies along, its middle, which way its output faces."""
+    od, l = SIZE[typ]
+    c = [centre[i] for i in range(3) if i != ax]
+    lo, hi = SLIM.get(typ, ((0, 0), (0, 0)))
+    if out < 0:
+        lo, hi = hi, lo
+    a, b = centre[ax] - l / 2, centre[ax] + l / 2
+    cyl(name, link, "module", ax, a + lo[0], b - hi[0], od / 2, tuple(c), typ=typ, centre=centre, out=out)
+    for n, p, q, e in (("lower end", a, a + lo[0], lo), ("upper end", b - hi[0], b, hi)):
+        if e[0]:
+            cyl(name + ", " + n, link, "module", ax, p, q, e[1], tuple(c), end=True)
+
+
+SIZE = {"EC-A10020-P2-24": (124.0, 85.0), "EC-A10020-P1-12": (124.0, 60.0), "EC-A4315-P2-36": (56.0, 69.5), "EC-A4310-P2-36": (56.0, 60.5),
+        "EC-A3814-H14-107": (53.0, 78.5), "SEAF70A16NG02": (78.0, 65.0)}
+
+
+# Where a module is slimmer than its envelope, read off its maker's drawing by
+# generate_modules.py: length and radius of the rear end, and of the output's.
+SLIM = {"EC-A10020-P2-24": ((15.5, 50.0), (3.5, 50.0)), "EC-A10020-P1-12": ((9.5, 40.0), (7.0, 43.0))}
+
+
+def ring(name, link, ax, lo, typ, c, house=0.0):
+    """A bearing, and round it `house` mm of the part that holds it."""
+    d, od, w = (br.BEARINGS.get(typ) or br.RINGS[typ])[:3]
+    tube(name, link, "bearing", ax, lo, lo + w, od / 2 + house, d / 2, c, typ=typ)
+    return lo + w
+
+
+def leg():
+    hy, hz = HIP[1], HIP[2]
+    # hip: bearings.py's own shapes
+    who = {"pelvis": "pelvis", "roll link": "hip_roll", "thigh": "hip_pitch"}
+    cat = lambda n: "bearing" if n.endswith(("bearing", "ring")) else "plate"
+    for n, link, kind, d in br.hip_parts():
+        if kind == br.BOX:
+            lo, hi, t = d
+            box("hip " + n, who[link], cat(n), tuple(a + b for a, b in zip(lo, HIP)), tuple(a + b for a, b in zip(hi, HIP)), t, HIP)
+        else:
+            ax, lo, hi, r, c = d
+            o = [HIP[i] for i in range(3) if i != ax]
+            inner = {"pitch ring": br.RINGS[br.PITCH][0] / 2, "yaw ring": br.RINGS[br.YAW][0] / 2}.get(n, br.BEARINGS[br.HIP][0] / 2 if "bearing" in n else None)
+            a = (ax, lo + HIP[ax], hi + HIP[ax], r)
+            typ = {"pitch ring": br.PITCH, "yaw ring": br.YAW}.get(n, br.HIP)
+            if inner:
+                tube("hip " + n, who[link], cat(n), *a, inner, (o[0] + c[0], o[1] + c[1]), typ=typ)
+            else:
+                cyl("hip " + n, who[link], cat(n), *a, (o[0] + c[0], o[1] + c[1]))
+    for s, x in (("front", br.LAYER - 8), ("rear", -br.HIP_X)):
+        cyl("hip roll shaft " + s, "hip_roll", "plate", 0, x, x + br.BEARINGS[br.HIP][2] + 8, 12.4, (hy, hz))
+    module("hip pitch", "hip_roll", "EC-A10020-P2-24", 1, (0, hy + br.PITCH_IN, hz), 1)
+    rm = tuple(a + b for a, b in zip(HIP, br.ROLL_MODULE))
+    module("hip roll", "pelvis", "EC-A10020-P2-24", 0, rm, -1)
+    module("hip yaw", "hip_pitch", "EC-A4315-P2-36", 2, (0, hy, hz - br.R0 - br.YAW_L / 2), -1)
+    tube("hip yaw sleeve", "hip_pitch", "plate", 2, hz + br.YAW_OUT + 6, hz - br.R0 - 2, br.SLEEVE[1], br.SLEEVE[0], (0, hy))
+    xe = -(br.LAYER + HIP_SPACER + br.EYE_W / 2)
+    for n, (y, z) in zip("ab", br.rod_eyes(0)):
+        for lk, o in (("hip_rod_" + n, HIP), ("hip_rod_" + n, rm)):
+            cyl("hip rod %s eye" % n, lk, "rod", 0, xe - br.EYE_W / 2, xe + br.EYE_W / 2, br.EYE_D / 2, (o[1] + y, o[2] + z))
+        add("hip rod " + n, "hip_rod_" + n, "rod", "rod", (xe, hy + y, hz + z), (xe, rm[1] + y, rm[2] + z), br.ROD_ACROSS / 2, 30.0)
+        add("hip rod %s threads" % n, "hip_rod_" + n, "rod", "rod", (xe, hy + y, hz + z), (xe, rm[1] + y, rm[2] + z), 4.0, 11.0)
+    a = br.tilt() - math.radians(br.ROLL_MID)
+    box("hip crank", "hip_crank", "crank", (-br.WEB[1], rm[1] - br.ARM - 12.5, rm[2] - 12.5), (-br.WEB[0], rm[1] + br.ARM + 12.5, rm[2] + 12.5), a, (0, rm[1], rm[2]))
+
+    # thigh
+    top = hz + br.YAW_TOP - br.RINGS[br.YAW][2] - 2.0          # under the yaw ring
+    y = lambda v: hy + v
+    cyl("yaw coupling", "thigh", "plate", 2, top - 1, hz + br.YAW_OUT - 1, 26.5, (0, hy))
+    box("thigh flange", "thigh", "plate", (-25, y(-52), top - 9), (68, y(52), top - 1.5))
+    box("thigh plate, rear", "thigh", "plate", (-25, y(-51), KNEE_Z + 63), (-20, y(51), top - 9))
+    for n, u, v in (("inner", -52, -42), ("outer", 42, 52)):
+        box("thigh rail, " + n, "thigh", "plate", (44, y(u), KNEE_Z + 63), (68, y(v), top - 9))
+    box("thigh floor", "thigh", "plate", (-25, y(-52), KNEE_Z + 63), (68, y(52), KNEE_Z + 68))
+    tube("knee housing plate", "thigh", "plate", 1, y(-34), y(-27.2), 62, 50.5, (0, KNEE_Z))     # on the module's rear bolts, round its slimmer end
+    box("knee housing plate, root", "thigh", "plate", (-25, y(-34), KNEE_Z + 58), (50, y(-27.2), KNEE_Z + 63))
+    box("leg fan", "thigh", "fan", (44, y(-40), KNEE_Z + 74), (69, y(40), KNEE_Z + 154), typ="fan 80 x 80 x 25")
+    block("pack, thigh", "thigh", (-18.5, y(-51), KNEE_Z + 69.5), (1, 2, 0), 12)
+    module("knee", "thigh", "EC-A10020-P2-24", 1, (0, hy, KNEE_Z), 1)
+
+    # shank
+    cx, cz = CALF_MODULE
+    cyl("knee hub", "shank", "plate", 1, y(43.5), y(51), 34, (0, KNEE_Z))
+    box("shank arm", "shank", "plate", (-10, y(43.5), 412), (34, y(51), KNEE_Z))
+    box("shank bridge", "shank", "plate", (4, y(-37), 412), (34, y(51), 419))
+    tube("calf housing plate", "shank", "plate", 1, y(-37), y(-31.2), 62, 50.5, (cx, cz))
+    box("calf housing plate, head", "shank", "plate", (4, y(-37), cz + 55), (48, y(-31.2), 419))
+    module("ankle pitch", "shank", "EC-A10020-P2-24", 1, (cx, y(-4), cz), 1)
+    box("shank flange", "shank", "plate", (-14, y(-37), 270), (48, y(20), 277))
+    box("calf housing plate, foot", "shank", "plate", (-10, y(-37), 270), (48, y(-31.2), 295))
+    box("shank tube", "shank", "plate", (-14, y(-17), 146), (14, y(17), 270))
+    for s in (1, -1):
+        box("ankle fork %+d" % s, "shank", "plate", (-17, y(min(s * 17, s * 29)), 95), (1, y(max(s * 17, s * 29)), 146))
+        ring("ankle bearing %+d" % s, "shank", 1, y(17 if s > 0 else -29), "6005", (0, ANKLE_Z), 2)
+        cyl("ankle shaft %+d" % s, "ankle", "plate", 1, y(min(s * 15, s * 29)), y(max(s * 15, s * 29)), 12.4, (0, ANKLE_Z))
+    ax, az = pin(ANKLE_R, 180 + ANKLE_MID)
+    up, dn = ANKLE_PLANES
+    cyl("ankle crank, disc on the output", "ankle_crank", "crank", 1, y(39), y(45), 31, (cx, cz))
+    bar("ankle crank arm", "ankle_crank", "crank", (cx, y(42), cz), (cx + ax, y(42), cz + az), 24, 6, across=True)
+    cyl("ankle crank pin", "ankle_crank", "crank", 1, y(42), y(up + 4.5), 5, (cx + ax, cz + az))
+    cyl("ankle rod eye, top", "ankle_rod", "rod", 1, y(up) - EYE_W / 2, y(up) + EYE_W / 2, EYE_D / 2, (cx + ax, cz + az))
+    cyl("ankle rod eye, foot", "ankle_rod", "rod", 1, y(dn) - EYE_W / 2, y(dn) + EYE_W / 2, EYE_D / 2, (ax, ANKLE_Z + az))
+    lo, hi = (ax, y(dn), ANKLE_Z + az), (cx + ax, y(up), cz + az)
+    add("ankle rod", "ankle_rod", "rod", "rod", lo, hi, ROD_R, STUD)
+    add("ankle rod's threads", "ankle_rod", "rod", "rod", lo, hi, STUD_R, 13.0)
+
+    # ankle and foot
+    box("ankle block", "ankle", "plate", (-14, y(-15), 56), (14, y(15), 84))
+    bar("ankle lever", "ankle", "crank", (0, y(-1.5), ANKLE_Z), (ax, y(-1.5), ANKLE_Z + az), 24, 8, across=True)
+    cyl("ankle pin", "ankle", "crank", 1, y(-4), y(dn + 4.5), 5, (ax, ANKLE_Z + az))
+    box("ankle roll hub", "ankle", "plate", (14, y(-14), 56), (26.3, y(14), 84))
+    cyl("ankle roll flange", "ankle", "plate", 0, 26.3, 28, 29.5, (hy, ANKLE_Z))
+    ring("ankle roll ring", "foot", 0, 28.5, br.YAW, (hy, ANKLE_Z), 3)
+    cyl("ankle roll coupling", "ankle", "plate", 0, 28, 42.5, 26.5, (hy, ANKLE_Z))
+    module("ankle roll", "foot", "EC-A4315-P2-36", 0, (43.0 + 34.75, hy, ANKLE_Z), -1)
+    tube("ankle roll sleeve", "foot", "plate", 0, 44, 113, 31, 28.5, (hy, ANKLE_Z))
+    box("sole plate", "foot", "plate", (-56, y(-45), 8), (195, y(45), 14))
+    box("ring foot", "foot", "plate", (28.5, y(-40), 14), (41.5, y(40), 24))
+    box("module foot, front", "foot", "plate", (100, y(-28), 14), (112, y(28), 41))
+    box("module foot, rear", "foot", "plate", (46, y(-28), 14), (56, y(28), 41))
+    box("force sensing under the sole", "foot", "sensor", (-56, y(-45), 3), (195, y(45), 7.5), note="assumed thickness")
+
+
+def arm():
+    sy, sz = SHOULDER[1], SHOULDER[2]
+    y = lambda v: sy + v
+    module("shoulder pitch", "torso", "EC-A10020-P1-12", 1, (0, y(-70), sz), 1)
+    cyl("shoulder hub", "shoulder", "plate", 1, y(-39), y(-31.5), 23, (0, sz))
+    tube("shoulder roll sleeve", "shoulder", "plate", 0, -34, 28, 31, 28.5, (sy, sz))
+    module("shoulder roll", "shoulder", "EC-A4315-P2-36", 0, (0, sy, sz), 1)
+    cyl("shoulder roll journal", "shoulder", "plate", 0, -46, -35, 12.4, (sy, sz))
+    ring("shoulder roll bearing", "arm_roll", 0, -46, "61905", (sy, sz), 3)
+    b0, b1 = sz - 34.5, sz - 40.0
+    box("shoulder yoke, front", "arm_roll", "plate", (36, y(-20), b1), (42, y(20), sz + 20))
+    box("shoulder yoke, rear", "arm_roll", "plate", (-46, y(-16), b1), (-37, y(16), sz - 20))
+    box("shoulder yoke, top of the arm", "arm_roll", "plate", (-46, y(-20), b1), (42, y(20), b0))
+    ym = b1 - 1.0 - 34.75
+    module("shoulder yaw", "arm_roll", "EC-A4315-P2-36", 2, (0, sy, ym), -1)
+    yo = ym - 34.75
+    for n, x in (("front", 28.5), ("rear", -32.5)):
+        box("upper arm rail, " + n, "arm_roll", "plate", (x, y(-14), yo - 10), (x + 4, y(16), b1))
+    tube("upper arm sleeve", "arm_roll", "plate", 2, yo - 32, yo - 6, 31, 28.5, (0, sy))
+    tube("upper arm collar", "arm_roll", "plate", 2, yo - 8, yo - 4, 32.5, 28.5, (0, sy))
+    ring("shoulder yaw bearing", "arm_roll", 2, yo - 32, "61905", (0, sy), 7.5)
+    cyl("shoulder yaw shaft", "upper_arm", "plate", 2, yo - 34, yo - 0.5, 12.4, (0, sy))
+    cyl("upper arm tube", "upper_arm", "plate", 2, ELBOW_Z + 31, yo - 34, 22, (0, sy))
+    ec = -3.0
+    module("elbow", "upper_arm", "EC-A4315-P2-36", 1, (0, y(ec), ELBOW_Z), 1)
+    tube("elbow sleeve", "upper_arm", "plate", 1, y(ec - 34), y(ec + 28), 31, 28.5, (0, ELBOW_Z))
+    eo = ec + 34.75
+    cyl("elbow hub", "forearm", "plate", 1, y(eo + 1), y(eo + 6), 20, (0, ELBOW_Z))
+    box("forearm arm", "forearm", "plate", (-16, y(eo + 1), 1042), (16, y(eo + 6), ELBOW_Z))
+    wy = 968.0
+    module("wrist yaw", "forearm", "EC-A4310-P2-36", 2, (0, sy, wy + 30.25), -1)
+    box("forearm top", "forearm", "plate", (-16, y(-20), 1031), (16, y(eo + 6), 1042))
+    tube("forearm sleeve", "forearm", "plate", 2, wy + 6, 1031, 31, 28.5, (0, sy))
+    cyl("wrist hub", "wrist_yaw", "plate", 2, 962.8, wy - 0.5, 18, (0, sy))
+    module("wrist pitch", "wrist_yaw", "EC-A4310-P2-36", 1, (0, sy, WRIST_PITCH_Z), 1)
+    box("wrist saddle", "wrist_yaw", "plate", (-14, y(-36), 962.8), (14, y(24), 966.5))
+    box("wrist saddle, end", "wrist_yaw", "plate", (-14, y(-36), 934), (14, y(-31), 962.8))
+    box("wrist arm", "wrist_pitch", "plate", (-36, y(31.3), 898), (13, y(36), 948))
+    box("wrist arm, turn", "wrist_pitch", "plate", (-36, y(8), 898), (-31, y(36), 905))
+    box("wrist arm, foot", "wrist_pitch", "plate", (-36, y(-14), 861), (-31, y(14), 905))
+    module("wrist roll", "wrist_pitch", "EC-A4310-P2-36", 0, (0, sy, WRIST_ROLL_Z), 1)
+    m = WRIST_ROLL_Z - 34.0
+    box("hand mount, front", "hand", "plate", (31.3, y(-14), m), (36, y(14), WRIST_ROLL_Z + 12))
+    box("hand mount", "hand", "plate", (-22, y(-18), m), (36, y(18), m + 5))
+    box("hand", "hand", "box", (-38, y(-20), m - 177), (38, y(20), m), typ="Linker Hand O6", note="its envelope held open, without the thumb")
+
+
+def trunk():
+    # pelvis
+    module("trunk roll", "pelvis", "SEAF70A16NG02", 0, (56.5, 0, TRUNK_ROLL_Z), -1)
+    ring("waist roll bearing, front", "pelvis", 0, 4, "61905", (0, TRUNK_ROLL_Z), 2)
+    ring("waist roll bearing, rear", "pelvis", 0, -60, "61905", (0, TRUNK_ROLL_Z), 2)
+    cyl("waist roll hub", "waist_roll", "plate", 0, 21, 23.5, 30, (0, TRUNK_ROLL_Z))
+    cyl("waist roll shaft", "waist_roll", "plate", 0, -74, 21, 12.4, (0, TRUNK_ROLL_Z))
+    box("pelvis plate, front", "pelvis", "plate", (24, -39, 993), (30, 39, 1050))
+    box("pelvis web, front", "pelvis", "plate", (4, -14, 993), (13, 14, 1068))
+    box("pelvis web, rear", "pelvis", "plate", (-60, -14, 993), (-51, 14, 1068))
+    # waist: the pitch module 6 mm to the right, its fuller half being the left one, so that the trunk leans as far either way
+    o = -6.0
+    box("waist back plate, foot", "waist_roll", "plate", (-74, -17, 1076), (-67, 17, 1130))
+    box("waist back plate", "waist_roll", "plate", (-74, o - 50, 1130), (-67, o + 42, 1222))
+    module("trunk pitch", "waist_roll", "EC-A10020-P2-24", 1, (0, o, TRUNK_PITCH_Z), 1)
+    box("waist ear, rear", "waist_roll", "plate", (-74, o - 50, 1160), (40, o - 43.5, 1222))
+    cyl("trunk pitch journal", "waist_roll", "plate", 1, o - 61, o - 50, 12.4, (0, TRUNK_PITCH_Z))
+    ring("trunk pitch bearing", "waist_pitch", 1, o - 61, "61905", (0, TRUNK_PITCH_Z), 4)
+    box("waist arm, output", "waist_pitch", "plate", (-26, o + 43.5, 1168), (26, o + 50, 1265))
+    box("waist arm, bearing", "waist_pitch", "plate", (-26, o - 61, 1218), (26, o - 52, 1265))
+    box("waist arm, bearing's sides", "waist_pitch", "plate", (-26, o - 67, 1172), (26, o - 62, 1265))
+    box("waist top plate", "waist_pitch", "plate", (-34, o - 67, 1258), (34, o + 50, 1265))
+    # yaw
+    module("trunk yaw", "waist_pitch", "EC-A4315-P2-36", 2, (0, 0, 1266 + 34.75), 1)
+    tube("trunk yaw sleeve", "waist_pitch", "plate", 2, 1265, 1282, 34.8, 28.5, (0, 0))
+    ring("trunk yaw ring", "torso", 2, 1267, br.PITCH, (0, 0), 4)
+    cyl("trunk yaw hub", "torso", "plate", 2, 1336, 1340, 26, (0, 0))
+    # chest
+    box("chest floor, front", "torso", "plate", (54, -70, 1267), (90, 70, 1273))
+    box("chest floor, rear", "torso", "plate", (-78, -70, 1267), (-54, 70, 1273))
+    for s in (1, -1):
+        box("chest floor, side %+d" % s, "torso", "plate", (-78, min(s * 54, s * 71), 1267), (78, max(s * 54, s * 71), 1273))
+        box("chest side plate %+d" % s, "torso", "plate", (-60, min(s * 64, s * 69), 1273), (60, max(s * 64, s * 69), 1467))
+    box("chest top plate", "torso", "plate", (-45, -69, 1461), (45, 69, 1467))
+    box("chest yaw bridge", "torso", "plate", (-60, -64, 1336), (60, 64, 1340))
+    # neck
+    module("neck yaw", "torso", "EC-A3814-H14-107", 2, (0, 0, 1479 + 39.25), 1)
+    tube("neck sleeve", "torso", "plate", 2, 1467, 1535, 30, 27, (0, 0))
+    cyl("neck hub", "neck", "plate", 2, 1558.5, 1562, 18, (0, 0))
+    module("neck pitch", "neck", "EC-A3814-H14-107", 1, (0, 0, NECK_PITCH_Z), 1)
+    box("neck cradle", "neck", "plate", (-16, -45, 1559), (16, 32, 1562.5))
+    box("neck cradle, end", "neck", "plate", (-16, -45, 1562), (16, -40, 1600))
+    # head
+    box("head arm", "head", "plate", (-18, 40, 1578), (18, 45, 1630))
+    box("head floor", "head", "plate", (-60, -62, 1625), (100, 62, 1630))
+
+
+# -- the pack ---------------------------------------------------------------------------
+# Amprius SA03, 139.0 x 52.5 x 6.32 mm at 30% charge; in the pack 139.6 x 54.0 on a pitch of 8 (pack.csv's); walls of 3 mm
+CELL, PITCH, WALL = (139.6, 54.0, 7.07), 8.0, 3.0
+BLOCKS = []
+
+
+def block(name, link, lo, axes, n):
+    """n cells in a walled box from `lo`; axes: along which of x, y, z they are stacked, long, wide."""
+    d = [0.0, 0.0, 0.0]
+    st, ln, wd = axes
+    d[st], d[ln], d[wd] = n * PITCH + 2 * WALL, CELL[0] + 2 * WALL, CELL[1] + 2 * WALL
+    box(name, link, "pack", lo, tuple(a + b for a, b in zip(lo, d)), cells=n)
+    BLOCKS.append(dict(name=name, link=link, lo=lo, size=tuple(d), axes=axes, n=n))
+
+
+def boxes():
+    """The pack in the chest, computers, power parts, fans, the head's contents. The makers' sizes, but where `note` says assumed."""
+    block("pack, chest middle", "torso", (-60.5, -59, 1342), (1, 0, 2), 14)
+    for s in (1, -1):
+        block("pack, chest side %+d" % s, "torso", (-60, 69.5 if s > 0 else -115.5, 1275.5), (1, 0, 2), 5)
+    T, H, V, A = "torso", "head", "pelvis", "assumed size"
+    box("BMS", T, "box", (88, -90.5, 1283), (126, 90.5, 1385), typ="Orion Jr 2")
+    box("OBC and carrier", T, "box", (128.5, -54.5, 1288), (153.5, 54.5, 1380), note=A)
+    box("compute module and carrier", T, "box", (-64, -46, 1404.5), (44, 46, 1459.5), note=A)
+    box("power board, front", T, "box", (36, -60, 1282), (85, 60, 1334), note=A)
+    box("power board, rear", T, "box", (-60, -60, 1282), (-37, 60, 1334), note=A)
+    for s in (1, -1):
+        box("fan, upper back %+d" % s, T, "fan", (-90, min(s * 2, s * 82), 1276), (-65, max(s * 2, s * 82), 1356), typ="fan 80 x 80 x 25")
+        box("fan, pelvis %+d" % s, V, "fan", (-116.5, min(s * 2, s * 82), 975), (-91.5, max(s * 2, s * 82), 1055), typ="fan 80 x 80 x 25")
+    box("fan, computers", T, "fan", (-91, -40, 1360), (-66, 40, 1440), typ="fan 80 x 80 x 25")
+    box("contactor and relays", V, "box", (50, 27, 1014), (104, 97, 1062), note=A)
+    box("CAN bridges", V, "box", (32, -118, 1010), (88, -18, 1045), note=A)
+    box("real-time PC", H, "box", (-46, -51, 1632), (56, 51, 1672), note=A)
+    box("router", H, "box", (-40, -51.7, 1674), (90.4, 51.7, 1716.6), typ="RUTC50")
+    box("depth camera", H, "sensor", (60, -62, 1632), (89, 62, 1668), typ="Gemini 335Lg")
+    box("reading camera", H, "sensor", (76, -40, 1612), (91, 40, 1622), note=A)
+    cyl("microphones", H, "sensor", 2, 1720, 1732, 35, (30, 0), note=A)
+    box("loudspeaker", H, "sensor", (55, -20, 1580), (80, 20, 1604), note=A)
+
+
+
+def everything():
+    if not PARTS:
+        trunk()
+        leg()
+        arm()
+        boxes()
+    out = []
+    for p in PARTS:
+        if p["link"] in SIDE or p["link"] in RODS or p["link"] == "pelvis" and p["name"].startswith("hip ") or p["name"].startswith("shoulder pitch"):
+            out += [dict(p, side="l"), dict(p, side="r")]
+        else:
+            out.append(dict(p, side=""))
+    return out
+
+
+# -- the concept's outline ---------------------------------------------------------------
+# Read off the turnaround (hardware/design/concept) at 1.75 m with the foot set flat:
+# height above the floor: across, front to back, mm. By eye for the trunk, by threshold elsewhere.
+CONCEPT = {
+    "leg": {102: (56, 78), 134: (54, 75), 165: (56, 78), 196: (64, 80), 227: (70, 86), 259: (78, 94), 290: (87, 103), 321: (96, 108), 353: (102, 112), 384: (102, 114),
+            415: (98, 111), 446: (94, 108), 478: (91, 108), 509: (93, 112), 540: (99, 112), 572: (103, 115), 603: (108, 120), 634: (115, 129), 665: (124, 141), 697: (133, 152), 728: (144, 162), 759: (153, 169)},
+    "trunk": {938: (349, 205), 995: (311, 203), 1033: (284, 192), 1072: (251, 176), 1110: (223, 160), 1157: (179, 145), 1225: (211, 190), 1275: (230, 205), 1340: (269, 239), 1397: (265, 194), 1436: (274, 144)},
+    "neck": {1483: (106, 97), 1508: (78, 91), 1533: (77, 90)},
+    "head": {1583: (120, 169), 1596: (152, 167), 1621: (163, 170), 1646: (153, 191), 1683: (155, 183)},
+}
+ARM_DRAWN = {SHOULDER[2] - 120: (66, 83), ELBOW_Z: (75, 65), WRIST_PITCH_Z + 65: (62, 62), WRIST_PITCH_Z: (50, 52)}      # upper arm, elbow, forearm, wrist; by eye
+SHOULDERS_DRAWN = 367
+COVER = 5.0               # mm a side, the shell of 1.8 and the foam of 3.18 over it
+
+
+def between(d, z):
+    k = sorted(d)
+    z = min(max(z, k[0]), k[-1])
+    i = max(j for j in range(len(k) - 1) if k[j] <= z)
+    t = (z - k[i]) / (k[i + 1] - k[i])
+    return tuple(a + (b - a) * t for a, b in zip(d[k[i]], d[k[i + 1]]))
+
+
+def outline(b):
+    """Region, height, the frame with its cover across and front to back, the drawing's, and the part furthest out each way."""
+    np = _np()
+    w = b.at({})
+    region = lambda l: "leg" if l in ("thigh", "shank", "knee", "ankle", "ankle_crank", "ankle_rod", "hip_pitch") else "head" if l == "head" else "neck" if l == "neck" else "arm" if l in ARM_LINKS else "trunk"
+    pts = {}
+    for i, p in enumerate(b.parts):
+        if p["side"] == "r" and region(p["link"]) in ("leg", "arm"):
+            continue
+        c, a = w[i]
+        q = b.data[i][3] @ a.T + c
+        g = "neck" if p["name"].startswith("neck") and p["link"] != "head" and "pitch" not in p["name"] and "cradle" not in p["name"] else region(p["link"])
+        pts.setdefault(g, []).append((q, np.full(len(q), i)))
+    out = []
+    q, n = (np.concatenate(v) for v in zip(*pts["arm"]))
+    for z, c in ARM_DRAWN.items():
+        k = np.abs(q[:, 2] - z) <= 12
+        e = [(q[k][:, a].max() - q[k][:, a].min() + 2 * COVER) for a in (1, 0)]
+        f = [b.parts[int(n[k][int(fn(q[k][:, a]))])]["name"] for a in (1, 0) for fn in (np.argmin, np.argmax)]
+        out.append(("arm", z, e, c, f, (q[k][:, 0].min(), q[k][:, 0].max(), q[k][:, 1].min(), q[k][:, 1].max())))
+    k = q[:, 2] > SHOULDER[2] - 40
+    wide = 2 * q[k][:, 1].max() + 2 * COVER
+    shoulders = "  shoulders %.0f across, drawn %d: x%.2f" % (wide, SHOULDERS_DRAWN, wide / SHOULDERS_DRAWN)
+    for g, t in CONCEPT.items():
+        q, n = (np.concatenate(v) for v in zip(*pts[g]))
+        for z in range(int(min(t)), int(max(t)) + 1, 20):
+            k = np.abs(q[:, 2] - z) <= 10
+            if not k.any():
+                continue
+            e = [(q[k][:, a].max() - q[k][:, a].min() + 2 * COVER) for a in (1, 0)]
+            f = [b.parts[int(n[k][int(fn(q[k][:, a]))])]["name"] for a in (1, 0) for fn in (np.argmin, np.argmax)]
+            out.append((g, z, e, between(t, z), f, (q[k][:, 0].min(), q[k][:, 0].max(), q[k][:, 1].min(), q[k][:, 1].max())))
+    return shoulders, out
+
+
+# -- how the links move ------------------------------------------------------------
+
+def _np():
+    import numpy as np
+    return np
+
+
+def turn(axis, deg):
+    np = _np()
+    a = math.radians(deg)
+    x, y, z = axis
+    k = np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]], float)
+    return np.eye(3) + math.sin(a) * k + (1 - math.cos(a)) * k @ k
+
+
+def pose(q):
+    """Link -> 4x4, for the left side's links and the trunk's, q in deg by joint."""
+    np = _np()
+    out = {"pelvis": np.eye(4)}
+
+    def get(n):
+        if n in out:
+            return out[n]
+        if n in RODS:
+            par, j, o, ax, p = RODS[n]
+            m = np.eye(4)
+            m[:3, 3] = turn(ax, q.get(j, 0)) @ np.array(p, float) - p
+        else:
+            par, j, o, ax = (TREE.get(n) or SIDE.get(n))
+            r = turn(ax, q.get(j, 0))
+            m = np.eye(4)
+            m[:3, :3], m[:3, 3] = r, np.array(o, float) - r @ np.array(o, float)
+        out[n] = get(par) @ m
+        return out[n]
+    for n in (*TREE, *SIDE, *RODS):
+        get(n)
+    return out
+
+
+def frame_of(p):
+    """A part's own axes: origin, 3x3 whose columns are they, and in them its half sizes or radii."""
+    np = _np()
+    k, d = p["kind"], p["d"]
+    if k == BOX:
+        lo, hi, t, about = d
+        c = (np.array(lo) + hi) / 2
+        r = np.eye(3)
+        if t:
+            r = turn(X, math.degrees(t))
+            c = np.array(about) + r @ (c - about)
+        return c, r, ("box", (np.array(hi) - lo) / 2)
+    if k in (CYL, TUBE):
+        ax, lo, hi, r = d[:4]
+        c = list(d[-1])
+        c.insert(ax, (lo + hi) / 2)
+        m = np.eye(3)[:, [(ax + 1) % 3, (ax + 2) % 3, ax]]
+        return np.array(c, float), m, ("cyl", r, (hi - lo) / 2, d[4] if k == TUBE else 0.0)
+    a, b = np.array(d[0], float), np.array(d[1], float)
+    v, l = b - a, np.linalg.norm(b - a)
+    z = v / l
+    if k == "rod":
+        x = np.cross(z, [0, 1.0, 0]) if abs(z[1]) < 0.9 else np.array([1.0, 0, 0])
+        x /= np.linalg.norm(x)
+        return (a + b) / 2, np.stack([x, np.cross(z, x), z], 1), ("cyl", d[2], l / 2 - d[3], 0.0)
+    w, t = d[2], d[3]
+    if p.get("across"):                 # a crank arm, thin along y, rounded ends read as square ones
+        y = np.array([0, 1.0, 0])
+        x = np.cross(y, z)
+        return (a + b) / 2, np.stack([x, y, z], 1), ("box", np.array([w / 2, t / 2, l / 2 + w / 2 * 0.8]))
+    x = np.array([1.0, 0, 0]) - z[0] * z
+    x /= np.linalg.norm(x)
+    return (a + b) / 2, np.stack([x, np.cross(z, x), z], 1), ("box", np.array([w / 2, t / 2, l / 2]))
+
+
+def distance(s, p):
+    """From the points p, in the part's own axes, to it; negative inside."""
+    np = _np()
+    if s[0] == "box":
+        q = np.abs(p) - s[1]
+        return np.linalg.norm(np.maximum(q, 0), axis=1) + np.minimum(q.max(1), 0)
+    _, r, h, ri = s
+    rad = np.hypot(p[:, 0], p[:, 1])
+    q = np.maximum(rad - r, ri - rad) if ri else rad - r
+    z = np.abs(p[:, 2]) - h
+    return np.hypot(np.maximum(q, 0), np.maximum(z, 0)) + np.minimum(np.maximum(q, z), 0)
+
+
+def surface(s, st=5.0):
+    np = _np()
+    if s[0] == "box":
+        g = [np.linspace(-v, v, max(2, int(2 * v / st) + 2)) for v in s[1]]
+        p = np.array(np.meshgrid(*g)).reshape(3, -1).T
+        return p[(np.abs(np.abs(p) - s[1]) < 1e-9).any(1)]
+    _, r, h, ri = s
+    n = max(16, int(2 * math.pi * r / st))
+    a = np.linspace(0, 2 * math.pi, n, endpoint=False)
+    zs = np.linspace(-h, h, max(2, int(2 * h / st) + 2))
+    rows = [(z, r) for z in zs] + [(z, q) for z in (-h, h) for q in np.arange(ri, r, st)] + ([(z, ri) for z in zs] if ri else [])
+    return np.concatenate([np.stack([q * np.cos(a), q * np.sin(a), np.full(n, z)], 1) for z, q in rows])
+
+
+class Body:
+    """Every part once per side, ready to be posed."""
+
+    def __init__(self, parts=None):
+        np = _np()
+        self.parts = parts or everything()
+        self.data = []
+        for p in self.parts:
+            c, r, s = frame_of(p)
+            v = s[1] if s[0] == "box" else np.array([s[1], s[1], s[2]])
+            self.data.append((c, r, s, surface(s), float(np.linalg.norm(v))))
+
+    def at(self, ql, qr=None):
+        """World origin and axes of every part; the right side is the mirror of its own pose."""
+        np = _np()
+        m = np.diag([1.0, -1, 1])
+        pl = pose(ql)
+        tr = pl["torso"]
+        pr = pose({**(ql if qr is None else qr), **{k: 0 for k in ("trunk_roll", "trunk_pitch", "trunk_yaw")}})
+        out = []
+        for p, (c, r, *_ ) in zip(self.parts, self.data):
+            if p["side"] != "r":
+                t = pl[p["link"]]
+                out.append((t[:3, :3] @ c + t[:3, 3], t[:3, :3] @ r))
+            else:
+                t = pr[p["link"]]
+                o, a = m @ (t[:3, :3] @ c + t[:3, 3]), m @ t[:3, :3] @ r
+                if p["link"] == "torso" or p["link"] in ARM_LINKS:
+                    o, a = tr[:3, :3] @ o + tr[:3, 3], tr[:3, :3] @ a
+                out.append((o, a))
+        return out
+
+    def gap(self, i, j, w, stop=1e9):
+        """The least distance between two posed parts, by points of each surface on the other."""
+        (ci, ri), (cj, rj) = w[i], w[j]
+        np = _np()
+        if np.linalg.norm(ci - cj) > self.data[i][4] + self.data[j][4] + stop:
+            return 1e9
+        a = distance(self.data[j][2], (self.data[i][3] @ ri.T + ci - cj) @ rj).min()
+        b = distance(self.data[i][2], (self.data[j][3] @ rj.T + cj - ci) @ ri).min()
+        return float(min(a, b))
+
+
+ARM_LINKS = ("shoulder", "arm_roll", "upper_arm", "forearm", "wrist_yaw", "wrist_pitch", "hand")
+FIT = ("shaft", "journal", "coupling", "pin", "hub", "disc")       # parts that sit in a bearing, an eye or a bolted joint and are meant to touch
+
+
+def touching(a, b):
+    """Pairs that are one joint: a shaft in its bearing, a pin in its eye, parts of one bracket."""
+    na, nb = a["name"], b["name"]
+    if a["side"] and b["side"] and a["side"] != b["side"]:
+        return False
+    if a["link"] == b["link"]:
+        return a["cat"] == b["cat"] == "module" and na.split(",")[0] == nb.split(",")[0] or {a["cat"], b["cat"]} <= {"plate", "crank", "bearing", "module"} and ("plate" in (a["cat"], b["cat"]) or "crank" in (a["cat"], b["cat"])) or a["cat"] == b["cat"] == "rod"
+    pair = lambda x, y: (x in na and y in nb) or (x in nb and y in na)
+    return pair("pin", "eye") or pair("shaft", "bearing") or pair("shaft", "bracket") or pair("journal", "bearing")
+
+
+def clashes(body, w, tol=0.5, moved=None):
+    out = []
+    n = len(body.parts)
+    for i in range(n):
+        for j in range(i + 1, n):
+            a, b = body.parts[i], body.parts[j]
+            if moved is not None and moved[i] == moved[j]:
+                continue
+            if a["side"] == b["side"] == "r" and moved is not None:
+                continue
+            if touching(a, b):
+                continue
+            g = body.gap(i, j, w, 1.0)
+            if g < -tol:
+                out.append((round(g, 1), a["side"] + " " + a["name"], b["side"] + " " + b["name"]))
+    return sorted(out)
+
+
+REST = {"shoulder_roll": 7.0}         # the arms hang a little out, as the concept draws them
+
+
+# Where the other joints stand while one turns, so that a limb is not stopped by the body beside it.
+CLEAR = {"hip_roll": {"hip_roll": 30.0, "shoulder_roll": 60.0}, "hip_yaw": {"hip_roll": 20.0, "shoulder_roll": 45.0}, "hip_pitch": {"shoulder_roll": 45.0},
+         "wrist_roll": {"shoulder_roll": 45.0}, "wrist_yaw": {"shoulder_roll": 45.0}, "wrist_pitch": {"shoulder_roll": 45.0},
+         "shoulder_yaw": {"shoulder_roll": 45.0}, "shoulder_roll": {"shoulder_pitch": -60.0}, "trunk_roll": {"shoulder_roll": 45.0}, "trunk_yaw": {"shoulder_roll": 45.0}, "trunk_pitch": {"shoulder_roll": 45.0}}
+
+
+def travel(body, joint, base=None, step=5):
+    """How far one joint turns from rest before two parts touch, both ways, and which."""
+    base = dict(REST, **(CLEAR.get(joint, {}) if base is None else base))
+    lo, hi = LIMITS[joint]
+    par = {**TREE, **SIDE, **{k: v[:4] for k, v in RODS.items()}}
+
+    def moves(link):
+        while link and link != "pelvis":
+            if par[link][1] == joint:
+                return True
+            link = par[link][0]
+        return False
+    trunk_joint = joint in {v[1] for v in TREE.values() if v}
+    mv = []
+    for p in body.parts:
+        m = moves(p["link"])
+        if p["side"] == "r" and not trunk_joint:
+            m = False
+        mv.append(p["link"] if m and False else m)
+    # parts of the same moving set never change place, but links driven by one joint through two bodies do
+    key = []
+    for p, m in zip(body.parts, mv):
+        if not m:
+            key.append("still")
+        elif p["link"] in RODS or p["link"].endswith("crank"):
+            key.append(p["link"])
+        else:
+            key.append("moves")
+    out = []
+    for end, way in ((lo, -1), (hi, 1)):
+        res = (end, "")
+        q0 = base.get(joint, 0)
+        a = q0
+        while (a - end) * way < 0:
+            a = max(min(a + way * step, max(lo, hi)), min(lo, hi))
+            q = dict(base, **{joint: a})
+            c = clashes(body, body.at(q, base if not trunk_joint else q), moved=key)
+            if c:
+                res = (a - way * step, "%s / %s (%.1f)" % (c[0][1], c[0][2], c[0][0]))
+                break
+        out.append(res)
+    return out
+
+
+def loads():
+    """What the parts this frame adds carry: name, kN or Nm asked, rated, the least ratio wanted."""
+    import gems_budget as gb
+    asz = gb.sizing("v0")
+    kg = asz.REF_MASS
+    need = {r[0]: r[2] for r in asz.torque_table(kg)}
+    ground = kg * br.G * br.GRF_BW / 1000.0
+    c, m = math.cos(math.radians(40.0)), math.cos(0.0)
+    rod = need["ankle_pitch"] / ANKLE_R / c
+    mid = need["ankle_pitch"] / ANKLE_R / m
+    arm_f = (ANKLE_PLANES[0] - 38.5)                       # mm from the calf module's output to the rod
+    b = lambda n: (br.BEARINGS.get(n) or br.RINGS.get(n))[3]
+    dp = lambda n: br.RINGS[n][4]
+    one = lambda f, nm, a, l: f * a / l + nm / l            # two bearings l mm apart, the force a from the far one
+    return [
+        ("ankle rod end SA 10 C, at the ends of the travel, kN", rod, ROD_KN, 1.0),
+        ("ankle pitch's bearing 6005: ground, rod, ankle roll, kN", (ground + mid) / 2 + need["ankle_roll"] / 46.0, b("6005"), 1.5),
+        ("calf module's own bearing, force and bending as shares", mid / 6.76 + mid * arm_f / 300.0, 1.0, 1.0),
+        ("the same at the ends of the travel", rod / 6.76 + rod * arm_f / 300.0, 1.0, 1.0),
+        ("ankle roll's ring RB6013: ground, ankle pitch, kN", ground + 2 * need["ankle_pitch"] / dp("RB6013"), b("RB6013"), 2.0),
+        ("waist roll's bearing 61905: trunk pitch, 45 kg above, kN", one(45 * br.G / 1000, need["trunk_pitch"], 40, 64), b("61905"), 1.5),
+        ("waist yaw's ring RB7013: trunk pitch and roll, kN", 2 * math.hypot(need["trunk_pitch"], need["trunk_roll"]) / dp("RB7013") + 0.45, b("RB7013"), 2.0),
+        ("shoulder roll's bearing 61905: shoulder pitch, kN", need["shoulder_pitch"] / 64, b("61905"), 1.5),
+        ("shoulder yaw module's own, 1.89 kN: shoulder roll over 40 mm", need["shoulder_roll"] / 40, 1.89, 1.0),
+        ("elbow module's own bearing, bending, Nm", need["elbow"], 28.0, 1.0),
+    ]
+
+
+# Postures the simulated body takes, deg: what one joint at a time does not show.
+POSTURES = {
+    "deep squat": dict(hip_pitch=-115, knee=140, ankle_pitch=-25, trunk_pitch=30, shoulder_pitch=-60, shoulder_roll=15),
+    "sitting": dict(hip_pitch=-90, knee=90, shoulder_pitch=-20, shoulder_roll=20, elbow=-60),
+    "a crate before the chest": dict(shoulder_pitch=-35, shoulder_roll=5, shoulder_yaw=-15, elbow=-70, trunk_pitch=-5),
+    "hands together before the chest": dict(shoulder_pitch=-45, shoulder_roll=0, shoulder_yaw=-10, elbow=-80),
+    "reaching up": dict(shoulder_pitch=-170, shoulder_roll=10),
+    "leaning and turning": dict(trunk_roll=20, trunk_pitch=20, trunk_yaw=45, shoulder_roll=30),
+    "legs apart": dict(hip_roll=30, hip_pitch=-60, knee=60, shoulder_roll=40),
+}
+
+
+def _one(joint):
+    return travel(Body(), joint)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
+    ap.add_argument("--joints", nargs="*", help="only these")
+    ap.add_argument("--loads", action="store_true", help="what the added bearings and the rod carry")
+    ap.add_argument("--outline", action="store_true", help="the frame against the concept's outline")
+    a = ap.parse_args()
+    b = Body()
+    if a.outline:
+        print("the frame with %.0f mm of cover a side, over the drawing's: across, front to back" % COVER)
+        wide, found = outline(b)
+        print(wide)
+        for g, z_, e, c, f, x in found:
+            print("  %-6s %5d  %3.0f x %3.0f  drawn %3.0f x %3.0f  x%.2f x%.2f  %s / %s | %s / %s  x %.0f..%.0f y %.0f..%.0f" % (g, z_, *e, *c, e[0] / c[0], e[1] / c[1], *f, *x))
+        return
+    w = b.at(REST)
+    z = clashes(b, w)
+    print("%d parts; overlaps at rest: %d" % (len(b.parts), len(z)))
+    for c in z:
+        print("  %6.1f  %-36s %s" % c)
+    for n, q in POSTURES.items():
+        z = clashes(b, b.at(q))
+        print("  %-32s %s" % (n, "clear" if not z else "%d overlaps, worst %.1f: %s / %s" % (len(z), *z[0])))
+    if a.loads:
+        for n, x, y, k in loads():
+            print("  %-62s %6.2f of %6.2f  %.2f times, %.1f wanted%s" % (n, x, y, y / x, k, "" if y / x >= k else "   SHORT"))
+        return
+    js = a.joints if a.joints is not None else list(LIMITS)
+    import concurrent.futures as cf
+    with cf.ProcessPoolExecutor(min(6, len(js) or 1)) as pool:
+        found = list(pool.map(_one, js))
+    for j, ((lo, wl), (hi, wh)) in zip(js, found):
+        print("  %-15s asked %4d..%4d  clear %4d..%4d  %s" % (j, *LIMITS[j], lo, hi, "; ".join(x for x in (wl, wh) if x)))
+
+
+if __name__ == "__main__":
+    main()

@@ -148,7 +148,7 @@ One directory per group, and the body's three design disciplines nest under `har
 | ✅ | Actuator torque density reconciled with `f_act` — peak over module mass, a bought module declared at each joint since 2026-11-23, the basis declared, the trunk sized from measured human strength, the arms from a declared 15 kg payload; `f_act` split into its scaling and fixed parts |
 | ✅ | Work plan to a complete design — decisions, packages, firmware and software task lists ([`plan/`](plan/PLAN.md)) |
 | ◐ | EBOM, MBOM and SBOM — 217 part numbers for GEMs-v0 and 238 for GEMs-v1, 58 and 59 routings, CycloneDX SBOM; sources and prices filled only where verified ([`hardware/bom/`](hardware/bom/)) |
-| ◐ | Mechanical CAD — the skeleton, the joint modules and the pack laid out, the leg's linkages, bearings and joinings as illustration; no structure, no part drawings ([`hardware/mechanical/`](hardware/mechanical/)) |
+| ◐ | Mechanical CAD — the skeleton, the joint modules and the pack laid out, the leg's linkages, bearings and joinings as illustration; GEMs-v0's whole frame laid out, every part in its place ([`frame/`](hardware/mechanical/frame/README.md)); no structure, no part drawings ([`hardware/mechanical/`](hardware/mechanical/)) |
 | 🔜 | Electrical schematics |
 
 ---

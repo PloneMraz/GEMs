@@ -1,0 +1,86 @@
+# SPDX-FileCopyrightText: 2026 Plone Mraz
+# SPDX-License-Identifier: Apache-2.0
+"""GLB and stills of the frame, in Blender 5.3 (plan ID-9).
+
+    python3 generate_frame.py --mesh MESHDIR
+    blender -b --factory-startup -P render_frame.py -- MESHDIR OUTDIR glb|still [view ...]
+
+Rings: the concept's outline, across and front to back, as frame.py's CONCEPT
+holds it, about the joints' line; the trunk's a little forward, as drawn.
+"""
+import bpy, bmesh, sys, json, math, pathlib
+from mathutils import Vector, Matrix
+A = sys.argv[sys.argv.index("--") + 1:]; MD, OUT, MODE, ONLY = pathlib.Path(A[0]), pathlib.Path(A[1]), A[2], A[3:]
+OUT.mkdir(parents=True, exist_ok=True)
+for o in list(bpy.data.objects): bpy.data.objects.remove(o)
+L = json.load(open(MD / "frame.json")); MM = .001; sc = bpy.context.scene
+def mat(name, col, metal, rough, alpha=1.0):
+    m = bpy.data.materials.new(name); b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    b.inputs["Base Color"].default_value = (*col, 1); b.inputs["Metallic"].default_value = metal; b.inputs["Roughness"].default_value = rough; b.inputs["Alpha"].default_value = alpha
+    if alpha < 1: m.surface_render_method = "BLENDED"
+    m.diffuse_color = (*col, alpha); return m
+M = {"body": mat("module", (.10, .115, .135), .65, .40), "cap": mat("module cover", (.05, .055, .06), .1, .5), "output": mat("module output", (.80, .81, .83), 1.0, .28),
+     "plate": mat("structure, illustration", (.62, .65, .69), .75, .42), "crank": mat("crank, illustration", (.62, .30, .08), .3, .5), "rod": mat("rod", (.80, .42, .10), .6, .4),
+     "bearing": mat("bearing", (.85, .87, .90), 1.0, .18), "pack": mat("pack box", (.90, .55, .10), 0, .45, .30), "cell": mat("cell", (.80, .60, .18), .35, .38),
+     "box": mat("computer, power part", (.05, .32, .24), .1, .5), "fan": mat("fan", (.16, .30, .60), .1, .5), "sensor": mat("sensor", (.45, .12, .40), .1, .45), "hand": mat("hand's envelope", (.55, .57, .60), .1, .6, .55),
+     "ring": mat("concept's outline", (.05, .30, .75), 0, .6)}
+def stl(p, name, m):
+    bpy.ops.wm.stl_import(filepath=str(p)); o = bpy.context.selected_objects[0]; me = o.data; bpy.data.objects.remove(o); me.name = name
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-3); bm.to_mesh(me); bm.free()
+    me.transform(Matrix.Scale(MM, 4)); me.shade_smooth(); me.set_sharp_from_angle(angle=math.radians(28)); me.materials.clear(); me.materials.append(m); return me
+turn = Matrix.Rotation(math.radians(-90), 4, "Z")
+root = bpy.data.objects.new("GEMs-v0 frame", None); sc.collection.objects.link(root)
+def col(n): c = bpy.data.collections.new(n); sc.collection.children.link(c); return c
+C = {k: col(k) for k in ("modules", "structure", "pack", "boxes", "outline")}
+def put(name, me, c, w):
+    o = bpy.data.objects.new(name, me); C[c].objects.link(o); o.parent = root; o.matrix_world = w; return o
+meshes = {}
+for p in sorted(MD.glob("*__*.stl")):
+    n, k = p.stem.split("__"); meshes.setdefault(n, []).append(stl(p, n + " " + k, M[k if k in M else "body"]))
+cellm = {}
+for e in L["parts"]:
+    n = (e["side"] + " " + e["name"]).strip()
+    if e["cat"] == "module":
+        q = Vector((0, 0, 1)).rotation_difference(Vector(e["out"])).to_matrix().to_4x4(); w = turn @ Matrix.Translation(Vector(e["centre"]) * MM) @ q
+        for me in meshes[e["typ"]]: put(n + " " + me.name, me, "modules", w)["module"] = e["typ"]
+    elif e["cat"] == "cell":
+        k = tuple(round(v, 2) for v in e["size"])
+        if k not in cellm:
+            me = bpy.data.meshes.new("SA03"); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); bmesh.ops.scale(bm, vec=[v * MM for v in k], verts=bm.verts); bm.to_mesh(me); bm.free(); me.materials.append(M["cell"]); cellm[k] = me
+        put("cell", cellm[k], "pack", turn @ Matrix.Translation(Vector(e["centre"]) * MM))
+    else:
+        c = "hand" if e["name"] == "hand" else e["cat"]
+        put(n, stl(MD / (e["mesh"] + ".stl"), n, M[c]), "pack" if c == "pack" else "structure" if c in ("plate", "crank", "rod", "bearing") else "boxes", turn)
+# the concept's outline as rings: trunk's backs and fronts as read from the drawing
+BACK = {1436: (-74, 70), 1397: (-82, 112), 1340: (-88, 151), 1275: (-82, 123), 1225: (-76, 114), 1157: (-72, 73), 1110: (-85, 75), 1072: (-96, 80), 1033: (-105, 87), 995: (-108, 95), 938: (-108, 97)}
+def ring(z, cx, cy, a, b, p=2.6):
+    cu = bpy.data.curves.new("ring", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = .0011; cu.bevel_resolution = 1; cu.resolution_u = 1; N = 72
+    sp = cu.splines.new("POLY"); sp.points.add(N - 1); sp.use_cyclic_u = True
+    for i, q in enumerate(sp.points):
+        t = 2 * math.pi * i / N; c, s = math.cos(t), math.sin(t)
+        q.co = ((cx + a * math.copysign(abs(c) ** (2 / p), c)) * MM, (cy + b * math.copysign(abs(s) ** (2 / p), s)) * MM, z * MM, 1)
+    cu.materials.append(M["ring"]); o = put("outline %d" % z, cu, "outline", turn)
+for r in L["concept"]:
+    z, a, d = r["z"], r["across"] / 2, r["deep"] / 2
+    if r["region"] == "leg":
+        for s in (1, -1): ring(z, 0, s * 97, d, a, 2.2)
+    elif r["region"] == "trunk": f = BACK[z]; ring(z, sum(f) / 2, 0, (f[1] - f[0]) / 2, a)
+    else: ring(z, 31 if r["region"] == "head" else 0, 0, d, a, 2.3)
+bpy.context.view_layer.update()
+if MODE == "glb":
+    for o in C["outline"].objects: o.hide_set(False)
+    bpy.ops.export_scene.gltf(filepath=str(OUT / "gems-frame.glb"), export_format="GLB", export_yup=True, export_extras=True, export_cameras=False, export_lights=False, export_animations=False)
+    print("GLB", (OUT / "gems-frame.glb").stat().st_size); sys.exit()
+w = bpy.data.worlds.new("w"); sc.world = w; bg = next(n for n in w.node_tree.nodes if n.type == "BACKGROUND"); bg.inputs[0].default_value = (.86, .89, .92, 1); bg.inputs[1].default_value = .75
+def area(loc, size, power, tgt=(0, 0, .95)):
+    l = bpy.data.lights.new("a", "AREA"); l.size = size; l.energy = power; o = bpy.data.objects.new("a", l); sc.collection.objects.link(o); o.location = loc; o.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+area((2.6, -3.0, 3.4), 2.0, 130); area((-3.2, -1.6, 2.2), 2.4, 70); area((0.6, 3.2, 3.2), 1.6, 110)
+cd = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cd); sc.collection.objects.link(cam); sc.camera = cam
+r = sc.render; r.engine = "BLENDER_EEVEE"; sc.eevee.taa_render_samples = 32; r.film_transparent = False; sc.view_settings.view_transform = "Khronos PBR Neutral"; r.image_settings.file_format = "PNG"
+V = dict(front=(0, 0, 1.86, (0, 0, .885), 1), side=(90, 0, 1.86, (0, 0, .885), 1), back=(180, 0, 1.86, (0, 0, .885), 1), whole=(32, 8, 1.86, (0, 0, .885), 1),
+         chest=(32, 16, .62, (0, 0, 1.33), 0), chestback=(208, 16, .62, (0, 0, 1.33), 0), waist=(150, 8, .55, (0, 0, 1.12), 0), leg=(118, 6, .86, (.09, 0, .42), 0), ankle=(130, 14, .34, (.09, -.04, .12), 0))
+for n, (az, el, h, t, full) in V.items():
+    if ONLY and n not in ONLY: continue
+    cd.type = "ORTHO"; r.resolution_x, r.resolution_y = (760, 1500) if full else (1300, 1100); cd.ortho_scale = h if full else h * 1300 / 1100
+    a, e = math.radians(az), math.radians(el); t = Vector(t); cam.location = t + Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))) * 4; cam.rotation_euler = (t - cam.location).to_track_quat("-Z", "Y").to_euler()
+    r.filepath = str(OUT / ("frame_%s.png" % n)); bpy.ops.render.render(write_still=True)

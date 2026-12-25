@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-25T01:56:17Z",
+    "timestamp": "2026-12-25T03:03:57Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -239,6 +239,66 @@
     },
     {
       "type": "application",
+      "bom-ref": "hardware/mechanical/frame/frame.py",
+      "name": "hardware/mechanical/frame/frame.py",
+      "version": "sha256:8390cb364fbc",
+      "description": "GEMs-v0's frame: parts, joints, clearances and loads",
+      "supplier": {
+        "name": "Plone Mraz"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8390cb364fbc21028f6d303e01ffbe5fd6cd1a2d2da597d351d4ae3c49da2c95"
+        }
+      ],
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "gems:role",
+          "value": "design-tool"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "hardware/mechanical/frame/generate_frame.py",
+      "name": "hardware/mechanical/frame/generate_frame.py",
+      "version": "sha256:5b30c17f65f6",
+      "description": "GEMs-v0's frame in CAD (FreeCAD)",
+      "supplier": {
+        "name": "Plone Mraz"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5b30c17f65f6883450e14da6e79689d563a10f56d354f993bc81ac5c7d6a3d4f"
+        }
+      ],
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "gems:role",
+          "value": "design-tool"
+        }
+      ]
+    },
+    {
+      "type": "application",
       "bom-ref": "scripts/gems_budget.py",
       "name": "scripts/gems_budget.py",
       "version": "sha256:81df870c66ee",
@@ -361,7 +421,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:2c8c091e28b6",
+      "version": "sha256:fcad1fa31966",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -376,7 +436,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2c8c091e28b60e0c507462e09019d9437d77bc2b459442de6eb7918dcc7d1f9c"
+          "content": "fcad1fa31966eb366a7cd4163b18211b1d38a1b7d7e409cc781f1098ca2f8063"
         }
       ],
       "scope": "excluded",
@@ -443,6 +503,8 @@
         "hardware/mechanical/modules/bearings.py",
         "hardware/mechanical/modules/generate_modules.py",
         "hardware/mechanical/modules/fasteners.py",
+        "hardware/mechanical/frame/frame.py",
+        "hardware/mechanical/frame/generate_frame.py",
         "scripts/gems_budget.py",
         "protocol/assess.py",
         "hardware/sim-model/generate_urdf.py",
@@ -499,6 +561,23 @@
       "dependsOn": [
         "hardware/mechanical/modules/generate_modules.py",
         "hardware/electrical/actuator_sizing.py",
+        "cpython"
+      ]
+    },
+    {
+      "ref": "hardware/mechanical/frame/frame.py",
+      "dependsOn": [
+        "hardware/mechanical/modules/bearings.py",
+        "scripts/gems_budget.py",
+        "hardware/electrical/actuator_sizing.py",
+        "cpython"
+      ]
+    },
+    {
+      "ref": "hardware/mechanical/frame/generate_frame.py",
+      "dependsOn": [
+        "hardware/mechanical/frame/frame.py",
+        "hardware/mechanical/modules/generate_modules.py",
         "cpython"
       ]
     },

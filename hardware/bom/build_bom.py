@@ -866,6 +866,8 @@ SBOM_SOURCES = [
     ("hardware/mechanical/modules/bearings.py", "application", TOOL, "Joint bearings: places, loads and clearances", ["hardware/electrical/actuator_sizing.py"]),
     ("hardware/mechanical/modules/generate_modules.py", "application", TOOL, "Joint modules, layout and generator in CAD (FreeCAD)", ["hardware/mechanical/modules/bearings.py", "scripts/gems_budget.py", "hardware/mechanical/skeleton/generate_skeleton.py", "hardware/sim-model/generate_urdf.py"]),
     ("hardware/mechanical/modules/fasteners.py", "application", TOOL, "Screws and pins at the modules' faces against their peak torque", ["hardware/mechanical/modules/generate_modules.py", "hardware/electrical/actuator_sizing.py"]),
+    ("hardware/mechanical/frame/frame.py", "application", TOOL, "GEMs-v0's frame: parts, joints, clearances and loads", ["hardware/mechanical/modules/bearings.py", "scripts/gems_budget.py", "hardware/electrical/actuator_sizing.py"]),
+    ("hardware/mechanical/frame/generate_frame.py", "application", TOOL, "GEMs-v0's frame in CAD (FreeCAD)", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/modules/generate_modules.py"]),
     ("scripts/gems_budget.py", "application", TOOL, "Mass-energy-power budget model and spec check", ["hardware/electrical/actuator_sizing.py"]),
     ("protocol/assess.py", "application", TOOL, "Conformance assessment of the simulated body", ["reference/audit_log.py", "reference/agency.py", "scripts/gems_budget.py"]),
     ("hardware/sim-model/generate_urdf.py", "application", TOOL, "URDF generator and audit", ["hardware/electrical/actuator_sizing.py"]),

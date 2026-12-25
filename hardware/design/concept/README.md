@@ -49,7 +49,7 @@ The outer form of GEMs-v0 follows the concept (Plone, 2026-12-25, plan D-21). Th
 | Wrist, across, 0.86 m | 43 | 89 | the wrist pitch module, 78.5 long |
 | Neck, across, 1.45 m | 67 | 89 | the neck pitch module, 78.5 long |
 
-The hips fit, and the head's width of about 140 mm takes the 124 mm depth camera. Everywhere else the concept's surfaces, panel lines and colour can be kept, its slenderness cannot, unless the parts move or change. The waist and the shoulders are the widest apart.
+The hips fit, and the head's width of about 140 mm takes the 124 mm depth camera. Everywhere else the concept's surfaces, panel lines and colour can be kept, and its slenderness cannot. **The form gives way, not the parts** (Plone, 2026-12-25): the parts set the size, and the concept sets the proportions of the lines. The first form drawn that way is in [`industrial/`](../industrial/README.md).
 
 ## Provenance and rights
 

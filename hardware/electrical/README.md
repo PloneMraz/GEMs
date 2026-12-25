@@ -120,7 +120,7 @@ This was a decision for the author, not something to be silently patched. The op
 
 *Completed on 2026-12-25 with the current sensor, the coils' driver, the pre-charge resistor and the charger's 12 V supply (plan D-19).*
 
-The pack is 12 cells in series and 4 in parallel, 30.0 to 50.4 V, 46 A continuously and 139 A for 30 s. In [simulation](../simulation/README.md) the joints' mechanical power, which `simulate.py` prints for each task, peaks at 0.23 kW in walking, 1.0 in the fast walk, 1.3 in a side step and 3.0 in a fall, 73 A at 40.8 V; the heat in the windings comes on top and is not counted there. With it, a fall asks for more than the pack gives ([§6q](#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)).
+The pack is 12 cells in series and 4 in parallel, 30.0 to 50.4 V, 46 A continuously and 139 A for 30 s. In [simulation](../simulation/README.md) the joints' mechanical power, which `simulate.py` prints for each task, peaks at 0.23 kW in walking, 1.0 in the fast walk, 2.3 in a recovery step and 3.0 in a fall, 73 A at 40.8 V; the heat in the windings comes on top and is not counted there. With it, the controller holds the whole body to the pack's 139 A ([§6q](#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)).
 
 **The pack is three strings** since its cells are in three places: 12S2P in the chest and 12S1P in each thigh. Each has its own battery management and its own fuse (Plone, 2026-12-25). The makers' rule behind it: the Orion Jr 2 takes one string only, and strings are never left in parallel without a way to part them [44][67].
 
@@ -934,16 +934,16 @@ The cables are in [`wires.py`](../mechanical/frame/wires.py), which prints the t
 
 | Where | Cable | A core may carry | Asked, steadily | Over 1 s | At a peak, lost there and back |
 |---|---|---|---|---|---|
-| Hip, the leg's motors | CF9, 4 × 2.5 mm² | 18.4 A | **18.9**, fast walk, empty pack | 29 A, 0.7 K | 129 A, 1.1 V |
+| Hip, the leg's motors | CF9, 4 × 2.5 mm² | 18.4 A | **18.9**, fast walk, empty pack | 29 A, 0.7 K | 110 A, 0.9 V |
 | Hip, the thigh's string | the same cable's other two | 18.4 A | 12.7 | 35 A for 30 s | 0.4 V |
-| Past the knee | CF9, 2 × 1.5 mm² | 17.2 A | 2.4 | 11 A | 69 A, 1.1 V |
+| Past the knee | CF9, 2 × 1.5 mm² | 17.2 A | 2.4 | 9 A | 46 A, 0.7 V |
 | Ankle roll | CF9, 4 × 0.5 mm² | 8.2 A | 1.0 | 5 A | 23 A, 0.6 V |
-| Arm, motors and the hand | CF9, 4 × 0.75 mm² | 8.6 A | 2.5 and 3.0 | 48 A in a fall, 23 K | 92 A, 2.1 V |
-| Waist | CF9, three of 4 × 1.5 mm² | 12.9 A each | 2.7 and 2.3 | 46 A each, 5 K | 0.5 V |
+| Arm, motors and the hand | CF9, 4 × 0.75 mm² | 8.6 A | 2.5 and 3.0 | 26 A in a fall, 7 K | 68 A, 1.6 V |
+| Waist | CF9, three of 4 × 1.5 mm² | 12.9 A each | 2.7 and 2.3 | 14 A each, 0.4 K | 48 A each, 0.6 V |
 
-The hip's motor cores are asked 3% over, on the fast walk with the pack at its lowest; its four cores together give off 76% of the heat they may, so it stands. CAN runs in CF98, 4 × 0.25 mm², which is no bus cable: at 1 Mbps over a body's length that is taken to do, not shown. The falls' figures are held to what the pack gives.
+The hip's motor cores are asked 3% over, on the fast walk with the pack at its lowest; its four cores together give off 76% of the heat they may, so it stands. CAN runs in CF98, 4 × 0.25 mm², which is no bus cable: at 1 Mbps over a body's length that is taken to do, not shown.
 
-**A fall asks for more than the pack gives.** Bracing itself, the body draws 144 to 200 A as the mean of a second at 40.8 V, 196 to 272 at 30 V, with peaks of 265 to 311 A and 423 at 30 V. The pack gives 139 A for 30 s, the contactor is made for 200, each thigh's battery management for 60 at a peak. §3 had counted the mechanical power alone, 73 A. The simulation of falls has no limit on the current, so **what it shows of falls may be better than the body can do**. A limit on the whole body's current in the controller, and the falls run again under it, are open.
+**A fall stays within what the pack gives, but for pulses.** The body braces itself on 35 to 60 A as the mean of a second at 40.8 V, 47 to 80 at 30 V, and the controller holds the whole to 139 A; pushed over sideways it still passes that for up to 54 ms in all, at 196 A at the most, and 222 at 30 V ([simulation](../simulation/README.md#what-the-pack-gives)). The contactor is made for 200 A, each thigh's battery management for 60 at a peak, of which a quarter of such a pulse asks 49 to 56. **Corrected on 2026-12-25:** this section first gave 144 to 200 A as a second's mean in a fall. Most of that was the test controller trembling, not what a fall needs.
 
 **Three ways to join the strings were weighed** (Plone chose the second, 2026-12-25). One battery management in the chest, with 13 sense wires over each hip: against its maker's rule. **One in each thigh**, beside its cells: four power cores and one CAN line cross the hip. All 48 cells in one string: the whole pack's 46 A, both ways, over each hip, in cores of 10 mm² and a cable of 16.5 mm that bends to 66 at the least.
 

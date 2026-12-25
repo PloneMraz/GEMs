@@ -71,6 +71,17 @@ DAMPING = 0.5           # Nm s/rad at the output; no maker publishes one (assume
 # roll holds the largest share of peak found among the others, 4.5% (assumed).
 LOSS = {"EC-A4310-P2-36": 0.9, "EC-A4315-P2-36": 1.1, "EC-A10020-P1-12": 3.3,
         "EC-A10020-P2-24": 10.7, "EC-A3814-H14-107": 4.4, "SEAF70A16NG02": 4.7}
+# What a module takes from the bus: at rest, W against Nm at the output, seven rows of the table of stalls in ENCOS's
+# manual V3.13, and beyond its last with the square of the torque; turning, its output besides and this share of it.
+# hardware/electrical 6h. SEmotor states neither, so trunk roll has the figures of the EC-A4315-P2-36 (assumed).
+STALL_W = {
+    "EC-A4310-P2-36": ((0, 0.8, 6.9, 14.2, 20.8, 27.6, 34.9, 41.6), (1.0, 1.0, 7.4, 30.7, 78.2, 116.2, 242.9, 464.2), 1.69),
+    "EC-A4315-P2-36": ((0, 0.5, 10.7, 21.6, 33.6, 44.2, 56.1, 67.2), (2.4, 2.4, 12.5, 42.7, 105.6, 182.9, 418.6, 721.9), 0.21),
+    "EC-A10020-P1-12": ((0, 1.0, 25.1, 47.2, 75.3, 98.3, 123.6, 146.0), (2.9, 2.9, 28.8, 93.6, 200.6, 379.7, 714.2, 1199.0), 0.17),
+    "EC-A10020-P2-24": ((0, 1.2, 41.8, 79.7, 125.1, 159.9, 200.4, 242.4), (3.8, 3.8, 31.2, 81.1, 193.0, 306.2, 483.8, 805.9), 0.25),
+    "EC-A3814-H14-107": ((0, 0.1, 7.5, 15.7, 23.2, 30.8, 38.1, 46.4), (1.4, 1.4, 5.3, 15.8, 36.0, 71.0, 129.6, 173.8), 0.85),
+}
+STALL_W["SEAF70A16NG02"] = STALL_W["EC-A4315-P2-36"]
 # The joints that a lock holds with the motors off (spec 03.2, locks.py)
 LOCKED = ("trunk_pitch", "trunk_roll", "hip_pitch", "hip_roll", "hip_yaw", "knee", "ankle_pitch", "ankle_roll")
 LOCK_SMALL = 0.05       # kg, of the locks' allowance: each of the five at hip yaw, ankle roll and trunk roll; the nine large ones share the rest

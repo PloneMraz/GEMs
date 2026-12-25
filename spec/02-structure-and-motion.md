@@ -190,7 +190,7 @@ The hardware is sized for the heaviest row. How a motion is carried out is the c
 | 3 | Stairs and slopes | commanded | open | open | torque covered; not simulated |
 | 4 | Squatting, kneeling, rising from a seat and from the floor | commanded | depth open | as [Static holds](#static-holds) | a 0.30 m squat simulated; rising not |
 | 5 | Balance recovery, by one recovery step | reflex | **a sudden change of velocity of 0.6 m/s forward or backward, 0.5 m/s sideways** (Plone, 2026-12-24) | momentary | in simulation, standing with empty hands, by one step: **forward in 52 draws of 60, sideways in 51, backward in 46; not met every time.** It fell in 7, 2 and 6. Backward it holds 0.5 m/s. While walking or carrying, not simulated |
-| 6 | Controlled fall, when recovery fails | reflex | knees, elbows, shoulders, hips and back protected ([04.1](04-shell.md#41-impact-padding)); fall height open | momentary | simulated forward, backward and sideways; the head does not strike in these |
+| 6 | Controlled fall, when recovery fails | reflex | knees, elbows, shoulders, hips and back protected ([04.1](04-shell.md#41-impact-padding)); fall height open | momentary | simulated forward, backward and sideways, sixty draws each: the head is spared in all but 1, 3 and 1, where it strikes at up to 0.8 m/s |
 
 Running and jumping are not in GEMs-v0. **Commanded and reflex are different kinds**: rows 1–4 can be capped, confined to a space and refused; rows 5 and 6 are not chosen, and the body must be able to do them during any other row.
 

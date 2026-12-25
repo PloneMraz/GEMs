@@ -48,7 +48,7 @@ By **cable**, the body seated or lying. At the 0.3C its cell's cycle life is sta
 
 **The computers and sensors take their power before the main contactor, the motors behind it** (Plone, 2026-12-24, plan D-14). Opening the contactor takes the power from every joint module while the body still senses, records and reports. The hands are fed before it, on the 24 V rail, and are switched off by command. A standing body whose motors lose power falls, so the contactor opens only at the fourth of the five steps of [the stop command](07-firmware-and-software.md#78-the-stop-command), when the ground carries the body.
 
-**The pack is three strings**, 24 cells in the chest and 12 in each thigh, each with its own battery management and its own fuse (Plone, 2026-12-25), since the chest's allows one string only ([electrical §6q](../hardware/electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)). In simulation a fall asks for more than the 139 A the pack gives, 144 to 200 A as the mean of a second: a limit on the whole body's current is open.
+**The pack is three strings**, 24 cells in the chest and 12 in each thigh, each with its own battery management and its own fuse (Plone, 2026-12-25), since the chest's allows one string only ([electrical §6q](../hardware/electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)). The controller holds the whole body's current to the 139 A the pack gives; in simulation only falls to the side and some recovery steps pass it, in pulses of tens of milliseconds ([simulation](../hardware/simulation/README.md#what-the-pack-gives)).
 
 | Rail | Feeds | At most |
 |---|---|---|

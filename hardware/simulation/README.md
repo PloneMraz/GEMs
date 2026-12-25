@@ -46,7 +46,7 @@ The hip and its [bearings](../mechanical/modules/README.md#bearings-2026-12-24),
 
 ```bash
 python3 hardware/simulation/body.py --check      # audit the declaration and the model
-python3 hardware/simulation/simulate.py               # run every task, two minutes
+python3 hardware/simulation/simulate.py               # run every task, a few minutes
 python3 hardware/simulation/simulate.py walk          # run one
 python3 hardware/simulation/hands.py                  # what one hand holds
 python3 hardware/simulation/locks.py                  # which joints need a lock, a minute
@@ -67,7 +67,7 @@ In the tabled run twelve of the thirteen tasks are done, **the step backward is 
 | Standing, 250 N sideways for 0.1 s | ankle roll 44% | trunk roll 47% | ankle roll 28% |
 | Standing, a sudden 0.6 m/s forward | hip roll 80% | ankle roll 54% | neck pitch 69% |
 | Standing, a sudden 0.6 m/s backward: **not done, it took four steps** | **trunk yaw 100%** | trunk roll 81% | knee 96% |
-| Standing, a sudden 0.5 m/s sideways | **trunk yaw 100%** | trunk roll 89% | trunk yaw 96% |
+| Standing, a sudden 0.5 m/s sideways | **hip pitch 100%** | trunk roll 82% | trunk yaw 96% |
 | Walk 16 steps at 0.40 m/s, stop | ankle roll 57% | knee 55% | knee 36% |
 | The same walk, 80 N sideways for 0.1 s | hip yaw 62% | knee 55% | knee 38% |
 | Walk 16 steps at 0.71 m/s, stop | hip yaw 93% | hip pitch 77% | knee 65% |
@@ -152,9 +152,10 @@ The table is of the body before D-23. On this one the tabled run moved the dumbb
 | Sudden change of velocity, 0.1 s on the chest | Caught by one step | The others | Step | Foot down, from the push | Knee, fastest |
 |---|---|---|---|---|---|
 | 0.6 m/s forward | 52 of 60 | 1 by more steps, **7 fell** | 0.39–0.50 m | 0.36–0.43 s | 73 rpm, 143 in one that fell |
-| 0.6 m/s backward | 46 of 60 | 7 by more steps, 1 with a knee faster than its module turns, **6 fell** | 0.44–0.60 m | 0.31–0.44 s | 103 rpm, 136 in one that fell |
-| 0.5 m/s to the left | 51 of 60 | 5 by more steps, 2 with trunk yaw faster than its module turns, **2 fell** | 0.43–0.45 m | 0.30–0.33 s | 68 rpm, 109 in one that fell |
+| 0.6 m/s backward | 46 of 60 | 9 by more steps, **5 fell** | 0.44–0.60 m | 0.31–0.44 s | 103 rpm, 136 in one that fell |
+| 0.5 m/s to the left | 51 of 60 | 6 by more steps, 1 with trunk yaw faster than its module turns, **2 fell** | 0.43–0.45 m | 0.30–0.33 s | 68 rpm, 109 in one that fell |
 
+- **The pack's limit costs nothing here.** The counts are those with [the whole body's current held to 139 A](#what-the-pack-gives); without it they were 52, 46 and 51 too. The last three columns were read without it.
 - **The requirement, one step every time, is not met to any side**, and this is still worse than the body before D-23, which caught itself by one step in 19, 19 and 20 of 20 and never fell. What changed since is the foot's place, the trunk with one joint, the lighter arms, and the mass.
 - **The heel was the worst of it.** With 56 mm of it behind the ankle, as the foot was first drawn, one step was enough backward in 2 of 20 and the body fell in 10; Plone then moved the foot 29 mm back ([the heel](../mechanical/frame/README.md#the-heel)). On that foot forward gave 16 of 20 and sideways 15. What still fails forward and sideways has another cause, not found.
 - **Twenty draws are too few to tell small changes apart.** On this foot, two bodies that differ only by some tens of grams in where the joint locks' allowance sits caught themselves backward in 17 and in 14 of the same twenty. So the table was run with sixty, and the older counts of twenty, here and on [the heel](../mechanical/frame/README.md#the-heel), are to be read with that in mind: 2 of 20 against 47 of 60 is a difference, 14 against 17 is not. Before the locks and the other last parts were given their places the sixty gave 52, 47 and 52, with 3, 9 and 1 falls, before the calves had fans 50, 48 and 55, with 5, 7 and none, and before the router was turned 52, 45 and 51, with 7, 5 and 2: no difference that sixty draws can show.
@@ -187,13 +188,30 @@ How fast each part met the floor, m/s, against the same push with the motors dea
 
 | Pushed over | Head | Trunk | Hands |
 |---|---|---|---|
-| Forward, 350 N | **0.00** against 2.73 | 0.04 against 0.00 | 3.74 against 1.69 |
-| Backward, 400 N | **0.00** against 5.43 | 0.91 against 4.85 | 2.98 against 2.58 |
-| Sideways, 450 N | **0.00** against 0.80 | 2.68 against 0.00 | 3.11 against 2.00 |
+| Forward, 350 N | **0.00** against 2.73 | 0.03 against 0.00 | 2.65 against 1.69 |
+| Backward, 400 N | **0.00** against 5.43 | 0.18 against 4.85 | 2.53 against 2.58 |
+| Sideways, 450 N | **0.00** against 0.80 | 0.36 against 0.00 | 0.87 against 2.00 |
 
-**The head does not strike in these three falls.** Limp, pushed forward, how the body ends is chance: in this draw its head struck at 2.73 m/s, in two others at 4.1 and 1.6, and in one, before the last parts had their places, it sank onto both knees and stayed there. The postures for falling forward and backward were searched again on 2026-12-25 for the 1.75 m body, and the forward one once more for the foot moved back, on which the former let the head touch in three draws of six, at up to 0.63 m/s; the one for the side is unchanged. The chest or the hip takes the blow in the head's place. Over six draws each the head is at 0 in all eighteen; the trunk meets the floor at up to 0.90 m/s forward, 1.04 backward and 2.66 to 2.73 sideways. On bodies that differ from this one by where a few hundred grams sit it touched in two of eighteen, twice, at up to 0.66 m/s, and in none, once: so now and then it will touch, slowly. The chest holds 24 of the cells and each thigh 12, and what such a blow does to them is not known.
+**That is one draw. Over sixty to each side the head is mostly spared, not always** (2026-12-25), with the current held to [what the pack gives](#what-the-pack-gives):
 
-**Not run again on this body:** other strengths of push, diagonal falls, falls while walking. What follows is of the 1.65 m body and its postures.
+| Pushed over | Draws | The head struck in | At, m/s | Trunk, median and most | Hands |
+|---|---|---|---|---|---|
+| Forward | 60 | **1** | 0.23 | 0.44, 1.05 | 2.6–2.8 |
+| Backward | 60 | **3** | 0.09, 0.12, 0.79 | 0.23, 1.07 | 2.4–2.6 |
+| Sideways | 60 | **1** | 0.63 | 0.41, 1.16 | 0.6–2.3 |
+| Forward, limp | 20 | 13 | up to 4.23 | 0, 0 | 0–2.1 |
+| Backward, limp | 20 | 20 | up to 7.31 | 3.21, 5.21 | 2.6–4.0 |
+| Sideways, limp | 20 | 16 | up to 2.20 | 0.72, 2.85 | 1.9–3.0 |
+
+- **With the pack empty**, 30 V, twenty draws each: the head struck once forward, at 1.29, once backward, at 0.12, and never sideways.
+- **Pushed 0.85 and 1.2 times as hard**, ten draws each: never forward; backward in two of ten, at up to 1.29, and in one, at 0.12; sideways in none and in one, at 0.58.
+- One draw of the 180, forward, still moved at 9 s. All the others lay still with no torque.
+- Limp, how the body ends is chance: now and then it sinks onto both knees and stays there.
+- The chest holds 24 of the cells and each thigh 12, and what such a blow does to them is not known.
+
+**In all falls run before this, the joints trembled**, some 50 times a second (found on 2026-12-25). The controller held a light joint as stiffly as a heavy one, and its answer comes 4 ms late, 6 with its own step. Now each joint is held by the inertia it turns. The arms then gave way under the body and the head struck forward in 8 of 10, so the postures for falling forward and to the side were searched again, on draws other than those above; the one for backward is unchanged. The trunk now meets the floor sideways at 0.4 m/s in place of 2.7.
+
+**Not run again on this body:** diagonal falls, falls while walking. What follows is of the 1.65 m body and its postures.
 
 On the 1.65 m body, four further draws, with pushes from 0.9 to 1.15 of these, pushed straight to each side: the head struck at 0–2.27 against 2.62–4.23 forward, and backward and to either side not at all, against 1.87–5.31 and 0.94–4.47. Fifteen of the sixteen ended lying still; one, pushed backward, still moved at 9 s. The postures were searched on the first layout of 2026-12-24, before the ankle and hip modules, the trunk roll module and the pack moved, and not again. The rest is not solved:
 
@@ -201,9 +219,26 @@ On the 1.65 m body, four further draws, with pushes from 0.9 to 1.15 of these, p
 - **Forward, the body can come to rest on its arms and slip off them later.** Before the pack moved, the tabled run lay nearly still from the fourth second, and just after the sixth the right arm slipped and the pelvis shifted by 3 cm. The falls were watched to 6.5 s until this showed.
 - **Diagonally forward**, before the joints had friction, bracing did not protect it: 0.1–2.8 over eight falls, against 0.4–4.0 limp.
 - **Pushed over while walking**, also before, bracing did little better than going limp. Over four pushes sideways the head struck at 3.0, 2.2, 0.2 and 0.3 m/s against 0.9, 3.6, 0 and 2.4; forward, at 2.1, 1.2, 2.0 and 0 against 2.6, 3.7, 0.3 and 0. In the last, neither head, trunk nor hands met the floor, braced or limp.
-- **The hands take the blow**, at 2.8 to 3.8 m/s in the three falls tabled; on the 1.65 m body up to 3.7 in the four draws, 4.8 in earlier ones, and 6.1 after a step that was not enough. Nothing read says that the Linker Hand O6 survives it, and its worm gears do not give way.
+- **The hands take the blow**, at 0.6 to 2.8 m/s over the sixty draws to each side; on the 1.65 m body up to 3.7 in the four draws, 4.8 in earlier ones, and 6.1 after a step that was not enough. Nothing read says that the Linker Hand O6 survives it, and its worm gears do not give way.
 
 These are speeds and not forces: the simulated bodies are rigid, without the impact protectors, so its forces would mean nothing. The floor also spins the wrists and the neck past their modules' speed.
+
+### What the pack gives
+
+**The controller holds the whole body's current to 139 A** (Plone, 2026-12-25), what the pack gives for 30 s at 3C, the 12 and 24 V rails counted at their most, 520 W. What a module draws is reckoned from its output and its losses in ENCOS's tables ([electrical §6h](../electrical/README.md#6h-walking-heat-by-speed-and-the-hip-roll-lever--m-11-2026-11-24)); trunk roll's, which SEmotor does not state, are taken from the EC-A4315-P2-36. Where the sum is too high, the hardest worked joints give way first.
+
+| | Largest mean over 1 s | Highest | Over 139 A |
+|---|---|---|---|
+| Standing, walking, squatting, lifting, carrying | — | 85 A, the fast walk | never |
+| Falling forward | 41 A | 103 A | never |
+| Falling backward | 60 A | 134 A | never |
+| Falling sideways | 53 A | 196 A | in every draw, 54 ms in all at the most |
+| Catching itself by a step | — | 231 A | in 28 draws of 180, 202 ms in all at the most |
+
+- **What still goes over does so in pulses**, 34 ms long at the most in the falls: a joint turns faster than the controller, 4 ms behind, believes. Without the limit the peak sideways was 283 A. At 30 V falls to every side can go over, 222 A at the most, up to 64 ms in all. Whether the cells, the fuses and the thighs' battery management bear such pulses, their makers do not say.
+- **The limit makes no fall worse**: on the same twenty draws the head struck once forward, once backward and never sideways with it and without it.
+- The tasks without a fall or a recovery step come out the same to the last digit, since they never reach it.
+- The bus is held at 40.8 V: the pack's own sag under load is not modelled.
 
 ## How it stays down with its motors off
 
@@ -239,6 +274,7 @@ The posture was searched again on 2026-12-25, for the foot moved back and then f
 | Quantity | Where it comes from | What that costs |
 |---|---|---|
 | Modules: mass, torque, speed, place | Makers' sheets and the [module layout](../mechanical/modules/README.md) | The best part of the model. The speed is scaled from 48 to 40.8 V |
+| What a module draws from the bus | Rows of ENCOS's tables of stalls and slow ramps; trunk roll's assumed | Measured on a bench, one unit each, up to 100 °C; no sag of the pack |
 | Torque against speed | A straight line from the peak at rest to nothing at top speed | No maker's curve is used |
 | Rotor inertia | ENCOS manual V3.13; trunk roll's is assumed, its sheet gives none | — |
 | Structure | 30% of the body, spread by human segment fractions, as solids | An estimate: no structure is designed |

@@ -179,12 +179,12 @@ def near(o, sh, body, n=4):
 
 
 # Amperes a core has to carry: the largest mean over a steady task of the simulation, the largest over 1 s, the largest at any
-# moment, all at 30 V but the last two of the falls, held to what the pack gives; the cable, its loaded cores, the way there, m
+# moment, falls among them, all at 30 V; a string's are its share of the pack's 139 A; the cable, its loaded cores, the way there, m
 LOADS = {
-    "leg to the thigh: motors": (P4, 18.9, 28.8, 129, 4, 0.55), "leg to the thigh: string": (P4, 12.7, 35, 35, 4, 0.80),
-    "leg past the knee: motors": (P2, 2.4, 11.4, 69, 2, 0.60), "ankle roll": (S5, 1.0, 5.0, 23, 2, 0.35),
-    "arm: motors": (P7, 2.5, 48, 92, 4, 0.45), "arm: the hand": (P7, 3.0, 3.0, 3.0, 4, 0.75),
-    "waist, three cables: chest's string": (P15, 8.0 / 3, 52 / 3, 52 / 3, 4, 0.45), "waist, three cables: motors up": (P15, 7.0 / 3, 139 / 3, 139 / 3, 4, 0.45),
+    "leg to the thigh: motors": (P4, 18.9, 28.8, 110, 4, 0.55), "leg to the thigh: string": (P4, 12.7, 35, 35, 4, 0.80),
+    "leg past the knee: motors": (P2, 2.4, 9.4, 46, 2, 0.60), "ankle roll": (S5, 1.0, 5.0, 23, 2, 0.35),
+    "arm: motors": (P7, 2.5, 26.3, 68, 4, 0.45), "arm: the hand": (P7, 3.0, 3.0, 3.0, 4, 0.75),
+    "waist, three cables: chest's string": (P15, 8.0 / 3, 52 / 3, 52 / 3, 4, 0.45), "waist, three cables: motors up": (P15, 7.0 / 3, 40.4 / 3, 145 / 3, 4, 0.45),
 }
 
 

@@ -17,8 +17,9 @@ part, gives up to 10% more or less torque than it was asked, and loses some of
 it in every joint, half as much or half again as declared. Every 2 ms it finds the joint accelerations and the sole forces that best
 meet the task, forces that can only push and stay inside the friction of the
 sole, and sends the torques; a module never gives more than its peak, less as
-it turns faster. Pushed off its feet it takes a step; when it finds itself
-falling it stops balancing and braces.
+it turns faster, and all together never ask the pack for more than it gives.
+Pushed off its feet it takes a step; when it finds itself falling it stops
+balancing and braces.
 
 Limbs, modules and what the hands hold touch one another and the floor. A task
 in which anything but a sole has touched something is not done, falls apart. A
@@ -63,6 +64,9 @@ MADE_UP, SLOW = 0.5, 0.1    # the share of the loss the controller adds back, an
 TRUNK_W = 0.5               # how firmly the trunk keeps straight, against 1.5 for the arms: low enough to lean when asked
 SEED = 1                    # draws the errors; the same seed gives the same run
 BUS = pt.asz.BUS_V[1]       # nominal pack voltage; the modules' speeds are the sheets' at 48 V
+PACK_A = 3 * 11.6 * pt.CELLS_P    # A, the most the pack gives, for 30 s: 3 C (hardware/electrical 6n)
+RAILS_W = 230 / 0.89 + 24 * 9.9 / 0.91      # W, the most the 12 and 24 V rails take before the motors (spec 03.9)
+CAP = True                  # the controller holds the whole body's current to what the pack gives
 
 
 def smooth(s):
@@ -134,6 +138,10 @@ class Body:
         self.loss = np.array([pt.LOSS[r[1]] for r in rows])
         self.cont = np.array([r[3] for r in rows])
         self.wmax = np.array([r[4] for r in rows]) * BUS / pt.asz.SHEET_V * 2 * math.pi / 60
+        tables = [pt.STALL_W[x] for x in self.module]       # W at rest over torque, on one even grid per joint
+        self.over = np.array([x[2] for x in tables])
+        self.stall = np.array([[np.interp(t, x[0], x[1]) if t <= x[0][-1] else x[1][-1] * (t / x[0][-1])**2 for t in np.linspace(0, p, 65)]
+                               for x, p in zip(tables, self.peak)])
         self.mass = float(m.body_subtreemass[1])
         self.lo, self.hi = (np.array([m.joint(n).range[k] for n in self.names]) for k in (0, 1))
 
@@ -186,6 +194,26 @@ class Body:
         cap = np.where(tau * w > 0, drive, self.peak)
         return np.clip(tau, -cap, cap)
 
+    def amps(self, tau, w):
+        """What the modules draw from the bus, A, less what braking joints give back.
+        `tau` is the torque their current stands for; along its last axis, the joints."""
+        x = np.minimum(np.abs(tau) / self.peak, 1.0) * 64
+        i = np.minimum(x.astype(int), 63)
+        j = np.arange(len(self.peak))
+        rest = self.stall[j, i] + (x - i) * (self.stall[j, i + 1] - self.stall[j, i])
+        out = tau * w
+        return (rest + out + self.over * np.abs(out)).sum(axis=-1) / BUS
+
+    def share(self, tau, w):
+        """The torques the pack can feed: the hardest worked joints give way first,
+        all to one share of their peak, since a module's loss grows with the square."""
+        most = PACK_A - RAILS_W / BUS
+        if not CAP or self.amps(tau, w) <= most:
+            return tau
+        level = np.linspace(1, 0, 101)[:, None] * self.peak
+        tries = np.clip(tau, -level, level)
+        return tries[np.argmax(self.amps(tries, w) <= most)]
+
 
 POSE = {"l_shoulder_roll": 0.12, "r_shoulder_roll": -0.12, "l_elbow": -0.35, "r_elbow": -0.35}
 FOOT = pt.gu.SEG["foot"]
@@ -204,14 +232,16 @@ BEFORE = BEHIND + SOLE
 LOST, LOST_WALKING, LOST_STEPPED, TILTED = 0.05, 0.16, 0.12, 0.5
 TIPPED = 0.02               # rad, a sole no longer flat
 BRACE_IN, BRACE_HOLD, BRACE_OUT = 0.30, 1.5, 1.0       # s: into the posture, held, let go
+BRACE_KP, BRACE_KD = 400.0, 48.0    # Nm/rad and Nm s/rad, the most a joint is held with
+STEADY = 0.35               # a joint's damping, over its inertia, times the 6 ms its answer is late: near 1 and above, it trembles
 MIRRORED = ("hip_roll", "hip_yaw", "ankle_roll", "shoulder_roll", "shoulder_yaw", "wrist_roll")
 BRACE = {                   # rad; what is not named goes to zero
-    "front": {"trunk_pitch": 0.29, "hip_pitch": -0.35, "knee": 0.52, "ankle_pitch": -0.02,
-              "shoulder_pitch": -1.70, "shoulder_roll": 0.05, "elbow": -0.37, "neck_pitch": -0.25},
+    "front": {"trunk_pitch": 0.49, "hip_pitch": -0.71, "knee": 0.57, "ankle_pitch": 0.27,
+              "shoulder_pitch": -2.18, "shoulder_roll": 0.16, "elbow": 0.11, "neck_pitch": -0.66},
     "back": {"trunk_pitch": 0.90, "hip_pitch": -1.20, "knee": 1.50, "ankle_pitch": -0.30, "hip_roll": 0.10,
              "shoulder_pitch": 0.60, "shoulder_roll": 0.30, "elbow": -0.40, "neck_pitch": 0.50},
-    "left": {"trunk_pitch": -0.08, "hip_pitch": -1.34, "knee": 0.93, "ankle_pitch": -0.26, "hip_roll": 0.18,
-             "shoulder_pitch": -0.45, "shoulder_roll": 0.42, "elbow": -1.55, "neck_pitch": 0.22},
+    "left": {"trunk_pitch": -0.38, "hip_pitch": -1.99, "knee": 1.54, "ankle_pitch": -0.56, "hip_roll": 0.0,
+             "shoulder_pitch": -0.49, "shoulder_roll": 0.03, "elbow": -1.66, "neck_pitch": 0.47},
 }
 BRACE["right"] = BRACE["left"]          # mirrored where it is used
 
@@ -426,7 +456,7 @@ class Run:
         tau = (M @ a + h - B @ f_)[6:] / b.gear       # at the module's output
         w = v[6:] * b.gear
         tau = tau + MADE_UP * b.loss * np.tanh(w / SLOW)      # what the reducer will keep, given back the way the joint turns
-        return b.limit(tau, w)
+        return b.share(b.limit(tau, w), w)
 
     def turning(self, point, body):
         """Acceleration a point of the body has by turning alone, no joint speeding
@@ -466,6 +496,16 @@ class Run:
         mujoco.mj_jacSubtreeCom(self.m, self.d, J, 1)
         return J @ self.d.qvel
 
+    def firmness(self):
+        """How stiffly each joint is held in a fall, by the inertia it turns when all
+        others are free: held as the big joints are, the light ones tremble at 50 Hz."""
+        b, M = self.b, np.zeros((self.m.nv, self.m.nv))
+        mujoco.mj_fullM(self.m, self.d, M)
+        inertia = 1 / np.diag(np.linalg.inv(b.S.T @ M @ b.S))[6:]
+        rate = STEADY / (DELAY + CTRL_DT)
+        most = np.minimum(b.peak * b.gear * 2.5, BRACE_KP)
+        return np.minimum(most, inertia * (rate / 1.4)**2), np.minimum(most * BRACE_KD / BRACE_KP, inertia * rate)
+
     def brace(self, t):
         """Fold toward the floor on the side it falls to, then let go: down is
         only safe if the body lies there with no torque at all (spec 07.3)."""
@@ -481,9 +521,9 @@ class Run:
         want = np.clip(want, b.lo + 0.03, b.hi - 0.03)
         s = smooth((t - t0) / BRACE_IN)[0]
         hold = 1 - smooth((t - t0 - BRACE_HOLD) / BRACE_OUT)[0]     # to no torque at all
-        kp = np.minimum(b.peak * b.gear * 2.5, 400.0)
-        tau = hold * (kp * (q0 + (want - q0) * s - q) - 0.12 * kp * dq) / b.gear
-        return b.limit(tau, dq * b.gear)
+        kp, kd = self.grip
+        tau = hold * (kp * (q0 + (want - q0) * s - q) - kd * dq) / b.gear
+        return b.share(b.limit(tau, dq * b.gear), dq * b.gear)
 
     def feel(self, t, v):
         """Note what touches what in the world besides sole and floor, and how fast it struck."""
@@ -527,6 +567,7 @@ class Run:
                     way = self.falling()
                     if way is not None and self.can_brace is not None:
                         self.bracing = (t, way, d.qpos[b.qadr].copy())
+                        self.grip = self.firmness()
                 if self.bracing is None:
                     tau = self.control()
                 else:

@@ -27,12 +27,13 @@ An upgrade of [GEMs-v0](../../spec/README.md), made by raising its specification
 
 | | GEMs-v0 | GEMs-v1 |
 |---|---|---|
-| Body | 82.9 kg | 102.3 kg |
-| Fixed mass | 15 kg | 20 kg |
-| Cover or shell | 2.2 kg | 7.8 kg |
-| Free-running time | 1.94 h | 1.97 h |
-| Knee | 147 Nm, EC-A10020-P2-24 | 285 Nm, EC-A13715-P1-12.67 |
-| Ankle pitch | 116 Nm, EC-A10020-P2-24 | 212 Nm, RMD-X12-P20-320 |
+| Height | 1.75 m | 1.65 m: not yet reckoned at GEMs-v0's height |
+| Body | 83.7 kg | 102.3 kg |
+| Fixed mass | 15.3 kg | 20 kg |
+| Cover or shell | 2.5 kg | 7.8 kg |
+| Free-running time | 1.92 h | 1.97 h |
+| Knee | 157 Nm, EC-A10020-P2-24 | 285 Nm, EC-A13715-P1-12.67 |
+| Ankle pitch | 124 Nm, EC-A10020-P2-24 | 212 Nm, RMD-X12-P20-320 |
 | Trunk yaw | EC-A4315-P2-36 | EC-A6416-P2-25 |
 
 The other joints have the same modules in both.

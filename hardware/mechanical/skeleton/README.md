@@ -28,7 +28,7 @@ The audit measures the CAD after FreeCAD has built it and compares it with the U
   frames on URDF axis      True       expected True       ok
   segment envelopes        17         expected 17         ok
   envelopes = URDF         True       expected True       ok
-  drawn height m           1.656      expected 1.65       ok
+  drawn height m           1.757      expected 1.75       ok
   solids valid             True       expected True       ok
   faces FreeCAD Front -Y   True       expected True       ok
   left side toward +X      True       expected True       ok

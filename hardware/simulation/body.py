@@ -53,7 +53,7 @@ FIXED = [
     ("impact protectors", 1.10, "segments"),
     ("fans 0.77, (a) ducts and heat sinks", 1.50, "torso"),
     ("computers 0.73, power 0.65, router 0.45, IMU 0.01, (a) OBC, boards, relays, fuse, heat sinks", 3.24, "torso"),
-    ("(a) harness, foam, hand mounts, fasteners", 4.44, "segments"),
+    ("(a) harness, foam, hand mounts, fasteners", 4.74, "segments"),
 ]
 
 # Rotor inertia, kg mm2: ENCOS manual V3.13. SEmotor's sheet gives none, so
@@ -75,10 +75,10 @@ TRUNK_SEGMENTS = 3
 IMU_AT = (0.0, 0.0, 0.10)   # in the chest, as the BOM's GEM-13030; the place is a choice
 
 
-# The skeleton draws the trunk as one box 320 mm wide, which the hanging upper
-# arms (inner face at 137.5 mm) would stand inside. Where the arms hang, the
+# The skeleton draws the trunk as one box 339 mm wide, which the hanging upper
+# arms (inner face at 149 mm) would stand inside. Where the arms hang, the
 # trunk of GEMs-v0 is narrower; its mass and inertia keep the skeleton's box.
-WAIST_W = 0.25
+WAIST_W = 0.265
 NARROW = ("spine_lumbar", "spine_thoracic")
 
 

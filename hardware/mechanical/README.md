@@ -50,9 +50,9 @@ Cycloidal reducers are heavier and bulkier with more parts [5], which is accepta
 
 [Spec 03.2](../../spec/03-energy.md#32-energy-measures) measure 4, for GEMs-v0. A lock closes without power and holds its joint's angle, so that the body stays down when [the stop command](../../spec/07-firmware-and-software.md#78-the-stop-command) takes the motors' power.
 
-**Twelve joints need one**, from [`locks.py`](../simulation/locks.py), the body on one knee: trunk pitch and roll, and in each leg hip pitch, roll and yaw, knee and ankle pitch. With ten, the ankles free, it goes down; the neck, the arms, trunk yaw and ankle roll can hang free. The largest torques at the joint are 124 Nm at the knee that kneels, 109 and 93 at the hip pitches, 94 at trunk pitch; the other eight stay under 75.
+**Twelve joints need one**, from [`locks.py`](../simulation/locks.py), the body on one knee: trunk pitch and roll, and in each leg hip pitch, roll and yaw, knee and ankle pitch. With ten, the ankles free, it goes down; the neck, the arms, trunk yaw and ankle roll can hang free. The largest torques at the joint, on the 1.75 m body, are 147 and 114 Nm at the hip pitches, 123 at the knee that kneels, 100 at trunk pitch; the other eight stay under 45.
 
-**It has to sit inside the module.** Slim holding brakes made for robot joints give up to about 11 Nm spring-applied and 17 by permanent magnet [47], so they stand on the motor's shaft, ahead of the reducer: at the knee, 124 Nm behind 24:1 is 5.2 Nm there, before losses. A brake at the joint's own side would have to give the whole torque. What is bought is then a module with its brake, not a brake.
+**It has to sit inside the module.** Slim holding brakes made for robot joints give up to about 11 Nm spring-applied and 17 by permanent magnet [47], so they stand on the motor's shaft, ahead of the reducer: at the hip, 147 Nm behind 24:1 is 6.1 Nm there, before losses. A brake at the joint's own side would have to give the whole torque. What is bought is then a module with its brake, not a brake.
 
 | Found | What it says |
 |---|---|
@@ -66,11 +66,11 @@ Cycloidal reducers are heavier and bulkier with more parts [5], which is accepta
 
 | Joints | Declared | Candidate | Brake asked | Against [the rule](../electrical/README.md#6f-modules-declared-at-the-joint--d-2-2026-11-23) for a declared module |
 |---|---|---|---|---|
-| Hip pitch and roll, knee, ankle pitch, trunk pitch: 9 | EC-A10020-P2-24, 100/330 Nm, 2.21 kg, 124 × 85 mm | VEICHI RB200-G10024, 24:1, 100/360 Nm, 2.20 kg, 124 × 85 mm | 5.2 Nm at the knee, 4.5 at hip pitch, 3.9 at trunk pitch | No time under load, which knee, hip pitch and trunk pitch need; the knee's squat with 12 kg, 110 Nm for 30 s, is over its rated torque |
-| Hip yaw: 2 | EC-A4315-P2-36, 25/75 Nm, 0.49 kg, 56 × 69.5 mm | Salma HRA55P-35, 35:1, 17.5/55 Nm, 0.52 kg, 56 × 68 mm | 1.4 Nm | Peak 55 Nm against 51 asked |
-| Trunk roll: 1 | SEAF70A16NG02, 16/104 Nm, 0.80 kg, 78 × 65 mm | Salma HRA60P-Pro, 57.6:1, 30/90 Nm, 0.59 kg, 60 × 70 mm | 0.5 Nm | Peak 90 Nm against 79 asked; 58 rpm rated, no speed being set for this joint |
+| Hip pitch and roll, knee, ankle pitch, trunk pitch: 9 | EC-A10020-P2-24, 100/330 Nm, 2.21 kg, 124 × 85 mm | VEICHI RB200-G10024, 24:1, 100/360 Nm, 2.20 kg, 124 × 85 mm | 5.1 Nm at the knee, 6.1 at hip pitch, 4.2 at trunk pitch | No time under load, which knee, hip pitch and trunk pitch need; the knee's squat with 12 kg, 119 Nm for 30 s, is over its rated torque |
+| Hip yaw: 2 | EC-A4315-P2-36, 25/75 Nm, 0.49 kg, 56 × 69.5 mm | Salma HRA55P-35, 35:1, 17.5/55 Nm, 0.52 kg, 56 × 68 mm | 1.4 Nm | Peak 55 Nm against 55 asked, nothing to spare |
+| Trunk roll: 1 | SEAF70A16NG02, 16/104 Nm, 0.80 kg, 78 × 65 mm | Salma HRA60P-Pro, 57.6:1, 30/90 Nm, 0.59 kg, 60 × 70 mm | 0.5 Nm | Peak 90 Nm against 84 asked; 58 rpm rated, no speed being set for this joint |
 
-**Open.** What the candidates' brakes hold: 4.5 Nm, the most found in a like module, is short of the knee's 5.2, so a posture that loads the kneeling knee less may decide it. The part for each of the twelve, its mass, its size and its bus. Whether a latch at one angle would do in place of a brake, since the stop's posture is fixed. What a lock that closes by itself does to a body that loses its power while it stands or walks: it freezes the body's shape and does not stop the fall. The blow a fall gives a locked reducer.
+**Open.** What the candidates' brakes hold: 4.5 Nm, the most found in a like module, is short of hip pitch's 6.1 and the knee's 5.1, so a posture that loads them less may decide it. The part for each of the twelve, its mass, its size and its bus. Whether a latch at one angle would do in place of a brake, since the stop's posture is fixed. What a lock that closes by itself does to a body that loses its power while it stands or walks: it freezes the body's shape and does not stop the fall. The blow a fall gives a locked reducer.
 
 ## 3. Protection
 

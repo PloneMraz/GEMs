@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 G = 9.81
-REF_MASS = 82.9            # GEMs-v0's body, hardware/simulation/body.py; checked by scripts/gems_budget.py
+REF_MASS = 83.7            # GEMs-v0's body, hardware/simulation/body.py; checked by scripts/gems_budget.py
 
 MARGIN = 0.05              # room the module set keeps over REF_MASS before a joint fails, decided 2026-11-24 (README §6m); a choice, no source
 
@@ -98,7 +98,8 @@ PASS_S, LIFT_S = 2.0, 10.0
 # not designed (⟦IMPL⟧). Geometry and mass fractions of the URDF (Winter's, a
 # human's): the mass above the pelvis as a share of the body, its centre above
 # that axis, and the shoulders above that axis, m.
-UPPER_FRAC, UPPER_COM, SHOULDER_HEIGHT = 0.536, 0.2857, 0.335
+UPPER_FRAC = 0.536
+LENGTHS = {"UPPER_COM": 0.2857, "SHOULDER_HEIGHT": 0.335}     # on the 1.65 m body, as all of LENGTHS; derive() sets them to HEIGHT
 LIFT_LEAN_DEG = 30.0       # trunk lean allowed with PAYLOAD_KG in the hands
 HUG_KG, HUG_SHOULDER, HUG_ELBOW = 12.0, 0.30, 0.20   # LOAD_CASES, two hands; 12 kg is GEMs-v0's most (Plone, 2026-12-24)
 # A load hanging from one hand bends the trunk sideways, and it is carried, so
@@ -107,7 +108,7 @@ HUG_KG, HUG_SHOULDER, HUG_ELBOW = 12.0, 0.30, 0.20   # LOAD_CASES, two hands; 12
 # lengths and the arms' part are read off hardware/simulation walking with 6 and
 # 10 kg at leans of 0 to 9 deg, and give its mean torque within 0.5 Nm.
 BAG_KG, BAG_LEAN_DEG, BAG_STATUS = 6.0, 9.0, "declared"
-BAG_OUT, BAG_UP, BAG_ARMS, ROLL_ARM = 0.31, 0.23, 0.33, 0.079   # m, m, kg m, m
+LENGTHS.update(BAG_OUT=0.31, BAG_UP=0.23, BAG_ARMS=0.33, ROLL_ARM=0.079)   # m, m, kg m, m
 # Squatting to work, decided 2026-11-24 (Plone; README §6l): how long is the
 # situation's, and what the hardware must hold at least is (load kg, trunk lean
 # limit deg, seconds): SQUATS, set in derive(). Kneeling, on one knee by
@@ -115,7 +116,7 @@ BAG_OUT, BAG_UP, BAG_ARMS, ROLL_ARM = 0.31, 0.23, 0.33, 0.079   # m, m, kg m, m
 # The squat: planar, both legs alike, feet flat. Lengths of the URDF and
 # Winter's mass fractions; shank tilt to the ankle's 30 deg, and the centre of
 # mass kept 3 cm inside the heel and 6 cm inside the toe.
-THIGH, SHANK, FOOT_HALF, UPPER_ABOVE_HIP, SHOULDER_ABOVE_HIP = 0.40, 0.40, 0.125, 0.4357, 0.485
+LENGTHS.update(THIGH=0.40, SHANK=0.40, FOOT_HALF=0.125, UPPER_ABOVE_HIP=0.4357, SHOULDER_ABOVE_HIP=0.485)
 PELVIS_FRAC, THIGH_FRAC, SHANK_FRAC = 0.142, 0.100, 0.0465
 # Speed a joint's module must reach, output rpm (README §6e): the knee's 9.4
 # rad/s in balance recovery, ankle pitch's 3.7 rad/s in walking. The 9.4 is of a
@@ -148,6 +149,11 @@ WALK_RMS_OLI = {"hip_pitch": 0.824, "hip_roll": 0.796, "hip_yaw": 0.183, "knee":
                 "ankle_pitch": 0.683, "ankle_roll": 0.183}
 
 
+def walk_rms(name):
+    """Walking's RMS, Nm per kg of this body: the larger of people's and the robot's."""
+    return LONGER * max(WALK_RMS.get(name, 0.0), WALK_RMS_OLI.get(name, 0.0))
+
+
 def module(name):
     """The bought module of a joint: the catalogue row."""
     return MODULE_CATALOGUE[JOINT_MODULE[name]]
@@ -155,15 +161,17 @@ def module(name):
 # Arm geometry, hardware/kinematics.md §2. Levers are horizontal distances from
 # the joint axis with the arm held straight out, the posture of maximum
 # gravitational moment.
-UPPER_ARM = 0.30          # shoulder to elbow, 1.65 m body
-FOREARM = 0.25            # elbow to wrist
+HEIGHT = 1.75             # m, declared (plan D-22)
+BASE_HEIGHT = 1.65        # the body on which the per-kg moments and the lengths below were set
+UPPER_ARM = 0.318         # shoulder to elbow, 1.75 m body
+FOREARM = 0.265           # elbow to wrist
 # Wrist roll axis to the centre of a held object (plan D-6, 2026-12-24): 32 mm to
 # the hand's mounting face - the roll module's radius of 26.5 and a plate, ⟦IMPL⟧ -
 # and 78 to where a handle of 25-40 mm settles in the closed Linker Hand O6, 74-79
 # on its maker's simulation model.
 HAND_MOUNT = 0.032
 WRIST_TO_GRIP = HAND_MOUNT + 0.078      # 0.110 m
-SHOULDER_TO_GRIP = ELBOW_TO_GRIP = 0.0  # 0.66 and 0.36 m, set in derive()
+SHOULDER_TO_GRIP = ELBOW_TO_GRIP = 0.0  # 0.69 and 0.38 m, set in derive()
 
 # Arm payload, decided 2026-12-24 for GEMs-v0 (spec 02.6): 6 kg in one hand
 # at most, arm horizontal, load at the grip centre. Shoulder roll carries the same
@@ -178,8 +186,7 @@ SHOULDER_YAW_NM = 30.0     # the forearm level and turned out with PAYLOAD_KG as
 # and its touch sensors, whose mass no source states.
 HAND_KG = 0.6
 ARM_STRUCTURE = []         # (name, mass kg, distance from shoulder m), set in derive()
-SHOULDER_YAW_POS = UPPER_ARM / 2     # yaw module sits in the upper arm
-WRIST_POS = UPPER_ARM + FOREARM      # three wrist modules at the wrist
+SHOULDER_YAW_POS = WRIST_POS = 0.0  # the yaw module in the upper arm, the three wrist modules at the wrist; set in derive()
 
 # Load cases, decided 2026-09-26 (spec 02.6, plan D-11): static objects only.
 # Lifting, carrying or dragging a person is outside the declared capability;
@@ -197,7 +204,11 @@ STAND_PER_KG = 1.77       # hip pitch, and the knee in walking, stairs and risin
 
 # Per-joint peak torque. Leg and trunk figures scale with body mass; arm
 # figures follow from the payload and the arm's own weight; the rest are fixed.
-# Sources are listed per row in README.md. Nm per kg of body:
+# Sources are listed per row in README.md. Nm per kg of a 1.65 m body. A joint's
+# moment is a weight times a lever, and the levers grow with the body, so on a
+# body of another height every figure per kilogram is multiplied by LONGER,
+# walking's as well: the walkers of WALK_RMS are 1.67 m on average, and the robot
+# of WALK_RMS_OLI has GEMs-v0's old legs within 5%.
 PER_KG = {
     "hip_pitch": 1.77,     # 100-150 Nm at 70 kg, scaled; unsourced (README §6d), above the 1.3 Nm/kg of a walking human
     "hip_roll": 1.23,      # walking and stairs, as held until running entered on 2026-11-23
@@ -217,7 +228,10 @@ PER_KG = {
 
 def derive():
     """The tables that follow from the figures above: JOINTS, LOAD_CASES, SQUATS."""
-    global JOINTS, LOAD_CASES, SQUATS, SHOULDER_TO_GRIP, ELBOW_TO_GRIP, ARM_STRUCTURE
+    global JOINTS, LOAD_CASES, SQUATS, SHOULDER_TO_GRIP, ELBOW_TO_GRIP, ARM_STRUCTURE, SHOULDER_YAW_POS, WRIST_POS, LONGER
+    LONGER = HEIGHT / BASE_HEIGHT
+    globals().update((k, v * LONGER) for k, v in LENGTHS.items())
+    SHOULDER_YAW_POS, WRIST_POS = UPPER_ARM / 2, UPPER_ARM + FOREARM
     ELBOW_TO_GRIP = FOREARM + WRIST_TO_GRIP
     SHOULDER_TO_GRIP = UPPER_ARM + ELBOW_TO_GRIP
     ARM_STRUCTURE = [
@@ -226,7 +240,7 @@ def derive():
         ("hand",                HAND_KG, SHOULDER_TO_GRIP),
     ]
     single = ("trunk_pitch", "trunk_roll", "trunk_yaw")
-    JOINTS = [(n, 1 if n in single else 2, "per_kg", v) for n, v in PER_KG.items()] + [
+    JOINTS = [(n, 1 if n in single else 2, "per_kg", v * LONGER) for n, v in PER_KG.items()] + [
         # (name, count, basis, value)
         ("shoulder_pitch", 2, "arm",    ("shoulder", PAYLOAD_KG)),
         ("shoulder_roll",  2, "arm",    ("shoulder", PAYLOAD_ROLL_KG)),
@@ -363,7 +377,8 @@ def carry_capacity(body_mass):
     lim = hip if hip[2] <= knee[2] else knee
     peak = min(hip[2], knee[2])
     cont = min(hip[3], knee[3])
-    return (peak / STAND_PER_KG - body_mass, cont / STAND_PER_KG - body_mass,
+    ask = STAND_PER_KG * LONGER
+    return (peak / ask - body_mass, cont / ask - body_mass,
             "hip pitch (%s %s)" % lim[:2] if lim is hip else "knee (%s %s)" % lim[:2])
 
 
@@ -445,18 +460,18 @@ def module_check(body_mass):
         if name in MIN_RPM and rpm * BUS_V[1] / SHEET_V < MIN_RPM[name]:
             bad.append("%s: %s %.0f rpm at %.1f V < %.0f rpm" % (name, model, rpm * BUS_V[1] / SHEET_V, BUS_V[1], MIN_RPM[name]))
         held = HOLD_60S.get(model, cont)
-        if name in RUN_RMS and held < RUN_RMS[name] * body_mass:
+        if name in RUN_RMS and held < RUN_RMS[name] * LONGER * body_mass:
             bad.append("%s: %s %s %.0f Nm < running RMS %.0f Nm"
                        % (name, model, "60 s" if model in HOLD_60S else "continuous",
-                          held, RUN_RMS[name] * body_mass))
-        walk = max(WALK_RMS.get(name, 0.0), WALK_RMS_OLI.get(name, 0.0))
+                          held, RUN_RMS[name] * LONGER * body_mass))
+        walk = walk_rms(name)
         if cont < walk * body_mass:
             bad.append("%s: %s continuous %.0f Nm < walking RMS %.0f Nm"
                        % (name, model, cont, walk * body_mass))
         if basis == "per_kg":
             limit = min(limit, peak / val)
             if name in RUN_RMS:
-                limit = min(limit, held / RUN_RMS[name])
+                limit = min(limit, held / (RUN_RMS[name] * LONGER))
             if walk:
                 limit = min(limit, cont / walk)
     return bad, limit
@@ -667,7 +682,7 @@ def report(a):
     cp, cr, joint = carry_capacity(a.mass)
     print()
     print("Carry capacity of the legs against their modules, limited by %s," % joint)
-    print("  at %.2f Nm/kg in a stand-up or step:" % STAND_PER_KG)
+    print("  at %.2f Nm/kg in a stand-up or step:" % (STAND_PER_KG * LONGER))
     print("  a single stand-up or step, at peak:       %s"
           % ("%.0f kg" % cp if cp >= 0 else "none — the body alone exceeds it by %.0f kg" % -cp))
     print("  a sustained climb, at continuous torque:  %s"

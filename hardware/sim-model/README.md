@@ -17,7 +17,7 @@ Python 3, standard library only.
 
 ## Generated, not written
 
-The model is produced from [`../kinematics.md`](../kinematics.md) rather than authored beside it. A hand-written URDF is a second declaration of the same facts, and two declarations drift: the file says 0.76 m reach, the document says something else, and nobody notices until a controller is tuned against the wrong one.
+The model is produced from [`../kinematics.md`](../kinematics.md) rather than authored beside it. A hand-written URDF is a second declaration of the same facts, and two declarations drift: the file says 0.79 m reach, the document says something else, and nobody notices until a controller is tuned against the wrong one.
 
 The audit closes that loop. It recomputes the model's own properties and compares them to the declaration:
 
@@ -25,10 +25,10 @@ The audit closes that loop. It recomputes the model's own properties and compare
   core DOF             31         expected 31         ok
   trunk spread 3 segs  True       expected True       ok
   mech covers soft     True       expected True       ok
-  total mass kg        82.9       expected 82.9       ok
-  reach m              0.759      expected 0.76       ok
-  standing height m    1.656      expected 1.65       ok
-  drawn height m       1.656      expected 1.65       ok
+  total mass kg        83.7       expected 83.7       ok
+  reach m              0.792      expected 0.792      ok
+  standing height m    1.757      expected 1.75       ok
+  drawn height m       1.757      expected 1.75       ok
   drawn segments       17         expected 17         ok
   torso above waist    True       expected True       ok
   feet point forward   True       expected True       ok

@@ -43,7 +43,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "electrical"))
 sys.path.insert(0, str(HERE.parents[1] / "scripts"))
-from gems_budget import BODY_SKIN_AREA_M2, F_STR, armour_mass, point, sizing  # noqa: E402
+from gems_budget import F_STR, armour_mass, point, sizing, skin_area  # noqa: E402
 
 PART_FIELDS = ["part_number", "rev", "description", "category", "make_buy",
                "uom", "unit_mass_kg", "mass_basis", "maturity", "design_level",
@@ -69,7 +69,7 @@ LIFECYCLE = {"CONCEPT", "UPG"}
 # held in actuator_sizing.py JOINT_MODULE: its mass is the maker's sheet's, and
 # it is ranked first in avl.csv with the alternates. Only the leg and trunk
 # density, derived from those modules, is quoted for a joint not yet sized.
-SKIN_M2, FINE_CM2 = BODY_SKIN_AREA_M2, 500    # skin area at 1.65 m and the fine region of GEMs-v1's spec 05.2
+SKIN_M2, FINE_CM2 = skin_area(point("v1")["height"]), 500    # GEMs-v1's skin area, and the fine region of GEMs-v1's spec 05.2
 ORDINARY_CM2 = round(SKIN_M2 * 1e4 - FINE_CM2)
 CELL_AH = 11.6             # what D-4 reckons the pack's current with (hardware/electrical 6n)
 # Joints whose module GEMs-v1 raises: the raised module's part number is the
@@ -136,8 +136,8 @@ MODULE_CHILDREN = [
 # Per version; both reckon with running's ground force (bearings.py), which
 # GEMs-v0, walking, does not reach.
 LINKED = {
-    "v0": {"hip_roll": "1.13 kN each at 102 Nm on 45 mm cranks, 1.43 at the ends of the travel, 4.62 at the module's 330 Nm",
-           "ankle_pitch": "1.29 kN each at 116 Nm on 45 mm cranks, 1.68 at the ends of the travel, 4.78 at the module's 330 Nm"},
+    "v0": {"hip_roll": "1.21 kN each at 109 Nm on 45 mm cranks, 1.53 at the ends of the travel, 4.62 at the module's 330 Nm",
+           "ankle_pitch": "1.38 kN each at 124 Nm on 45 mm cranks, 1.80 at the ends of the travel, 4.78 at the module's 330 Nm"},
     "v1": {"hip_roll": "1.97 kN each at 177 Nm on 45 mm cranks, 2.48 at the ends of the travel, 4.62 at the module's 330 Nm",
            "ankle_pitch": "2.35 kN each at 212 Nm on 45 mm cranks, 3.06 at the ends of the travel, 4.63 at the module's 320 Nm"}}
 AXIS_BEARING = {"hip_roll": ("2", "%s kN static each, one before and one behind the hip", "0.078", "SKF 6005"),
@@ -332,7 +332,7 @@ def build(version="v0"):
                              notes="Section sizing IMPL; structure allowance %.1f kg in total (gems_budget, f_str 0.30)" % (F_STR * mass))
 
     top = b.part("GEM-10000", "GEMs-v1 body (2 h with dock, 65% armour, 1.65 m)" if v1 else
-                 "GEMs-v0 body (%d cells, charged by cable, 1.65 m)" % at["cells"],
+                 "GEMs-v0 body (%d cells, charged by cable, %.2f m)" % (at["cells"], at["height"]),
                  "ASSY", "MAKE", level="L1", ref="spec 02.5; protocol/conformance-record.md",
                  req="%.1f kg derived body mass" % mass)
 
@@ -389,7 +389,7 @@ def build(version="v0"):
           *(("", "count IMPL; at least 1") if v1 else ("1",)))
 
     b.use(torso, b.part("GEM-13040", "Joint lock", "OTS", "BUY", level="L0", ref="spec 03.2; spec 07.8; hardware/mechanical 2",
-                        req="closed without power" + ("" if v1 else "; at the joint up to 124 Nm (knee), 109 (hip pitch), 94 (trunk pitch), 75 elsewhere"),
+                        req="closed without power" + ("" if v1 else "; at the joint up to 147 Nm (hip pitch), 123 (knee), 100 (trunk pitch), 45 elsewhere"),
                         notes="OPEN: no part chosen; it belongs inside the joint module, and the modules declared are not sold with one; three modules that are, as candidates in avl.csv"),
           *(("", "which joints: IMPL") if v1 else ("12", "trunk pitch and roll; hip pitch, roll and yaw, knee and ankle pitch of each leg")))
 
@@ -583,7 +583,7 @@ def build(version="v0"):
                                 "aramid plies outer, UHMWPE inner (spec 04.2); "
                                 "no fire standard of its own, UHMWPE <= 70 C continuous (spec 04.4)",
                             notes="moulded per segment in one part by an armour manufacturer to the GEMs drawing (plan M-7); candidates in avl.csv"),
-              "%.2f" % armour_mass(at["coverage"], 1.0), "65% of 1.6 m2")
+              "%.2f" % armour_mass(at["coverage"], 1.0, skin_area(at["height"])), "65%% of %.1f m2" % skin_area(at["height"]))
         b.use(shell, b.part("GEM-18140", "Tactile skin, large-area modules, body", "OTS", "BUY",
                             uom="M2", level="L1", ref="spec 04.3; spec 06.6",
                             req="contact force per point over the body (spec 06.6); "
@@ -596,7 +596,7 @@ def build(version="v0"):
                             level="L0", ref="spec 04.2",
                             req="keeps fingers out of the joints; UL 94 V-0 from 1.5 mm; kept off modules at up to 100 C, for it bends under load at 90 to 100",
                             notes="injection-moulded by a bought service to the GEMs drawing (plan D-19, M-8); not drawn; the material in avl.csv"),
-              "%.2f" % armour_mass(at["coverage"], 1.0), "65% of 1.6 m2")
+              "%.2f" % armour_mass(at["coverage"], 1.0, skin_area(at["height"])), "65%% of %.1f m2" % skin_area(at["height"]))
     if v1:      # GEMs-v0's cover is its outermost surface (plan D-21)
         b.use(shell, b.part("GEM-18130", "Outer textile cover set, aramid fabric", "MFG", "MAKE",
                             uom="SET", mass="%.2f" % (0.200 * SKIN_M2),
@@ -623,7 +623,7 @@ def build(version="v0"):
                 b.part("GEM-18511", "Cooling fan, axial, 24 V, speed set by PWM", "OTS", "BUY", mass="0.110",
                        basis="Sanyo Denki 9GA0824P4G001, 110 g, maker's page",
                        level="L1", ref="spec 04.8; plan D-18; hardware/electrical 6p",
-                       req="1.37 m3/min through the hips and trunk, 0.47 through a lower leg, 1.08 through the computers' branch; "
+                       req="1.53 m3/min through the hips and trunk, 0.52 through a lower leg, 1.08 through the computers' branch; "
                            "all seven together <= 57 dB(A) at 1 m at full speed (spec 04.8)",
                        notes="D-18, 2026-12-25. No fans of the modules' own: ducts blow on them. OPEN: what sets the speed; "
                              "the ducts' and louvres' pressure drop; room for 80 mm in the shank"),

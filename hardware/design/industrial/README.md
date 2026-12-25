@@ -45,7 +45,7 @@ blender -b FORM.blend -P hardware/design/industrial/render_form.py -- HAND.npz O
 
 ## What it shows, and what is open
 
-- **The skin is larger than the mass loop counts**: 2.04 m² without the hands, against 1.6. At 65% the cover would be 2.8 kg in place of 2.2, and the body 84.5 kg in place of 82.9; over the whole of it 4.3 kg and 88.7. That is this study's skin, not the cover's.
+- **The skin is larger than the mass loop counts**, on the 1.65 m body this was drawn on: 2.04 m² without the hands, against 1.6. At 65% the cover would be 2.8 kg in place of 2.2, and the body 84.5 kg in place of 82.9; over the whole of it 4.3 kg and 88.7. That is this study's skin, not the cover's.
 - **The arms cannot hang straight down.** Wrist and hip overlap by about 30 mm at 0°, touch at about 4° out, and are about 7 mm apart at 6°. The form is drawn at 10°.
 - **The parts not yet placed are not in it**: the depth camera, the computers, the fans and their ducts, the battery management, the joint locks. They can only make it larger, or fill what is empty.
 - **The camera's window over the brow is a proposal.** The camera's face, 124 × 29 mm, does not fit between the eyes. Whether it sees well through a dark, curved window is not known, nor is what the lit eyes under it do to the picture.

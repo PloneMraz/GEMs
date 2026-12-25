@@ -35,6 +35,7 @@ design, which is what §4 of the declaration lists as open.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import math
 import pathlib
 import sys
@@ -42,7 +43,7 @@ import xml.etree.ElementTree as ET
 from xml.dom import minidom
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "electrical"))
-from actuator_sizing import REF_MASS  # noqa: E402  (GEMs-v0's body mass)
+from actuator_sizing import REF_MASS, VERSIONS, raised  # noqa: E402  (GEMs-v0's body mass)
 
 # -- declared in hardware/kinematics.md §2 ---------------------------------
 # URDF axes: x forward, y left, z up. For boxes, w is lateral (y), d is
@@ -50,33 +51,33 @@ from actuator_sizing import REF_MASS  # noqa: E402  (GEMs-v0's body mass)
 # unless listed in UPWARD.
 
 SEG = {
-    "pelvis":    dict(kind="box", w=0.28, d=0.17, h=0.15),
-    # The trunk (0.46 m) is three coupled segments (kinematics §1.4, plan D-9):
+    "pelvis":    dict(kind="box", w=0.297, d=0.18, h=0.159),
+    # The trunk (0.457 m) is three coupled segments (kinematics §1.4, plan D-9):
     # lumbar, lower thoracic, and the upper thorax that carries the shoulders,
     # the neck and the battery pack.
-    "spine_lumbar":   dict(kind="box", w=0.32, d=0.20, h=0.11),
-    "spine_thoracic": dict(kind="box", w=0.32, d=0.20, h=0.11),
-    "torso":          dict(kind="box", w=0.32, d=0.20, h=0.21),
-    "head":      dict(kind="box", w=0.15, d=0.18, h=0.21),
-    "upper_arm": dict(kind="cyl", r=0.045, h=0.30),   # declared 0.30
-    "forearm":   dict(kind="cyl", r=0.038, h=0.25),   # declared 0.25
+    "spine_lumbar":   dict(kind="box", w=0.339, d=0.212, h=0.117),
+    "spine_thoracic": dict(kind="box", w=0.339, d=0.212, h=0.117),
+    "torso":          dict(kind="box", w=0.339, d=0.212, h=0.223),
+    "head":      dict(kind="box", w=0.159, d=0.191, h=0.223),
+    "upper_arm": dict(kind="cyl", r=0.048, h=0.318),  # declared 0.318
+    "forearm":   dict(kind="cyl", r=0.040, h=0.265),  # declared 0.265
     # GEMs-v0's hand, the Linker Hand O6 held open (kinematics §2, 2026-12-24): 177 mm
     # long and 76.5 wide, its face 32 mm below the wrist roll axis. Without its thumb.
     # Palm faces the thigh.
     "hand":      dict(kind="box", w=0.04, d=0.0765, h=0.209),
-    "thigh":     dict(kind="cyl", r=0.058, h=0.40),   # declared 0.40
-    "shank":     dict(kind="cyl", r=0.047, h=0.40),   # declared 0.40
-    "foot":      dict(kind="box", w=0.095, d=0.25, h=0.066),
+    "thigh":     dict(kind="cyl", r=0.061, h=0.424),  # declared 0.424
+    "shank":     dict(kind="cyl", r=0.050, h=0.424),  # declared 0.424
+    "foot":      dict(kind="box", w=0.101, d=0.265, h=0.070),
 }
 UPWARD = {"spine_lumbar", "spine_thoracic", "torso", "head"}
 TRUNK = ("spine_lumbar", "spine_thoracic", "torso")
 TRUNK_HEIGHT = sum(SEG[k]["h"] for k in TRUNK)
-SHOULDER_WIDTH = 0.38       # declared
-SHOULDER_DROP = 0.095      # declared: shoulder below the top of the torso, 1.35 m above the ground (kinematics §2, 2026-11-24)
+SHOULDER_WIDTH = 0.403      # declared
+SHOULDER_DROP = 0.101      # declared: shoulder below the top of the torso, 1.43 m above the ground (kinematics §2)
 WRIST_OFFSET = 0.056       # declared: wrist pitch above wrist roll (kinematics §2, 2026-11-24)
 HIP_WIDTH = 0.18           # declared: hip joint spacing, held since 2026-11-24 (kinematics §2)
-DECLARED_REACH = 0.76       # declared: shoulder to fingertip, 1.65 m body
-DECLARED_HEIGHT = 1.65
+DECLARED_REACH = 0.792      # declared: shoulder to fingertip
+DECLARED_HEIGHT = 1.75      # GEMs-v0 since 2026-12-25 (Plone, plan D-22); GEMs-v1 is still 1.65
 
 # Winter's anthropometric segment mass fractions. Sum to 1.0 over the body.
 MASS_FRAC = {
@@ -132,6 +133,26 @@ SIDE_RGB = {
     "l": ((0.90, 0.55, 0.20), (0.96, 0.80, 0.50), (0.65, 0.33, 0.10)),
     "r": ((0.20, 0.58, 0.75), (0.58, 0.82, 0.92), (0.10, 0.38, 0.55)),
 }
+
+
+def load(version="v0"):
+    """This module as it stands for `version`: a private copy with the lengths of
+    versions/<version>/raised.py, SKELETON, in place of the declared ones."""
+    up = raised(version)
+    if up is None:
+        return sys.modules[__name__]
+    s = importlib.util.spec_from_file_location("generate_urdf_" + version, pathlib.Path(__file__).resolve())
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    for name, value in up.SKELETON.items():
+        if name == "SEG":
+            for seg, dims in value.items():
+                m.SEG[seg].update(dims)
+        else:
+            getattr(m, name)            # a name the tool does not have is an error
+            setattr(m, name, value)
+    m.TRUNK_HEIGHT = sum(m.SEG[k]["h"] for k in m.TRUNK)
+    return m
 
 
 def colour(link_name, seg_name):

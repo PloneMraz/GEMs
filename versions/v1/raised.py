@@ -12,10 +12,16 @@ apart. A value not listed is GEMs-v0's.
     python3 hardware/bom/build_bom.py            # writes both versions
 
 SIZING goes to hardware/electrical/actuator_sizing.py, POINT to
-scripts/gems_budget.py; the bill of materials reads both.
+scripts/gems_budget.py, SKELETON to hardware/sim-model/generate_urdf.py; the
+bill of materials reads the first two.
+
+Height is the one figure here that is not raised. GEMs-v0 has been 1.75 m since
+2026-12-25 (plan D-22); GEMs-v1 was reckoned at 1.65 m and keeps it until its
+mass and modules are reckoned again at 1.75.
 """
 
 SIZING = {
+    "HEIGHT": 1.65, "UPPER_ARM": 0.30, "FOREARM": 0.25,     # m
     "REF_MASS": 102.3,          # the point of D-8 (2 h, 65% armour, 1.65 m), scripts/gems_budget.py; checked there
 
     # The three joints that take a stronger module than GEMs-v0's.
@@ -57,10 +63,22 @@ SIZING = {
 }
 
 POINT = {
+    "height": 1.65,             # m
     "endurance": 2.0,           # h, free-running with a dock (D-8, 2026-09-26)
     "parallel": 5,              # 12 in series, 5 in parallel (D-4, 2026-11-24)
     "coverage": 0.65,           # armour, share of the skin area (D-8)
     "areal": 7.5,               # kg/m2 of armour shell, held at 7.5 (2026-11-22)
     "fixed": 20.0,              # kg
     "c_rate": 5.0,              # what the budget prices the pack's burst at
+}
+
+# The 1.65 m body, m: GEMs-v0's own until 2026-12-25.
+SKELETON = {
+    "SEG": {
+        "pelvis": dict(w=0.28, d=0.17, h=0.15),
+        "spine_lumbar": dict(w=0.32, d=0.20, h=0.11), "spine_thoracic": dict(w=0.32, d=0.20, h=0.11), "torso": dict(w=0.32, d=0.20, h=0.21),
+        "head": dict(w=0.15, d=0.18, h=0.21), "upper_arm": dict(r=0.045, h=0.30), "forearm": dict(r=0.038, h=0.25),
+        "thigh": dict(r=0.058, h=0.40), "shank": dict(r=0.047, h=0.40), "foot": dict(w=0.095, d=0.25, h=0.066),
+    },
+    "SHOULDER_WIDTH": 0.38, "SHOULDER_DROP": 0.095, "DECLARED_REACH": 0.76, "DECLARED_HEIGHT": 1.65,
 }

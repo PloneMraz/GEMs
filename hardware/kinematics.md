@@ -100,27 +100,27 @@ GEMs-v1's facial micro-actuators and pupil actuation ([spec 05.3](../versions/v1
 
 ## 2. Reach and segment lengths
 
-For a ~1.65 m body (D-8, 2026-09-26; 1.75 m before), taken from ordinary human proportion and scaled by height:
+For a ~1.75 m body (Plone, 2026-12-25, [plan D-22](../plan/PLAN.md#3-decisions-that-block-everything-else)), taken from ordinary human proportion and scaled by height. It was 1.65 m from 2026-09-26 (D-8), and GEMs-v1 is still reckoned there: every length below but the hand's, the wrist's and the hips' spacing is that body's times 1.75/1.65, and [`raised.py`](../versions/v1/raised.py) holds the old ones.
 
 | Measure | Declared |
 |---|---|
-| Shoulder to fingertip | **~0.76 m** — with GEMs-v0's hand, 177 mm long |
-| Shoulder to elbow | ~0.30 m |
-| Elbow to wrist | ~0.25 m |
+| Shoulder to fingertip | **~0.79 m** — with GEMs-v0's hand, 177 mm long |
+| Shoulder to elbow | ~0.318 m |
+| Elbow to wrist | ~0.265 m |
 | Wrist roll to the hand's face | 0.032 m — the wrist roll module's radius of 26.5 mm and a plate, `⟦IMPL⟧`, drawn here and made by a service, no bought one being found (plan D-18): four M3 on a 20 mm square at the hand, by its manual |
 | Wrist roll to grip centre | **0.110 m** — a handle of 25 to 40 mm settles 74 to 79 mm past the hand's face |
-| Shoulder to grip centre | **0.66 m** — the lever a held object acts on |
-| Elbow to grip centre | 0.36 m |
-| Shoulder width | ~0.38 m |
-| Shoulder height | **~1.35 m** above the ground, 0.095 m below the top of the torso — since 2026-11-24: women of 1.63–1.67 m in ANSUR II have the acromion at 1.353 m, the mean of 442 ([data](https://www.openlab.psu.edu/ansur2/)); it stood at 1.446 m before, level with the base of the neck, and the wrist at 0.90 m against the 0.805 m measured there, now 0.80 |
-| Wrist pitch to wrist roll | **0.056 m** along the forearm, pitch above roll — since 2026-11-24, so that each axis has room for its own module ([modules](mechanical/modules/README.md#wrist-hip-and-shoulder-2026-11-24)); the three wrist axes no longer meet at one point, and the elbow-to-wrist 0.25 m is to the roll axis |
-| Hip joint spacing | **0.18 m**, centre to centre — held as a constraint since 2026-11-24: hip roll's torque in walking grows with it ([electrical §6h](electrical/README.md#6h-walking-heat-by-speed-and-the-hip-roll-lever--m-11-2026-11-24)) |
-| Hip to knee | ~0.40 m |
-| Knee to ankle | ~0.40 m |
+| Shoulder to grip centre | **0.69 m** — the lever a held object acts on |
+| Elbow to grip centre | 0.38 m |
+| Shoulder width | ~0.40 m |
+| Shoulder height | **~1.43 m** above the ground, 0.101 m below the top of the torso: 82% of the height, as since 2026-11-24, from women of 1.63–1.67 m in ANSUR II, whose acromion is at 1.353 m, the mean of 442 ([data](https://www.openlab.psu.edu/ansur2/)) |
+| Wrist pitch to wrist roll | **0.056 m** along the forearm, pitch above roll — since 2026-11-24, so that each axis has room for its own module ([modules](mechanical/modules/README.md#wrist-hip-and-shoulder-2026-11-24)); the three wrist axes no longer meet at one point, and the elbow-to-wrist 0.265 m is to the roll axis |
+| Hip joint spacing | **0.18 m**, centre to centre — held as a constraint since 2026-11-24, and not widened with the height: hip roll's torque in walking grows with it ([electrical §6h](electrical/README.md#6h-walking-heat-by-speed-and-the-hip-roll-lever--m-11-2026-11-24)) |
+| Hip to knee | ~0.424 m |
+| Knee to ankle | ~0.424 m |
 
-The **0.76 m** figure is full reach. The arm-torque sizing of [spec 02.6](../spec/02-structure-and-motion.md#26-actuation-and-manipulation) uses the **0.66 m** grip-centre lever.
+The **0.79 m** figure is full reach. The arm-torque sizing of [spec 02.6](../spec/02-structure-and-motion.md#26-actuation-and-manipulation) uses the **0.69 m** grip-centre lever.
 
-**The hand is longer than was assumed** (2026-12-24). Until the hand was chosen, the grip was put 0.06 m from the wrist and the fingertips 0.11, which made the lever 0.61 m and the reach 0.66. The Linker Hand O6 is 177 mm long, and it hangs below the wrist roll module, not at its centre. Where a handle settles was found by closing the hand on cylinders in [its maker's simulation model](https://github.com/linker-bot/linker-sim-assets); it was not measured on a hand. GEMs-v0's arm modules hold the longer lever with room to spare. GEMs-v1's wrist pitch would not: with 15 kg in this hand it would be asked about 26 Nm, and it holds 20. That version keeps the old 0.06 m, as an assumption, until its own hand is chosen.
+**The hand is longer than was assumed** (2026-12-24). Until the hand was chosen, the grip was put 0.06 m from the wrist and the fingertips 0.11, which made the lever 0.61 m and the reach 0.66 on the 1.65 m body. The Linker Hand O6 is 177 mm long, and it hangs below the wrist roll module, not at its centre. Where a handle settles was found by closing the hand on cylinders in [its maker's simulation model](https://github.com/linker-bot/linker-sim-assets); it was not measured on a hand. GEMs-v0's arm modules hold the longer lever with room to spare. GEMs-v1's wrist pitch would not: with 15 kg in this hand it would be asked about 26 Nm, and it holds 20. That version keeps the old 0.06 m, as an assumption, until its own hand is chosen.
 
 ## 3. What this configuration commits elsewhere
 
@@ -129,7 +129,7 @@ The **0.76 m** figure is full reach. The arm-torque sizing of [spec 02.6](../spe
 | 43 logged joints | Full-tier log rate, [spec 06.4](../spec/06-audit-surface.md#64-audit-log) |
 | 43 joints × 4 channels | Proprioception channel, [spec 05.3](../spec/05-sensing.md#53-channels) |
 | Joint count and gearing | `f_act`, [spec 02.2](../spec/02-structure-and-motion.md#22-the-four-coefficients) — still `⟦IMPL⟧`, because count alone does not fix mass |
-| 0.66 m shoulder-to-grip, 0.36 m elbow-to-grip | Arm torque, [spec 02.6](../spec/02-structure-and-motion.md#26-actuation-and-manipulation) |
+| 0.69 m shoulder-to-grip, 0.38 m elbow-to-grip | Arm torque, [spec 02.6](../spec/02-structure-and-motion.md#26-actuation-and-manipulation) |
 | Joint count | Module count in [firmware](../firmware/ARCHITECTURE.md) |
 
 > **Joint count does not fix `f_act`.** More joints means more actuators, but a joint's actuator is sized by the torque it carries, and an ankle carries nothing like a wrist. The actuator mass fraction stays `⟦IMPL⟧` until parts are chosen; what this document fixes is how many there are, not what they weigh.

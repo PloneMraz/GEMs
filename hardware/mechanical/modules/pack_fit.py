@@ -42,14 +42,17 @@ S = 2.0
 # with their tolerances, mm; Wh typical; g
 CELLS = {"SA147 (preliminary)": (58.0, 51.0, 5.9 + 0.5, 15.0, 33.6),
          "SA03": (139.6, 54.0, 6.57 + 0.5, 40.26, 102.0)}
+# The trunk's three segments, mm above the pelvis: where lumbar ends, lower thoracic ends, the torso ends.
+Z1, Z2, Z3 = (1000 * sum(g.gu.SEG[k]["h"] for k in g.gu.TRUNK[:n]) for n in (1, 2, 3))
+PELVIS = 1000 * g.gu.SEG["pelvis"]["h"]
 ZONES = [  # name, x from, x to, half width, z from, z to, mm in the URDF frame
-    ("upper torso, back to -100", -100, 40, 124, 240, 424),
-    ("upper torso, back to -125", -125, 40, 124, 240, 424),
-    ("upper torso, back to -150", -150, 40, 124, 240, 424),
-    ("upper torso, back to -180", -180, 40, 124, 240, 424),
-    ("lower thoracic, back to -125", -125, 100, 155, 125, 205),
-    ("lumbar, back to -125", -125, 100, 155, 15, 95),
-    ("pelvis, back to -125", -125, 85, 135, -145, -8),
+    ("upper torso, back to -100", -100, 40, 124, Z2 + 20, Z3 - 6),
+    ("upper torso, back to -125", -125, 40, 124, Z2 + 20, Z3 - 6),
+    ("upper torso, back to -150", -150, 40, 124, Z2 + 20, Z3 - 6),
+    ("upper torso, back to -180", -180, 40, 124, Z2 + 20, Z3 - 6),
+    ("lower thoracic, back to -125", -125, 100, 155, Z1 + 15, Z2 - 15),
+    ("lumbar, back to -125", -125, 100, 155, 15, Z1 - 15),
+    ("pelvis, back to -125", -125, 85, 135, 5 - PELVIS, -8),
 ]
 
 
@@ -68,7 +71,7 @@ def free(x0, x1, yh, z0, z1, rows):
         rad = np.sqrt(np.maximum(0, (w ** 2).sum(-1) - t * t))
         ok &= ~((np.abs(t) < h / 2 + e) & (rad < r + e))
     # the neck pitch module, turning with neck yaw about the z axis
-    ok &= ~((p[..., 2] > 398.0) & (np.hypot(p[..., 0], p[..., 1]) < 52.0))
+    ok &= ~((p[..., 2] > Z3 - 32.0) & (np.hypot(p[..., 0], p[..., 1]) < 52.0))
     return ok
 
 
@@ -77,7 +80,7 @@ def free(x0, x1, yh, z0, z1, rows):
 # half mirrored: name, zone, cells. The back is a choice: GEMs-v1's at -150 mm
 # (2026-11-24); GEMs-v0's, a fifth fewer cells, at -130, where the boxes are filled no tighter.
 BACK, CELLS_P = {"v0": -130, "v1": -150}[ARGS.version], g.AT["parallel"]
-PACK = [("upper", (BACK, -20, 124, 240, 424), 8 * CELLS_P), ("lower", (BACK, 40, 155, 122, 208), 4 * CELLS_P)]
+PACK = [("upper", (BACK, -20, 124, Z2 + 20, Z3 - 6), 8 * CELLS_P), ("lower", (BACK, 40, 155, Z1 + 12, Z2 - 12), 4 * CELLS_P)]
 WALL = 3.0
 
 

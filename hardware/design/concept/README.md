@@ -26,7 +26,7 @@ Read against GEMs-v1 at the declared operating point — 1.65 m, ~102 kg, 2 h wi
 | Concept | Specification | Tension |
 |---|---|---|
 | Very narrow waist and slender torso | The torso carries ~7.3 kg of cells (3.3 kWh), the compute and the spine actuators, 143 Nm in trunk pitch | The largest volume in the body sits where the concept is narrowest |
-| Slim knees and ankles | GEMs-v0: the knee needs 147 Nm peak and ankle pitch 116, and both take a module of Φ124 × 85 mm, 2.2 kg ([spec 02.6](../../../spec/02-structure-and-motion.md#26-actuation-and-manipulation)). GEMs-v1: the knee needs ~274 Nm peak, sized to running, hip pitch ~174 Nm and ankle pitch ~203 Nm; the knee's declared module, ENCOS EC-A13715-P1-12.67, is Φ170 × 73 mm and 2.7 kg, the ankle's RMD-X12-P20-320 Φ124 × 85 mm, since 2026-12-24 in the calf with a linkage 101 mm wide at the ankle ([spec 02.6](../../../versions/v1/spec/02-structure-and-motion.md#the-basis-matters-as-much-as-the-number)) | Joint housings of that torque are wider than the concept's joints; see the actuator finding in [`../../bom/`](../../bom/README.md#what-building-it-turned-up) |
+| Slim knees and ankles | GEMs-v0: the knee needs 157 Nm peak and ankle pitch 124, and both take a module of Φ124 × 85 mm, 2.2 kg ([spec 02.6](../../../spec/02-structure-and-motion.md#26-actuation-and-manipulation)). GEMs-v1: the knee needs ~274 Nm peak, sized to running, hip pitch ~174 Nm and ankle pitch ~203 Nm; the knee's declared module, ENCOS EC-A13715-P1-12.67, is Φ170 × 73 mm and 2.7 kg, the ankle's RMD-X12-P20-320 Φ124 × 85 mm, since 2026-12-24 in the calf with a linkage 101 mm wide at the ankle ([spec 02.6](../../../versions/v1/spec/02-structure-and-motion.md#the-basis-matters-as-much-as-the-number)) | Joint housings of that torque are wider than the concept's joints; see the actuator finding in [`../../bom/`](../../bom/README.md#what-building-it-turned-up) |
 | Glossy hard shell with panel lines | GEMs-v0: a moulded 1.8 mm plastic cover is the outermost surface and follows the concept (Plone, 2026-12-25, plan D-21). GEMs-v1: the form is carried by a moulded armour shell per segment, UHMWPE with aramid spike plies; over it lie a tactile skin and a textile cover, and at the joints the shell stops and the textile carries on (spec 04.2, 04.3) | The concept draws hard gloss continuously over knees, elbows, shoulders and hips. In GEMs-v0 the panels then have to close the joints by themselves; GEMs-v1's outer surface is textile everywhere. Whether gloss and panel lines carry through a textile, or the joints read differently from the segments, is for ID-2 and ID-4 |
 | Articulated five-finger hands | GEMs-v0's hand is a bought one, the Linker Hand O6: five fingers, six actuated joints, no spreading (D-6) | The drawn hands look closer to the moderate or anthropomorphic tier |
 | Separate toes | The kinematics has no toe joints | Toes would be sculpted, not actuated, unless the kinematics changes |
@@ -35,32 +35,21 @@ Read against GEMs-v1 at the declared operating point — 1.65 m, ~102 kg, 2 h wi
 
 ## Measured against GEMs-v0
 
-The outer form of GEMs-v0 follows the concept (Plone, 2026-12-25, plan D-21). This is how far its bought parts let it. The concept was measured in pixels on the turnaround image, scaled so that crown to sole is 1.65 m; the images are drawn in perspective, so read it to about 5 mm. The other column is what the parts span in the [module layout](../../mechanical/modules/README.md) and its [pack](../../mechanical/modules/pack.csv), plus 10 mm for the cover and its foam on both sides. No air gap over a hot module is counted, nor any structure outside the modules, so the real need is larger.
+The outer form of GEMs-v0 follows the concept (Plone, 2026-12-25, plan D-21). This is how far its bought parts let it, at the height of 1.75 m chosen the same day (plan D-22). The concept was measured in pixels on the turnaround image, scaled so that crown to sole is 1.75 m; the images are drawn in perspective, so read it to about 5 mm. The other column is what the parts span in the [module layout](../../mechanical/modules/README.md) and its [pack](../../mechanical/modules/pack.csv), plus 10 mm for the cover and its foam on both sides. No air gap over a hot module is counted, nor any structure outside the modules, so the real need is larger.
 
 | Place, height above the floor | Concept | GEMs-v0 needs | What sets it |
 |---|---|---|---|
-| Shoulders, across both arms, 1.35 m | 325 mm | 514 | the shoulder roll modules, Φ124, on joints 380 apart |
-| Upper trunk, front to back, 1.2–1.3 m | 185–200 | 244 | the pack behind, trunk roll's module in front |
-| Waist, across, 1.14–1.22 m | 160–195 | 296 | the lower box of the pack, 16 cells |
-| Hips, across, 0.87 m | 330 | 305 | fits |
-| Knee, front to back, 0.47 m | 99 | 134 | the knee module, Φ124 |
-| Calf, front to back, 0.27 m | 77 | 134 | the ankle pitch module, Φ124 |
-| Ankle, across, 0.1–0.2 m | 50 | 111 | the ankle's linkage |
-| Wrist, across, 0.86 m | 43 | 89 | the wrist pitch module, 78.5 long |
-| Neck, across, 1.45 m | 67 | 89 | the neck pitch module, 78.5 long |
+| Shoulders, across both arms, 1.43 m | 345 mm | 537 | the shoulder roll modules, Φ124, on joints 403 apart |
+| Upper trunk, front to back, 1.27–1.38 m | 196–212 | 244 | the pack behind, trunk roll's module in front |
+| Waist, across, 1.21–1.29 m | 170–207 | 296 | the lower box of the pack, 16 cells |
+| Hips, across, 0.92 m | 350 | 305 | fits |
+| Knee, front to back, 0.50 m | 105 | 134 | the knee module, Φ124 |
+| Calf, front to back, 0.27 m | 82 | 134 | the ankle pitch module, Φ124 |
+| Ankle, across, 0.1–0.2 m | 53 | 111 | the ankle's linkage |
+| Wrist, across, 0.91 m | 46 | 89 | the wrist pitch module, 78.5 long |
+| Neck, across, 1.54 m | 71 | 89 | the neck pitch module, 78.5 long |
 
-The hips fit, and the head's width of about 140 mm takes the 124 mm depth camera. **The concept's proportions are to be kept; the size of the cover may change** (Plone, 2026-12-25). Size alone does not close the gap. Were the whole figure enlarged until each place held its parts as they lie today, the body would have to be this tall:
-
-| Place | Enlarged by | Height of the body |
-|---|---|---|
-| Upper trunk, front to back | 1.25 | 2.1 m |
-| Neck | 1.33 | 2.2 m |
-| Knee | 1.35 | 2.2 m |
-| Shoulders | 1.58 | 2.6 m |
-| Waist | 1.64 | 2.7 m |
-| Calf | 1.74 | 2.9 m |
-| Wrist | 2.07 | 3.4 m |
-| Ankle | 2.22 | 3.7 m |
+The hips fit, and the head's width of about 150 mm takes the 124 mm depth camera. **The concept's proportions are to be kept; the size of the cover may change, and the figure may be a little wider than drawn as long as it stays rather slender** (Plone, 2026-12-25). Height alone does not close the gap: to hold the parts as they lie today, the calf would need a body of 2.9 m and the ankle one of 3.7.
 
 So the frame has to be laid out inside the concept's outline: parts placed elsewhere, or slimmer ones chosen. That belongs to the packaging study (plan M-2), which comes before the cover.
 

@@ -49,12 +49,12 @@ sys.path.insert(0, str(HERE))
 import bearings as br  # noqa: E402
 import gems_budget as gb  # noqa: E402
 import generate_skeleton as gs  # noqa: E402
-import generate_urdf as gu  # noqa: E402
+import generate_urdf  # noqa: E402
 
 # The version drawn. It passes through the environment, as the mode does.
 ENV_VERSION = "GEMS_MODULES_VERSION"
 VERSION = os.environ.get(ENV_VERSION, "v0")
-asz, AT = gb.sizing(VERSION), gb.point(VERSION)
+asz, AT, gu = gb.sizing(VERSION), gb.point(VERSION), generate_urdf.load(VERSION)
 DATA = HERE if VERSION == "v0" else REPO / "versions" / VERSION / "cad"      # what is generated, and pack.csv
 
 GAP = 3.0                 # mm between neighbouring modules, a choice
@@ -164,16 +164,17 @@ DRIVES = {"trunk_pitch": "trunk_pitch_2", "trunk_yaw": "trunk_yaw_3", "trunk_rol
 # mm, left side. Each drives its axis through a parallelogram of rods, whose
 # travel is the joint's own and whose ratio is 1.
 #
-# Ankle pitch (Plone, 2026-12-24): on the axis, 66 mm above the floor, a drum of
-# 124 mm leaves 4 mm for the sole. Its height in the calf is bounded from below
+# Ankle pitch (Plone, 2026-12-24): on the axis, 70 mm above the floor (66 when this was settled), a drum of
+# 124 mm leaves 8 mm for the sole. Its height in the calf is bounded from below
 # by the foot, turned to the end of its travel, and from above by the thigh, the
 # knee fully bent. It stands 8 mm inboard, so that drum and rods lie evenly
 # about the ankle.
 #
 # Hip roll: its rods run behind the hip, on either side of the rear bearing's
 # bracket, so the module stands as far back as its crank does (bearings.py).
-HIP = (0.0, 90.0, -150.0)
-REMOTE = {"hip_roll": tuple(a + b for a, b in zip(HIP, br.ROLL_MODULE)), "ankle_pitch": (0.0, 82.0, -750.0)}
+HIP = (0.0, gu.HIP_WIDTH * 500, -gu.SEG["pelvis"]["h"] * 1000)
+ANKLE_Z = HIP[2] - (gu.SEG["thigh"]["h"] + gu.SEG["shank"]["h"]) * 1000
+REMOTE = {"hip_roll": tuple(a + b for a, b in zip(HIP, br.ROLL_MODULE)), "ankle_pitch": (0.0, HIP[1] - 8.0, ANKLE_Z + 200.0)}
 
 # The ankle's linkage: two rods at the ends of a crank on the module's output and
 # one on the ankle. A crank arm of ARM mm (a choice); the arms square to the rods
@@ -659,7 +660,7 @@ def carrier_solids():
     out = {n: s.translated(V(*HIP)) for n, s in left.items()}
 
     r, w = br.ANKLE_R, br.ANKLE_B
-    at = V(0, 90.0, -950.0)
+    at = V(0, HIP[1], ANKLE_Z)
     foot = {}
     for n, lo in (("outer", br.ANKLE_OUT), ("inner", -br.ANKLE_IN - w)):
         hole = shape(br.CYL, (1, lo - 1, lo + w + 1, br.BEARINGS[br.ANKLE][1] / 2, (0, 0)))

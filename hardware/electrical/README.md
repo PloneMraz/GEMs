@@ -10,19 +10,19 @@ Component selection against the specification. Every figure below is sourced; §
 
 ## GEMs-v0's modules — 2026-12-24
 
-The joints, their torques and their modules are in [spec 02.6](../../spec/02-structure-and-motion.md#26-actuation-and-manipulation). They come from the same per-kilogram figures as GEMs-v1's, less running: the knee asks 1.77 Nm/kg (§6c), hip roll 1.23 and ankle pitch 1.40, the figures held before running entered on 2026-11-23. The body is 82.9 kg, and the load at most 6 kg in one hand and 12 kg in two. The knee and ankle pitch then take the hip's EC-A10020-P2-24, and trunk yaw hip yaw's EC-A4315-P2-36: six models of module in all, against nine.
+The joints, their torques and their modules are in [spec 02.6](../../spec/02-structure-and-motion.md#26-actuation-and-manipulation). They come from the same per-kilogram figures as GEMs-v1's, less running: the knee asks 1.77 Nm/kg (§6c), hip roll 1.23 and ankle pitch 1.40, the figures held before running entered on 2026-11-23. The body is 1.75 m tall since 2026-12-25 (plan D-22), so these figures per kilogram, set on 1.65 m, are multiplied by 1.75/1.65: a moment is a weight times a lever. It weighs 83.7 kg, and the load is at most 6 kg in one hand and 12 kg in two. The knee and ankle pitch then take the hip's EC-A10020-P2-24, and trunk yaw hip yaw's EC-A4315-P2-36: six models of module in all, against nine.
 
 **What decides each module**, run against the 13 modules of the catalogue, the lighter ones first:
 
 | Joints | What the next lighter modules miss |
 |---|---|
-| Hip pitch, hip roll, knee, ankle pitch | Walking's RMS, 61 to 68 Nm, on the robot's gait and at ankle pitch on people's: SEmotor's SETZ90CI-1FG has 60 continuous. At the knee and hip pitch its maker also gives no time for the squat |
-| Trunk pitch | The lift, 70 Nm for 10 s: no time from the makers of the lighter ones |
-| Trunk roll | Peak: 79 Nm against the EC-A4315's 75 |
+| Hip pitch, hip roll, knee, ankle pitch | Walking's RMS, 65 to 73 Nm, on the robot's gait and at ankle pitch on people's: SEmotor's SETZ90CI-1FG has 60 continuous. At the knee and hip pitch its maker also gives no time for the squat |
+| Trunk pitch | The lift, 77 Nm for 10 s: no time from the makers of the lighter ones |
+| Trunk roll | Peak: 84 Nm against the EC-A4315's 75 |
 | Shoulders, elbow | The reducer class, 6:1 to 15:1 (18:1 at the elbow and shoulder yaw), and the holds: SEmotor gives no time for any |
 | Hip yaw, ankle roll, trunk yaw, wrists, neck | They already have the lightest that fits their reducer class or torque |
 
-The set holds up to 101.4 kg of body. **The nearest limit is the squat with 12 kg**: the knee holds its 110 Nm for about 144 s on the maker's bench, against 30 s asked. The knee is held to 89.8 rpm, the speed a simulated robot used against a 1.0 m/s push (§6e); GEMs-v0's own [recovery step](../simulation/README.md#how-it-catches-itself) against 0.6 m/s takes up to 88 forward and sideways; backward, in the draws where one step is not enough, up to 118, more than the module's 104.6. It needs at least 35.0 V, so in the last part of the discharge, down to 30 V, it is not reached. The level does not choose the leg modules: walking's RMS does, as the table says.
+The set holds up to 95.6 kg of body by its peaks and RMS. **The nearest limit is the squat with 12 kg**: the knee holds its 119 Nm for about 79 s on the maker's bench, against 30 s asked. The knee is held to 89.8 rpm, the speed a simulated robot used against a 1.0 m/s push (§6e); GEMs-v0's own [recovery step](../simulation/README.md#how-it-catches-itself) against 0.6 m/s takes up to 84 forward and sideways, and 93 backward in the one draw of twenty where one step was not enough. It needs at least 35.0 V, so in the last part of the discharge, down to 30 V, it is not reached. The level does not choose the leg modules: walking's RMS does, as the table says.
 
 **The heat and the airflow** of §6h to §6j are for bodies of 98 to 107 kg; GEMs-v0's are in [§6p](#6p-gems-v0s-heat-and-its-fans--d-18-2026-12-25). **Not looked for:** a lighter arm module from makers not read yet.
 
@@ -868,14 +868,14 @@ GEMs-v0 has no torque sensor at its joints (Plone, [plan D-17](../../plan/PLAN.m
 
 ## 6p. GEMs-v0's heat and its fans — D-18, 2026-12-25
 
-**The heat**, by the method of §6h to §6j at 82.9 kg, on ENCOS's tables [35]. Trunk roll is not in it: SEmotor publishes no loss.
+**The heat**, by the method of §6h to §6j at 83.7 kg and 1.75 m, the torques of people's and Oli's gaits scaled by both, on ENCOS's tables [35]. Reckoned again on 2026-12-25 for the taller body; the two rows of our own walk are still the 1.65 m body's. Trunk roll is not in it: SEmotor publishes no loss.
 
 | Gait | All joints | Hips, trunk, shoulders | The hotter lower leg |
 |---|---|---|---|
-| People's, 0.5 m/s | 359 W | 172 W, 0.57 m³/min | 83 W, 0.27 m³/min |
-| People's, 1.0 m/s | 457 W | 243 W, 0.81 | 92 W, 0.30 |
-| Oli's, 0.5 m/s | 410 W | 245 W, 0.81 | 84 W, 0.28 |
-| **Oli's, 1.0 m/s, the stress case** | 701 W | 412 W, **1.37** | 140 W, **0.47** |
+| People's, 0.5 m/s | 393 W | 187 W, 0.62 m³/min | 92 W, 0.31 m³/min |
+| People's, 1.0 m/s | 504 W | 269 W, 0.89 | 102 W, 0.34 |
+| Oli's, 0.5 m/s | 451 W | 271 W, 0.90 | 92 W, 0.30 |
+| **Oli's, 1.0 m/s, the stress case** | 781 W | 461 W, **1.53** | 157 W, **0.52** |
 | Our own simulated walk | 402 W | 180 W, 0.60 | 104 W, 0.35 |
 | Our own fast walk | 743 W | 383 W, 1.27 | 183 W, 0.61 |
 
@@ -885,14 +885,14 @@ The flow is for air that warms by 15 K. The computers' branch has about 218 W �
 
 | Module | People's gait | Oli's gait | Oli's, at 40 °C |
 |---|---|---|---|
-| Hip pitch | 0.43× | 1.13× | 1.24× |
-| Hip roll | 0.56× | 1.01× | 1.11× |
-| Knee | 0.41× | 1.06× | 1.16× |
-| Ankle pitch | 1.04×, 1.14 at 40 °C | 0.69× | 0.76× |
-| Trunk yaw | 0.92× | 0.92× | 1.01× |
-| Hip yaw, ankle roll | 0.35×, 0.33× | 0.72×, 0.64× | 0.79×, 0.70× |
+| Hip pitch | 0.46× | 1.26× | 1.37× |
+| Hip roll | 0.61× | 1.13× | 1.24× |
+| Knee | 0.44× | 1.17× | 1.28× |
+| Ankle pitch | 1.17×, 1.29 at 40 °C | 0.77× | 0.84× |
+| Trunk yaw | 1.06× | 1.06× | 1.16× |
+| Hip yaw, ankle roll | 0.39×, 0.37× | 0.82×, 0.74× | 0.90×, 0.81× |
 
-The housings would need 7 to 34 W/m²K, the low end of forced convection in gases. **So there are none** (Plone, 2026-12-25): the branch fans blow on the modules through ducts. It is a reckoning, not a measurement, and rests on benches whose mounting and ambient are not stated.
+The housings would need 7 to 39 W/m²K, 34 on the 1.65 m body for which this was decided, the low end of forced convection in gases. **So there are none** (Plone, 2026-12-25): the branch fans blow on the modules through ducts. It is a reckoning, not a measurement, and rests on benches whose mounting and ambient are not stated.
 
 **The fan** is Sanyo Denki's 9GA0824P4G001 [57], all seven: 80 × 80 × 25 mm, 24 V, 5.04 W, 110 g. Against the Delta that GEMs-v1 holds [mechanical ref 45](../mechanical/README.md#6-references) it gives 150 Pa and not 80, 45 dB(A) and not 48.2, and its maker prints its curve [58]:
 
@@ -900,8 +900,8 @@ The housings would need 7 to 34 W/m²K, the low end of forced convection in gase
 |---|---|---|---|---|---|---|---|---|
 | Pressure at full speed, Pa, read off the graph | 127 | 105 | 85 | 82 | 70 | 53 | 25 | 0 |
 
-- **Main path**: two fans side by side at each end, 0.69 m³/min each in the stress case, where one gives about 90 Pa. A clean filter takes about 8.5 at 0.71 m/s; a full one 65 more.
-- **Lower leg**: about 109 Pa at 0.46. **Computers**: about 78 at 1.09.
+- **Main path**: two fans side by side at each end, 0.77 m³/min each in the stress case, where one gives about 85 Pa. A clean filter takes about 8.5 at 0.71 m/s; a full one 65 more.
+- **Lower leg**: about 104 Pa at 0.52. **Computers**: about 78 at 1.09.
 - **Noise**: 45 + 10·log₁₀ 7 = **53.5 dB(A)** at full speed, under the 57 of spec 04.8.
 - **Supply**: 35 W, 1.5 A, on the regulated 24 V rail before the contactor. A fan on the pack would slow down as it empties, and stop with the motors.
 

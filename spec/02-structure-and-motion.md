@@ -31,18 +31,18 @@ m  =  m_ext / (1 − Σf)      where  Σf = f_str + f_act + p·t/e
 
 **Convergence condition: `Σf < 1`.** If the scaling terms sum to the whole body, nothing is left for sensors or hands, and no mass satisfies the system at any price.
 
-`γ` reads directly as **the mass price of each kilogram of function**. For GEMs-v0 it is **2.8**: 1 kg added to the hands costs 2.8 kg of body. This is what every later version pays when it raises the specification, and why this one starts low.
+`γ` reads directly as **the mass price of each kilogram of function**. For GEMs-v0 it is **2.7**: 1 kg added to the hands costs 2.7 kg of body. This is what every later version pays when it raises the specification, and why this one starts low.
 
 ## 2.2 The four coefficients
 
 | Coefficient | GEMs-v0 | Status |
 |---|---|---|
 | `f_str` — structure | 0.30, of a range ~0.25–0.35 | `⟦IMPL⟧` — material and safety factor; no structure is designed |
-| `f_act` — actuators | **0.279** for legs and trunk, the part that scales; the arms, wrists and neck are **12.8 kg** of non-scaling mass | Derived: the mass of the bought module at each joint ([2.6](#26-actuation-and-manipulation)) |
+| `f_act` — actuators | **0.276** for legs and trunk, the part that scales; the arms, wrists and neck are **12.8 kg** of non-scaling mass | Derived: the mass of the bought module at each joint ([2.6](#26-actuation-and-manipulation)) |
 | `p` — specific power | **12 W/kg** in motion | An estimate, decided 2026-11-24. Commercial humanoids draw 300–1500 W walking *(sourced)*; the walking losses computed for GEMs come to about 7–9 W/kg, and 12–15 on a simulated robot's gait at 1.0 m/s ([electrical §6m](../hardware/electrical/README.md#6m-specific-power-the-cell-and-the-modules-margin--2026-11-24)) |
 | `e` — battery density | **395 Wh/kg** | A catalogue cell, Amprius SA03, 40.26 Wh over 102 g ([03.1](03-energy.md#31-source)) |
 
-Modules come in steps. While the set of 2.6 still holds, a kilogram added to the body's function costs only 1.6 kg of body, since no module has to grow; the set holds up to 101.4 kg, and keeps its 5% margin up to 96.5. Past that, the price is `γ`.
+Modules come in steps. While the set of 2.6 still holds, a kilogram added to the body's function costs only 1.6 kg of body, since no module has to grow; the set holds up to 95.6 kg, and keeps its 5% margin up to 91.0. Past that, the price is `γ`.
 
 ## 2.3 The endurance ceiling
 
@@ -56,10 +56,10 @@ With `f_act` its scaling part, `f_str` 0.30 and the cell of 2.2, no free-running
 
 | `p` \ `t` | 2 h | 4 h | 6 h | 8 h |
 |---|---|---|---|---|
-| **12 W/kg** | 2.8 | 3.3 | 4.2 | 5.6 |
-| 15 W/kg | 2.9 | 3.7 | 5.2 | 8.5 |
+| **12 W/kg** | 2.8 | 3.3 | 4.1 | 5.5 |
+| 15 W/kg | 2.9 | 3.7 | 5.1 | 8.3 |
 
-*`γ`, the kilograms of body each kilogram of function costs.* GEMs-v0 stands at the left end: 1.94 h. Longer endurance is `⟦CTRL⟧`, within this ceiling.
+*`γ`, the kilograms of body each kilogram of function costs.* GEMs-v0 stands at the left end: 1.92 h. Longer endurance is `⟦CTRL⟧`, within this ceiling.
 
 ## 2.4 Protection
 
@@ -69,16 +69,18 @@ GEMs-v0 is protected against **its own falls and everyday knocks**, and nothing 
 
 | Part | Mass |
 |---|---|
-| Structure, 30% of the body | 24.9 kg |
+| Structure, 30% of the body | 25.1 kg |
 | Joint modules, 31 | 35.9 kg |
-| Fixed mass: compute, sensors, hands, padding, fans, harness | 15.0 kg |
+| Fixed mass: compute, sensors, hands, padding, fans, harness | 15.3 kg |
 | Pack, 48 cells | 4.9 kg |
-| Plastic cover | 2.2 kg |
-| **Body** | **82.9 kg** |
+| Plastic cover | 2.5 kg |
+| **Body** | **83.7 kg** |
 
-**The fixed mass is an allowance.** It is listed part by part in [`body.py`](../hardware/simulation/body.py); about 9.9 kg of it rests on no part's figure — the joint locks, the harness, the foam, the boards, the ducts — so whether 15 kg is enough is not shown ([BOM](../hardware/bom/README.md#the-fixed-mass-bottom-up-2026-11-23)).
+**The structure's share is a guess that height makes harder to keep.** 30% gave 24.9 kg at 1.65 m and gives 25.1 at 1.75, though the bones are longer. Were the structure to grow with the square of the height instead, it would be 29.8 kg and the body 88.4: the pack would then run it 1.82 h, and the knee would hold the squat with 12 kg for about 27 s of the 30 asked ([2.6](#static-holds)). So the structure is to stay near 25 kg when it is drawn, and the whole body near 85 (Plone, 2026-12-25, [plan D-22](../plan/PLAN.md#3-decisions-that-block-everything-else)).
 
-**Cross-check.** A real 1.2 m, 35 kg, 25-DOF humanoid scaled by the cube of height, `(1.65/1.2)³ = 2.60`, gives **~91 kg** at 1.65 m: the same order, by another road.
+**The fixed mass is an allowance.** It is listed part by part in [`body.py`](../hardware/simulation/body.py); about 10.2 kg of it rests on no part's figure — the joint locks, the harness, the foam, the boards, the ducts — so whether 15.3 kg is enough is not shown ([BOM](../hardware/bom/README.md#the-fixed-mass-bottom-up-2026-11-23)).
+
+**Cross-check.** A real 1.2 m, 35 kg, 25-DOF humanoid scaled by the cube of height, `(1.75/1.2)³ = 3.10`, gives **~109 kg** at 1.75 m: above GEMs-v0's 83.7, by a road that assumes everything grows with the height, structure and modules too.
 
 ## 2.6 Actuation and manipulation
 
@@ -86,23 +88,23 @@ GEMs-v0 is protected against **its own falls and everyday knocks**, and nothing 
 
 | Joint | Peak asked | RMS walking | Module | Peak / continuous | Speed at 48 V | Mass |
 |---|---|---|---|---|---|---|
-| Hip pitch ×2 | 147 Nm | 68 Nm | ENCOS EC-A10020-P2-24 | 330 / 100 Nm | 123 rpm | 2.211 kg |
-| Hip roll ×2 | 102 Nm | 66 Nm | ENCOS EC-A10020-P2-24 | 330 / 100 Nm | 123 rpm | 2.211 kg |
-| Hip yaw ×2 | 51 Nm | 15 Nm | ENCOS EC-A4315-P2-36 | 75 / 25 Nm | 117 rpm | 0.485 kg |
-| Knee ×2 | 147 Nm | 61 Nm | ENCOS EC-A10020-P2-24 | 330 / 100 Nm | 123 rpm | 2.211 kg |
-| Ankle pitch ×2 | 116 Nm | 63 Nm | ENCOS EC-A10020-P2-24 | 330 / 100 Nm | 123 rpm | 2.211 kg |
-| Ankle roll ×2 | 45 Nm | 15 Nm | ENCOS EC-A4315-P2-36 | 75 / 25 Nm | 117 rpm | 0.485 kg |
-| Trunk pitch | 144 Nm | 11 Nm | ENCOS EC-A10020-P2-24 | 330 / 100 Nm | 123 rpm | 2.211 kg |
-| Trunk roll | 79 Nm | 12 Nm | SEmotor SEAF70A16NG02 | 104 / 16 Nm | 175 rpm | 0.80 kg |
-| Trunk yaw | 61 Nm | 19 Nm | ENCOS EC-A4315-P2-36 | 75 / 25 Nm | 117 rpm | 0.485 kg |
-| Shoulder pitch, roll ×2 | 51, 43 Nm | — | ENCOS EC-A10020-P1-12 | 150 / 50 Nm | 140 rpm | 1.373 kg |
+| Hip pitch ×2 | 157 Nm | 73 Nm | ENCOS EC-A10020-P2-24 | 330 / 100 Nm | 123 rpm | 2.211 kg |
+| Hip roll ×2 | 109 Nm | 71 Nm | ENCOS EC-A10020-P2-24 | 330 / 100 Nm | 123 rpm | 2.211 kg |
+| Hip yaw ×2 | 55 Nm | 16 Nm | ENCOS EC-A4315-P2-36 | 75 / 25 Nm | 117 rpm | 0.485 kg |
+| Knee ×2 | 157 Nm | 65 Nm | ENCOS EC-A10020-P2-24 | 330 / 100 Nm | 123 rpm | 2.211 kg |
+| Ankle pitch ×2 | 124 Nm | 67 Nm | ENCOS EC-A10020-P2-24 | 330 / 100 Nm | 123 rpm | 2.211 kg |
+| Ankle roll ×2 | 48 Nm | 16 Nm | ENCOS EC-A4315-P2-36 | 75 / 25 Nm | 117 rpm | 0.485 kg |
+| Trunk pitch | 154 Nm | 11 Nm | ENCOS EC-A10020-P2-24 | 330 / 100 Nm | 123 rpm | 2.211 kg |
+| Trunk roll | 84 Nm | 13 Nm | SEmotor SEAF70A16NG02 | 104 / 16 Nm | 175 rpm | 0.80 kg |
+| Trunk yaw | 66 Nm | 20 Nm | ENCOS EC-A4315-P2-36 | 75 / 25 Nm | 117 rpm | 0.485 kg |
+| Shoulder pitch, roll ×2 | 61, 50 Nm | — | ENCOS EC-A10020-P1-12 | 150 / 50 Nm | 140 rpm | 1.373 kg |
 | Shoulder yaw ×2 | 30 Nm | — | ENCOS EC-A8116-P1-18 | 130 / 40 Nm | 140 rpm | 0.961 kg |
-| Elbow ×2 | 24 Nm | — | ENCOS EC-A8116-P1-18 | 130 / 40 Nm | 140 rpm | 0.961 kg |
+| Elbow ×2 | 28 Nm | — | ENCOS EC-A8116-P1-18 | 130 / 40 Nm | 140 rpm | 0.961 kg |
 | Wrist ×6, neck ×2 | 20, 15 Nm | — | ENCOS EC-A3814-H14-107 | 60 / 20 Nm | 52 rpm | 0.434 kg |
 
-The leg figures are per kilogram of body: walking, stairs and rising ([electrical §6c](../hardware/electrical/README.md#6c-knee-torque--d-1-2026-11-21)); the trunk's are measured human strength ([§6a](../hardware/electrical/README.md#6a-trunk-lateral-bend-torque--research-2026-09-26)); the RMS is the larger of people's walking and a simulated robot's at 1.0 m/s ([§6j](../hardware/electrical/README.md#6j-walking-like-a-person--d-2-and-f-5-2026-11-24)). The modules meet their joints at 82.9 kg and at 5% more.
+The leg figures are per kilogram of body: walking, stairs and rising ([electrical §6c](../hardware/electrical/README.md#6c-knee-torque--d-1-2026-11-21)); the trunk's are measured human strength ([§6a](../hardware/electrical/README.md#6a-trunk-lateral-bend-torque--research-2026-09-26)); the RMS is the larger of people's walking and a simulated robot's at 1.0 m/s ([§6j](../hardware/electrical/README.md#6j-walking-like-a-person--d-2-and-f-5-2026-11-24)). A joint's moment is a weight times a lever, and the levers grow with the body, so since GEMs-v0 became 1.75 m tall these figures per kilogram are multiplied by 1.75/1.65: the walkers they come from are 1.67 m on average, and the robot's legs are as long as GEMs-v0's were at 1.65 to within 5%. The modules meet their joints at 83.7 kg and at 5% more.
 
-**The arm modules are stronger than this version asks.** The shoulder takes 58 of 150 Nm and the elbow 27 of 130. They came from GEMs-v1's 15 kg. None of the 13 modules read is a lighter one that would do: each misses its joint's speed, torque or reducer class, or its maker gives no time for the holds below. A search for lighter modules among makers not yet read is open, and would take mass off this body.
+**The arm modules are stronger than this version asks.** The shoulder takes 61 of 150 Nm and the elbow 28 of 130. They came from GEMs-v1's 15 kg. None of the 13 modules read is a lighter one that would do: each misses its joint's speed, torque or reducer class, or its maker gives no time for the holds below. A search for lighter modules among makers not yet read is open, and would take mass off this body.
 
 ### The basis matters as much as the number
 
@@ -110,13 +112,13 @@ Torque density is quoted on two incompatible bases, differing by a factor of fou
 
 ### Arm torque
 
-**6 kg in one hand, arm straight and horizontal, load at the grip centre** — the posture of maximum gravitational moment. The lever is 0.66 m from the shoulder and 0.36 m from the elbow, with the hand chosen below ([kinematics](../hardware/kinematics.md#2-reach-and-segment-lengths)); abducted, 4.4 kg.
+**6 kg in one hand, arm straight and horizontal, load at the grip centre** — the posture of maximum gravitational moment. The lever is 0.69 m from the shoulder and 0.38 m from the elbow, with the hand chosen below ([kinematics](../hardware/kinematics.md#2-reach-and-segment-lengths)); abducted, 4.4 kg.
 
 | Joint | Payload | Self-weight | Peak |
 |---|---|---|---|
-| Shoulder pitch | 39 | 19 | **58 Nm** |
-| Shoulder roll | 28 | 19 | **47 Nm** |
-| Elbow | 21 | 6 | **27 Nm** |
+| Shoulder pitch | 41 | 20 | **61 Nm** |
+| Shoulder roll | 30 | 20 | **50 Nm** |
+| Elbow | 22 | 6 | **28 Nm** |
 
 ### Load cases
 
@@ -126,10 +128,10 @@ Torque density is quoted on two incompatible bases, differing by a factor of fou
 
 | Case | kg | Shoulder | Elbow | Hip | Trunk pitch |
 |---|---|---|---|---|---|
-| One hand, arm straight and horizontal | 6 | 58 | 27 | 157 | 155 |
-| Bag hanging from one hand, arm down | 6 | 19 | 6 | 157 | 155 |
-| Object hugged to the chest, two hands | 12 | 36 | 18 | 168 | 165 |
-| Stairs with a load held close, two hands | 12 | 28 | 12 | 168 | 165 |
+| One hand, arm straight and horizontal | 6 | 61 | 28 | 168 | 166 |
+| Bag hanging from one hand, arm down | 6 | 20 | 6 | 168 | 166 |
+| Object hugged to the chest, two hands | 12 | 38 | 18 | 180 | 177 |
+| Stairs with a load held close, two hands | 12 | 29 | 12 | 180 | 177 |
 
 All are declared but the stairs, which are proposed: climbing them with a load is not simulated.
 
@@ -142,7 +144,7 @@ GEMs-v0 has to **grasp, carry, read and write** (Plone, 2026-12-24).
 | Task | What it asks of the body | Figure |
 |---|---|---|
 | Grasp, carry | A bought hand of at least five actuated degrees of freedom, holding the loads above, walking too | **Linker Hand O6 with touch sensors** (Plone, 2026-12-24; plan D-6), below |
-| Write | A pen held in the hand, its tip placed on paper with a known force | Letter size, tip error and force: open. The reducers' backlash is 10–20 arcmin in the ENCOS manual: at a lever of 0.66 m, one joint alone gives 1.9–3.8 mm at the grip, so writing needs the hand rested on the table or the backlash taken out. The hand only holds the pen; the arm moves it |
+| Write | A pen held in the hand, its tip placed on paper with a known force | Letter size, tip error and force: open. The reducers' backlash is 10–20 arcmin in the ENCOS manual: at a lever of 0.69 m, one joint alone gives 2.0–4.0 mm at the grip, so writing needs the hand rested on the table or the backlash taken out. The hand only holds the pen; the arm moves it |
 | Read | A camera that resolves the print, and the head and hand held still enough | [05.3](05-sensing.md#53-channels) |
 
 **The hand.** One of five read, all on sale: BrainCo Revo2 Touch is the alternate; Linker Hand L6, Inspire RH56E2 and Unitree Dex5-1 were left out for their mass, their price or their load. From the [maker's manual V1.2](https://a.storyblok.com/f/298593/x/95fd9dee45/linker-hand-o6-20260409.pdf), unless said otherwise:
@@ -170,7 +172,7 @@ A load is held as briefly as possible, and the body works low in two postures.
 | Squat to work | both feet flat, the trunk leaning at most 30° with no load, 10° with 12 kg hugged | **at least 5 min with no load, 30 s with 12 kg** |
 | Kneel to work | **on one knee, always preferred**; both only where one is not possible | no declared limit |
 
-The times are design choices with no source. Each is held by its module on its maker's stall table; the nearest to its limit is the knee in the squat with 12 kg, 110 Nm, which the table allows for about 144 s. The tables are a bench's, not a body's under its cover.
+The times are design choices with no source. Each is held by its module on its maker's stall table; the nearest to its limit is the knee in the squat with 12 kg, 119 Nm, which the table allows for about 79 s. The tables are a bench's, not a body's under its cover.
 
 ### Motion envelope
 
@@ -195,9 +197,9 @@ Running and jumping are not in GEMs-v0. **Commanded and reflex are different kin
 | **0.6 m/s** | 0.37–0.48 m | 0.31–0.38 m | — |
 | **0.5 m/s** | — | — | 0.26–0.32 m |
 
-The leg is 0.80 m long. The estimate leaves out the leg's own mass, the joints' speed and torque, and the time to notice the push.
+The leg is 0.85 m long, and was 0.80 when the table was reckoned. The estimate leaves out the leg's own mass, the joints' speed and torque, and the time to notice the push.
 
-**The simulated step confirms it but for backward** (2026-12-24, with friction in the joints and no torque sensors). In ten draws of the errors forward and to either side, thirty pushes, the body caught itself by one step every time: 0.48 to 0.54 m forward and 0.41 to 0.47 sideways, on the floor 0.26 to 0.42 s after the push began. Backward one step of 0.38 to 0.57 m did it in 13 draws of 20; the other seven took a second or a third, and none fell. There is little beyond: at 0.7 m/s forward it took two or three steps, and one run of four fell. In a single step the knee turns at up to 88 rpm forward and sideways, so the 89.8 its module is held to stands there; in the backward runs that took more steps it reached 118, past the module's 104.6. The 89.8 needs a pack above 35 V. The [simulation's page](../hardware/simulation/README.md#how-it-catches-itself) has the rest.
+**The simulated step very nearly confirms it** (2026-12-25, the body of 1.75 m, with friction in the joints and no torque sensors). In twenty draws of the errors to each side one step was enough 19 times forward, 19 backward and 20 to the left; the other two took a second, and none fell. The step is 0.47 to 0.54 m forward, 0.37 to 0.55 backward and 0.42 to 0.45 sideways, on the floor 0.26 to 0.43 s after the push began. On the 1.65 m body it had been 13 of 20 backward. There is little beyond: at 0.7 m/s forward that body took two or three steps, and one run of four fell. The knee turns at up to 84 rpm forward and sideways, and 93 in the draw that took a second step backward, against the 89.8 its module is held to and the 104.6 it can give. The 89.8 needs a pack above 35 V. The [simulation's page](../hardware/simulation/README.md#how-it-catches-itself) has the rest.
 
 What the simulation did, and what it rests on, is in [`hardware/simulation/`](../hardware/simulation/README.md).
 

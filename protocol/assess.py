@@ -296,7 +296,7 @@ def declaration():
         ("Version", "GEMs-v0"),
         ("Simulated or physical", "**simulated** — no physical body exists"),
         ("Mass", "%.0f kg (derived, not weighed)" % b["body_mass_kg"]),
-        ("Free-running endurance", "%.2f h on %d cells, charged by cable" % (at["endurance"], at["cells"])),
+        ("Free-running endurance", "%.2f h on %d cells, charged by cable" % (at["pack_kwh"] * 1000 / (budget.P_REF * budget.sizing("v0").REF_MASS), at["cells"])),
         ("Endurance ceiling", "%.1f h" % b["endurance_ceiling_h"]),
         ("Power states supported", "none implemented"),
         ("Protection level and coverage", "its own falls and everyday knocks: certified impact protectors under a 1.8 mm plastic cover over 65% of the skin — candidates, not built"),

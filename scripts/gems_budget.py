@@ -26,8 +26,7 @@ import json
 import sys
 from pathlib import Path
 
-HEIGHT_M = 1.65            # declared height, spec 00 — 1.75 m until 2026-09-26 (D-8)
-BODY_SKIN_AREA_M2 = round(1.8 * (HEIGHT_M / 1.75) ** 2, 2)   # 1.8 m2 at 1.75 m, scaled by the square: 1.60 m2
+HEIGHT_M = 1.75            # declared height, spec 00 — GEMs-v0's since 2026-12-25 (D-22); GEMs-v1's is in its raised.py
 P_REF = 12.0               # W/kg in motion, decided 2026-11-24 (spec 02.2; electrical §6m)
 PACK_SERIES = 12           # decided 2026-11-24 (plan D-4)
 CELL_WH, CELL_V, CELL_KG = 40.26, (2.5, 3.4, 4.2), 0.102   # Amprius SA03: typical energy; empty, nominal, full; mass
@@ -45,9 +44,15 @@ V0_POINT = {
     "parallel": 4,         # 48 cells
     "coverage": 0.65,      # the plastic cover, share of the skin area
     "areal": 2.1,          # kg/m2: 1.8 mm at 1.18 g/cm3
-    "fixed": 15.0,         # kg, listed in hardware/simulation/body.py
+    "height": HEIGHT_M,    # m
+    "fixed": 15.3,         # kg, listed in hardware/simulation/body.py
     "c_rate": 3.0,         # SA03's burst, 30 s
 }
+
+
+def skin_area(height_m=HEIGHT_M):
+    """m2 of skin: 1.8 at 1.75 m, scaled by the square."""
+    return round(1.8 * (height_m / 1.75) ** 2, 2)
 
 
 def sizing(version="v0"):
@@ -98,7 +103,7 @@ def endurance_ceiling(f_str, f_act, e_wh_per_kg, p_w_per_kg):
     return (1.0 - f_str - f_act) * e_wh_per_kg / p_w_per_kg
 
 
-def armour_mass(coverage, areal_kg_per_m2, area_m2=BODY_SKIN_AREA_M2):
+def armour_mass(coverage, areal_kg_per_m2, area_m2=skin_area()):
     return area_m2 * coverage * areal_kg_per_m2
 
 
@@ -170,7 +175,7 @@ def budget(f_str, density, p, endurance, e, coverage, areal, m_fixed,
     sf = sigma_f(f_str, f_act_s, p, endurance, e)
     gamma = growth_factor(sf)
     t_max = endurance_ceiling(f_str, f_act_s, e, p)
-    m_arm = armour_mass(coverage, areal)
+    m_arm = armour_mass(coverage, areal, skin_area(point(version)["height"]))
     m_ext = m_arm + m_fixed + m_act_fixed
 
     out = {
@@ -280,7 +285,7 @@ def collect_v1_claims():
     at = point(V)
     a = sizing(V)
     REF_MASS, SHOULDER_TO_GRIP, ELBOW_TO_GRIP = a.REF_MASS, a.SHOULDER_TO_GRIP, a.ELBOW_TO_GRIP
-    REF_ENDURANCE_H = at["endurance"]
+    REF_ENDURANCE_H, H, AREA = at["endurance"], at["height"], skin_area(at["height"])
     DENSITY = LEG_DENSITY = at["leg_density"]
     ARM_DENSITY = at["arm_density"]
     f_act_s, m_act_fixed = actuator_split(DENSITY, ARM_DENSITY, V)
@@ -298,8 +303,8 @@ def collect_v1_claims():
               "each joint's bought module meets its joint at the reference mass"))
 
     # 00 / 02.4 height and skin area
-    c.append(("height", "spec/00-scope-and-criteria.md", "~%.2f m" % HEIGHT_M, "declared height"))
-    c.append(("skin area", "versions/v1/spec/02-structure-and-motion.md", "~%.1f m² for a %.2f m body" % (BODY_SKIN_AREA_M2, HEIGHT_M), "skin area at the declared height"))
+    c.append(("height", "versions/v1/README.md", "%.2f m" % H, "declared height"))
+    c.append(("skin area", "versions/v1/spec/02-structure-and-motion.md", "~%.1f m² for a %.2f m body" % (AREA, H), "skin area at the declared height"))
 
     # 02.2 the split
     c.append(("f_act_s", "versions/v1/spec/02-structure-and-motion.md",
@@ -331,14 +336,14 @@ def collect_v1_claims():
     # 02.4 armour mass, and its price at the reference point
     for cov, areal in ((0.50, 6), (0.50, 9), (0.65, 6), (0.65, 9), (0.80, 6), (0.80, 9)):
         c.append(("armour %d%% @%d" % (cov * 100, areal), "versions/v1/spec/02-structure-and-motion.md",
-                  "| %.2f m² |" % (BODY_SKIN_AREA_M2 * cov) if areal == 6 else "",
+                  "| %.2f m² |" % (AREA * cov) if areal == 6 else "",
                   "armour area at %d%% coverage" % (cov * 100)) if areal == 6 else None)
         c.append(("armour %d%% @%d" % (cov * 100, areal), "versions/v1/spec/02-structure-and-motion.md",
-                  _fmt(armour_mass(cov, areal)) + " kg",
+                  _fmt(armour_mass(cov, areal, AREA)) + " kg",
                   "armour at %d%% coverage, %d kg/m2" % (cov * 100, areal)))
     c[:] = [x for x in c if x]
     g_ref = REF["gamma"]
-    d_arm = armour_mass(0.80, 6) - armour_mass(0.50, 6)
+    d_arm = armour_mass(0.80, 6, AREA) - armour_mass(0.50, 6, AREA)
     c.append(("gamma ref", "versions/v1/spec/02-structure-and-motion.md", "γ=%.1f" % g_ref,
               "growth factor at the reference point"))
     c.append(("armour price", "versions/v1/spec/02-structure-and-motion.md",
@@ -346,11 +351,11 @@ def collect_v1_claims():
               "body cost of 80% over 50% coverage at 6 kg/m2, times γ"))
 
     # 02.5 scaling cross-check
-    scaled = 35.0 * (HEIGHT_M / 1.2) ** 3
+    scaled = 35.0 * (H / 1.2) ** 3
     c.append(("asimov scale", "versions/v1/spec/02-structure-and-motion.md",
-              "`(%.2f/1.2)³ = %.2f`" % (HEIGHT_M, (HEIGHT_M / 1.2) ** 3), "mass scaling ratio"))
+              "`(%.2f/1.2)³ = %.2f`" % (H, (H / 1.2) ** 3), "mass scaling ratio"))
     c.append(("asimov mass", "versions/v1/spec/02-structure-and-motion.md",
-              "**~%d kg** for a %.2f m body" % (round(scaled), HEIGHT_M), "35 kg body scaled to the declared height"))
+              "**~%d kg** for a %.2f m body" % (round(scaled), H), "35 kg body scaled to the declared height"))
 
     # 02.5 mass envelope: gamma and body range per operating point
     for label, t, e in (("2h durable", 2, E_REF), ("4h durable", 4, E_REF),
@@ -424,15 +429,15 @@ def collect_v1_claims():
 
     # 05.2 tactile layout on the declared skin area
     fine_cm2, fine_d, ord_d = 500, 300, 20
-    ord_cm2 = BODY_SKIN_AREA_M2 * 1e4 - fine_cm2
+    ord_cm2 = AREA * 1e4 - fine_cm2
     points = fine_cm2 * fine_d + ord_cm2 * ord_d
     tact_gbps = points * 1000 * 12 / 1e9
-    c.append(("tactile area", "versions/v1/spec/05-sensing.md", "| **Total** | %.1f m² |" % BODY_SKIN_AREA_M2, "tactile total area"))
+    c.append(("tactile area", "versions/v1/spec/05-sensing.md", "| **Total** | %.1f m² |" % AREA, "tactile total area"))
     c.append(("tactile ordinary", "versions/v1/spec/05-sensing.md", "~%s cm²" % format(int(round(ord_cm2, -2)), ","), "ordinary-region area"))
     c.append(("tactile points", "versions/v1/spec/05-sensing.md", "**~%s**" % format(int(round(points, -4)), ","), "tactile point count"))
     c.append(("tactile Gbps", "versions/v1/spec/05-sensing.md", "**%.1f Gbps** raw" % tact_gbps, "tactile raw rate"))
     c.append(("aggregate A", "versions/v1/spec/05-sensing.md", "**%.1f Gbps**" % (5.97 + tact_gbps + 3.58), "aggregate raw rate, configuration A"))
-    c.append(("dense points", "versions/v1/spec/05-sensing.md", "**%d million points**" % round(24100 * BODY_SKIN_AREA_M2 * 1e4 / 1e6), "points at 100x human density"))
+    c.append(("dense points", "versions/v1/spec/05-sensing.md", "**%d million points**" % round(24100 * AREA * 1e4 / 1e6), "points at 100x human density"))
 
     # 03.6 self-discharge and sleep, on the pack figure 02.7 quotes
     PACK = round(REF["pack_kWh"], 1)
@@ -514,7 +519,7 @@ def collect_v0_claims():
     peak = {r[0]: r[3] / r[1] for r in a.torque_table(m)}
     for j, label in names.items():
         mod = a.module(j)
-        rms = max(a.WALK_RMS.get(j, 0), a.WALK_RMS_OLI.get(j, 0)) * m
+        rms = a.walk_rms(j) * m
         add(j, S2, "| %s | %d Nm | %d Nm | %s | %d / %d Nm |" % (label, round(peak[j]), round(rms), " ".join(mod[:2]), mod[2], mod[3]), "joint row: " + label)
     arms = a.arm_torques()
     for key, label in (("shoulder", "Shoulder pitch"), ("shoulder_roll", "Shoulder roll"), ("elbow", "Elbow")):

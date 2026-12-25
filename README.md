@@ -34,7 +34,7 @@ Open-source designs of a physical robot body.
 
 **Documentation:** https://plonemraz.github.io/vault/gems/
 
-GEMs specifies a ~1.65 m humanoid body whose purpose is to acquire physical experience on behalf of a controller that lives wholly off it: the Main Controller, on an IPC, for which each GEMs unit is a set of sensors and effectors. It is a **platform specification**, in [versions](#versions): a basic one at the root, and upgrades made by raising it. How the body is used is left to whoever runs it.
+GEMs specifies a ~1.75 m humanoid body whose purpose is to acquire physical experience on behalf of a controller that lives wholly off it: the Main Controller, on an IPC, for which each GEMs unit is a set of sensors and effectors. It is a **platform specification**, in [versions](#versions): a basic one at the root, and upgrades made by raising it. How the body is used is left to whoever runs it.
 
 ---
 
@@ -50,7 +50,7 @@ GEMs specifies a ~1.65 m humanoid body whose purpose is to acquire physical expe
 
 | Version | What it is for | Where |
 |---|---|---|
-| **GEMs-v0** | The root: moving, interacting, and a few basic activities — grasping, carrying, reading, writing. 82.9 kg; in [simulation](hardware/simulation/README.md) it stands, squats, walks, holds a thing by its fingers and carries it, catches itself by a step when pushed while standing, and falls; it does not reach for things, read or write yet | [`spec/`](spec/) |
+| **GEMs-v0** | The root: moving, interacting, and a few basic activities — grasping, carrying, reading, writing. 83.7 kg; in [simulation](hardware/simulation/README.md) it stands, squats, walks, holds a thing by its fingers and carries it, catches itself by a step when pushed while standing, and falls; it does not reach for things, read or write yet | [`spec/`](spec/) |
 | **GEMs-v1** | An upgrade by a raised specification: armour, heavier loads, running, touch over the whole body, more senses. ~102 kg, on paper | [`versions/v1/`](versions/v1/README.md) |
 | **Upgrades** | Ideas past GEMs-v1: skin that heals, changing stiffness and colour, rescue in fire and water, and others | [`versions/upgrades.md`](versions/upgrades.md) |
 
@@ -64,8 +64,8 @@ Structure, actuation and energy sit on a single coupled loop — function raises
 
 | Property | GEMs-v0 | GEMs-v1 |
 |---|---|---|
-| Height, joints | 1.65 m, 31 and 6 in each hand | 1.65 m, 31 and the hands |
-| Mass | **82.9 kg** | **~102 kg**; 83–151 across endurance and armour |
+| Height, joints | 1.75 m, 31 and 6 in each hand | 1.65 m, not yet reckoned at GEMs-v0's 1.75; 31 and the hands |
+| Mass | **83.7 kg** | **~102 kg**; 83–151 across endurance and armour |
 | Free-running endurance | 1.9 h, charged by cable | 2 h, with a dock |
 | Rest | motors off, on a support | asleep for **~years**, bounded by the cells' self-discharge |
 | Protection | its own falls and everyday knocks | handgun rounds, stab and everyday impact, as one multi-layer package |

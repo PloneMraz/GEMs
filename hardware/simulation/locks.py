@@ -4,18 +4,19 @@
 """
 Which joints of GEMs-v0 need a lock for the body to stay kneeling on one knee with its motors off?
 
-    python3 hardware/simulation/locks.py            # needs mujoco and numpy, as simulate.py does
+    python3 hardware/simulation/locks.py            # needs mujoco, numpy and scipy, as simulate.py does
 
 The body is set down on its right knee, its left foot flat, every joint held
-by its motor, and left to settle. Then the motors are off: a joint with a lock keeps its
+by its motor, and left to settle. The legs, which press against each other through
+the floor, then let go of that, the motors still on. Then the motors are off: a joint with a lock keeps its
 angle, a joint without one turns freely. The modules' own friction would help
 and is not counted: what is known of it is an estimate (body.LOSS). A posture is kept if the pelvis
 and the head end within 20 mm of where they were 6 s before.
 
 The descent to the posture is not here, nor a lock's play, its give or the
 blow when it closes. The posture is also tried with every joint of legs and trunk
-off its angle by chance, as a body that has just knelt would be: the locks then hold
-the legs against each other and are asked for more. The rear leg's share of the load follows from the floor
+off its angle by chance, as a body that has just knelt would be, with and without
+the legs letting go before the locks close. The rear leg's share of the load follows from the floor
 and the locks all being equally stiff, which real ones are not.
 """
 import argparse
@@ -28,17 +29,21 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 
 import mujoco
 import numpy as np
+import scipy.optimize
 
 MODEL = pathlib.Path(__file__).resolve().parent / "gems-v0.xml"
 SETTLE, HOLD, KEPT = 2.0, 6.0, 0.020     # s, s, m
-OFF, DRAWS = 1.0, 20                     # deg, one standard deviation of each joint of legs and trunk from its angle in the posture (assumed); draws
+OFF, DRAWS = 1.0, 45                     # deg, one standard deviation of each joint of legs and trunk from its angle in the posture (assumed); draws
+EASE, EVERY, FOLLOW = 3.0, 0.05, 0.5      # s: letting go, between two reckonings, for the spring to follow the joint
+SPRING, DAMPER = 6.0, 0.3                # of the module's peak torque, per rad and per rad/s
+TORQUE_OFF, ASSUMED = 0.10, 0.3          # a motor's error of torque (spec 05.3); the friction the legs count on
 GIVE, SHUT = 0.015, 0.004                # s, time constants of a joint held by its motor, which gives a little, and by its lock (assumed)
 # radians; what is not named is 0. The front foot flat, that leg out to the side, the
 # rear foot laid back, the trunk leaning forward. Found by trial in this simulation,
-# some 1700 postures drawn at random: the one best kept, for the torque it asks, when
-# every joint of legs and trunk is off its angle by chance.
-KNEEL = {"l_hip_pitch": -1.45, "l_hip_roll": 0.21, "l_knee": 1.91, "l_ankle_pitch": -0.42, "l_ankle_roll": -0.13,
-         "r_hip_pitch": -0.15, "r_knee": 2.08, "r_ankle_pitch": 0.16, "trunk_pitch": 0.30,
+# some 2200 postures drawn at random: the one best kept by the fourteen locks, for the
+# torque it asks, when every joint of legs and trunk is off its angle by chance.
+KNEEL = {"l_hip_pitch": -1.46, "l_hip_roll": 0.25, "l_knee": 1.96, "l_ankle_pitch": -0.50, "l_ankle_roll": -0.17,
+         "r_hip_pitch": -0.21, "r_knee": 2.12, "r_ankle_pitch": -0.07, "trunk_pitch": 0.33,
          "l_shoulder_roll": 0.12, "r_shoulder_roll": -0.12, "l_elbow": -0.35, "r_elbow": -0.35}
 GROUPS = {
     "neck": ["neck_yaw", "neck_pitch"],
@@ -49,9 +54,14 @@ GROUPS = {
 }
 
 
-def kneel(free=(), friction=None, push=None, change=None):
+BEARING = [n for g in GROUPS if g.startswith(("trunk pitch", "trunk roll", "front", "rear")) for n in GROUPS[g]]
+
+
+def kneel(free=(), friction=None, push=None, change=None, ease=True, seed=0):
     """Come to rest with every joint held at its angle by its motor, which gives a
-    little, until the floor carries the body where it will. Then lock every joint
+    little, until the floor carries the body where it will. With `ease`, the legs
+    and the trunk then let go of what they press against each other through the
+    floor (`share`), each motor off by up to TORQUE_OFF by chance. Then lock every joint
     but those in `free` where it stands, the motors off, and wait. `push` is a
     steady force (N) at the torso from then on, world axes. Returns whether the
     posture is kept, how far pelvis and head moved, the largest torque on each lock, the floor's forces, the
@@ -83,6 +93,8 @@ def kneel(free=(), friction=None, push=None, change=None):
 
     for _ in range(int(SETTLE / m.opt.timestep)):
         mujoco.mj_step(m, d)
+    if ease:
+        let_go(m, d, names, q, lock, np.random.default_rng(seed))
     mark = [m.body(b).id for b in ("pelvis", "head")]
     at, com, margin, floor = d.xpos[mark].copy(), d.subtree_com[1].copy(), support(m, d), {}
     for i in range(d.ncon):
@@ -102,6 +114,54 @@ def kneel(free=(), friction=None, push=None, change=None):
             top = np.maximum(top, torques())
     moved = float(np.linalg.norm(d.xpos[mark] - at, axis=1).max())
     return moved <= KEPT, moved, dict(zip(names, map(float, top))), floor, com, margin
+
+
+def share(m, d, held, peak):
+    """The torques of the joints at dofs `held` that carry the body with the least of
+    their modules' peaks: which part of the weight goes through which contact is
+    free as long as each point only pushes and stays inside the friction ASSUMED."""
+    points = [(c.pos.copy(), m.geom_bodyid[max(c.geom1, c.geom2)]) for c in d.contact if 0 in (c.geom1, c.geom2)]
+    if not points:
+        return None
+    J = []
+    for at, b in points:
+        jac = np.zeros((3, m.nv))
+        mujoco.mj_jac(m, d, jac, None, at, b)
+        J.append(jac)
+    J = np.concatenate(J)                               # torque = weight - J' force
+    n, weight = len(J), d.qfrc_bias
+    side = np.zeros((4 * len(points), n + 1))           # friction as a pyramid inside the cone
+    for i in range(len(points)):
+        for k, (a, s) in enumerate(((0, 1), (0, -1), (1, 1), (1, -1))):
+            side[4 * i + k, [3 * i + a, 3 * i + 2]] = s, -ASSUMED / np.sqrt(2)
+    up = np.hstack([-J[:, held].T, -peak[:, None]])
+    down = np.hstack([J[:, held].T, -peak[:, None]])
+    r = scipy.optimize.linprog(np.r_[np.full(n, 1e-7), 1.0], np.vstack([side, up, down]), np.r_[np.zeros(len(side)), -weight[held], weight[held]],
+                               np.hstack([J[:, :6].T, np.zeros((6, 1))]), weight[:6], [(None, None), (None, None), (0, None)] * len(points) + [(0, None)])
+    return weight[held] - J[:, held].T @ r.x[:n] if r.status == 0 else None
+
+
+def let_go(m, d, names, q, lock, rng):
+    """Hand legs and trunk from stiff holding to the torques of `share`, reckoned
+    again every EVERY s, with a spring to an angle that follows the joint."""
+    mine = [i for i, n in enumerate(names) if n in BEARING]
+    held, lock = np.array([m.joint(names[i]).dofadr[0] for i in mine]), lock[mine]
+    peak = np.array([m.actuator_ctrlrange[m.actuator(names[i]).id, 1] * m.actuator_gear[m.actuator(names[i]).id, 0] for i in mine])
+    q, off = q[mine], 1 + rng.uniform(-TORQUE_OFF, TORQUE_OFF, len(mine))
+    eq = d.efc_type[:d.nefc] == mujoco.mjtConstraint.mjCNSTR_EQUALITY
+    now = dict(zip(d.efc_id[:d.nefc][eq], d.efc_force[:d.nefc][eq]))
+    first = want = np.array([now.get(e, 0.0) for e in lock])
+    goal, steps = d.qpos[q].copy(), int(EASE / m.opt.timestep)
+    d.eq_active[lock] = 0
+    for k in range(steps):
+        if k % int(EVERY / m.opt.timestep) == 0:
+            new = share(m, d, held, peak)
+            want = want if new is None else new
+        s = min(1.0, 2 * k / steps)                     # over the first half
+        goal += (d.qpos[q] - goal) * m.opt.timestep / FOLLOW
+        d.qfrc_applied[held] = ((1 - s) * first + s * want) * off + SPRING * peak * (goal - d.qpos[q]) - DAMPER * peak * d.qvel[held]
+        mujoco.mj_step(m, d)
+    d.qfrc_applied[held] = 0
 
 
 def lowest(m, d, g):
@@ -168,7 +228,7 @@ def tip(job):
 
 def errors():
     """The posture with its joints off by chance, DRAWS times."""
-    rng = random.Random(1)
+    rng = random.Random(2)              # not the draws the posture was chosen on
     off = [n for g in LEGS + ["trunk pitch", "trunk roll", "trunk yaw"] for n in GROUPS[g]]
     return [{n: KNEEL.get(n, 0.0) + np.radians(rng.gauss(0, OFF)) for n in off} for _ in range(DRAWS)]
 
@@ -180,10 +240,10 @@ def main():
         jobs.update({"all but " + g: {"free": n} for g, n in GROUPS.items()})
         runs = {(k, f): {"free": without(g), "friction": f} for k, g in SETS.items() for f in (0.8, 0.5, 0.3)}
         stand = {"change": dict.fromkeys(KNEEL, 0.0)}
-        pushes = {(k, w): (x, {"free": without(g)}) for k, g in list(SETS.items())[2:3] + list(SETS.items())[4:] for w, x in WAYS.items()}
+        pushes = {(k, w): (x, {"free": without(g)}) for k, g in list(SETS.items())[3:] for w, x in WAYS.items()}
         pushes.update({("standing, every joint locked", w): (x, stand) for w, x in WAYS.items()})
-        near = [k for k in SETS if k.startswith(("12", "14"))]
-        off = [{"free": without(SETS[k]), "friction": 0.5, "change": e} for k in near for e in errors()]
+        near = [(k, z) for k in SETS if k.startswith(("12", "14")) for z in (False, True)]
+        off = [{"free": without(SETS[k]), "friction": (0.8, 0.5, 0.3)[i % 3], "change": e, "ease": z, "seed": i} for k, z in near for i, e in enumerate(errors())]
         a, b, c, e = ex.map(one, jobs.values()), ex.map(one, runs.values()), ex.map(tip, pushes.values()), list(ex.map(one, off))
         got, tried, tipped = dict(zip(jobs, a)), dict(zip(runs, b)), dict(zip(pushes, c))
     kept, moved, top, floor, com, margin = got["every joint locked"]
@@ -195,16 +255,16 @@ def main():
     print("sets of locks, at floor friction 0.8, 0.5 and 0.3:")
     for k in SETS:
         print("  %-50s %s" % (k, " | ".join(say(tried[k, f]) for f in (0.8, 0.5, 0.3))))
-    print("largest torque on each lock at 0.8 and 0.5, Nm, 12 locks:")
-    k = list(SETS)[2]
+    print("largest torque on each lock at 0.8 and 0.5, Nm, 14 locks:")
+    k = list(SETS)[3]
     load = {n: max(tried[k, f][2][n] for f in (0.8, 0.5)) for g in SETS[k] for n in GROUPS[g]}
     print("  " + ", ".join("%s %.0f" % x for x in sorted(load.items(), key=lambda x: -x[1])))
-    print("every joint of legs and trunk off by chance, %.0f deg of standard deviation, friction 0.5:" % OFF)
-    for i, k in enumerate(near):
+    print("every joint of legs and trunk off by chance, %.0f deg of standard deviation, a third of the draws at each friction:" % OFF)
+    for i, (k, z) in enumerate(near):
         r = [x for x in e[DRAWS * i:DRAWS * (i + 1)] if x[0]]
         most = sorted(max(x[2].values()) for x in r)
         by = {n: max(x[2][n] for x in r) for g in SETS[k] for n in GROUPS[g]}
-        print("  %-50s kept %d of %d; largest torque, median %.0f, most %.0f Nm" % (k, len(r), DRAWS, most[len(most) // 2], most[-1]))
+        print("  %-50s kept %d of %d; largest torque, median %.0f, most %.0f Nm" % (k.split(":")[0] + " locks, the legs " + ("letting go first" if z else "held stiffly"), len(r), DRAWS, most[len(most) // 2], most[-1]))
         print("    " + ", ".join("%s %.0f" % x for x in sorted(by.items(), key=lambda x: -x[1])))
     print("steady push at the torso it takes, N:")
     for k in dict.fromkeys(k for k, _ in pushes):

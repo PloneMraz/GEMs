@@ -49,7 +49,7 @@ FIXED = [
     ("cameras, depth sensor, interface; (a) the rest of the head", 1.20, "head"),
     ("hands, two Linker Hand O6 without what their touch sensors add", 0.74, "hands"),
     ("force sensors of the feet, 2 x 190 g", 0.38, "feet"),
-    ("(a) joint locks, 12", 2.40, "locks"),
+    ("(a) joint locks, 14", 2.40, "locks"),
     ("impact protectors", 1.10, "segments"),
     ("fans, seven of 110 g", 0.77, "fans"),
     ("(a) ducts and heat sinks", 0.73, "torso"),
@@ -72,7 +72,8 @@ DAMPING = 0.5           # Nm s/rad at the output; no maker publishes one (assume
 LOSS = {"EC-A4310-P2-36": 0.9, "EC-A4315-P2-36": 1.1, "EC-A10020-P1-12": 3.3,
         "EC-A10020-P2-24": 10.7, "EC-A3814-H14-107": 4.4, "SEAF70A16NG02": 4.7}
 # The joints that a lock holds with the motors off (spec 03.2, locks.py)
-LOCKED = ("trunk_pitch", "trunk_roll", "hip_pitch", "hip_roll", "hip_yaw", "knee", "ankle_pitch")
+LOCKED = ("trunk_pitch", "trunk_roll", "hip_pitch", "hip_roll", "hip_yaw", "knee", "ankle_pitch", "ankle_roll")
+LOCK_SMALL = 0.05       # kg, of the locks' allowance: each of the five at hip yaw, ankle roll and trunk roll; the nine large ones share the rest
 SOLE_FRICTION = 0.8     # dry rubber on a floor (assumed)
 IMU_AT = (0.038, 0.0, 0.278)   # on the chest's top plate, as the BOM's GEM-13030; the place is a choice, the frame does not show it yet
 
@@ -193,7 +194,7 @@ def parts():
     for p in ("l_", "r_"):      # between ankle and sole; its place is not drawn
         out.append((p + "foot", "force sensor", by_rule["feet"] / 2, gu.seg_centre("foot"), *seg_shape("foot")))
 
-    # the modules, twelve with an allowance for a lock, on the link that holds the housing
+    # the modules, fourteen with an allowance for a lock, on the link that holds the housing
     dims = {}
     axes = {j.get("name"): [abs(int(v)) for v in j.find("axis").get("xyz").split()].index(1) for j in robot.findall("joint")}
     for name, kind, link, c, size, model in frame:
@@ -202,7 +203,8 @@ def parts():
             row = asz.module(base(joint))
             if row[1] != model:
                 raise SystemExit("frame.csv has %s at %s, the sizing %s" % (model, joint, row[1]))
-            lock = by_rule["locks"] / 12 if base(joint) in LOCKED else 0.0
+            small = row[5] < 1.0         # a brake adds 0.02 to 0.15 kg to a module of 52 to 70 mm, 0.19 to 0.82 to one of 110 to 120 (hardware/mechanical 2)
+            lock = 0.0 if base(joint) not in LOCKED else LOCK_SMALL if small else (by_rule["locks"] - 5 * LOCK_SMALL) / 9
             out.append((link, joint, row[5] + lock, c, "cyl", (size[0] / 2, size[1], axes[joint])))
             dims[joint] = row
     return robot, out, dims

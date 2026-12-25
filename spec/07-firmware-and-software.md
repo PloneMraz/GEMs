@@ -133,7 +133,7 @@ In command, the OBC MUST:
 | Split of processing between body and external system | `⟦CTRL⟧` within the two hard ends of [05.6](05-sensing.md#56-the-on-body--off-body-compute-split) |
 | Heartbeat threshold that triggers the OBC | Depends on the link and on how long the Real-time Control Layer can hold without new setpoints ([7.5](#75-link-loss-and-the-obc)) |
 | Term of a hold | The Main Controller's, set with the reflexes it loads (`⟦CTRL⟧`); how it is carried and renewed is RSIL `DECIDE@IMPL`-R5 ([7.5](#75-link-loss-and-the-obc)) |
-| The stop's posture; the time allowed for a refusal and for each step; what the hands do with a thing they hold | On one knee with 12 joints locked the body stays in [simulation](../hardware/simulation/README.md#how-it-stays-down-with-its-motors-off), but a light push sideways topples it; the descent is not simulated ([7.8](#78-the-stop-command)) |
+| The stop's posture; the time allowed for a refusal and for each step; what the hands do with a thing they hold | On one knee with 14 joints locked the body stays in [simulation](../hardware/simulation/README.md#how-it-stays-down-with-its-motors-off), but a light push sideways topples it; the descent is not simulated ([7.8](#78-the-stop-command)) |
 
 **Operating point: `⟦CTRL⟧`.**
 
@@ -156,7 +156,7 @@ Carrying out a request nobody answered is a declared faculty of the unit (7.3 gu
 |---|---|---|
 | 1 | The order is taken, with who gave it; the task in hand ends | It is recorded |
 | 2 | The whole body goes to the safe posture | Joints and contacts are those of the posture |
-| 3 | **The joints that hold the posture are locked** ([03.2](03-energy.md#32-energy-measures) measure 4); then the motors' torque is let down to zero, the motors still powered | The body stays still: the locks hold it, not the motors |
+| 3 | The legs let go of what they press against each other through the floor, so that no lock holds more than the weight; **the fourteen joints that hold the posture are locked** ([03.2](03-energy.md#32-energy-measures) measure 4); then the motors' torque is let down to zero, the motors still powered | The body stays still: the locks hold it, not the motors |
 | 4 | The motors lose their power; the locks stay closed without any | The main contactor is measured open, and the hands' motors are off |
 | 5 | **The unit reports that the stop is complete**, naming each step and what was measured at it | The Main Controller has acknowledged the report |
 

@@ -94,7 +94,7 @@ Design targets for mechanical travel, total range — decided 2026-09-26, to be 
 
 Where flexion is already bounded by segments meeting — a forearm against an upper arm near 150° — the added travel is on the other side of straight.
 
-**Locks are separate from limits.** A lock that holds a joint ([spec 03.2](../spec/03-energy.md#32-energy-measures), measure 4) engages at a chosen angle — the knee at 0° for standing, twelve joints at the angles of the posture for [the stop command](../spec/07-firmware-and-software.md#78-the-stop-command) — and is independent of the mechanical travel beyond it. Two conditions follow from separating them: a lock whose release would let the joint pass straight must be **engaged without power** (spring-applied), since a knee that can pass 0° collapses if the lock opens on power loss; and it must carry the full static load path.
+**Locks are separate from limits.** A lock that holds a joint ([spec 03.2](../spec/03-energy.md#32-energy-measures), measure 4) engages at a chosen angle — the knee at 0° for standing, fourteen joints at the angles of the posture for [the stop command](../spec/07-firmware-and-software.md#78-the-stop-command) — and is independent of the mechanical travel beyond it. Two conditions follow from separating them: a lock whose release would let the joint pass straight must be **engaged without power** (spring-applied), since a knee that can pass 0° collapses if the lock opens on power loss; and it must carry the full static load path.
 
 ### 1.6 Not counted as joints
 

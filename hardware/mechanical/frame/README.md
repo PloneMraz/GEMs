@@ -96,7 +96,7 @@ Peaks of the sizing table, the ground at 2.72 body weights as in [`../modules/`]
 
 Plone approved three things the CAD had raised (2026-12-25): **24 of the 48 cells in the thighs**, 12 in each; **the knee's module on the knee**; **the foot forward of the ankle**.
 
-**The foot was then moved 29 mm back** (Plone, the same day), from 56 mm behind the ankle and 195 ahead to 85 and 166, its length kept. On the first, pushed backward at 0.6 m/s in [simulation](../../simulation/README.md#how-it-catches-itself), the body caught itself by one step in 2 draws of 20 and fell in 10; on the second in 17, and fell in 2. Why is [below](#the-heel).
+**The foot was then moved 29 mm back** (Plone, the same day), from 56 mm behind the ankle and 195 ahead to 85 and 166, its length kept. On the first, pushed backward at 0.6 m/s in [simulation](../../simulation/README.md#how-it-catches-itself), the body caught itself by one step in 2 draws of 20 and fell in 10; on the second in 17, and fell in 2; in sixty draws, 47 and 9. Why is [below](#the-heel).
 
 ## The heel
 
@@ -141,6 +141,6 @@ H1's sole touches the floor from 53 mm behind the ankle, 23%, its heel being rou
 
 - The wrist, and the calf at its module, stand furthest outside the drawing.
 - The elbow's own bearing, 0.6% over its rating at the peak, reckoned with the lighter wrists: accepted as it is, or given a second bearing.
-- Not placed: the 12 joint locks, none chosen; the stop request button; the charging inlet; the inertial unit; the BMS's current sensor; the antennas; harness, ducts and filters. The air for the calf's module has to cross the knee from a fan in the thigh.
+- Not placed: the 14 joint locks, none chosen; the stop request button; the charging inlet; the inertial unit; the BMS's current sensor; the antennas; harness, ducts and filters. The air for the calf's module has to cross the knee from a fan in the thigh.
 - Bolted joints, screws and pins of the new modules; the structure itself.
 - A pack in three places: its wiring through the hip's joints, its fuses, how the BMS sees it, and what a fall on the thigh does to the cells.

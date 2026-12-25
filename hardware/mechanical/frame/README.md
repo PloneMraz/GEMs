@@ -105,28 +105,27 @@ The cables are chosen by what they carry ([electrical §6q](../../electrical/REA
 | Loop | Length | Least radius while walking, of what its cables ask | Over the whole travel, of what they ask now and then | Nearest part |
 |---|---|---|---|---|
 | Hip roll, one on each side of the pelvis | 139 mm | 45 of 45 mm | 39 of 37 | 3.8 mm |
-| **Hip pitch** | 202 | 44 of 45 | **29 of 37** | 0.2 |
+| **Hip pitch** | 171 | 44 of 45 | **28 of 37** | 2.2; 0.8 with the leg out to the side |
 | Hip yaw | 162 | 45 of 45 | 41 of 37 | 1.2 |
 | Knee | 181 | 60 of 34 | 30 of 28 | 0.8 |
 | Ankle pitch | 95 | 34 of 30 | 34 of 25 | 3.2 |
 | Ankle roll, behind the heel, at every angle of ankle pitch | 104 | 30 of 30 | 27 of 25 | 2.6 |
 | Trunk roll, left and right | 155, 166 | 67 and 67 of 56 | 51 and 54 of 46 | 2.2 |
 | Trunk pitch, left and right | 152, 145 | 110 and 65 of 54 | 52 and 48 of 44 | 3.2 |
-| Shoulder yaw | 171 | 40 of 36 | 38 of 30 | 0.9 |
+| Shoulder yaw, behind the upper arm | 170 | 41 of 36 | 33 of 30 | 1.3 |
 | Elbow | 179 | 47 of 36 | 30 of 30 | 1.2 |
 | Wrist yaw | 155 | 33 of 25 | 25 of 25 | 1.9 |
 | Wrist pitch, on the module's rear face | 79 | 26 of 25 | 25 of 25 | 0.8 |
 | Wrist roll, behind the hand | 130 | 32 of 21 | 22 of 21 | 2.1 |
 
-- **Hip pitch keeps its radius from 78° of flexion to 50° of extension**, not to the 120° of a deep squat. Squatting deep bends the cables tighter than their maker allows; how many squats they last so is not known.
+- **Hip pitch keeps its radius from 85° of flexion to 50° of extension**, not to the 120° of a deep squat. Squatting deep bends the cables tighter than their maker allows; how many squats they last so is not known.
 - **Several loops pass a part at less than a millimetre.** That is clear on paper and too little for a real one, whose cables sag and are not all alike.
-- **A neighbouring joint can bring a part into a loop.** Until 2026-12-25 each loop was tried with the other joints at rest, and so the one at wrist yaw was missed: past 130° of elbow it met the upper arm, 18 mm deep at 150. Now each is also tried with every joint next to it at the ends of its travel. Three places are left where the cables meet a part and the parts do not meet each other:
-  - hip pitch's loop, with the leg 35° or more out to the side and more than 40° back at once: 9.9 mm at the most;
-  - shoulder yaw's, with the elbow folded past 140°: 5.0 mm at 150;
+- **A neighbouring joint can bring a part into a loop.** So each loop is also tried while every joint next to it goes through the whole of its travel, in steps of 10°, one limb moving alone. Until 2026-12-25 the neighbours were tried only at the ends, where two parts often meet already; that hid the first place below. Three are left where the cables meet a part and the parts do not meet each other:
+  - **hip roll's loop, each time the thigh is raised past 65° or so.** The bridge under the hip pitch module, which turns with the thigh, passes 1.2 mm into it at 70 to 80°, with the leg straight below the hip: a body that sits down goes through this. At 90° the two are 1.7 mm apart. With the legs drawn together it is 5.0 mm, and with the leg 15 to 25° out and the thigh raised past 100°, up to 7.5 mm, into hip yaw's module. **The loop has to be drawn again**;
+  - shoulder yaw's, with the arm 10° inward, raised 60° forward and the upper arm turned near 90°: 2.8 mm into the charging inlet. At 7° inward nothing is met;
   - wrist yaw's, in the last half degree of the elbow's 150: 0.9 mm.
-
-  The controller would have to keep out of the first two together, or those loops be drawn again. Neither is decided.
-- **The loops make the limbs thicker**: the upper arm, the elbow, the knee and the ankle [stand further outside the drawing](#against-the-concepts-outline) than before.
+- **Hip pitch's and shoulder yaw's loops were drawn again** (Plone, 2026-12-25). Hip pitch's had met the hip roll module, 9.9 mm deep, with the leg out to the side and back at once; its upper clamp now stands near the joint's axis, it is 31 mm shorter and lies 2 mm further out. Shoulder yaw's had met the folded forearm, 5.5 mm deep, and the chest's side as soon as the arm swung about 5° inward; it now lies behind the upper arm and to its outer side, no longer before it. In the postures where the old ones met something the new ones pass at 0.8 mm and 1.3.
+- **The loops make the limbs thicker**: the elbow, the knee and the ankle [stand further outside the drawing](#against-the-concepts-outline) than before.
 - **No loop was found for the other five**: trunk yaw, neck yaw with neck pitch, shoulder pitch and shoulder roll, for which no loop kept its cables' radius, touched nothing and left room for the next. The rows are not drawn either between hip roll and hip pitch, between hip pitch and hip yaw, along the upper arm, and up the waist and the neck.
 - **The cables cannot go through the middle of the modules there** (makers' drawings, 2026-12-25). Of the modules chosen for those five, for the wrist and for ankle roll, only the neck's, EC-A3814-H14-107, has a hole, 8 mm wide: one cable, where eight or more cross. No hole is drawn in EC-A4315-P2-36, EC-A4310-P2-36, EC-A10020-P1-12 or DM-J4340-2EC. ENCOS's hollow planetary modules have holes of 4 to 14 mm; the 14 mm one is 88 mm across where the present one is 56. A straight cable would also have to twist with the joint: igus allows its CF9 cables 90° either way over a metre, which over a module 60 to 80 mm long is 5 to 7°, and all these joints but the ankle's turn 40° or more.
 - **Wound round the axis like a clock's spring, the cables were tried at the shoulder** (2026-12-25), and are not drawn. Shoulder pitch turns 250°, and such a coil needs a ring out to about 83 mm in the gap between chest and arm. The gap stays free only while the arm hangs or lifts: drawn 10° inward, the upper arm sweeps through it from 50 mm out. Shoulder roll turns 220° and does have room, behind the shoulder: a drum 104 mm across and 23 long, which would stand 26 mm further back than the shoulder pitch module does now. How the cables enter and leave the drum is not worked out.
@@ -141,10 +140,10 @@ With 5 mm of cover a side:
 |---|---|---|
 | Shoulders | 1.12 | |
 | Chest | 0.94–1.04 | 0.97–1.22 |
-| Hips, at the joint | up to 1.06 | 1.17 |
+| Hips, at the joint | up to 1.07 | 1.17 |
 | Hips, above the joint | up to 1.28, 1.17 before the locks | up to 1.30 |
 | Waist | inside | up to 1.36, 1.28 before the harness |
-| Upper arm | 1.30, 1.14 before the harness | 0.90 |
+| Upper arm | 1.14, as before the harness; 1.30 with the first loop at shoulder yaw | 1.05, 0.90 before |
 | Elbow | 1.24, 1.14 before | 1.24, 1.10 before the elbow's loop was turned for the wrist |
 | Forearm | 1.25, 1.17 before | 1.16 |
 | Wrist | 1.44, 1.64 before | 1.33, 1.42 before |
@@ -163,7 +162,7 @@ One joint at a time, the others out of its way, in steps of 5°, everything in t
 
 | Joint | Declared | Clear | What stops it |
 |---|---|---|---|
-| Shoulder roll, inward | −40° | −13° | the upper arm against the shoulder pitch module in the chest, and the charging inlet |
+| Shoulder roll, inward | −40° | −13° | the upper arm against the shoulder pitch module in the chest, and the charging inlet; [the cables behind it](#the-harness-at-the-joints) already at about −7° in one posture |
 
 **Trunk roll is declared ±20°** since 2026-12-25 (Plone), 30 and at most 45 before. The frame is clear to 25° one way and 20 the other, where the trunk pitch module and its lock meet the hip roll modules; 30 would take 5 mm more room one way and 10 the other. In [simulation](../../simulation/README.md) catching a push from the side takes 12° of it and a bag in one hand 10°.
 
@@ -243,7 +242,7 @@ H1's sole touches the floor from 53 mm behind the ankle, 23%, its heel being rou
 - The joint locks' part, and with it their real length; hip yaw's has 12 mm.
 - **The room at the router's sockets.** Inside an oval as wide and deep as drawn, with a cover of 5 mm, 38 to 42 mm are free behind the middle antenna sockets and 20 behind the outer ones; 30 to 36 before the network sockets and about 15 before the power socket. Its maker keeps 45 and 30. The outer ones need angled plugs, and the power plug's fit is not shown.
 - What the antennas give so close to metal. The mobile antennas' cables, 500 mm, need 370 to 430 from the chest to the router with the neck at its furthest, so 70 at least are left; how they lie in the neck's loop is not drawn.
-- The harness at the [five kinds of joint without a loop](#the-harness-at-the-joints), and whether a slip ring serves shoulder pitch; hip pitch bent past 78°, the two postures in which a loop meets a part, and the rows between two loops that are not drawn.
+- The harness at the [five kinds of joint without a loop](#the-harness-at-the-joints), and whether a slip ring serves shoulder pitch; hip roll's loop, which the thigh meets when it is raised, hip pitch's bent past 85°, and the rows between two loops that are not drawn.
 - The current sensor's size, and its place: it has to sit on the chest string's own lead, in the chest ([electrical §6q](../../electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)).
 - Not placed: the slots and their filters, which are the shell's.
 - **The head's boxes have square corners.** Inside an oval as wide and deep as drawn, the router's would stand out by about 3% of its width and the real-time PC's, whose size is assumed, by 8; the plate under them by a third, and it can be cut round.

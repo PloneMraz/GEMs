@@ -250,13 +250,13 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "loop, hip roll 5",middle,pelvis,loop,"",93.0,77.1,904.9,25.0 x 8.5 x 18.5
 "loop, hip roll 6",middle,pelvis,loop,"",93.0,96.4,902.1,25.0 x 8.5 x 20.8
 "loop, hip roll 7",middle,pelvis,loop,"",93.0,116.1,902.3,25.0 x 8.5 x 18.5
-"loop, hip pitch 1",each,hip_roll,loop,"",45.3,168.0,947.6,25.0 x 8.5 x 26.9
-"loop, hip pitch 2",each,hip_roll,loop,"",17.3,168.0,942.1,25.0 x 8.5 x 30.3
-"loop, hip pitch 3",each,hip_roll,loop,"",-9.4,168.0,932.5,25.0 x 8.5 x 26.8
-"loop, hip pitch 4",each,hip_roll,loop,"",-31.1,168.0,915.1,25.0 x 8.5 x 30.0
-"loop, hip pitch 5",each,hip_roll,loop,"",-43.6,168.0,890.7,25.0 x 8.5 x 26.6
-"loop, hip pitch 6",each,hip_roll,loop,"",-41.0,168.0,863.7,25.0 x 8.5 x 29.8
-"loop, hip pitch 7",each,hip_roll,loop,"",-25.0,168.0,841.8,25.0 x 8.5 x 26.7
+"loop, hip pitch 1",each,hip_roll,loop,"",8.5,170.0,949.2,25.0 x 8.5 x 22.8
+"loop, hip pitch 2",each,hip_roll,loop,"",-10.7,170.0,934.9,25.0 x 8.5 x 25.6
+"loop, hip pitch 3",each,hip_roll,loop,"",-25.4,170.0,916.1,25.0 x 8.5 x 22.7
+"loop, hip pitch 4",each,hip_roll,loop,"",-31.6,170.0,893.4,25.0 x 8.5 x 25.4
+"loop, hip pitch 5",each,hip_roll,loop,"",-27.9,170.0,870.4,25.0 x 8.5 x 22.6
+"loop, hip pitch 6",each,hip_roll,loop,"",-13.2,170.0,852.4,25.0 x 8.5 x 25.4
+"loop, hip pitch 7",each,hip_roll,loop,"",8.0,170.0,842.7,25.0 x 8.5 x 22.6
 "loop, hip yaw 1",each,hip_pitch,loop,"",-11.5,171.8,809.5,25.0 x 8.5 x 21.6
 "loop, hip yaw 2",each,hip_pitch,loop,"",5.6,172.3,794.4,25.0 x 8.5 x 24.2
 "loop, hip yaw 3",each,hip_pitch,loop,"",18.9,170.7,776.3,25.0 x 8.5 x 21.4
@@ -313,13 +313,13 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "loop, trunk pitch, right 5",middle,waist_roll,loop,"",16.0,-92.0,1219.1,33.0 x 7.5 x 19.3
 "loop, trunk pitch, right 6",middle,waist_roll,loop,"",29.9,-92.0,1234.0,33.0 x 7.5 x 21.7
 "loop, trunk pitch, right 7",middle,waist_roll,loop,"",40.7,-92.0,1251.3,33.0 x 7.5 x 19.3
-"loop, shoulder yaw 1",each,arm_roll,loop,"",38.8,174.0,1348.0,17.0 x 6.0 x 22.6
-"loop, shoulder yaw 2",each,arm_roll,loop,"",35.5,155.1,1334.3,17.0 x 6.0 x 25.4
-"loop, shoulder yaw 3",each,arm_roll,loop,"",25.5,140.2,1319.3,17.0 x 6.0 x 22.6
-"loop, shoulder yaw 4",each,arm_roll,loop,"",17.3,134.0,1298.7,17.0 x 6.0 x 25.2
-"loop, shoulder yaw 5",each,arm_roll,loop,"",18.3,134.6,1275.7,17.0 x 6.0 x 22.6
-"loop, shoulder yaw 6",each,arm_roll,loop,"",27.0,141.5,1254.7,17.0 x 6.0 x 25.6
-"loop, shoulder yaw 7",each,arm_roll,loop,"",35.2,151.9,1234.7,17.0 x 6.0 x 22.7
+"loop, shoulder yaw 1",each,arm_roll,loop,"",-7.5,208.2,1339.3,17.0 x 6.0 x 22.3
+"loop, shoulder yaw 2",each,arm_roll,loop,"",-26.6,198.4,1333.3,17.0 x 6.0 x 24.9
+"loop, shoulder yaw 3",each,arm_roll,loop,"",-37.2,184.6,1318.9,17.0 x 6.0 x 22.3
+"loop, shoulder yaw 4",each,arm_roll,loop,"",-39.8,177.4,1297.3,17.0 x 6.0 x 25.1
+"loop, shoulder yaw 5",each,arm_roll,loop,"",-39.1,179.9,1274.1,17.0 x 6.0 x 22.5
+"loop, shoulder yaw 6",each,arm_roll,loop,"",-35.1,189.2,1252.6,17.0 x 6.0 x 25.4
+"loop, shoulder yaw 7",each,arm_roll,loop,"",-28.0,198.7,1231.9,17.0 x 6.0 x 22.6
 "loop, elbow 1",each,upper_arm,loop,"",20.7,212.0,1241.0,17.0 x 6.0 x 23.9
 "loop, elbow 2",each,upper_arm,loop,"",-1.9,212.0,1230.1,17.0 x 6.0 x 26.7
 "loop, elbow 3",each,upper_arm,loop,"",-19.9,212.0,1213.1,17.0 x 6.0 x 23.8

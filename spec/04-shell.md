@@ -38,10 +38,10 @@ A **1.8 mm plastic cover** gives the body its form and keeps fingers out of the 
 
 **The cover is what is seen and touched.** GEMs-v0 has no textile over it (Plone, 2026-12-25, [plan D-21](../plan/PLAN.md#3-decisions-that-block-everything-else)): it has no skin that senses over the whole body for a textile to protect, and it does not go into harsh places. The textile comes with [GEMs-v1's skin](../versions/v1/spec/04-shell.md#43-outer-layer-tactile-skin-and-textile).
 
-**The parts set the size of the form, and the author's [concept art](../hardware/design/concept/README.md) its lines** (Plone, 2026-12-25): a smooth, glossy white shell with thin panel lines, carried over the joints as well. Where a part is wider than the concept ([measured](../hardware/design/concept/README.md#measured-against-gems-v0)), the form goes out round it. A [first study of that form](../hardware/design/industrial/README.md) holds every part drawn so far. It asks three things of the cover which it does not have yet:
+**The finished body is to look like the author's [concept art](../hardware/design/concept/README.md)** (Plone, 2026-12-25): a smooth, glossy white shell with thin panel lines, carried over the joints as well. The cover's size may change with the parts, its proportions may not. Today's layout is wider than those proportions nearly everywhere ([measured](../hardware/design/concept/README.md#measured-against-gems-v0)), and not every part has a place yet, so the frame is completed first and the cover drawn after it. It asks three things of the cover which it does not have yet:
 
 - **It closes the joints itself.** The gaps between panels are to be too small for a finger, or closed another way, at every angle of the joint.
-- **It covers more.** The mass loop counts 65% of the skin area. The whole of it would be about 3.4 kg in place of 2.2, and the body 86.1 kg in place of 82.9. The first study's skin is larger than the 1.6 m² counted here, 2.04 without the hands: 2.8 kg at 65%, 4.3 over all of it, and a body of 84.5 or 88.7 kg. The loop waits for the panels to be drawn.
+- **It covers more.** The mass loop counts 65% of the skin area. The whole of it would be about 3.4 kg in place of 2.2, and the body 86.1 kg in place of 82.9.
 - **It holds the padding.** The protectors of 4.1 lie under the panels at the joints, and what holds them there is not drawn.
 
 ## 4.6 Touch

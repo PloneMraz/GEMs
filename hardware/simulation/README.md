@@ -228,4 +228,4 @@ Senses, contact between limbs and falls were added on 2026-12-24.
 1. Catching itself while walking or carrying, turning, stairs and uneven floor, rising from the floor. Falls diagonally, while walking, and after a step that was not enough.
 2. Reaching for things and picking them up, in a simulated room that has them; a camera that reads, a pen that writes.
 3. Heat and charge: how warm the modules get, and the pack running down.
-4. The outer form: a [first study](../design/industrial/README.md) stands beside the model, not yet cut at the joints for it to move.
+4. The outer form, from the [concept](../design/concept/README.md), once every part has its place.

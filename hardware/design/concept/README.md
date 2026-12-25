@@ -49,7 +49,20 @@ The outer form of GEMs-v0 follows the concept (Plone, 2026-12-25, plan D-21). Th
 | Wrist, across, 0.86 m | 43 | 89 | the wrist pitch module, 78.5 long |
 | Neck, across, 1.45 m | 67 | 89 | the neck pitch module, 78.5 long |
 
-The hips fit, and the head's width of about 140 mm takes the 124 mm depth camera. Everywhere else the concept's surfaces, panel lines and colour can be kept, and its slenderness cannot. **The form gives way, not the parts** (Plone, 2026-12-25): the parts set the size, and the concept sets the proportions of the lines. The first form drawn that way is in [`industrial/`](../industrial/README.md).
+The hips fit, and the head's width of about 140 mm takes the 124 mm depth camera. **The concept's proportions are to be kept; the size of the cover may change** (Plone, 2026-12-25). Size alone does not close the gap. Were the whole figure enlarged until each place held its parts as they lie today, the body would have to be this tall:
+
+| Place | Enlarged by | Height of the body |
+|---|---|---|
+| Upper trunk, front to back | 1.25 | 2.1 m |
+| Neck | 1.33 | 2.2 m |
+| Knee | 1.35 | 2.2 m |
+| Shoulders | 1.58 | 2.6 m |
+| Waist | 1.64 | 2.7 m |
+| Calf | 1.74 | 2.9 m |
+| Wrist | 2.07 | 3.4 m |
+| Ankle | 2.22 | 3.7 m |
+
+So the frame has to be laid out inside the concept's outline: parts placed elsewhere, or slimmer ones chosen. That belongs to the packaging study (plan M-2), which comes before the cover.
 
 ## Provenance and rights
 

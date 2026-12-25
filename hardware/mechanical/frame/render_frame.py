@@ -23,7 +23,7 @@ M = {"body": mat("module", (.10, .115, .135), .65, .40), "cap": mat("module cove
      "plate": mat("structure, illustration", (.62, .65, .69), .75, .42), "crank": mat("crank, illustration", (.62, .30, .08), .3, .5), "rod": mat("rod", (.80, .42, .10), .6, .4),
      "bearing": mat("bearing", (.85, .87, .90), 1.0, .18), "pack": mat("pack box", (.90, .55, .10), 0, .45, .30), "cell": mat("cell", (.80, .60, .18), .35, .38),
      "box": mat("computer, power part", (.05, .32, .24), .1, .5), "fan": mat("fan", (.16, .30, .60), .1, .5), "sensor": mat("sensor", (.45, .12, .40), .1, .45), "hand": mat("hand's envelope", (.55, .57, .60), .1, .6, .55),
-     "lock": mat("joint lock, assumed", (.72, .10, .08), .2, .45), "antenna": mat("antenna", (.90, .75, .10), .1, .5), "duct": mat("air partition", (.35, .60, .75), 0, .6), "harness": mat("harness", (.03, .03, .03), 0, .7),
+     "lock": mat("joint lock, assumed", (.72, .10, .08), .2, .45), "antenna": mat("antenna", (.90, .75, .10), .1, .5), "duct": mat("air partition", (.35, .60, .75), 0, .6), "harness": mat("harness", (.03, .03, .03), 0, .7), "loop": mat("harness", (.03, .03, .03), 0, .7),
      "ring": mat("concept's outline", (.05, .30, .75), 0, .6)}
 def stl(p, name, m):
     bpy.ops.wm.stl_import(filepath=str(p)); o = bpy.context.selected_objects[0]; me = o.data; bpy.data.objects.remove(o); me.name = name

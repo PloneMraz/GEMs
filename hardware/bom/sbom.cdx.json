@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-25T07:52:23Z",
+    "timestamp": "2026-12-25T09:09:25Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -91,7 +91,7 @@
       "type": "library",
       "bom-ref": "versions/v1/raised.py",
       "name": "versions/v1/raised.py",
-      "version": "sha256:4c2c7666ec15",
+      "version": "sha256:4df6cfe2233f",
       "description": "What GEMs-v1 raises over GEMs-v0, as the tools read it",
       "supplier": {
         "name": "Plone Mraz"
@@ -106,7 +106,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4c2c7666ec15d4ced87beede65db041b3e81f5a985ea8c9a19a24e782baf055d"
+          "content": "4df6cfe2233f7e1738d95a81fda590afbde4b92670f0621123be34dbae448af8"
         }
       ],
       "scope": "excluded",
@@ -241,7 +241,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/frame.py",
       "name": "hardware/mechanical/frame/frame.py",
-      "version": "sha256:db5391ce60c6",
+      "version": "sha256:de2323dd8459",
       "description": "GEMs-v0's frame: parts, joints, clearances and loads",
       "supplier": {
         "name": "Plone Mraz"
@@ -256,7 +256,37 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "db5391ce60c6efd93132ee8fceb9ef04f9d8283b1224c78f3ecb08e780cd7567"
+          "content": "de2323dd8459180c3a022a51e79a23a9650a01eb97302278151a55c9d3884f89"
+        }
+      ],
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "gems:role",
+          "value": "design-tool"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "hardware/mechanical/frame/wires.py",
+      "name": "hardware/mechanical/frame/wires.py",
+      "version": "sha256:84da24eb595d",
+      "description": "GEMs-v0's harness: cables, loops at the joints, what they clear",
+      "supplier": {
+        "name": "Plone Mraz"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "84da24eb595df3cda7db014c6cdded90d1da3cc09960d743ff9bb812b7532fa7"
         }
       ],
       "scope": "excluded",
@@ -361,7 +391,7 @@
       "type": "application",
       "bom-ref": "hardware/sim-model/generate_urdf.py",
       "name": "hardware/sim-model/generate_urdf.py",
-      "version": "sha256:6d26dcd829ac",
+      "version": "sha256:05516120a1df",
       "description": "URDF generator and audit",
       "supplier": {
         "name": "Plone Mraz"
@@ -376,7 +406,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "6d26dcd829ac28be877141e09775bb98d5f56569c8c6f8e42336c4ad1047d410"
+          "content": "05516120a1df31679a1a742d5e1b9d84fefb8f1acf0b8d80bd61c65c3b6adee8"
         }
       ],
       "scope": "excluded",
@@ -421,7 +451,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:b14668337537",
+      "version": "sha256:ecc11b0a5df1",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -436,7 +466,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b14668337537cd0a2a017987acac98ff638020c76a41bc5747a1d2c4b7fa72b3"
+          "content": "ecc11b0a5df1ff6a61be1308abf549bff2275f0c5d73aac5916e34cd98eba9b6"
         }
       ],
       "scope": "excluded",
@@ -504,6 +534,7 @@
         "hardware/mechanical/modules/generate_modules.py",
         "hardware/mechanical/modules/fasteners.py",
         "hardware/mechanical/frame/frame.py",
+        "hardware/mechanical/frame/wires.py",
         "hardware/mechanical/frame/generate_frame.py",
         "scripts/gems_budget.py",
         "protocol/assess.py",
@@ -567,9 +598,17 @@
     {
       "ref": "hardware/mechanical/frame/frame.py",
       "dependsOn": [
+        "hardware/mechanical/frame/wires.py",
         "hardware/mechanical/modules/bearings.py",
         "scripts/gems_budget.py",
         "hardware/electrical/actuator_sizing.py",
+        "cpython"
+      ]
+    },
+    {
+      "ref": "hardware/mechanical/frame/wires.py",
+      "dependsOn": [
+        "hardware/mechanical/frame/frame.py",
         "cpython"
       ]
     },

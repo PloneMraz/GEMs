@@ -2,15 +2,16 @@
 
 ![The frame from the front, the side, the back and three-quarters, with the concept's outline as blue rings](media/gems-frame-views.webp)
 
-Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plone, 2026-12-25; plan D-21 and [D-23](../../../plan/PLAN.md#3-decisions-that-block-everything-else)): 31 joint modules, the bearings and the linkages, 48 cells, the computers and power parts, nine fans, the sensors, room for the 14 joint locks (red), the antennas (yellow) and the harness (black). The blue rings are the concept's outline at 1.75 m, its foot set flat.
+Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plone, 2026-12-25; plan D-21 and [D-23](../../../plan/PLAN.md#3-decisions-that-block-everything-else)): 31 joint modules, the bearings and the linkages, 48 cells, the computers and power parts, nine fans, the sensors, room for the 14 joint locks (red), the antennas (yellow) and the harness with its loops (black). The blue rings are the concept's outline at 1.75 m, its foot set flat.
 
 > **What this is, and what it is not yet.** It is a layout, checked for what overlaps and how far each joint turns. The URDF, the sizing of the modules, the simulation and the bill of materials follow it since 2026-12-25. Plates, tubes and brackets are illustration: they show where the structure can pass, not parts to make, and none has been reckoned for strength.
 
 | File | Contents |
 |---|---|
-| [`frame.py`](frame.py) | The list of parts, the joints, the checks: `python3 frame.py`, `--loads`, `--outline`, `--harness`, `--air`. Needs numpy |
+| [`frame.py`](frame.py) | The list of parts, the joints, the checks: `python3 frame.py`, `--loads`, `--outline`, `--air`. Needs numpy |
+| [`wires.py`](wires.py) | The harness: what its cables carry, each loop's bending radius and what stands nearest to it. Needs numpy |
 | [`generate_frame.py`](generate_frame.py) | Builds the list in FreeCAD, checks the solids against each other again, writes the two files below |
-| [`gems-frame.step`](gems-frame.step) | The frame in CAD, 362 solids, modules as their envelopes |
+| [`gems-frame.step`](gems-frame.step) | The frame in CAD, 494 solids, modules as their envelopes |
 | [`frame.csv`](frame.csv) | Where each part stands, millimetres above the floor, and its size |
 | [`render_frame.py`](render_frame.py) | The pictures, in Blender |
 
@@ -22,7 +23,7 @@ Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plon
 | EC-A4315-P2-36 at shoulder roll, shoulder yaw and elbow | Shoulders 412 mm across with the cover, 537 before, 367 drawn |
 | EC-A4310-P2-36 at the wrist | 82 mm across with the cover, about 88 before, 50 drawn: still the part furthest from the drawing |
 | Upper arm 265 mm long | Shoulder to fingertip 0.741 m |
-| Ankle pitch's module higher in the calf, one rod behind the leg | 275 mm above the ankle, 200 before. Ankle 68 mm across with the cover, 111 before, 56 drawn |
+| Ankle pitch's module higher in the calf, one rod behind the leg | 275 mm above the ankle, 200 before. Ankle 68 mm across with the cover, 111 before, 56 drawn; 77 since the harness has its loops |
 | Knee module up in the thigh, with rods | **Did not work out; it stays on the knee** (Plone), see below |
 
 **Why the knee keeps its module.** Its 200° of travel need two rods a quarter turn apart, each in a layer of its own, and a rod has to run parallel to its cranks or it meets them as it passes the middle. So the knee has to be as wide as the crank at the module: about 1.3 times the drawing. With the module on the knee it was 1.13 times as wide and 1.23 as deep before the lock, with no rods, no second pair of bearings, and all its travel.
@@ -37,7 +38,7 @@ Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plon
 - **In the chest:** the BMS, the compute module, the OBC, the power board in two parts, three fans at the back.
 - **In the pelvis:** the contactor and relays, the CAN bridges, two fans at the rear.
 - **In the head:** the router, the real-time PC, both cameras, the microphones, the loudspeaker. Neck pitch sits at the height of the ears and neck yaw inside the neck.
-- **In each thigh:** 12 cells and a fan for the knee.
+- **In each thigh:** 12 cells, a fan for the knee, and before the cells the battery management and the fuse of that string (Plone, 2026-12-25; [electrical §6q](../../electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)).
 - **In each calf:** the ankle pitch module and [its own fan](#the-parts-placed-last), before the shank and under the module.
 
 Sizes marked *assumed* in `frame.csv` have no source: the carriers of the compute module and the OBC, the real-time PC, the power board, the contactor with its relays, the bridges, the reading camera, the microphones' board, the loudspeaker.
@@ -69,13 +70,39 @@ Placed on 2026-12-25 at Plone's word, so that the shell is drawn round everythin
 | Current sensor of the BMS | In the pelvis, beside the contactor | *assumed*: its maker says only that a 4/0 AWG cable passes through it |
 | Antennas | Two for mobile, one across the top of the chest before and one behind, 1.47 m up, 17 and 19 mm from the nearest metal; three for Wi-Fi on one strip behind the head, 12 mm from neck pitch's module and 6 from the harness (Plone, 2026-12-25) | Taoglas's [FXUB85](https://www.taoglas.com/datasheets/FXUB85.07.0150C.pdf), 164 × 21 mm, which asks for typically 20 mm from a ground, and [FXP523](https://www.taoglas.com/datasheets/FXP523.A.07.A.001.pdf), 80 × 20. In the head, at the router's height, there is no such distance |
 | Router | In the head, above the real-time PC, its network sockets to the front and its antenna sockets to the back since 2026-12-25; before, they faced the head's sides, 25 mm from the cover | Teltonika's drawing: 130.4 mm across, 42.6 high, 95 deep and 103.4 with the sockets |
-| Harness | A clamped run on each link, 8 to 16 mm thick | *assumed*: no wire is sized |
+| Battery management and fuse of each thigh's string | At the front of the thigh, before its cells, 9 mm thick and 95 across | Enepaq's; the fuse with its holder *assumed*, 22 × 40 × 22 mm |
+| Harness | On the thigh, the calf and into the hip, flat rows of cables; in the foot, the chest, the neck and the head a run 8 to 16 mm thick | The rows from the makers' cables; the other runs *assumed* |
 
-**Between two links the harness hangs in a loop**, not drawn. `frame.py --harness` says how far apart its ends get: at the knee 88 to 201 mm, at the hip 15 to 192, at the ankle 96 to 151, elsewhere up to 127. The loop has to be longer than the most and find room at the least; that room is not checked.
+**Between two links the harness hangs in a loop**: see [the next section](#the-harness-at-the-joints).
 
 **The trunk needs no duct.** Its cover is one: between the parts at least 89 cm² stay open at every height from the pelvis to the chest, the least at the chest's floor, and the 1.44 m³/min asked there passes at up to 2.7 m/s (`--air`). One sheet parts it from the computers' branch, and the chest's own plates close that one. Covers' gaps, and the turns between, are not reckoned.
 
-**Each calf has a fan of its own** (Plone, 2026-12-25). The leg's one fan stood in the thigh, and no way was found for its air past the knee: the module fills the joint from side to side, a hose behind it is pinched as the knee bends, one before it stands out of the knee. So the thigh's fan now serves the knee, and a second of the same kind stands in the calf, before the shank and under the ankle pitch module, 2 mm below the plate that carries it. It draws in at the shin; its air goes round the shank and up past the module, and is to leave behind, below the knee. The cover is the duct here too: at least 12 cm² stay open beside the module, where the 0.24 m³/min asked at most passes at 3.3 m/s, and 16 mm are left behind the fan. The calf is 90 to 106 mm wide there where 60 to 79 are drawn; the fan stands 10 mm outward of the leg's middle, so that inside it is flush with the ankle and outside hardly passes the rod. The shank's tube was set 6 mm back to let the fan stand less far out at the shin, still 7 to 14 mm before the drawn front; 10 mm would have cost the ankle 5° of its 50. What holds it is not drawn, and the ankle roll module, in the instep, gets none of this air.
+**Each calf has a fan of its own** (Plone, 2026-12-25). The leg's one fan stood in the thigh, and no way was found for its air past the knee: the module fills the joint from side to side, a hose behind it is pinched as the knee bends, one before it stands out of the knee. So the thigh's fan now serves the knee, and a second of the same kind stands in the calf, before the shank and under the ankle pitch module, 2 mm below the plate that carries it. It draws in at the shin; its air goes round the shank and up past the module, and is to leave behind, below the knee. The cover is the duct here too: at least 14 cm² stay open beside the module, where the 0.24 m³/min asked at most passes at 2.8 m/s, and 16 mm are left behind the fan. The calf is 90 to 106 mm wide there where 60 to 79 are drawn; the fan stands 10 mm outward of the leg's middle, so that inside it is flush with the ankle and outside hardly passes the rod. The shank's tube was set 6 mm back to let the fan stand less far out at the shin, still 7 to 14 mm before the drawn front; 10 mm would have cost the ankle 5° of its 50. What holds it is not drawn, and the ankle roll module, in the instep, gets none of this air.
+
+## The harness at the joints
+
+The cables are chosen by what they carry ([electrical §6q](../../electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)) and lie side by side in a flat row, 11 to 33 mm wide and one cable thick. Across a joint the row hangs in a loop between two clamps. [`wires.py`](wires.py) bends each loop over the joint's travel, looks for the tightest place, and measures how near it comes to every other part (2026-12-25).
+
+**Ten of the eighteen kinds of joint have a loop**; at trunk roll and trunk pitch the cables are split into two:
+
+| Loop | Length | Least radius while walking, of what its cables ask | Over the whole travel, of what they ask now and then | Nearest part |
+|---|---|---|---|---|
+| Hip roll, one on each side of the pelvis | 139 mm | 45 of 45 mm | 39 of 37 | 3.8 mm |
+| **Hip pitch** | 202 | 44 of 45 | **29 of 37** | 0.2 |
+| Hip yaw | 162 | 45 of 45 | 41 of 37 | 1.2 |
+| Knee | 181 | 60 of 34 | 30 of 28 | 0.8 |
+| Ankle pitch | 95 | 34 of 30 | 34 of 25 | 3.2 |
+| Trunk roll, left and right | 155, 166 | 67 and 67 of 56 | 51 and 54 of 46 | 2.2 |
+| Trunk pitch, left and right | 152, 145 | 110 and 65 of 54 | 52 and 48 of 44 | 3.2 |
+| Shoulder yaw | 171 | 40 of 38 | 38 of 32 | 0.8 |
+| Elbow | 175 | 40 of 38 | 32 of 32 | 1.2 |
+| Wrist yaw | 126 | 29 of 33 | 29 of 28 | 3.2 |
+
+- **Hip pitch keeps its radius from 78° of flexion to 50° of extension**, not to the 120° of a deep squat. Squatting deep bends the cables tighter than their maker allows; how many squats they last so is not known. At the wrist the radius is 4 mm short while the arm swings.
+- **Several loops pass a part at less than a millimetre.** That is clear on paper and too little for a real one, whose cables sag and are not all alike.
+- **The loops make the limbs thicker**: the upper arm, the elbow, the knee and the ankle [stand further outside the drawing](#against-the-concepts-outline) than before.
+- **No loop was found for the other eight**: trunk yaw, neck yaw with neck pitch, shoulder pitch, shoulder roll, wrist pitch, wrist roll and ankle roll, for which no loop kept its cables' radius, touched nothing and left room for the next. Whether cables could pass through the middle of a module there has not been looked into. Nor are the rows drawn between hip roll and hip pitch, between hip pitch and hip yaw, along the upper arm, and up the waist and the neck.
+- The loops' shape leaves out the cables' weight, their stiffness out of the plane and the set they take.
 
 ## Against the concept's outline
 
@@ -85,15 +112,18 @@ With 5 mm of cover a side:
 |---|---|---|
 | Shoulders | 1.12 | |
 | Chest | 0.94–1.04 | 0.97–1.23 |
+| Hips, at the joint | up to 1.06 | 1.17 |
 | Hips, above the joint | up to 1.28, 1.17 before the locks | up to 1.30 |
-| Waist | inside | up to 1.28 |
-| Upper arm, elbow, forearm | 1.14–1.16 | 0.90–1.16 |
+| Waist | inside | up to 1.36, 1.28 before the harness |
+| Upper arm | 1.32, 1.14 before the harness | 0.90 |
+| Elbow | 1.24, 1.14 before | 1.10 |
+| Forearm | 1.17 | 1.31, 1.16 before |
 | Wrist | 1.64 | 1.42 |
-| Thigh, above the knee | up to 1.12 | inside |
-| **Knee** | 1.35, 1.13 before the locks | 1.23 |
+| Thigh, above the knee | up to 1.19 | inside |
+| **Knee** | 1.44, 1.35 before the harness, 1.13 before the locks | 1.23 |
 | **Calf, at its module** | 1.41–1.56, 1.22–1.34 before | 1.23 |
 | Calf, at its fan | 1.28–1.49, 1.12–1.34 before it | 1.15–1.38 |
-| Ankle | 1.21–1.34 | 1.31 |
+| Ankle | 1.37–1.45, 1.21–1.34 before the harness | 1.32 |
 | Head, neck | inside | inside |
 
 **The foot stands forward of the ankle**, 85 mm behind it and 166 ahead. The concept draws less heel, 56 mm, which did not [hold the body](#the-heel); so the heel stands out 29 mm further than drawn. Until 2026-12-25 the ankle stood over the foot's middle. A slim ankle needs it: ankle roll's module lies ahead of the joint, in the instep. The instep is 100 mm high there, fuller than drawn, and with the lock it reaches to 33 mm from the toe's end.
@@ -183,8 +213,9 @@ H1's sole touches the floor from 53 mm behind the ankle, 23%, its heel being rou
 - The joint locks' part, and with it their real length; hip yaw's has 12 mm.
 - **The room at the router's sockets.** Inside an oval as wide and deep as drawn, with a cover of 5 mm, 38 to 42 mm are free behind the middle antenna sockets and 20 behind the outer ones; 30 to 36 before the network sockets and about 15 before the power socket. Its maker keeps 45 and 30. The outer ones need angled plugs, and the power plug's fit is not shown.
 - What the antennas give so close to metal. The mobile antennas' cables, 500 mm, need 370 to 430 from the chest to the router with the neck at its furthest, so 70 at least are left; how they lie in the neck's loop is not drawn.
-- The current sensor's size; the wires' gauge, and the room for their loops at the joints.
+- The harness at the [eight kinds of joint without a loop](#the-harness-at-the-joints), hip pitch bent past 78°, and the rows between two loops that are not drawn.
+- The current sensor's size, and its place: it has to sit on the chest string's own lead, in the chest ([electrical §6q](../../electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)).
 - Not placed: the slots and their filters, which are the shell's.
 - **The head's boxes have square corners.** Inside an oval as wide and deep as drawn, the router's would stand out by about 3% of its width and the real-time PC's, whose size is assumed, by 8; the plate under them by a third, and it can be cut round.
 - Bolted joints, screws and pins of the new modules; the structure itself.
-- A pack in three places: its wiring through the hip's joints, its fuses, how the BMS sees it, and what a fall on the thigh does to the cells.
+- A pack in three places: what a fall on the thigh does to the cells, and to the battery management before them.

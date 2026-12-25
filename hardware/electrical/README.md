@@ -120,25 +120,32 @@ This was a decision for the author, not something to be silently patched. The op
 
 *Completed on 2026-12-25 with the current sensor, the coils' driver, the pre-charge resistor and the charger's 12 V supply (plan D-19).*
 
-The pack is 12 cells in series and 4 in parallel, 30.0 to 50.4 V, 46 A continuously and 139 A for 30 s. In [simulation](../simulation/README.md) the joints' mechanical power, which `simulate.py` prints for each task, peaks at 0.23 kW in walking, 1.0 in the fast walk, 1.3 in a side step and 3.0 in a fall, 73 A at 40.8 V; the heat in the windings comes on top and is not counted there.
+The pack is 12 cells in series and 4 in parallel, 30.0 to 50.4 V, 46 A continuously and 139 A for 30 s. In [simulation](../simulation/README.md) the joints' mechanical power, which `simulate.py` prints for each task, peaks at 0.23 kW in walking, 1.0 in the fast walk, 1.3 in a side step and 3.0 in a fall, 73 A at 40.8 V; the heat in the windings comes on top and is not counted there. With it, a fall asks for more than the pack gives ([§6q](#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)).
+
+**The pack is three strings** since its cells are in three places: 12S2P in the chest and 12S1P in each thigh. Each has its own battery management and its own fuse (Plone, 2026-12-25). The makers' rule behind it: the Orion Jr 2 takes one string only, and strings are never left in parallel without a way to part them [44][67].
 
 ```
-pack ─ fuse ─┬─ BMS, always-on 3.3 V
-             ├─ 12 V ─ computers, cameras, microphones ─ 5 V ─ CAN bridges
-             ├─ 24 V ─ hands, foot sensors, coils, router, fans
-             ├─ contactor (pre-charge relay and resistor beside it) ─ 31 joint modules
-             └─ charging relay ─ inlet ┄ cable ┄ charger
+thigh string ─ fuse ─ its BMS, with its own switches ─┐   (one in each thigh)
+chest string ─ fuse ─┬────────────────────────────────┘
+                     │
+                     ├─ BMS, always-on 3.3 V
+                     ├─ 12 V ─ computers, cameras, microphones ─ 5 V ─ CAN bridges
+                     ├─ 24 V ─ hands, foot sensors, coils, router, fans
+                     ├─ contactor (pre-charge relay and resistor beside it) ─ 31 joint modules
+                     └─ charging relay ─ inlet ┄ cable ┄ charger
 ```
 
 | Part | Chosen | What decided it |
 |---|---|---|
-| Battery management | Orion Jr 2 with CAN | 1–16 cells; 1.1 W at work, about 0.1 shut down; its maker publishes the charger's configuration [44][45] |
+| Battery management, the chest's string | Orion Jr 2 with CAN | 1–16 cells; 1.1 W at work, about 0.1 shut down; its maker publishes the charger's configuration [44][45] |
+| Battery management, each thigh's string | *Candidate*: Enepaq Tiny BMS s516, 30 A | 95 × 65 × 9 mm, 4–16 cells, switches built in, CAN: beside its cells, so that no sense wire crosses the hip. 30 A continuously, 60 A at peak, for how long is not said [68] |
 | Contactor | Altran ALEV100-CN | 100 A, 200 A for 3 minutes, current both ways, 0.19 kg. Its 24 V coil: the 48 V one closes from 38.4 V, and the pack falls to 30 [46] |
 | Current sensor | Orion BMS, 200 A, for the Jr 2 | The BMS counts charge only with its maker's Hall sensor. Its maker asks for 10% over the peak: 153 A against 139 [59] |
 | Coils' driver | TI TPS274160B, and 2 × Omron G5NB-1A-E DC24 | The BMS's outputs carry 0.175 A and the contactor's coil takes 0.25. Four channels, 5–36 V, inputs from 2 V, the current of each coil read back, a clamp for the coil when it is let go [60]; how they are joined is below |
 | Pre-charge resistor | Arcol HS50, 50 W, 3.3 Ω | 15 A at the first moment, under the relay's 20; the value is held, not final |
 | Pre-charge and charging relays | 2 × Littelfuse DCNHF20NH24-Q | 20 A both ways; the maker's page read only as a search excerpt |
-| Fuse | Littelfuse JLLN125, Class T | Breaks 20 kA of direct current. Bolt-down 70 V fuses break 2.5 kA, and the pack's short circuit is at least 0.84 kA — 50.4 V over 60 mΩ, the most the cells' maker allows [4] — with no upper bound known |
+| Fuse, each thigh's string | *Candidate*: Littelfuse JLLN040, Class T | Its share is 35 A for 30 s; the same series breaks 20 kA at 160 V DC up to 60 A [69] |
+| Fuse, the chest's string | Littelfuse JLLN125, Class T | Breaks 20 kA of direct current. Bolt-down 70 V fuses break 2.5 kA, and the pack's short circuit is at least 0.84 kA — 50.4 V over 60 mΩ, the most the cells' maker allows [4] — with no upper bound known |
 | 12 V and 24 V | XP Power QSB30048S12 and QSB30048S24 | 18–75 V in, 300 W, 89 and 91%, isolated, so that a failed switch does not put the pack on the computers' rail; 114 g each [47] |
 | 5 V | Pololu D24V22F5 | From the 12 V rail; 2.5 A against 1.75 |
 | Always-on 3.3 V | TI TPSM365R3 | 3–65 V in, 4 µA with no load at 24 V [48] |
@@ -152,9 +159,9 @@ pack ─ fuse ─┬─ BMS, always-on 3.3 V
 
 **Standby.** A converter switched on with nothing connected takes 80 to 100 mA at 48 V, 4 to 5 W [47]. Its control pin turns it off when held low and on when left open; the beacon holds it ([spec 03.4](../../spec/03-energy.md#34-power-states)). What it takes when off is not in its data sheet.
 
-**Looked at and left.** Enepaq's Tiny BMS switches 50 A continuously and 150 A for under 10 s, and its maker's pages could not be read. RoboteQ's BMS1060 does the BMS's, contactor's and charging relay's work in 0.25 kg, but a seller marks its current version as not for new designs.
+**Looked at and left**, for the whole pack: Enepaq's Tiny BMS switches 50 A continuously and 150 A for under 10 s. Its smaller version is the candidate for a thigh's string since 2026-12-25. RoboteQ's BMS1060 does the BMS's, contactor's and charging relay's work in 0.25 kg, but a seller marks its current version as not for new designs.
 
-**Open.** The pre-charge resistor's value, by measurement. What reads the driver's current, an analog signal, and whether its clamp bears the energy of the contactor's coil, whose inductance is not published. What keeps the 24 V rail on for the charging relay while a resting or empty body charges. How the contactor is measured open, which the last step but one of [the stop command](../../spec/07-firmware-and-software.md#78-the-stop-command) needs: its maker sells it with an auxiliary contact too, rated from 100 mA at 8 V [46]; the version chosen has none. Where braking energy goes when the pack is full. Whether the fuse carries 139 A, 1.11 times its rating, for 30 s. The converters' heat, about 28 W at 230 W of 12 V, is in the flow of the compute branch since 2026-12-25 (§6p).
+**Open.** The pre-charge resistor's value, by measurement. What reads the driver's current, an analog signal, and whether its clamp bears the energy of the contactor's coil, whose inductance is not published. What keeps the 24 V rail on for the charging relay while a resting or empty body charges. How the contactor is measured open, which the last step but one of [the stop command](../../spec/07-firmware-and-software.md#78-the-stop-command) needs: its maker sells it with an auxiliary contact too, rated from 100 mA at 8 V [46]; the version chosen has none. Where braking energy goes when the pack is full. The chest's fuse: chosen for the whole pack's 139 A, it now guards 70, and a smaller one of its series would guard the wires better. The converters' heat, about 28 W at 230 W of 12 V, is in the flow of the compute branch since 2026-12-25 (§6p).
 
 ## 4. Compute
 
@@ -195,7 +202,8 @@ The joint modules of ENCOS speak CAN at 1 Mbps, so ENCOS's own bridge joins them
 | Bridge 1, bridge 2 | a leg each: six |
 | Bridge 3, bridge 4 | an arm each: six of its seven |
 | Bridge 5 | the seventh joint of each arm, trunk pitch and yaw, neck yaw and pitch |
-| Two signal boards M8123B2 | the force sensor of each foot |
+
+**The feet's force sensors speak CAN, not EtherCAT** (2026-12-25). Their boards, M8123B2, have both by their maker's catalogue. EtherCAT's cable was the one of the leg's that bends least, 42 mm where the others need 22 to 34, and it alone made the loops at the hip, the knee and the ankle stand out of the body. Each board has a CAN line of its own; three frames of eight bytes carry six values of 32 bits, 0.41 ms of each at 1 Mbps. Which computer reads the line, and that the board gives 1 kHz on it, are open.
 
 **Three joints to a channel is what 1 kHz allows.** A command and a reply, each a CAN frame of eight bytes, 135 bits with the most stuffing, take 0.27 ms: three joints 0.81 ms, and a whole arm on one channel 1.9 ms.
 
@@ -918,6 +926,35 @@ The legs' and trunk's housings would need 7 to 34 W/m²K, 34 also on the 1.65 m 
 
 **What it does not settle.** The pressure that ducts and louvres take. What makes the PWM that sets the speed. **Ankle roll's module** stands in the instep, where neither of the leg's fans reaches; by the table above it needs 0.33 to 0.70 times its bench's cooling. **Bent knees**: our own test driver walks with them, and its knees need 1.06 to 1.20 times the bench's cooling, and in the fast walk 1.87, hip pitch then 2.59 and hip yaw 1.33; that is the controller's to better. **The elbow with 12 kg in warm air**, above.
 
+## 6q. GEMs-v0's wires and its three strings — E-12, D-14, 2026-12-25
+
+The cables are in [`wires.py`](../mechanical/frame/wires.py), which prints the tables below; the loops at the joints are on [the frame's page](../mechanical/frame/README.md#the-harness-at-the-joints).
+
+**What was reckoned.** The current of each bundle is the sum of what its modules draw in the [simulation](../simulation/README.md)'s tasks: the mechanical power, and the losses fitted to ENCOS's measured tables (§6o), over the bus voltage. Trunk roll's module has no published losses and stands with EC-A4315's. Each thigh's string gives a quarter of the pack's current. The cables are igus chainflex, whose maker states a bending radius, a life of 5 million cycles at it and an ampacity [70]; 50 °C inside the body is assumed, and four loaded cores take the maker's factor for five.
+
+| Where | Cable | A core may carry | Asked, steadily | Over 1 s | At a peak, lost there and back |
+|---|---|---|---|---|---|
+| Hip, the leg's motors | CF9, 4 × 2.5 mm² | 18.4 A | **18.9**, fast walk, empty pack | 29 A, 0.7 K | 129 A, 1.1 V |
+| Hip, the thigh's string | the same cable's other two | 18.4 A | 12.7 | 35 A for 30 s | 0.4 V |
+| Past the knee | CF9, 2 × 1.5 mm² | 17.2 A | 2.4 | 11 A | 69 A, 1.1 V |
+| Ankle roll | CF9, 4 × 0.5 mm² | 8.2 A | 1.0 | 5 A | 23 A, 0.6 V |
+| Arm, motors and the hand | CF9, 4 × 0.75 mm² | 8.6 A | 2.5 and 3.0 | 48 A in a fall, 23 K | 92 A, 2.1 V |
+| Waist | CF9, three of 4 × 1.5 mm² | 12.9 A each | 2.7 and 2.3 | 46 A each, 5 K | 0.5 V |
+
+The hip's motor cores are asked 3% over, on the fast walk with the pack at its lowest; its four cores together give off 76% of the heat they may, so it stands. CAN runs in CF98, 4 × 0.25 mm², which is no bus cable: at 1 Mbps over a body's length that is taken to do, not shown. The falls' figures are held to what the pack gives.
+
+**A fall asks for more than the pack gives.** Bracing itself, the body draws 144 to 200 A as the mean of a second at 40.8 V, 196 to 272 at 30 V, with peaks of 265 to 311 A and 423 at 30 V. The pack gives 139 A for 30 s, the contactor is made for 200, each thigh's battery management for 60 at a peak. §3 had counted the mechanical power alone, 73 A. The simulation of falls has no limit on the current, so **what it shows of falls may be better than the body can do**. A limit on the whole body's current in the controller, and the falls run again under it, are open.
+
+**Three ways to join the strings were weighed** (Plone chose the second, 2026-12-25). One battery management in the chest, with 13 sense wires over each hip: against its maker's rule. **One in each thigh**, beside its cells: four power cores and one CAN line cross the hip. All 48 cells in one string: the whole pack's 46 A, both ways, over each hip, in cores of 10 mm² and a cable of 16.5 mm that bends to 66 at the least.
+
+**Open.**
+- For the thigh's battery management: how long its 60 A may last, on which side its switch is, whether its maker lets packs stand in parallel, and what parts two strings of unequal voltage until they are level: closing a switch between them has nothing to limit the current.
+- The chest's current sensor stands in the pelvis, but the converters take their 17 A in the chest, before it. It has to sit on the chest string's own lead, or the BMS counts wrong.
+- The wires that let the locks go: no lock is chosen, so their current is not known. They are given two cores.
+- The neck's cables: two network lines, the cameras', the microphones' and two antennas' go through it, and only half are in the table.
+- Connectors. The modules' drawings show one plug for power and CAN, whose type the maker does not name.
+- The harness's mass: the loops alone are 0.6 kg; the rest has no length yet, and stays in the fixed mass's allowance.
+
 ## 7. References
 
 | # | Source |
@@ -993,3 +1030,7 @@ Joint torque requirements used by the sizing script: ankle peak 1.4 Nm/kg at pus
 | 64 | Taoglas, [FXUB85 datasheet](https://www.taoglas.com/datasheets/FXUB85.07.0150C.pdf), of the version with a 150 mm cable; the 500 mm one with SMA at [a seller](https://5gstore.com/product/21039_pylon_fxub85_600mhz-8ghz_flexible_pcb_antenna_500mm_137_micro_coax_black_smam.html), read on 2026-12-25 |
 | 65 | Taoglas, [FXP523 datasheet](https://www.taoglas.com/datasheets/FXP523.A.07.A.001.pdf); Data Alliance, [U.FL to RP-SMA adapter](https://data-alliance.net/u-fl-male-to-rp-sma-male-right-angle-or-straight-1-inch-2-in-3-in-cable-adapter), read on 2026-12-25 |
 | 66 | Teltonika Networks community, [RUTX50 antenna port](https://community.teltonika.lt/t/rutx50-antenna-port/7500): a forum answer, not a data sheet, read on 2026-12-25 |
+| 67 | Ewert Energy Systems, [Strings, Parallel Cells, and Parallel Strings](https://www.orionbms.com/manuals/pdf/parallel_strings.pdf), read on 2026-12-25 |
+| 68 | Enepaq, [Tiny BMS s516 datasheet](https://media.digikey.com/pdf/Data%20Sheets/UAB%20Enepaq/TinyBMSv2.1-30A.pdf), revision B, 2022-03-24 |
+| 69 | Littelfuse, [JLLN series, Class T](https://littelfuse.com/products/fuses/industrial-power-fuses/class-t-fuses/jlln/jlln060.aspx), read as search excerpts on 2026-12-25 |
+| 70 | igus, [chainflex catalogue, US edition, 2022](https://blog.igus.ca/wp-content/uploads/2024/04/US_CF2022_catalogue_US-size_screen.pdf): CF9, CF98 and CFBUS-LB, and its table of load-carrying capacity |

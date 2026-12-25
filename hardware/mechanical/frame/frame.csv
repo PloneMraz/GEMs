@@ -81,6 +81,8 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "knee housing plate",each,thigh,plate,"",0.0,59.4,494.0,124.0 dia x 6.8
 "knee housing plate, root",each,thigh,plate,"",12.5,59.4,554.5,75.0 x 6.8 x 5.0
 "fan, thigh",each,thigh,fan,"fan 80 x 80 x 25",56.5,90.0,608.0,25.0 x 80.0 x 80.0
+"BMS, thigh",each,thigh,box,"Tiny BMS s516 30 A",73.5,90.0,682.0,9.0 x 95.0 x 65.0
+"fuse, thigh",each,thigh,box,"JLLN040",56.0,90.0,667.0,22.0 x 40.0 x 22.0
 "pack, thigh",each,thigh,pack,"12 SA03 cells",11.5,90.0,636.3,60.0 x 102.0 x 145.6
 "knee",each,thigh,module,"EC-A10020-P2-24",0.0,96.0,494.0,124.0 dia x 66.0
 "knee lock",each,thigh,lock,"assumed size",0.0,37.5,494.0,100.0 dia x 20.0
@@ -213,19 +215,103 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "antenna, Wi-Fi 2",middle,head,antenna,"FXP523",-46.2,-10.1,1598.0,20.0 x 0.4 x 20.3
 "antenna, Wi-Fi 3",middle,head,antenna,"FXP523",-46.2,10.1,1598.0,20.0 x 0.4 x 20.3
 "antenna, Wi-Fi 4",middle,head,antenna,"FXP523",-41.9,29.5,1598.0,20.0 x 0.4 x 19.8
-"harness, pelvis, to the leg",middle,pelvis,harness,"assumed size",95.0,45.0,980.5,12.0 dia x 51.0
-"harness, hip",each,hip_roll,harness,"assumed size",56.0,95.0,961.0,12.0 dia x 100.0
-"harness, hip arm",each,hip_pitch,harness,"assumed size",68.0,157.0,847.5,12.0 dia x 95.0
-"harness, thigh",each,thigh,harness,"assumed size",56.0,31.0,633.0,12.0 dia x 134.0
-"harness, calf, upper",each,shank,harness,"assumed size",57.0,36.0,350.0,12.0 dia x 100.0
-"harness, calf, lower",each,shank,harness,"assumed size",15.0,90.0,206.0,12.0 dia x 112.0
 "harness, foot",each,foot,harness,"assumed size",74.0,126.0,33.0,8.0 dia x 48.0
-"harness, pelvis, to the trunk",middle,pelvis,harness,"assumed size",-25.0,0.0,1030.0,16.0 dia x 60.0
-"harness, waist",middle,waist_roll,harness,"assumed size",-58.0,54.0,1196.5,16.0 dia x 63.0
-"harness, waist arm",middle,waist_pitch,harness,"assumed size",0.0,61.0,1225.0,16.0 dia x 74.0
 "harness, chest",middle,torso,harness,"assumed size",0.0,45.0,1318.0,16.0 dia x 48.0
 "harness, neck",middle,torso,harness,"assumed size",0.0,37.0,1507.5,10.0 dia x 51.0
 "harness, head",middle,head,harness,"assumed size",-36.0,0.0,1604.0,10.0 dia x 32.0
-"harness, shoulder",each,arm_roll,harness,"assumed size",22.0,143.0,1327.5,10.0 dia x 61.0
-"harness, upper arm",each,upper_arm,harness,"assumed size",0.0,142.0,1209.0,10.0 dia x 62.0
-"harness, forearm",each,forearm,harness,"assumed size",0.0,195.0,1072.0,10.0 dia x 48.0
+"harness, pelvis",middle,pelvis,harness,"",92.5,44.0,993.5,25.0 x 8.5 x 33.0
+"harness, pelvis, right",middle,pelvis,harness,"",92.5,-44.0,993.5,25.0 x 8.5 x 33.0
+"harness, thigh",each,thigh,harness,"",2.5,159.3,649.0,25.0 x 8.5 x 76.0
+"harness, calf",each,shank,harness,"",-4.5,146.0,374.5,17.5 x 6.5 x 169.0
+"harness, calf, lower",each,shank,harness,"",-7.0,135.5,213.0,17.5 x 6.5 x 155.4
+"loop, hip roll 1",middle,pelvis,loop,"",93.0,41.9,965.6,25.0 x 8.5 x 18.5
+"loop, hip roll 2",middle,pelvis,loop,"",93.0,41.6,946.2,25.0 x 8.5 x 20.7
+"loop, hip roll 3",middle,pelvis,loop,"",93.0,47.3,927.8,25.0 x 8.5 x 18.4
+"loop, hip roll 4",middle,pelvis,loop,"",93.0,60.0,913.6,25.0 x 8.5 x 20.7
+"loop, hip roll 5",middle,pelvis,loop,"",93.0,77.1,904.9,25.0 x 8.5 x 18.5
+"loop, hip roll 6",middle,pelvis,loop,"",93.0,96.4,902.1,25.0 x 8.5 x 20.8
+"loop, hip roll 7",middle,pelvis,loop,"",93.0,116.1,902.3,25.0 x 8.5 x 18.5
+"loop, hip pitch 1",each,hip_roll,loop,"",45.3,168.0,947.6,25.0 x 8.5 x 26.9
+"loop, hip pitch 2",each,hip_roll,loop,"",17.3,168.0,942.1,25.0 x 8.5 x 30.3
+"loop, hip pitch 3",each,hip_roll,loop,"",-9.4,168.0,932.5,25.0 x 8.5 x 26.8
+"loop, hip pitch 4",each,hip_roll,loop,"",-31.1,168.0,915.1,25.0 x 8.5 x 30.0
+"loop, hip pitch 5",each,hip_roll,loop,"",-43.6,168.0,890.7,25.0 x 8.5 x 26.6
+"loop, hip pitch 6",each,hip_roll,loop,"",-41.0,168.0,863.7,25.0 x 8.5 x 29.8
+"loop, hip pitch 7",each,hip_roll,loop,"",-25.0,168.0,841.8,25.0 x 8.5 x 26.7
+"loop, hip yaw 1",each,hip_pitch,loop,"",-11.5,171.8,809.5,25.0 x 8.5 x 21.6
+"loop, hip yaw 2",each,hip_pitch,loop,"",5.6,172.3,794.4,25.0 x 8.5 x 24.2
+"loop, hip yaw 3",each,hip_pitch,loop,"",18.9,170.7,776.3,25.0 x 8.5 x 21.4
+"loop, hip yaw 4",each,hip_pitch,loop,"",23.0,169.7,754.6,25.0 x 8.5 x 24.0
+"loop, hip yaw 5",each,hip_pitch,loop,"",18.3,170.8,732.8,25.0 x 8.5 x 21.5
+"loop, hip yaw 6",each,hip_pitch,loop,"",7.4,172.4,712.9,25.0 x 8.5 x 24.3
+"loop, hip yaw 7",each,hip_pitch,loop,"",-3.6,172.8,692.8,25.0 x 8.5 x 21.5
+"loop, knee 1",each,thigh,loop,"",23.2,146.0,603.9,17.5 x 6.5 x 24.1
+"loop, knee 2",each,thigh,loop,"",37.2,146.0,582.8,17.5 x 6.5 x 27.0
+"loop, knee 3",each,thigh,loop,"",44.0,146.0,558.8,17.5 x 6.5 x 24.0
+"loop, knee 4",each,thigh,loop,"",40.3,146.0,534.0,17.5 x 6.5 x 27.0
+"loop, knee 5",each,thigh,loop,"",29.0,146.0,511.4,17.5 x 6.5 x 24.1
+"loop, knee 6",each,thigh,loop,"",13.6,146.0,490.9,17.5 x 6.5 x 27.1
+"loop, knee 7",each,thigh,loop,"",-1.0,146.0,470.0,17.5 x 6.5 x 24.1
+"loop, ankle pitch 1",each,shank,loop,"",-10.9,125.0,128.7,11.0 x 5.5 x 12.7
+"loop, ankle pitch 2",each,shank,loop,"",-14.2,125.0,115.7,11.0 x 5.5 x 14.2
+"loop, ankle pitch 3",each,shank,loop,"",-14.3,125.0,102.4,11.0 x 5.5 x 12.6
+"loop, ankle pitch 4",each,shank,loop,"",-10.7,125.0,89.7,11.0 x 5.5 x 14.2
+"loop, ankle pitch 5",each,shank,loop,"",-3.9,125.0,78.2,11.0 x 5.5 x 12.6
+"loop, ankle pitch 6",each,shank,loop,"",5.4,125.0,68.5,11.0 x 5.5 x 14.2
+"loop, ankle pitch 7",each,shank,loop,"",15.8,125.0,60.0,11.0 x 5.5 x 12.7
+"loop, trunk roll, left 1",middle,pelvis,loop,"",-82.0,18.5,1033.7,14.5 x 7.5 x 20.7
+"loop, trunk roll, left 2",middle,pelvis,loop,"",-82.0,11.1,1054.2,14.5 x 7.5 x 23.2
+"loop, trunk roll, left 3",middle,pelvis,loop,"",-82.0,7.3,1075.7,14.5 x 7.5 x 20.6
+"loop, trunk roll, left 4",middle,pelvis,loop,"",-82.0,8.5,1097.4,14.5 x 7.5 x 23.2
+"loop, trunk roll, left 5",middle,pelvis,loop,"",-82.0,14.7,1118.3,14.5 x 7.5 x 20.6
+"loop, trunk roll, left 6",middle,pelvis,loop,"",-82.0,26.1,1136.7,14.5 x 7.5 x 23.2
+"loop, trunk roll, left 7",middle,pelvis,loop,"",-82.0,41.7,1151.9,14.5 x 7.5 x 20.6
+"loop, trunk roll, right 1",middle,pelvis,loop,"",-82.0,-22.5,1018.7,14.5 x 7.5 x 22.1
+"loop, trunk roll, right 2",middle,pelvis,loop,"",-82.0,-14.5,1040.7,14.5 x 7.5 x 24.9
+"loop, trunk roll, right 3",middle,pelvis,loop,"",-82.0,-9.6,1063.6,14.5 x 7.5 x 22.1
+"loop, trunk roll, right 4",middle,pelvis,loop,"",-82.0,-9.7,1086.9,14.5 x 7.5 x 24.8
+"loop, trunk roll, right 5",middle,pelvis,loop,"",-82.0,-15.3,1109.5,14.5 x 7.5 x 22.1
+"loop, trunk roll, right 6",middle,pelvis,loop,"",-82.0,-26.8,1129.7,14.5 x 7.5 x 24.8
+"loop, trunk roll, right 7",middle,pelvis,loop,"",-82.0,-42.6,1146.9,14.5 x 7.5 x 22.1
+"loop, trunk pitch, left 1",middle,waist_roll,loop,"",48.7,60.0,1178.9,33.0 x 7.5 x 20.3
+"loop, trunk pitch, left 2",middle,waist_roll,loop,"",27.8,60.0,1184.2,33.0 x 7.5 x 22.8
+"loop, trunk pitch, left 3",middle,waist_roll,loop,"",7.3,60.0,1190.8,33.0 x 7.5 x 20.3
+"loop, trunk pitch, left 4",middle,waist_roll,loop,"",-12.3,60.0,1199.5,33.0 x 7.5 x 22.8
+"loop, trunk pitch, left 5",middle,waist_roll,loop,"",-30.6,60.0,1210.7,33.0 x 7.5 x 20.2
+"loop, trunk pitch, left 6",middle,waist_roll,loop,"",-46.8,60.0,1224.7,33.0 x 7.5 x 22.8
+"loop, trunk pitch, left 7",middle,waist_roll,loop,"",-61.0,60.0,1240.9,33.0 x 7.5 x 20.3
+"loop, trunk pitch, right 1",middle,waist_roll,loop,"",-60.2,-92.0,1197.7,33.0 x 7.5 x 19.3
+"loop, trunk pitch, right 2",middle,waist_roll,loop,"",-39.8,-92.0,1196.7,33.0 x 7.5 x 21.7
+"loop, trunk pitch, right 3",middle,waist_roll,loop,"",-19.7,-92.0,1199.9,33.0 x 7.5 x 19.3
+"loop, trunk pitch, right 4",middle,waist_roll,loop,"",-0.9,-92.0,1207.7,33.0 x 7.5 x 21.7
+"loop, trunk pitch, right 5",middle,waist_roll,loop,"",16.0,-92.0,1219.1,33.0 x 7.5 x 19.3
+"loop, trunk pitch, right 6",middle,waist_roll,loop,"",29.9,-92.0,1234.0,33.0 x 7.5 x 21.7
+"loop, trunk pitch, right 7",middle,waist_roll,loop,"",40.7,-92.0,1251.3,33.0 x 7.5 x 19.3
+"loop, shoulder yaw 1",each,arm_roll,loop,"",38.8,174.0,1348.0,22.5 x 6.0 x 22.6
+"loop, shoulder yaw 2",each,arm_roll,loop,"",35.5,155.1,1334.3,22.5 x 6.0 x 25.4
+"loop, shoulder yaw 3",each,arm_roll,loop,"",25.5,140.2,1319.3,22.5 x 6.0 x 22.6
+"loop, shoulder yaw 4",each,arm_roll,loop,"",17.3,134.0,1298.7,22.5 x 6.0 x 25.2
+"loop, shoulder yaw 5",each,arm_roll,loop,"",18.3,134.6,1275.7,22.5 x 6.0 x 22.6
+"loop, shoulder yaw 6",each,arm_roll,loop,"",27.0,141.5,1254.7,22.5 x 6.0 x 25.6
+"loop, shoulder yaw 7",each,arm_roll,loop,"",35.2,151.9,1234.7,22.5 x 6.0 x 22.7
+"loop, elbow 1",each,upper_arm,loop,"",2.0,212.0,1236.8,22.5 x 6.0 x 23.1
+"loop, elbow 2",each,upper_arm,loop,"",-17.7,212.0,1224.0,22.5 x 6.0 x 25.8
+"loop, elbow 3",each,upper_arm,loop,"",-27.8,212.0,1202.9,22.5 x 6.0 x 23.1
+"loop, elbow 4",each,upper_arm,loop,"",-25.4,212.0,1179.0,22.5 x 6.0 x 26.1
+"loop, elbow 5",each,upper_arm,loop,"",-15.9,212.0,1156.3,22.5 x 6.0 x 23.3
+"loop, elbow 6",each,upper_arm,loop,"",-5.0,212.0,1134.1,22.5 x 6.0 x 26.2
+"loop, elbow 7",each,upper_arm,loop,"",1.1,212.0,1110.5,22.5 x 6.0 x 23.1
+"loop, wrist yaw 1",each,forearm,loop,"",36.4,172.2,1056.0,16.5 x 5.5 x 16.7
+"loop, wrist yaw 2",each,forearm,loop,"",34.6,159.1,1044.4,16.5 x 5.5 x 18.8
+"loop, wrist yaw 3",each,forearm,loop,"",30.2,149.0,1031.0,16.5 x 5.5 x 16.6
+"loop, wrist yaw 4",each,forearm,loop,"",28.3,146.1,1014.4,16.5 x 5.5 x 18.6
+"loop, wrist yaw 5",each,forearm,loop,"",31.1,150.6,998.2,16.5 x 5.5 x 16.7
+"loop, wrist yaw 6",each,forearm,loop,"",35.3,161.3,985.0,16.5 x 5.5 x 18.8
+"loop, wrist yaw 7",each,forearm,loop,"",36.4,173.5,972.3,16.5 x 5.5 x 16.7
+"loop, hip roll, right 1",middle,pelvis,loop,"",93.0,-41.9,965.6,25.0 x 8.5 x 18.5
+"loop, hip roll, right 2",middle,pelvis,loop,"",93.0,-41.6,946.2,25.0 x 8.5 x 20.7
+"loop, hip roll, right 3",middle,pelvis,loop,"",93.0,-47.3,927.8,25.0 x 8.5 x 18.4
+"loop, hip roll, right 4",middle,pelvis,loop,"",93.0,-60.0,913.6,25.0 x 8.5 x 20.7
+"loop, hip roll, right 5",middle,pelvis,loop,"",93.0,-77.1,904.9,25.0 x 8.5 x 18.5
+"loop, hip roll, right 6",middle,pelvis,loop,"",93.0,-96.4,902.1,25.0 x 8.5 x 20.8
+"loop, hip roll, right 7",middle,pelvis,loop,"",93.0,-116.1,902.3,25.0 x 8.5 x 18.5

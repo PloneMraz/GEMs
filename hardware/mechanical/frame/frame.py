@@ -216,6 +216,9 @@ def leg():
     tube("knee housing plate", "thigh", "plate", 1, y(-34), y(-27.2), 62, 50.5, (0, KNEE_Z))     # on the module's rear bolts, round its slimmer end
     box("knee housing plate, root", "thigh", "plate", (-25, y(-34), KNEE_Z + 58), (50, y(-27.2), KNEE_Z + 63))
     box("fan, thigh", "thigh", "fan", (44, y(-40), KNEE_Z + 74), (69, y(40), KNEE_Z + 154), typ="fan 80 x 80 x 25")
+    # the thigh's own string: its battery management on the rails' front, over the fan, which takes its heat; its fuse behind it
+    box("BMS, thigh", "thigh", "box", (69, y(-47.5), KNEE_Z + 155.5), (78, y(47.5), KNEE_Z + 220.5), typ="Tiny BMS s516 30 A")
+    box("fuse, thigh", "thigh", "box", (45, y(-20), KNEE_Z + 162), (67, y(20), KNEE_Z + 184), typ="JLLN040", note="with its holder: assumed size")
     block("pack, thigh", "thigh", (-18.5, y(-51), KNEE_Z + 69.5), (1, 2, 0), 12)
     module("knee", "thigh", "EC-A10020-P2-24", 1, (0, hy, KNEE_Z), 1, LOCK)
 
@@ -378,62 +381,23 @@ def block(name, link, lo, axes, n):
 
 
 # -- the harness -------------------------------------------------------------------------
-# Where a bundle lies on each link, straight and clamped; between two links it hangs in a loop, which
-# is not drawn: harness_loops() says how far apart its two ends get. No wire is sized, so the
-# bundles' radii are assumed: 8 mm in the trunk, 6 in the legs, 5 in the arms, 4 in the foot.
+# The cables, their rows and the loops beside the joints are in wires.py, which also checks each loop through its
+# joint's travel. Drawn here: the loops at rest, and the clamped runs whose way is known or was assumed before:
+# those of the chest, the neck, the head, the forearm and the foot, 5 mm in radius or 4, stand for rows not laid out.
 RUNS = {
-    "pelvis, to the leg": ("pelvis", (95, 45, 1006), (95, 45, 955), 6, True),
-    "hip": ("hip_roll", (56, 45, 961), (56, 145, 961), 6, True),
-    "hip arm": ("hip_pitch", (68, 157, 895), (68, 157, 800), 6, True),
-    "thigh": ("thigh", (56, 31, 700), (56, 31, 566), 6, True),
-    "calf, upper": ("shank", (57, 36, 400), (57, 36, 300), 6, True),
-    "calf, lower": ("shank", (15, 90, 262), (15, 90, 150), 6, True),
-    "foot": ("foot", (50, 126, 33), (98, 126, 33), 4, True),
-    "pelvis, to the trunk": ("pelvis", (-25, 0, 1000), (-25, 0, 1060), 8, False),
-    "waist": ("waist_roll", (-58, 54, 1165), (-58, 54, 1228), 8, False),
-    "waist arm": ("waist_pitch", (0, 61, 1188), (0, 61, 1262), 8, False),
-    "chest": ("torso", (0, 45, 1294), (0, 45, 1342), 8, False),
-    "neck": ("torso", (0, 37, 1482), (0, 37, 1533), 5, False),
-    "head": ("head", (-36, 0, 1588), (-36, 0, 1620), 5, False),
-    "shoulder": ("arm_roll", (22, 143, 1358), (22, 143, 1297), 5, True),
-    "upper arm": ("upper_arm", (0, 142, 1240), (0, 142, 1178), 5, True),
-    "forearm": ("forearm", (0, 195, 1096), (0, 195, 1048), 5, True),
-}
-# from which end to which, and the joints between; the ends as (run, 0 or 1), or a place on a link
-LOOPS = {
-    "hip roll": (("pelvis, to the leg", 1), ("hip", 0), ("hip_roll",)),
-    "hip pitch": (("hip", 1), ("hip arm", 0), ("hip_pitch",)),
-    "hip yaw": (("hip arm", 1), ("thigh", 0), ("hip_yaw",)),
-    "knee": (("thigh", 1), ("calf, upper", 0), ("knee",)),
-    "ankle": (("calf, lower", 1), ("foot", 0), ("ankle_pitch", "ankle_roll")),
-    "trunk roll": (("pelvis, to the trunk", 1), ("waist", 0), ("trunk_roll",)),
-    "trunk pitch": (("waist", 1), ("waist arm", 0), ("trunk_pitch",)),
-    "trunk yaw": (("waist arm", 1), ("chest", 0), ("trunk_yaw",)),
-    "neck": (("neck", 1), ("head", 0), ("neck_yaw", "neck_pitch")),
-    "shoulder yaw": (("shoulder", 1), ("upper arm", 0), ("shoulder_yaw",)),
-    "elbow": (("upper arm", 1), ("forearm", 0), ("elbow",)),
+    "foot": ("foot", (50, 126, 33), (98, 126, 33), 4),
+    "chest": ("torso", (0, 45, 1294), (0, 45, 1342), 8),
+    "neck": ("torso", (0, 37, 1482), (0, 37, 1533), 5),
+    "head": ("head", (-36, 0, 1588), (-36, 0, 1620), 5),
 }
 
 
 def harness():
-    for n, (link, a, b, r, _) in RUNS.items():
+    import wires
+    for n, (link, a, b, r) in RUNS.items():
         add("harness, " + n, link, "harness", "rod", tuple(map(float, a)), tuple(map(float, b)), float(r), 0.0, note="assumed size")
-
-
-def harness_loops():
-    """For each joint a bundle crosses: the least and the greatest distance between the two ends, mm, over the joint's travel."""
-    import itertools
-    np = _np()
-    out = []
-    for n, ((ra, i), (rb, j), js) in LOOPS.items():
-        a, b = RUNS[ra], RUNS[rb]
-        pa, pb = np.array((*a[1 + i], 1.0)), np.array((*b[1 + j], 1.0))
-        d = []
-        for q in itertools.product(*[np.linspace(*LIMITS[k], 13) for k in js]):
-            m = pose(dict(zip(js, q)))
-            d.append(np.linalg.norm((m[a[0]] @ pa - m[b[0]] @ pb)[:3]))
-        out.append((n, min(d), max(d)))
-    return out
+    for n, link, a, b, w, t, thin, loop in wires.drawn():
+        add(n, link, "loop" if loop else "harness", BAR, a, b, w, t, thin=thin)
 
 
 def strip(name, link, length, w, z, a, b, cx, front, typ, p=2.4):
@@ -675,6 +639,10 @@ def frame_of(p):
         y = np.array([0, 1.0, 0])
         x = np.cross(y, z)
         return (a + b) / 2, np.stack([x, y, z], 1), ("box", np.array([w / 2, t / 2, l / 2 + w / 2 * 0.8]))
+    if p.get("thin"):                   # a row of cables, flat
+        x = np.cross(p["thin"], z)
+        x /= np.linalg.norm(x)
+        return (a + b) / 2, np.stack([x, np.cross(z, x), z], 1), ("box", np.array([w / 2, t / 2, l / 2]))
     if p.get("upright"):                # a strip lying along a wall, its width up
         x = np.array([0, 0, 1.0])
         return (a + b) / 2, np.stack([x, np.cross(z, x), z], 1), ("box", np.array([w / 2, t / 2, l / 2]))
@@ -782,7 +750,7 @@ def clashes(body, w, tol=0.5, moved=None):
                 continue
             if a["side"] == b["side"] == "r" and moved is not None:
                 continue
-            if touching(a, b):
+            if "loop" in (a["cat"], b["cat"]) or touching(a, b):        # wires.py checks the loops, bent as they are
                 continue
             g = body.gap(i, j, w, 1.0)
             if g < -tol:
@@ -892,7 +860,6 @@ def main():
     ap.add_argument("--joints", nargs="*", help="only these")
     ap.add_argument("--loads", action="store_true", help="what the added bearings and the rod carry")
     ap.add_argument("--air", action="store_true", help="the room between the trunk's and the calf's parts for the cooling air")
-    ap.add_argument("--harness", action="store_true", help="how far apart the ends of the harness's loops get")
     ap.add_argument("--outline", action="store_true", help="the frame against the concept's outline")
     a = ap.parse_args()
     b = Body()
@@ -902,10 +869,6 @@ def main():
             print({"trunk": "the trunk", "leg": "a calf"}[g])
             for k in range(0, len(rows), 10):
                 print("  %4d to %4d mm: at least %4.0f cm2 open, at %d; %.1f m/s" % (rows[k][0], rows[min(k + 9, len(rows) - 1)][0], *(lambda r: (r[1], r[0], r[2]))(min(rows[k:k + 10], key=lambda r: r[1]))))
-        return
-    if a.harness:
-        for n, lo, hi in harness_loops():
-            print("  %-14s ends %3.0f to %3.0f mm apart" % (n, lo, hi))
         return
     if a.outline:
         print("the frame with %.0f mm of cover a side, over the drawing's: across, front to back" % COVER)

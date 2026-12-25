@@ -212,7 +212,7 @@ UPG_PARENTS = {"GEM-18080", "GEM-18090"}
 
 # Parts only one version has, among those listed in tables below.
 ONLY_V1 = {"GEM-13020", "GEM-13021", "GEM-13022", "GEM-13023", "GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13310", "GEM-13320", "GEM-13340", "GEM-13350", "GEM-40050", "GEM-50040"}
-ONLY_V0 = {"GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155", "GEM-13156",
+ONLY_V0 = {"GEM-13122", "GEM-13157", "GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155", "GEM-13156",
            "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13171", "GEM-13180", "GEM-13190", "GEM-13311",
            "GEM-13312", "GEM-13313", "GEM-13314"}
 
@@ -435,9 +435,11 @@ def build(version="v0"):
         ("GEM-13120", "Battery management system", "OTS", "plan E-2", "monitoring, balancing, protection",
          "bought, configured (plan F-9); 12 cells in series (D-4)"),
         ("GEM-13121", "Current sensor of the BMS", "OTS", "plan E-2", "Hall effect, 200 A either way",
-         "sold with the BMS by its maker, which asks for 10% over the peak; without it no state of charge; mass and size not read; in GEMs-v0 in the pelvis, beside the contactor"),
+         "sold with the BMS by its maker, which asks for 10% over the peak; without it no state of charge; mass and size not read; OPEN in GEMs-v0: drawn in the pelvis, and it has to sit on the chest string's own lead"),
+        ("GEM-13122", "Battery management system, thigh string", "OTS", "plan D-14, E-2", "12 cells in series; 11.8 A continuous, 35 A for 30 s; switches the string off by itself; CAN",
+         "one in each thigh, beside its 12 cells (Plone, 2026-12-25): the chest's allows one string only; OPEN: how long its peak may last, and whether its maker lets packs stand in parallel"),
         ("GEM-13130", "Pack enclosure", "MFG", "plan M-2", "", "" if v1 else
-         "in three places: 24 cells in the chest, 12 in each thigh (plan D-23); the wiring between them through the hips, their fuses and what a fall on a thigh does: IMPL"),
+         "in three places: 24 cells in the chest, 12 in each thigh (plan D-23); three strings, each with its own management and fuse (hardware/electrical 6q); what a fall on a thigh does: IMPL"),
         ("GEM-13140", "Supercapacitor bank", "OTS", "spec 03.2 measure 3", "burst power", ""),
         ("GEM-13150", "Pre-charge, contactor and fuse set", "OTS", "plan E-2", "30.0-50.4 V; %.0f A continuous, %.0f A for 30 s (D-4)" % (CELL_AH * at["parallel"], 3 * CELL_AH * at["parallel"]), ""),
         ("GEM-13151", "Contactor, motor bus", "OTS", "plan D-14, E-2", "30.0-50.4 V; %.0f A continuous, %.0f A for 30 s; current both ways; 24 V coil" % (CELL_AH * at["parallel"], 3 * CELL_AH * at["parallel"]),
@@ -446,8 +448,10 @@ def build(version="v0"):
          "one closes first, through the resistor; one joins the charging inlet to the pack"),
         ("GEM-13153", "Pre-charge resistor", "OTS", "plan D-19, E-2", "3.3 ohm, 50 W: 15 A at the first moment, under the relay's 20",
          "OPEN: its value is held until the input capacitance and idle current of the 31 joint modules are measured; no maker states them"),
-        ("GEM-13154", "Fuse, pack", "OTS", "plan D-14, E-2", "50.4 V DC; carries %.0f A for 30 s; breaks the pack's short circuit" % (3 * CELL_AH * at["parallel"]),
-         "with its holder. The cells' maker gives at most 20 mOhm a cell: at least 0.84 kA, no upper bound known"),
+        ("GEM-13154", "Fuse, chest string", "OTS", "plan D-14, E-2", "50.4 V DC; carries %.0f A for 30 s; breaks the short circuit of the whole pack" % (3 * CELL_AH * 2),
+         "with its holder; chosen when it guarded all 48 cells, a smaller one would guard the wires better. The cells' maker gives at most 20 mOhm a cell: at least 0.84 kA, no upper bound known"),
+        ("GEM-13157", "Fuse, thigh string", "OTS", "plan D-14, E-2", "50.4 V DC; carries 35 A for 30 s; breaks the short circuit of the whole pack",
+         "one in each thigh, with its holder, before the string's battery management (Plone, 2026-12-25)"),
         ("GEM-13155", "Coil driver", "OTS", "plan D-19, E-2; plan F-9", "24 V, 0.25 A to the contactor; the pre-charge relay",
          "switched by the real-time computer, fed through GEM-13156, so that both it and the BMS must allow; on the power connection board"),
         ("GEM-13156", "Relay, held by the BMS", "OTS", "plan D-19, E-2; plan F-9", "24 V coil, under the 0.175 A of the BMS's outputs; 0.25 A at 24 V",
@@ -474,7 +478,7 @@ def build(version="v0"):
         m, mb_ = SOURCED_MASS.get(pn, ("", ""))
         b.use(power, b.part(pn, d, cat, "MAKE" if cat != "OTS" else "BUY",
                             uom="SET" if pn in ("GEM-13150", "GEM-13160") else "EA", level="L1",
-                            mass=m, basis=mb_, ref=ref, req=req, notes=n), "2" if pn in ("GEM-13152", "GEM-13156") else "1")
+                            mass=m, basis=mb_, ref=ref, req=req, notes=n), "2" if pn in ("GEM-13122", "GEM-13152", "GEM-13156", "GEM-13157") else "1")
 
     compute = b.part("GEM-13200", "Compute assembly", "ASSY", "MAKE", level="L1", ref="plan E-5")
     b.use(torso, compute)
@@ -699,7 +703,9 @@ def build(version="v0"):
                   ("GEM-19030", "HV power distribution cable set"),
                   ("GEM-19040", "Sensor link cable set (camera, LiDAR, audio)")]:
         b.use(harness, b.part(pn, d, "CABLE", "MAKE", uom="SET", level="L0",
-                              ref="hardware/electrical 5"))
+                              ref="hardware/electrical 5",
+                              notes="" if v1 or pn not in ("GEM-19010", "GEM-19030") else
+                              "gauges and rows: hardware/electrical 6q, hardware/mechanical/frame/wires.py; lengths and connectors IMPL"))
 
     if v1:
         ground = b.part("GEM-30000", "Dock, seat form, with charging contacts", "ASSY", "MAKE",
@@ -901,7 +907,8 @@ SBOM_SOURCES = [
     ("hardware/mechanical/modules/bearings.py", "application", TOOL, "Joint bearings: places, loads and clearances", ["hardware/electrical/actuator_sizing.py"]),
     ("hardware/mechanical/modules/generate_modules.py", "application", TOOL, "Joint modules, GEMs-v1's layout and generator in CAD (FreeCAD)", ["hardware/mechanical/modules/bearings.py", "scripts/gems_budget.py", "hardware/mechanical/skeleton/generate_skeleton.py", "hardware/sim-model/generate_urdf.py"]),
     ("hardware/mechanical/modules/fasteners.py", "application", TOOL, "Screws and pins at the modules' faces against their peak torque", ["hardware/mechanical/modules/generate_modules.py", "hardware/electrical/actuator_sizing.py"]),
-    ("hardware/mechanical/frame/frame.py", "application", TOOL, "GEMs-v0's frame: parts, joints, clearances and loads", ["hardware/mechanical/modules/bearings.py", "scripts/gems_budget.py", "hardware/electrical/actuator_sizing.py"]),
+    ("hardware/mechanical/frame/frame.py", "application", TOOL, "GEMs-v0's frame: parts, joints, clearances and loads", ["hardware/mechanical/frame/wires.py", "hardware/mechanical/modules/bearings.py", "scripts/gems_budget.py", "hardware/electrical/actuator_sizing.py"]),
+    ("hardware/mechanical/frame/wires.py", "application", TOOL, "GEMs-v0's harness: cables, loops at the joints, what they clear", ["hardware/mechanical/frame/frame.py"]),
     ("hardware/mechanical/frame/generate_frame.py", "application", TOOL, "GEMs-v0's frame in CAD (FreeCAD)", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/modules/generate_modules.py"]),
     ("scripts/gems_budget.py", "application", TOOL, "Mass-energy-power budget model and spec check", ["hardware/electrical/actuator_sizing.py"]),
     ("protocol/assess.py", "application", TOOL, "Conformance assessment of the simulated body", ["reference/audit_log.py", "reference/agency.py", "scripts/gems_budget.py"]),

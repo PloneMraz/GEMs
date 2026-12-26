@@ -111,6 +111,12 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "calf housing plate, foot",each,shank,plate,"",19.0,55.9,282.5,58.0 x 5.8 x 25.0
 "shank tube",each,shank,plate,"",-6.0,90.0,208.0,28.0 x 34.0 x 124.0
 "fan, calf",each,shank,fan,"fan 80 x 80 x 25",36.5,100.0,228.0,25.0 x 80.0 x 80.0
+"fan bracket, calf, lower",each,shank,plate,"",22.6,100.0,192.2,2.5 x 80.0 x 12.0
+"fan bracket, calf, lower, foot -14",each,shank,plate,"",14.7,76.8,192.2,13.2 x 2.5 x 12.0
+"fan bracket, calf, lower, foot +12",each,shank,plate,"",14.7,103.2,192.2,13.2 x 2.5 x 12.0
+"fan bracket, calf, upper",each,shank,plate,"",22.6,100.0,263.8,2.5 x 80.0 x 12.0
+"fan bracket, calf, upper, foot -14",each,shank,plate,"",14.7,76.8,263.8,13.2 x 2.5 x 12.0
+"fan bracket, calf, upper, foot +12",each,shank,plate,"",14.7,103.2,263.8,13.2 x 2.5 x 12.0
 "ankle fork +1",each,shank,plate,"",-8.0,113.0,120.5,18.0 x 12.0 x 51.0
 "ankle bearing +1",each,shank,bearing,"6005",0.0,113.0,70.0,51.0 dia x 12.0
 "ankle shaft +1",each,ankle,plate,"",0.0,112.0,70.0,24.8 dia x 14.0
@@ -182,7 +188,7 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "wrist roll plate, ear",each,wrist_pitch,plate,"",27.7,185.3,896.5,4.2 x 26.7 x 14.0
 "wrist roll plate",each,wrist_pitch,plate,"",27.7,170.0,875.0,56.0 dia x 4.2
 "wrist roll",each,wrist_pitch,module,"EC-A4310-P2-36",0.0,170.0,875.0,56.0 dia x 60.5
-"hand mount, front",each,hand,plate,"",33.6,170.0,864.0,4.7 x 28.0 x 46.0
+"hand mount, front",each,hand,plate,"",33.6,170.0,864.0,4.7 x 36.0 x 46.0
 "hand mount",each,hand,plate,"",7.0,170.0,843.5,58.0 x 36.0 x 5.0
 "hand",each,hand,box,"Linker Hand O6",0.0,170.0,752.5,76.0 x 40.0 x 177.0
 "pack, chest middle",middle,torso,pack,"14 SA03 cells",8.3,0.0,1382.0,153.6 x 118.0 x 60.0

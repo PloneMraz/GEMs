@@ -244,6 +244,11 @@ def leg():
     box("calf housing plate, foot", "shank", "plate", (-10, y(-37), 270), (48, y(-31.2), 295))
     box("shank tube", "shank", "plate", (-20, y(-17), 146), (8, y(17), 270))
     box("fan, calf", "shank", "fan", (24, y(-30), 188), (49, y(50), 268), typ="fan 80 x 80 x 25")     # before the shank, under the module: no air passes the knee. 10 mm outward: flush with the ankle inside, no wider than the rod outside
+    # What holds it: two strips of aluminium, 12 x 2.5 mm, behind its frame's lower and upper holes, each on two feet screwed to the shank tube (Plone, 2026-12-26)
+    for n, z in (("lower", 192.25), ("upper", 263.75)):
+        box("fan bracket, calf, " + n, "shank", "plate", (21.3, y(-30), z - 6), (23.8, y(50), z + 6))
+        for t in (-14.5, 12):
+            box("fan bracket, calf, %s, foot %+d" % (n, t), "shank", "plate", (8.1, y(t), z - 6), (21.3, y(t + 2.5), z + 6))
     for s in (1, -1):
         box("ankle fork %+d" % s, "shank", "plate", (-17, y(min(s * 17, s * 29)), 95), (1, y(max(s * 17, s * 29)), 146))
         ring("ankle bearing %+d" % s, "shank", 1, y(17 if s > 0 else -29), "6005", (0, ANKLE_Z), 2)
@@ -333,7 +338,7 @@ def arm():
     tube("wrist roll plate", "wrist_pitch", "plate", 0, 25.6, 29.8, 28, 17.8, (sy, zr))
     module("wrist roll", "wrist_pitch", "EC-A4310-P2-36", 0, (0, sy, WRIST_ROLL_Z), 1)
     m = WRIST_ROLL_Z - 34.0
-    box("hand mount, front", "hand", "plate", (31.3, y(-14), m), (36, y(14), WRIST_ROLL_Z + 12))
+    box("hand mount, front", "hand", "plate", (31.3, y(-18), m), (36, y(18), WRIST_ROLL_Z + 12))
     box("hand mount", "hand", "plate", (-22, y(-18), m), (36, y(18), m + 5))
     box("hand", "hand", "box", (-38, y(-20), m - 177), (38, y(20), m), typ="Linker Hand O6", note="its envelope held open, without the thumb")
 

@@ -564,7 +564,8 @@ def build(version="v0"):
             b.use(hand, b.part("GEM-%d" % (14950 + o), "Hand mount, wrist roll to hand, %s" % side, "MFG", "MAKE", level="L1",
                                ref="hardware/kinematics.md 2", req="holds the hand's face %g mm below the wrist roll axis" % (1000 * sz.HAND_MOUNT),
                                notes="to the hand: four M3 on a 20 mm square; to the module: EC-A4310's output, six M3 and three 4 mm pins on 26 mm "
-                                     "(plan D-18); no bought adapter found; made by a service; not drawn"))
+                                     "(plan D-18); no bought adapter found; made by a service in 7075-T6, its front wall 36 mm wide and 4.7 thick: by hand calculation "
+                                     "312 MPa at wrist pitch's and wrist yaw's peaks together, against 503; drawn as plain plates (hardware/mechanical/frame), no shop drawing yet"))
         else:
             b.use(hand, S("GEM-%d" % (14910 + o), "Hand structure, %s" % side))
             b.use(hand, b.part("GEM-%d" % (14920 + o), "Finger actuator, %s" % side, "OTS", "BUY",
@@ -674,9 +675,13 @@ def build(version="v0"):
                        req="1.53 m3/min through the hips and trunk, 0.33 past a knee, 0.24 through a calf, 1.08 through the computers' branch; "
                            "all nine together <= 57 dB(A) at 1 m at full speed (spec 04.8)",
                        notes="D-18, 2026-12-25. No fans of the modules' own: ducts blow on them. OPEN: what sets the speed; "
-                             "the ducts' and louvres' pressure drop; what holds the calf's fan"),
+                             "the ducts' and louvres' pressure drop"),
           "7" if v1 else "9", "2 intake, 2 exhaust, 1 per lower leg, 1 for the compute branch" if v1 else
           "2 intake, 2 exhaust, 1 in each thigh for the knee, 1 in each calf for the ankle, 1 for the compute branch")
+    if not v1:
+        b.use(vent, b.part("GEM-18540", "Fan bracket, calf", "MFG", "MAKE", level="L1", ref="hardware/mechanical/frame",
+                           req="holds the calf's fan by its frame's holes to the shank's tube; screwed on, so that the fan comes off for cleaning",
+                           notes="two strips of aluminium, 12 x 2.5 mm, each on two feet; by hand calculation about 43 MPa at 50 g"), "2", "1 per calf")
     b.use(vent, b.part("GEM-18520", "Air filter media, slot filters", "MATL", "BUY", uom="M2",
                        level="L1", ref="spec 04.8",
                        req="on every intake and exhaust slot; flame retardant; ~1 m/s face velocity",

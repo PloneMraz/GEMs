@@ -36,6 +36,7 @@ BOX, CYL, TUBE, BAR = "box", "cyl", "tube", "bar"
 HIP = (0.0, 90.0, 918.0)
 KNEE_Z, ANKLE_Z = 494.0, 70.0
 SHOULDER = (0.0, 170.0, 1405.0)
+LEAD_HOLE = (24.5, 1340.2, 10.0)     # through the right chest side plate, for the lead of the chest's string: x, z, across (wires.LEAD)
 ELBOW_Z = 1140.0
 WRIST_PITCH_Z, WRIST_ROLL_Z = 934.0, 875.0
 TRUNK_ROLL_Z, TRUNK_PITCH_Z = 1092.0, 1204.0
@@ -360,8 +361,7 @@ def trunk():
     box("chest floor, rear", "torso", "plate", (-64, -69, 1277), (-54, 69, 1283))
     for s in (1, -1):
         box("chest floor, side %+d" % s, "torso", "plate", (-64, min(s * 54, s * 69), 1277), (78, max(s * 54, s * 69), 1283))
-        # through the right one, a hole for the lead of the chest's string: x, z, across (wires.LEAD)
-        box("chest side plate %+d" % s, "torso", "plate", (-60, min(s * 64, s * 69), 1283), (60, max(s * 64, s * 69), 1477), hole=(24.5, 1340.2, 10.0) if s < 0 else None)
+        box("chest side plate %+d" % s, "torso", "plate", (-60, min(s * 64, s * 69), 1283), (60, max(s * 64, s * 69), 1477), hole=LEAD_HOLE if s < 0 else None)
     box("chest top plate", "torso", "plate", (-45, -69, 1471), (62, 69, 1477))
     box("chest yaw bridge", "torso", "plate", (-60, -64, 1346), (60, 64, 1350))
     # neck
@@ -922,10 +922,16 @@ def loads():
     # seated, the thighs level and the feet on the floor: the body's middle 142 mm before the hips, the feet 424
     sat = kg * br.G * (1 - 142.0 / (HIP[2] - KNEE_Z)) / 2
     long, wide = 130.0, PAD_Y[1] - PAD_Y[0]
+    # the right chest side plate, 120 x 5 mm, held below the hole; the shoulder pitch module 65 mm above the lead's hole pushes it with all
+    # ENCOS prints for like modules, 6.76 kN and 300 Nm at once, the moment shared by the two plates 133 mm apart; at a round hole's rim three times the pull and four times the shear
+    up = SHOULDER[2] - LEAD_HOLE[1]
+    pull = 6760.0 * up / (5 * 120.0 ** 2 / 6) * LEAD_HOLE[0] / 60.0 + 300e3 / 133.0 / (5 * 120.0)
+    rim = 3 * pull + 4 * 1.5 * 6760.0 / (5 * 120.0)
     return [
         ("seat_foam", "seated: the lower pad's foam, kPa, against its 67 at 25%", sat / (2 * PAD_X * wide) * 1000, 67.0, 1.5),
         ("seat_saddle", "seated: the saddle in bending, 6061-T6, MPa", sat * long / 8 / (wide * SADDLE[0] ** 2 / 6), 276.0, 3.0),
         ("seat_bar", "leaning back with 200 N on one upper pad: its bar in bending, MPa", 200 * 83.0 / (40 * 5.0 ** 2 / 6), 276.0, 2.0),
+        ("chest_hole", "chest side plate at the lead's hole, the shoulder at its most, MPa", rim, 276.0, 2.0),
         ("ankle_rod", "ankle rod end SA 10 C, at the ends of the travel, kN", rod, ROD_KN, 1.0),
         ("ankle_pitch", "ankle pitch's bearing 6005: ground, rod, ankle roll, kN", (ground + mid) / 2 + need["ankle_roll"] / 46.0, b("6005"), 1.5),
         ("calf", "calf module's own bearing, force and bending as shares", mid / 6.76 + mid * arm_f / 300.0, 1.0, 1.0),

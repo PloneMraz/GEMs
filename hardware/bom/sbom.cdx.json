@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-26T01:16:13Z",
+    "timestamp": "2026-12-26T01:35:07Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -241,7 +241,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/frame.py",
       "name": "hardware/mechanical/frame/frame.py",
-      "version": "sha256:f1534c83dffa",
+      "version": "sha256:af044e651912",
       "description": "GEMs-v0's frame: parts, joints, clearances and loads",
       "supplier": {
         "name": "Plone Mraz"
@@ -256,7 +256,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "f1534c83dffa383fb00b1ef9f322b942e4dc15e035e2eeb5a7c0c0e188450386"
+          "content": "af044e651912a4ac8102f8e49a05c1c86b68a895035b1da48b52a857184b1504"
         }
       ],
       "scope": "excluded",

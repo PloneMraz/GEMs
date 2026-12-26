@@ -201,6 +201,10 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "current sensor, block",middle,torso,box,"CS134200",74.0,-72.4,1365.9,24.0 x 21.2 x 43.8
 "current sensor, plug",middle,torso,box,"CS134200",74.0,-79.2,1397.8,16.0 x 16.5 x 20.0
 "current sensor, lug",middle,torso,box,"CS134200",74.0,-110.5,1387.8,10.0 dia x 18.0
+"fuse, chest",middle,torso,box,"MF75B-4",95.5,-105.2,1298.0,17.8 x 18.3 x 25.6
+"fuse, chest, upper blade",middle,torso,box,"MF75B-4",95.5,-97.0,1318.3,12.8 x 2.0 x 15.0
+"fuse, chest, lower blade",middle,torso,box,"MF75B-4",95.5,-97.0,1277.7,12.8 x 2.0 x 15.0
+"fuse, chest, carrier",middle,torso,plate,"assumed size",95.5,-93.5,1298.0,18.0 x 5.0 x 60.0
 "partition between the two air paths",middle,torso,duct,"",-81.0,0.0,1358.0,40.0 x 128.0 x 2.4
 "antenna, mobile, front 1",middle,torso,antenna,"FXUB85",77.1,80.3,1470.0,21.0 x 0.4 x 1.0
 "antenna, mobile, front 2",middle,torso,antenna,"FXUB85",80.0,70.1,1470.0,21.0 x 0.4 x 20.3
@@ -381,7 +385,23 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "harness, pelvis right, cable 4, 16",middle,pelvis,harness,"",-93.5,-36.7,994.4,5.5 dia x 9.1
 "harness, pelvis right, cable 4, 17",middle,pelvis,harness,"",-96.0,-37.6,985.6,5.5 dia x 9.4
 "harness, pelvis right, cable 4, 18",middle,pelvis,harness,"",-96.8,-37.8,976.2,5.5 dia x 9.5
-"harness, chest string's lead",middle,torso,harness,"assumed size",74.0,-102.0,1354.5,7.0 dia x 56.0
+"harness, chest string's lug",middle,torso,harness,"assumed size",95.9,-101.3,1329.6,9.0 dia x 22.0
+"harness, chest string's lead 1",middle,torso,harness,"HEAT 180 SiF 1 x 10",96.1,-101.3,1342.8,6.6 dia x 4.4
+"harness, chest string's lead 2",middle,torso,harness,"HEAT 180 SiF 1 x 10",95.3,-101.3,1347.2,6.6 dia x 4.6
+"harness, chest string's lead 3",middle,torso,harness,"HEAT 180 SiF 1 x 10",93.5,-101.4,1351.6,6.6 dia x 4.9
+"harness, chest string's lead 4",middle,torso,harness,"HEAT 180 SiF 1 x 10",90.5,-101.6,1355.6,6.6 dia x 5.2
+"harness, chest string's lead 5",middle,torso,harness,"HEAT 180 SiF 1 x 10",86.3,-102.2,1359.0,6.6 dia x 5.8
+"harness, chest string's lead 6",middle,torso,harness,"HEAT 180 SiF 1 x 10",80.8,-103.1,1361.5,6.6 dia x 6.6
+"harness, chest string's lead 7",middle,torso,harness,"HEAT 180 SiF 1 x 10",73.6,-104.7,1362.7,6.6 dia x 8.3
+"harness, chest string's lead 8",middle,torso,harness,"HEAT 180 SiF 1 x 10",64.7,-107.1,1361.8,6.6 dia x 10.4
+"harness, chest string's lead 9",middle,torso,harness,"HEAT 180 SiF 1 x 10",54.8,-109.5,1358.4,6.6 dia x 11.2
+"harness, chest string's lead 10",middle,torso,harness,"HEAT 180 SiF 1 x 10",44.9,-109.9,1353.5,6.6 dia x 11.0
+"harness, chest string's lead 11",middle,torso,harness,"HEAT 180 SiF 1 x 10",36.1,-106.4,1348.3,6.6 dia x 11.3
+"harness, chest string's lead 12",middle,torso,harness,"HEAT 180 SiF 1 x 10",29.3,-97.1,1343.7,6.6 dia x 14.5
+"harness, chest string's lead 13",middle,torso,harness,"HEAT 180 SiF 1 x 10",25.5,-79.8,1341.0,6.6 dia x 21.8
+"harness, chest string's lead 14",middle,torso,harness,"HEAT 180 SiF 1 x 10",24.5,-64.5,1340.2,6.6 dia x 9.0
+"harness, chest string's plus, strap",middle,torso,harness,"assumed size",93.6,-99.0,1277.4,15.8 x 2.0 x 12.0
+"harness, chest string's minus, strap",middle,torso,harness,"assumed size",74.0,-32.5,1348.0,12.0 x 3.0 x 8.0
 "harness, thigh",each,thigh,harness,"",3.9,159.4,643.4,25.0 x 8.5 x 65.4
 "harness, calf",each,shank,harness,"",-4.5,146.0,374.5,17.5 x 6.5 x 169.0
 "harness, calf, lower",each,shank,harness,"",-7.0,135.5,213.0,17.5 x 6.5 x 155.4

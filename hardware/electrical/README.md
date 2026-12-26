@@ -147,7 +147,7 @@ chest string ─ fuse ─┬─────────────────�
 | Pre-charge resistor | Arcol HS50, 50 W, 3.3 Ω | 15 A at the first moment, under the relay's 20; the value is held, not final |
 | Pre-charge and charging relays | 2 × Littelfuse DCNHF20NH24-Q | 20 A both ways; the maker's page read only as a search excerpt |
 | Fuse, each thigh's string | *Candidate*: Littelfuse JLLN040, Class T | Its share is 35 A for 30 s; the same series breaks 20 kA at 160 V DC up to 60 A [69] |
-| Fuse, the chest's string | Littelfuse JLLN125, Class T | Breaks 20 kA of direct current. Bolt-down 70 V fuses break 2.5 kA, and the pack's short circuit is at least 0.84 kA — 50.4 V over 60 mΩ, the most the cells' maker allows [4] — with no upper bound known |
+| Fuse, the chest's string | Mersen MF75B-4, 75 A (Plone, 2026-12-26); Littelfuse's JLLN125 before | Carries the string's 70 A for 30 s, breaks 20 kA at 100 V DC, and surely breaks what an empty string gives at the least, 250 A ([§6q](#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)). The pack's short circuit is at least 0.84 kA — 50.4 V over 60 mΩ, the most the cells' maker allows [4] — with no upper bound known |
 | 12 V and 24 V | XP Power QSB30048S12 and QSB30048S24 | 18–75 V in, 300 W, 89 and 91%, isolated, so that a failed switch does not put the pack on the computers' rail; 114 g each [47] |
 | 5 V | 2 × Pololu D24V22F5 | From the 12 V rail, 2.5 A each: one for the bridges, 1.75 A; one for the OBC, whose carrier takes 5 V only since 2026-12-25 (Plone), about 0.9 A typically, its most not read |
 | Always-on 3.3 V | TI TPSM365R3 | 3–65 V in, 4 µA with no load at 24 V [48] |
@@ -953,11 +953,24 @@ CAN runs in CF98, 4 × 0.25 mm², which is no bus cable: at 1 Mbps over a body's
 
 **A fall stays within what the pack gives, but for pulses.** The body braces itself on up to 57 A as the mean of a second at 40.8 V, 77 at 30 V, and the controller holds the whole to 139 A; pushed over sideways it still passes that for up to 56 ms in all, at 197 A at the most, and 222 at 30 V; backward for 8 ms, at 200 ([simulation](../simulation/README.md#what-the-pack-gives)). The contactor is made for 200 A, each thigh's battery management for 60 at a peak, of which a quarter of such a pulse asks 49 to 56. **Corrected on 2026-12-25:** this section first gave 144 to 200 A as a second's mean in a fall. Most of that was the test controller trembling, not what a fall needs.
 
+**The chest string's fuse and its lead** (Plone, 2026-12-26). The fuse is Mersen's MF75B-4, made for battery modules: 75 A, 100 V DC, 20 kA, 28 g, bolted down, so that it needs no holder but a plate that insulates [74]. The one before, 125 A, was chosen when it guarded all 48 cells.
+
+| | 60 A | **75 A** | 100 A | Asked |
+|---|---|---|---|---|
+| 70 A for 30 s, of the current that melts it in that time, at 50 and 60 °C | 0.66, 0.70 | **0.54, 0.58** | 0.43, 0.46 | at most 0.60, several times a day [75] |
+| 111 A for 56 ms, half of the worst pulse, at 50 °C | 0.55 | **0.44** | 0.33 | at most 0.60, less than twice a week [75] |
+| Breaks surely from | 170 A | **210 A** | 280 A | under 250 A |
+
+The melting currents are read off the maker's plotted curve and lowered by its curve for warm surroundings. The rule of 0.60 is another maker's, for its own fast fuses. The 250 A are an empty string's 30 V over its 120 mΩ, the most the cells' maker allows: cells whose resistance is lower give more. A larger fuse might melt there without surely putting out the arc.
+
+The lead is one core of 10 mm², Lapp's ÖLFLEX HEAT 180 SiF, 6.6 mm across and good for 180 °C [76]. It runs from the fuse, which stands at the pack's right-hand box, through the current sensor and a hole in the chest's side plate to the power board, 130 mm from its lug ([the frame](../mechanical/frame/README.md#the-parts-placed-last)). By our own estimate it warms to 55 °C at the steady 23 A and to 58 after 70 A for 30 s, 50 °C round it. The sensor sits on it, so that the converters' 17 A, taken in the chest, are counted too.
+
 **Three ways to join the strings were weighed** (Plone chose the second, 2026-12-25). One battery management in the chest, with 13 sense wires over each hip: against its maker's rule. **One in each thigh**, beside its cells: four power cores and one CAN line cross the hip. All 48 cells in one string: the whole pack's 46 A, both ways, over each hip, in cores of 10 mm² and a cable of 16.5 mm that bends to 66 at the least.
 
 **Open.**
 - For the thigh's battery management: how long its 60 A may last, on which side its switch is, whether its maker lets packs stand in parallel, and what parts two strings of unequal voltage until they are level: closing a switch between them has nothing to limit the current.
-- **The chest string's lead and its fuse are not drawn**, but for the piece of the lead that passes the current sensor. The sensor stood in the pelvis, where the converters' 17 A, taken in the chest, would have gone past it uncounted; since 2026-12-26 it sits [in the chest, on that string's own lead](../mechanical/frame/README.md#the-parts-placed-last) (Plone).
+- **What tells that a waist cable is broken.** One core each way in each of the three carries the chest string's current. By our own estimate of their warming, with all three whole the string's 70 A for 30 s, of which 52 go down, bring the cores to 59 °C, with one lost to 70. With two lost the last reaches 146, past its 100, and is at 103 even at the steady current; neither the fuse nor the battery management sees that.
+- **The fuse guards the waist's cables from about 135 A up**, all three whole: there it melts before they reach 100 °C. Between 75 and 135 A, which would take them there in one to four minutes, the battery management has to cut in.
 - The wires that let the locks go: no lock is chosen, so their current is not known. They are given two cores.
 - The neck's cables: two network lines, the cameras', the microphones' and two antennas' go through it, and only half are in the table.
 - Thinner cables for the neck. The wrist's RM205 also comes with four cores of 0.2 mm² in 4.5 mm, bent to 23, 2.4 A a core at 40 °C, and with two screened pairs of 0.1 mm² in 5.4 mm, bent to 27, where the EtherCAT cable is 7 mm and 53. Its maker prints no impedance and does not call the pairs a network cable. A candidate; nothing is changed at the neck.
@@ -1048,3 +1061,6 @@ Joint torque requirements used by the sizing script: ankle peak 1.4 Nm/kg at pus
 | 71 | DAMIAO (达妙), joint motor selection manual, 2025-06-30, p. 11, DM-J4340-2EC, 48 V — the copy in [32], `datasheets/4_达妙_关节电机_20250630.pdf` |
 | 72 | Dyden, [Robotic cable RM205](https://en.dyden.co.jp/products/robotic-cable-rm205/), read on 2026-12-25 |
 | 73 | LEM, [DHAB S/134 datasheet](https://www.lem.com/sites/default/files/products_datasheets/dhab_s_134.pdf): Hall effect, two ranges, the second ±200 A; 82 g; outline drawing |
+| 74 | Mersen, [M-fuse MF 100VDC datasheet](https://us.mersen.com/sites/default/files/medias/PIM/files/DS-m-fuse-MF-100VDC-EN.pdf), DS-DCBMMF100-10-0325, read on 2026-12-26: series MF-B, ratings, least breaking currents, melting curves, warmth, outline |
+| 75 | Cooper Bussmann, [high speed fuse application guide](https://assets.rs-online.com/v1699465952/Datasheets/e65cd74a1cb0b4c6feef03f134fb0206.pdf), read on 2026-12-26: overloads longer than 1 s up to 80, 70 or 60% of the melting current at that time, for less than once a month, less than twice a week, several times a day; under 1 s up to 70 and 60%, for the first two |
+| 76 | Lapp, [ÖLFLEX HEAT 180 SiF](https://products.lappgroup.com/online-catalogue/power-and-control-cables/expanded-ambient-temperatures/silicone-single-cores/oelflex-heat-180-sif.html?format=pdf), read on 2026-12-26: 10 mm², 6.6 mm, −50 to 180 °C, 300/500 V; bends to 6 diameters fixed, 3 for one bend at the core's end |

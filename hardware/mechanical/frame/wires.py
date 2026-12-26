@@ -316,6 +316,14 @@ def raised(q, pts=4):
 
 
 # The clamped rows between two loops whose way is known: link, the loop that ends there, the loop that begins, the row
+# The lead of the chest's string (Plone, 2026-12-26): Lapp's OELFLEX HEAT 180 SiF, one core of 10 mm2; its maker's bend: one at an end of
+# the core, 3 diameters, else 6. From the fuse's upper bolt through the current sensor, the hole in the chest's right side plate, to the power
+# board; two cubics, by their control points, after the lug's 22 mm
+LEAD = dict(across=6.6, lug=((95.5, -101.3, 1318.6), (96.3, -101.3, 1340.6)), end=(24.5, -60.0, 1340.2), hole=10.0,
+            curve=(((96.3, -101.3, 1340.6), (96.6, -101.3, 1349.8), (90.7, -100.8, 1361.5), (74.0, -104.5, 1363.0)),
+                   ((74.0, -104.5, 1363.0), (55.8, -108.6, 1364.7), (24.5, -127.0, 1340.2), (24.5, -69.0, 1340.2))))
+
+
 RUNS = {"thigh": ("thigh", "hip yaw", "knee", "leg, to the thigh"), "calf": ("shank", "knee", (-6, 146, 290), "leg, past the knee"),       # outside the ankle module's crank, then in to the ankle
         "calf, lower": ("shank", (-6, 146, 290), "ankle pitch", "leg, past the knee")}
 
@@ -420,6 +428,16 @@ def bundle():
     return gap, ", ".join(rad)
 
 
+def lead(n=39):
+    """The middle line of the chest string's lead, from its lug to the power board, and its least radius."""
+    t = np.linspace(0, 1, n + 1)[:, None]
+    p = [(1 - t) ** 3 * a + 3 * t * (1 - t) ** 2 * b + 3 * t * t * (1 - t) * c + t ** 3 * d for a, b, c, d in np.array(LEAD["curve"])]
+    x = np.concatenate([p[0], p[1][1:], [LEAD["end"]]])
+    u, v = np.diff(x[:-1], axis=0)[:-1], np.diff(x[:-1], axis=0)[1:]
+    side = lambda q: np.linalg.norm(q, axis=1)
+    return x, float((side(u) * side(v) * side(u + v) / (2 * np.maximum(side(np.cross(u, v)), 1e-9))).min())
+
+
 def cables():
     """The pelvis' cables as short round pieces, for the frame: name, ends, radius."""
     for side, first in FROM.items():
@@ -515,6 +533,9 @@ def main():
             print("  %-32s %5.1f mm, %s / %s" % (n, d, loop, who))
             bad += d < 0
     kg = sum((2 if f.SIDE.get(o["child"]) and o["joint"] != "hip_roll" else 1) * o["L"] / 1e6 * sum(CABLES[c][2] for c in BUNDLES[o["bundle"]]) for o in LOOPS.values())
+    x, r = lead()
+    print("the chest string's lead: %.0f mm from lug to board, least radius %.0f of %.0f mm" % (np.linalg.norm(np.diff(x, axis=0), axis=1).sum(), r, 3 * LEAD["across"]))
+    bad += r < 3 * LEAD["across"]
     print("the loops' cables alone: %.2f kg" % kg)
     print("no loop found: " + ", ".join(OPEN))
     return bad

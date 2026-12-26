@@ -360,7 +360,8 @@ def trunk():
     box("chest floor, rear", "torso", "plate", (-64, -69, 1277), (-54, 69, 1283))
     for s in (1, -1):
         box("chest floor, side %+d" % s, "torso", "plate", (-64, min(s * 54, s * 69), 1277), (78, max(s * 54, s * 69), 1283))
-        box("chest side plate %+d" % s, "torso", "plate", (-60, min(s * 64, s * 69), 1283), (60, max(s * 64, s * 69), 1477))
+        # through the right one, a hole for the lead of the chest's string: x, z, across (wires.LEAD)
+        box("chest side plate %+d" % s, "torso", "plate", (-60, min(s * 64, s * 69), 1283), (60, max(s * 64, s * 69), 1477), hole=(24.5, 1340.2, 10.0) if s < 0 else None)
     box("chest top plate", "torso", "plate", (-45, -69, 1471), (62, 69, 1477))
     box("chest yaw bridge", "torso", "plate", (-60, -64, 1346), (60, 64, 1350))
     # neck
@@ -409,8 +410,14 @@ def harness():
     box("harness, splice box in the forearm", "forearm", "harness", *wires.SPLICE, note="assumed size")
     for n, a, b, r in wires.cables():
         add(n, "pelvis", "harness", "rod", a, b, r, 0.0)
-    # the chest string's lead where it passes the current sensor; its thickness is assumed, and the rest of its way is not known
-    add("harness, chest string's lead", "torso", "harness", "rod", (46.0, -102.0, 1354.5), (102.0, -102.0, 1354.5), 3.5, 0.0, note="assumed size")
+    # the chest string's lead, from the fuse through the current sensor and the side plate's hole to the power board
+    line = wires.lead()[0]
+    line = [*line[:-2:6], *line[-2:]]
+    add("harness, chest string's lug", "torso", "harness", "rod", *wires.LEAD["lug"], 4.5, 0.0, note="assumed size")
+    for i, (a, b) in enumerate(zip(line, line[1:])):
+        add("harness, chest string's lead %d" % (i + 1), "torso", "harness", "rod", tuple(map(float, a)), tuple(map(float, b)), wires.LEAD["across"] / 2, 0.0, typ="HEAT 180 SiF 1 x 10")
+    box("harness, chest string's plus, strap", "torso", "harness", (85.7, -100, 1271.4), (101.5, -98, 1283.4), note="assumed size")
+    box("harness, chest string's minus, strap", "torso", "harness", (68, -34, 1344), (80, -31, 1352), note="assumed size")
     for n, link, a, b, w, t, thin, loop in wires.drawn():
         add(n, link, "loop" if loop else "harness", BAR, a, b, w, t, thin=thin)
 
@@ -484,6 +491,12 @@ def boxes():
     box("current sensor, block", T, "box", (62, -83, 1344), (86, -61.75, 1387.75), **S)
     box("current sensor, plug", T, "box", (66, -87.5, 1387.75), (82, -71, 1407.75), **S)
     cyl("current sensor, lug", T, "box", 0, 65, 83, 5, (-110.5, 1387.75), **S)
+    # the chest string's fuse, on end before the right-hand box of the pack, bolted by M6 to a plate that insulates (Plone, 2026-12-26)
+    S = dict(typ="MF75B-4")
+    box("fuse, chest", T, "box", (86.6, -114.4, 1285.2), (104.4, -96.1, 1310.8), **S)
+    box("fuse, chest, upper blade", T, "box", (89.1, -98, 1310.8), (101.9, -96, 1325.8), **S)
+    box("fuse, chest, lower blade", T, "box", (89.1, -98, 1270.2), (101.9, -96, 1285.2), **S)
+    box("fuse, chest, carrier", T, "plate", (86.5, -96, 1268), (104.5, -91, 1328), note=A)
     box("partition between the two air paths", T, "duct", (-101, -64, 1356.8), (-61, 64, 1359.2))
     antennas()
     harness()
@@ -805,6 +818,12 @@ def touching(a, b):
         return True
     if a["cat"] == b["cat"] == "harness" and a["link"] == b["link"]:       # one row, in pieces
         return True
+    if na.startswith("fuse, chest") and nb.startswith("fuse, chest"):       # the fuse bolted to its carrier
+        return True
+    x, y = (na, nb) if na.startswith("harness, chest string's") else (nb, na)
+    if x.startswith("harness, chest string's"):       # it ends at the fuse, the pack and the board, and passes the side plate through its hole
+        if y.startswith("fuse, chest") or y in ("power board, front", "chest side plate -1") or "strap" in x and y.startswith("pack, chest"):
+            return True
     if a["cat"] == b["cat"] == "antenna" or na.startswith("current sensor") and nb.startswith("current sensor") or {na, nb} == {"hip yaw lock", "hip bridge"}:       # the bridge is bored through for the module, and so for its lock
         return True
     if na.startswith("seat") and nb.startswith("seat") and a["link"] == b["link"]:       # a pad glued to its plate

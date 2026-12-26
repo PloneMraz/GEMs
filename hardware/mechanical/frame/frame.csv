@@ -208,10 +208,32 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "network switch",middle,torso,box,"assumed size",139.0,0.0,1334.5,18.0 x 45.0 x 45.0
 "CAN bridges, chest",middle,torso,box,"assumed size",141.0,-63.0,1337.0,25.0 x 55.0 x 68.0
 "compute module and carrier",middle,torso,box,"assumed size",-10.0,0.0,1442.0,108.0 x 92.0 x 55.0
-"power board, front",middle,torso,box,"assumed size",60.5,-30.8,1318.0,49.0 x 58.5 x 52.0
-"power board, front, left",middle,torso,box,"assumed size",60.5,44.2,1318.0,49.0 x 31.5 x 52.0
-"power board, front, behind the cables",middle,torso,box,"assumed size",48.0,13.5,1318.0,24.0 x 30.0 x 52.0
-"power board, rear",middle,torso,box,"assumed size",-48.5,0.0,1318.0,23.0 x 120.0 x 52.0
+"power board, rear",middle,torso,box,"assumed size",-34.3,1.9,1318.5,1.6 x 120.2 x 51.0
+"power board, rear, 12 V converter",middle,torso,box,"MPQ0125V3NBMC",-42.3,-30.0,1312.4,14.4 x 58.4 x 36.8
+"power board, rear, 24 V converter",middle,torso,box,"200QBW4_4824S2.25",-41.5,31.1,1314.1,12.7 x 61.8 x 40.2
+"power board, rear, 12 V converter's fins",middle,torso,box,"assumed size",-54.8,-30.0,1312.4,10.5 x 58.4 x 36.8
+"power board, rear, 24 V converter's fins",middle,torso,box,"assumed size",-53.9,31.1,1314.1,12.2 x 61.8 x 40.2
+"power board, rear, 12 V converter's pins, in",middle,torso,box,"assumed size",-33.2,-55.4,1312.5,0.5 x 1.6 x 21.0
+"power board, rear, 12 V converter's pins, out",middle,torso,box,"assumed size",-33.2,-4.6,1312.5,0.5 x 1.6 x 21.0
+"power board, rear, 24 V converter's pins",middle,torso,box,"assumed size",-32.0,31.0,1314.0,3.0 x 54.0 x 36.0
+"power board, rear, minus strap's terminal",middle,torso,box,"assumed size",-47.7,-40.0,1338.0,25.1 x 12.0 x 6.0
+"power board, rear, input capacitor, 12 V",middle,torso,box,"220 uF, 100 V",-22.5,49.0,1302.0,16.0 x 25.0 x 16.0
+"power board, rear, input capacitor, 24 V",middle,torso,box,"220 uF, 100 V",-22.5,49.0,1318.5,16.0 x 25.0 x 16.0
+"power board, rear, output capacitor, 12 V",middle,torso,box,"assumed size",-24.2,51.5,1333.2,12.5 x 20.0 x 12.5
+"power board, rear, output capacitor, 24 V",middle,torso,box,"220 uF, 35 V",-25.5,30.2,1321.0,10.0 x 12.5 x 10.0
+"power board, bar between the two",middle,torso,box,"assumed size",1.2,59.5,1342.0,69.5 x 4.0 x 3.0
+"power board, front",middle,torso,box,"assumed size",61.0,0.3,1319.2,50.0 x 119.4 x 1.6
+"power board, front, plus lead's terminal",middle,torso,box,"assumed size",41.0,-55.2,1331.8,10.0 x 8.4 x 23.5
+"power board, front, plus lead's terminal, arm",middle,torso,box,"assumed size",31.5,-55.2,1340.0,9.0 x 8.4 x 7.0
+"power board, front, branch fuses",middle,torso,box,"assumed size",45.0,-6.6,1328.5,14.0 x 85.8 x 17.0
+"power board, front, relay, discharge",middle,torso,box,"G5NB-1A-E",48.2,41.9,1327.7,20.5 x 7.2 x 15.3
+"power board, front, relay, charge",middle,torso,box,"G5NB-1A-E",48.2,50.4,1327.7,20.5 x 7.2 x 15.3
+"power board, front, 5 V, bridges",middle,torso,box,"D24V22F5",47.9,-49.1,1314.4,17.8 x 17.8 x 8.0
+"power board, front, 5 V, OBC",middle,torso,box,"D24V22F5",47.9,-29.1,1314.4,17.8 x 17.8 x 8.0
+"power board, front, coil driver",middle,torso,box,"TPS274160B",43.0,-11.0,1317.7,6.0 x 6.0 x 1.5
+"power board, front, always-on 3.3 V",middle,torso,box,"TPSM365R3",51.0,-11.0,1317.4,6.0 x 6.0 x 2.0
+"power board, front, plugs",middle,torso,box,"assumed size",62.0,-29.2,1326.0,12.0 x 55.5 x 12.0
+"power board, front, arms' plugs",middle,torso,box,"assumed size",73.0,56.0,1326.0,21.1 x 8.0 x 12.0
 "fan, upper back +1",middle,torso,fan,"fan 80 x 80 x 25",-87.5,42.0,1316.0,25.0 x 80.0 x 80.0
 "fan, pelvis +1",middle,pelvis,fan,"fan 80 x 80 x 25",-104.0,84.0,1015.0,25.0 x 80.0 x 80.0
 "fan, upper back -1",middle,torso,fan,"fan 80 x 80 x 25",-87.5,-42.0,1316.0,25.0 x 80.0 x 80.0
@@ -267,7 +289,7 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "monitor, behind the contactor, strip, lower",middle,torso,box,"assumed size",30.9,-56.5,1301.0,0.8 x 8.9 x 6.0
 "monitor, behind the contactor, strip, upper",middle,torso,box,"assumed size",30.9,-56.5,1321.0,0.8 x 8.9 x 6.0
 "monitor, behind the contactor, plug",middle,torso,box,"assumed size",32.5,-44.0,1330.0,4.0 x 8.0 x 8.0
-"monitors' foot",middle,torso,plate,"assumed size",0.5,-49.1,1294.2,70.0 x 23.3 x 3.5
+"monitors' foot",middle,torso,plate,"assumed size",1.6,-49.1,1294.2,67.9 x 23.3 x 3.5
 "partition between the two air paths",middle,torso,duct,"",-85.2,0.0,1358.0,31.5 x 128.0 x 2.4
 "antenna, mobile, front 1",middle,torso,antenna,"FXUB85",77.1,80.3,1470.0,21.0 x 0.4 x 1.0
 "antenna, mobile, front 2",middle,torso,antenna,"FXUB85",80.0,70.1,1470.0,21.0 x 0.4 x 20.3

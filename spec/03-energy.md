@@ -32,7 +32,7 @@ GEMs-v0 carries one battery pack, charges by cable, and rests with its motors of
 | **Charging** | Cable | Off, the body on a support | On, as the controller asks: nothing draws from the pack |
 | **Standby** | Battery | Off, the body on a support | Off, but for the [beacon](06-audit-surface.md#65-low-power-beacon), which also listens for the order to wake, on a rail that is always on and takes about 0.1 mW itself |
 
-**Waking.** GEMs-v0 has no wake-up receiver of its own (Plone, 2026-12-25, plan D-19): the beacon's radio accepts a connection after it transmits, and takes the order there. The order is signed by the Main Controller and cannot be used twice; anything else is dropped and recorded. In standby the beacon holds the 12 and 24 V converters off, for each takes 4 to 5 W with nothing connected; it lets go of them to wake the body. A beacon that dies lets go of them too, so its failure wakes the body and does not lock it asleep.
+**Waking.** GEMs-v0 has no wake-up receiver of its own (Plone, 2026-12-25, plan D-19): the beacon's radio accepts a connection after it transmits, and takes the order there. The order is signed by the Main Controller and cannot be used twice; anything else is dropped and recorded. In standby the beacon holds the 12 and 24 V converters off, for with nothing connected the first takes up to 500 mA and the second 100 to 200; off, the first still takes up to 100 mA, about 4 W, the most its maker gives ([electrical §3](../hardware/electrical/README.md#gems-v0s-power-2026-12-24-plan-d-14)). The beacon lets go of them to wake the body, the 12 V one being set once to start when let go. A beacon that dies lets go of them too, so its failure wakes the body and does not lock it asleep.
 
 Motors go off only where a passive structure carries the body: resting is not available while standing unaided. Sleep for months or years, and what bounds it, belongs to [GEMs-v1](../versions/v1/spec/03-energy.md#33-tiered-sleep).
 
@@ -53,8 +53,8 @@ By **cable**, the body seated or lying. At the 0.3C its cell's cycle life is sta
 | Rail | Feeds | At most |
 |---|---|---|
 | Pack, 30.0–50.4 V, behind the contactor | The 31 joint modules | 46 A continuously, 139 A for 30 s |
-| 12 V | The edge module, the real-time computer, the depth camera, the microphones' board, the network switch, the 5 V rail | about 230 W, the switch not counted |
-| 24 V | The two hands, the boards of the feet's force sensors, the coils of the contactor and relays, the router, the nine fans | about 9.9 A |
+| 12 V | The edge module, the real-time computer, the depth camera, the microphones' board, the network switch, the 5 V rail | about 230 W, the switch not counted, of the converter's 300 |
+| 24 V | The two hands, the boards of the feet's force sensors, the coils of the contactor and relays, the router, the nine fans | 8.4 A, the converter's; the controller holds the two hands to 4.8 A together (Plone, 2026-12-26) |
 | 5 V, two converters | One for the five CAN bridges, one for the OBC | 1.75 A; the OBC about 0.9 A typically, its most not read |
 | 3.3 V, always on | The beacon, which is the wake-up receiver too | about 0.1 mW with no load |
 

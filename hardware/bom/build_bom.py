@@ -94,8 +94,8 @@ SOURCED_MASS = {
     "GEM-13270": ("0.0149", "ENCOS manual V3.13, EtherCAT to CAN module: 14.9 g"),
     "GEM-13120": ("0.21", "Orion Jr 2 specification: 7.6 oz, BMS only"),
     "GEM-13151": ("0.19", "Altran ALEV100 datasheet, rev. K: 0.19 kg"),
-    "GEM-13161": ("0.114", "XP Power QSB300 datasheet: 114 g, without its heat sink"),
-    "GEM-13162": ("0.114", "XP Power QSB300 datasheet: 114 g, without its heat sink"),
+    "GEM-13161": ("0.080", "Murata MPQ0125V3NBMC datasheet: 80 g, without its heat sink"),
+    "GEM-13162": ("0.083", "Gaptec 200QBW4_2.25 datasheet: 83 g, without base plate or heat sink"),
     "GEM-13158": ("0.004", "Matek CAN-L4-BM, a dealer's page: 4 g"),
     "GEM-13163": ("0.0023", "Pololu D24V22F5, maker's page as excerpted by search: 2.3 g"),
     "GEM-13311": ("0.452", "Teltonika RUTC50 datasheet v1.33: 452 g, without its antennas"),
@@ -214,7 +214,7 @@ UPG_PARENTS = {"GEM-18080", "GEM-18090"}
 # Parts only one version has, among those listed in tables below.
 ONLY_V1 = {"GEM-13221", "GEM-13020", "GEM-13021", "GEM-13022", "GEM-13023", "GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13310", "GEM-13320", "GEM-13340", "GEM-13350", "GEM-40050", "GEM-50040"}
 ONLY_V0 = {"GEM-19050", "GEM-13262", "GEM-13122", "GEM-13157", "GEM-13158", "GEM-13159", "GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155", "GEM-13156",
-           "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13171", "GEM-13180", "GEM-13190", "GEM-13311",
+           "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13164", "GEM-13171", "GEM-13180", "GEM-13190", "GEM-13311",
            "GEM-13312", "GEM-13313", "GEM-13314"}
 
 
@@ -464,17 +464,19 @@ def build(version="v0"):
         ("GEM-13160", "DC-DC converter set, HV to logic rails", "OTS", "plan E-4", "HV to logic rails",
          "bought modules, one per rail: rails and count IMPL (plan E-4)"),
         ("GEM-13161", "DC-DC converter, 12 V", "OTS", "plan D-14, E-4", "30.0-50.4 V in; about 230 W at most",
-         "the edge module, the real-time computer, the depth camera, the microphone board, the two 5 V converters; cooled through its base plate"),
-        ("GEM-13162", "DC-DC converter, 24 V", "OTS", "plan D-14, E-4", "30.0-50.4 V in; about 9.5 A at most",
-         "two hands, 3 A each; two boards of the sole sensors, 0.25 A each; the coils; the router, 20.2 W; the nine fans, 45 W; cooled through its base plate"),
+         "the edge module, the real-time computer, the depth camera, the microphone board, the two 5 V converters; its control pin set once to start the converter when it is let go; at most 58.4 x 36.8 x 14.4 mm, cooled through its base plate by GEM-13164"),
+        ("GEM-13162", "DC-DC converter, 24 V", "OTS", "plan D-14, E-4", "30.0-50.4 V in; 8.4 A, the two hands held to 4.8 A together by the controller",
+         "two hands, 3 A each and 4.8 together (Plone, 2026-12-26); two boards of the sole sensors, 0.25 A each; the coils; the router, 20.2 W; the nine fans, 45 W; at most 61.8 x 40.2 x 12.7 mm, cooled through its case by GEM-13164"),
         ("GEM-13163", "DC-DC converter, 5 V", "OTS", "plan D-14, E-4", "12 V in; 1.82 A for the bridges and the monitors, 0.9 A typically for the OBC",
          "one for the five CAN bridges, 0.35 A each, and the seven monitors of GEM-13158, 10 mA each, one for the OBC, whose carrier takes 5 V only; the OBC's most is not read"),
+        ("GEM-13164", "Heat sink, converter", "OTS", "plan D-14, E-4", "about 2 K/W with 16 W at the 12 V converter and 1.5 with 20 W at the 24 V one, in air at 2 m/s; at most 10.5 and 12.2 mm high",
+         "OPEN: not chosen; one on each converter, before the upper back's fans; the 12 V converter has four M3 threads for it, the 24 V one none on that side (hardware/mechanical/frame)"),
         ("GEM-13170", "Always-on rail regulator", "OTS", "spec 03.6", "tens of microwatts",
          "no bought part checked against the quiescent budget yet (2026-11-05)"),
         ("GEM-13171", "Always-on rail regulator, 3.3 V", "OTS", "spec 03.4; spec 06.5", "30.0-50.4 V in; about 0.1 mW with no load",
          "the beacon, which also takes the order to wake (plan D-19); on the power connection board"),
         ("GEM-13180", "Power connection board", "PCBA", "plan D-14, E-4", "carries the converters, the regulator, the capacitors their makers ask for and a fuse to each branch",
-         "does nothing but connect (CLAUDE.md 2); not drawn"),
+         "in two boards, one standing before the upper back's fans and one lying over the waist's cables (Plone, 2026-12-26; hardware/mechanical/frame); does nothing but connect (CLAUDE.md 2); its places drawn, its circuit not"),
         ("GEM-13190", "Charging inlet", "OTS", "spec 03.5", "about %.0f A at 0.3C" % (0.3 * CELL_AH * at["parallel"]),
          "magnetic, two power and four signal contacts; its contacts are dead until the charging relay closes; on the chest's left side, low (hardware/mechanical/frame)"),
     ]:
@@ -483,7 +485,7 @@ def build(version="v0"):
         m, mb_ = SOURCED_MASS.get(pn, ("", ""))
         b.use(power, b.part(pn, d, cat, "MAKE" if cat != "OTS" else "BUY",
                             uom="SET" if pn in ("GEM-13150", "GEM-13160") else "EA", level="L1",
-                            mass=m, basis=mb_, ref=ref, req=req, notes=n), "2" if pn in ("GEM-13122", "GEM-13152", "GEM-13156", "GEM-13157", "GEM-13163") else "7" if pn == "GEM-13158" else "1")
+                            mass=m, basis=mb_, ref=ref, req=req, notes=n), "2" if pn in ("GEM-13122", "GEM-13152", "GEM-13156", "GEM-13157", "GEM-13163", "GEM-13164") else "7" if pn == "GEM-13158" else "1")
 
     compute = b.part("GEM-13200", "Compute assembly", "ASSY", "MAKE", level="L1", ref="plan E-5")
     b.use(torso, compute)
@@ -676,7 +678,7 @@ def build(version="v0"):
                 b.part("GEM-18511", "Cooling fan, axial, 24 V, speed set by PWM", "OTS", "BUY", mass="0.110",
                        basis="Sanyo Denki 9GA0824P4G001, 110 g, maker's page",
                        level="L1", ref="spec 04.8; plan D-18; hardware/electrical 6p",
-                       req="1.53 m3/min through the hips and trunk, 0.33 past a knee, 0.24 through a calf, 1.08 through the computers' branch; "
+                       req="1.53 m3/min through the hips and trunk, 0.33 past a knee, 0.24 through a calf, 0.94 through the computers' branch; "
                            "all nine together <= 57 dB(A) at 1 m at full speed (spec 04.8)",
                        notes="D-18, 2026-12-25. No fans of the modules' own: ducts blow on them. OPEN: what sets the speed; "
                              "the ducts' and louvres' pressure drop"),

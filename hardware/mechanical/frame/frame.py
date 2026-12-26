@@ -509,6 +509,41 @@ def antennas():
     strip("Wi-Fi", "head", 80.0, 20.0, 1598.0, 78.0, 70.0, 31.0, False, "FXP523")
 
 
+def power_board():
+    """In two parts (Plone, 2026-12-26). The rear one stands, with the two converters behind it and their fins in the air just before the
+    fans; the front one lies over the ends of the waist's cables. The two converters, the relays, the regulators and the capacitors at their
+    makers' sizes, but where `note` says assumed."""
+    A = "assumed size"
+    b = lambda n, lo, hi, **k: box("power board, " + n, "torso", "box", lo, hi, **k)
+    b("rear", (-35.1, -58.2, 1293), (-33.5, 62, 1344), note=A)
+    b("rear, 12 V converter", (-49.5, -59.2, 1294), (-35.1, -0.8, 1330.8), typ="MPQ0125V3NBMC")
+    b("rear, 24 V converter", (-47.8, 0.2, 1294), (-35.1, 62, 1334.2), typ="200QBW4_4824S2.25")
+    b("rear, 12 V converter's fins", (-60, -59.2, 1294), (-49.5, -0.8, 1330.8), note=A)
+    b("rear, 24 V converter's fins", (-60, 0.2, 1294), (-47.8, 62, 1334.2), note=A)
+    # the pins come through the board; the 12 V converter's are trimmed to 0.5 mm, for the monitors stand right before them
+    b("rear, 12 V converter's pins, in", (-33.5, -56.2, 1302), (-33, -54.6, 1323), note=A)
+    b("rear, 12 V converter's pins, out", (-33.5, -5.4, 1302), (-33, -3.8, 1323), note=A)
+    b("rear, 24 V converter's pins", (-33.5, 4, 1296), (-30.5, 58, 1332), note=A)
+    b("rear, minus strap's terminal", (-60.2, -46, 1335), (-35.1, -34, 1341), note=A)
+    for n, z in (("12", 1294), ("24", 1310.5)):
+        b("rear, input capacitor, %s V" % n, (-30.5, 36.5, z), (-14.5, 61.5, z + 16), typ="220 uF, 100 V")
+    b("rear, output capacitor, 12 V", (-30.5, 41.5, 1327), (-18, 61.5, 1339.5), note=A)
+    b("rear, output capacitor, 24 V", (-30.5, 24, 1316), (-20.5, 36.5, 1326), typ="220 uF, 35 V")
+    b("bar between the two", (-33.5, 57.5, 1340.5), (36, 61.5, 1343.5), note=A)
+    b("front", (36, -59.4, 1318.4), (86, 60, 1320), note=A)
+    b("front, plus lead's terminal", (36, -59.4, 1320), (46, -51, 1343.5), note=A)
+    b("front, plus lead's terminal, arm", (27, -59.4, 1336.5), (36, -51, 1343.5), note=A)
+    b("front, branch fuses", (38, -49.5, 1320), (52, 36.3, 1337), note=A)
+    for n, y in (("discharge", 38.3), ("charge", 46.8)):
+        b("front, relay, " + n, (38, y, 1320), (58.5, y + 7.2, 1335.3), typ="G5NB-1A-E")
+    for n, y in (("bridges", -58), ("OBC", -38)):
+        b("front, 5 V, " + n, (39, y, 1310.4), (56.8, y + 17.8, 1318.4), typ="D24V22F5")
+    b("front, coil driver", (40, -14, 1316.9), (46, -8, 1318.4), typ="TPS274160B", note=A)
+    b("front, always-on 3.3 V", (48, -14, 1316.4), (54, -8, 1318.4), typ="TPSM365R3", note=A)
+    b("front, plugs", (56, -57, 1320), (68, -1.5, 1332), note=A)
+    b("front, arms' plugs", (62.5, 52, 1320), (83.6, 60, 1332), note=A)
+
+
 def boxes():
     """The pack in the chest, computers, power parts, fans, the head's contents. The makers' sizes, but where `note` says assumed."""
     block("pack, chest middle", "torso", (-60.5 - END, -59, 1352), (1, 0, 2), 14, -END)
@@ -521,10 +556,7 @@ def boxes():
     box("network switch", T, "box", (130, -22.5, 1312), (148, 22.5, 1357), note=A)       # joins the OBC and the Jetson, so that one line goes up to the head (Plone, 2026-12-26)
     box("CAN bridges, chest", T, "box", (128.5, -90.5, 1303), (153.5, -35.5, 1371), note=A)
     box("compute module and carrier", T, "box", (-64, -46, 1414.5), (44, 46, 1469.5), note=A)
-    box("power board, front", T, "box", (36, -60, 1292), (85, -1.5, 1344), note=A)
-    box("power board, front, left", T, "box", (36, 28.5, 1292), (85, 60, 1344), note=A)
-    box("power board, front, behind the cables", T, "box", (36, -1.5, 1292), (60, 28.5, 1344), note=A)       # cut out before it, where the waist's cables come up
-    box("power board, rear", T, "box", (-60, -60, 1292), (-37, 60, 1344), note=A)
+    power_board()
     for s in (1, -1):
         # 15 mm behind the power board, 11 behind the chest's floor: 10 nearer, they shut four fifths of the fan's ring (hardware/electrical 6p)
         box("fan, upper back %+d" % s, T, "fan", (-100, min(s * 2, s * 82), 1276), (-75, max(s * 2, s * 82), 1356), typ="fan 80 x 80 x 25")
@@ -567,7 +599,7 @@ def boxes():
         for k, z in (("lower", 1298), ("upper", 1318)):
             box("monitor, %s, strip, %s" % (n, k), T, "box", (x + 3, -60.9, z), (x + 3.8, -52, z + 6), note=A)
         box("monitor, %s, plug" % n, T, "box", (x + 3, -48, 1326), (x + 7, -40, 1334), note=A)
-    box("monitors' foot", T, "plate", (-34.5, -60.8, 1292.5), (35.5, -37.5, 1296), note=A)
+    box("monitors' foot", T, "plate", (-32.4, -60.8, 1292.5), (35.5, -37.5, 1296), note=A)
     box("partition between the two air paths", T, "duct", (-101, -64, 1356.8), (-69.5, 64, 1359.2))
     antennas()
     harness()
@@ -686,7 +718,7 @@ def air(b, where="trunk", step=3.0):
     ext = {z: x for g, z, _, _, _, x in outline(b)[1] if g == where}
     lo, hi, flow = AIR[where]
     out = []
-    for z in range(lo, hi, 4):                       # close enough together not to step over a plate
+    for z in sorted({*range(lo, hi, 4), *([1319] if where == "trunk" else [])}):       # close enough together not to step over a plate, but the front power board
         x0, x1, y0, y1 = ext[min(ext, key=lambda k: abs(k - z))]
         across, deep = between(CONCEPT[where], z)
         cy = 0.0 if where == "trunk" else (y0 + y1) / 2
@@ -890,11 +922,11 @@ def touching(a, b):
         return True
     if a["cat"] == b["cat"] == "harness" and a["link"] == b["link"]:       # one row, in pieces
         return True
-    if any(na.startswith(k) and nb.startswith(k) for k in ("fuse, chest", "fuse, thigh", "monitor")):       # a fuse bolted to its carrier, the monitors on their board
+    if any(na.startswith(k) and nb.startswith(k) for k in ("fuse, chest", "fuse, thigh", "monitor", "power board")):       # a fuse bolted to its carrier, the monitors on their board, what the power board carries
         return True
     x, y = (na, nb) if na.startswith("harness, chest string's") else (nb, na)
     if x.startswith("harness, chest string's"):       # it ends at the fuse, the pack and the board, and passes the side plate through its hole
-        if y.startswith("fuse, chest") or y in ("power board, front", "chest side plate -1") or ("strap" in x or "link" in x) and y.startswith(("pack, chest", "power board, rear")):
+        if y.startswith("fuse, chest") or y == "chest side plate -1" or y.startswith("power board, front, plus lead") or ("strap" in x or "link" in x) and y.startswith(("pack, chest", "power board, rear")):
             return True
     if a["cat"] == b["cat"] == "antenna" or na.startswith("current sensor") and nb.startswith("current sensor") or {na, nb} == {"hip yaw lock", "hip bridge"}:       # the bridge is bored through for the module, and so for its lock
         return True

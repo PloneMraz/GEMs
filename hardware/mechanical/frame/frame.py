@@ -522,6 +522,15 @@ def boxes():
     box("fuse, chest, lower blade", T, "box", (89.1, -98, 1270.2), (101.9, -96, 1285.2), **S)
     box("fuse, chest, carrier", T, "plate", (86.5, -96, 1268), (104.5, -91, 1328), note=A)
     box("fuse, chest, carrier's foot", T, "plate", (104.5, -96, 1272), (118, -91, 1294), note=A)
+    # seven bought monitors of current and voltage, on end beside trunk yaw's module, on one printed holder (Plone, 2026-12-26)
+    S = dict(typ="CAN-L4-BM")
+    for i, n in enumerate(["waist plus %d" % k for k in (1, 2, 3)] + ["waist minus %d" % k for k in (1, 2, 3)] + ["behind the contactor"]):
+        x = -32.5 + 10 * i
+        box("monitor, " + n, T, "box", (x, -59.5, 1296), (x + 3, -37.5, 1326), **S)
+        box("monitor, %s, solder and wires" % n, T, "box", (x + 3, -58.5, 1300), (x + 6, -38.5, 1322), note=A)
+        box("monitor, %s, plug" % n, T, "box", (x + 3, -48, 1326), (x + 7, -40, 1334), note=A)
+    box("monitors' holder", T, "plate", (-34.5, -59.5, 1292.5), (35.5, -37.5, 1296), note=A)
+    box("monitors' holder, wall", T, "plate", (-34.5, -64, 1292.5), (35.5, -59.5, 1310), note=A)
     box("partition between the two air paths", T, "duct", (-101, -64, 1356.8), (-69.5, 64, 1359.2))
     antennas()
     harness()
@@ -843,7 +852,7 @@ def touching(a, b):
         return True
     if a["cat"] == b["cat"] == "harness" and a["link"] == b["link"]:       # one row, in pieces
         return True
-    if any(na.startswith(k) and nb.startswith(k) for k in ("fuse, chest", "fuse, thigh")):       # a fuse bolted to its carrier
+    if any(na.startswith(k) and nb.startswith(k) for k in ("fuse, chest", "fuse, thigh", "monitor")):       # a fuse bolted to its carrier, the monitors on their holder
         return True
     x, y = (na, nb) if na.startswith("harness, chest string's") else (nb, na)
     if x.startswith("harness, chest string's"):       # it ends at the fuse, the pack and the board, and passes the side plate through its hole

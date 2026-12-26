@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-26T01:41:51Z",
+    "timestamp": "2026-12-26T02:55:38Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -241,7 +241,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/frame.py",
       "name": "hardware/mechanical/frame/frame.py",
-      "version": "sha256:2555f01e4014",
+      "version": "sha256:42f8b7f5d550",
       "description": "GEMs-v0's frame: parts, joints, clearances and loads",
       "supplier": {
         "name": "Plone Mraz"
@@ -256,7 +256,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2555f01e4014f6d50b721de76b17e5018e7ba584a3d08afd196e6d11a4d3e7ef"
+          "content": "42f8b7f5d550abfd5036a9d8a9ecdc711a37e5389d40c60ba376e6b40ced743f"
         }
       ],
       "scope": "excluded",
@@ -451,7 +451,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:358bf7851573",
+      "version": "sha256:668f4279c7ff",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -466,7 +466,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "358bf785157333b9d5df6d0f9a8c383b2f887f97da521f1072ca9e833c8a91ac"
+          "content": "668f4279c7ff7360fcc782b6974efbd6fa953f3148cae1a3966030d4142ac5a1"
         }
       ],
       "scope": "excluded",

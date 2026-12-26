@@ -1,0 +1,32 @@
+{
+ "open": {
+  "thumb_cmc_yaw": 0.0,
+  "thumb_cmc_pitch": 0.0,
+  "index_mcp_pitch": 0.0,
+  "middle_mcp_pitch": 0.0,
+  "ring_mcp_pitch": 0.0,
+  "pinky_mcp_pitch": 0.0
+ },
+ "fist": {
+  "thumb_cmc_yaw": 1.251,
+  "thumb_cmc_pitch": 0.448,
+  "index_mcp_pitch": 1.6,
+  "middle_mcp_pitch": 1.6,
+  "ring_mcp_pitch": 1.6,
+  "pinky_mcp_pitch": 1.6
+ },
+ "handle": {
+  "thumb_cmc_yaw": 1.25,
+  "thumb_cmc_pitch": 0.31,
+  "index_mcp_pitch": 1.256,
+  "middle_mcp_pitch": 1.273,
+  "ring_mcp_pitch": 1.248,
+  "pinky_mcp_pitch": 1.22
+ },
+ "handle_radius_m": 0.016,
+ "handle_centre_in_left_hand_link_m": [
+  -0.0016,
+  -0.0309,
+  -0.1062
+ ]
+}

@@ -701,15 +701,6 @@
         <color rgba="0.809 0.827 0.849 1"/>
       </material>
     </visual>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="meshes/frame/l_hand-hand.stl"/>
-      </geometry>
-      <material name="hand">
-        <color rgba="0.767 0.780 0.798 1"/>
-      </material>
-    </visual>
     <collision>
       <origin xyz="0 0 -0.1055" rpy="0 0 0"/>
       <geometry>
@@ -1409,15 +1400,6 @@
         <color rgba="0.809 0.827 0.849 1"/>
       </material>
     </visual>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="meshes/frame/r_hand-hand.stl"/>
-      </geometry>
-      <material name="hand">
-        <color rgba="0.767 0.780 0.798 1"/>
-      </material>
-    </visual>
     <collision>
       <origin xyz="0 0 -0.1055" rpy="0 0 0"/>
       <geometry>
@@ -2077,5 +2059,995 @@
     <axis xyz="1 0 0"/>
     <limit lower="-0.5200" upper="0.7900" effort="200.0" velocity="8.0"/>
     <mimic joint="r_hip_roll" multiplier="-1" offset="0"/>
+  </joint>
+  <link name="lh_hand_base_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_hand_base_link-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_hand_base_link-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_hand_base_link-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_hand_base_link-grey.stl"/>
+      </geometry>
+      <material name="hand_grey">
+        <color rgba="0.400 0.416 0.431 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="lh_hand_base_link_mount" type="fixed">
+    <parent link="l_hand"/>
+    <child link="lh_hand_base_link"/>
+    <origin xyz="0 0 -0.034" rpy="3.141593 0.000000 -1.570796"/>
+  </joint>
+  <link name="lh_thumb_metacarpals_base2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_thumb_metacarpals_base2-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_thumb_metacarpals_base2-grey.stl"/>
+      </geometry>
+      <material name="hand_grey">
+        <color rgba="0.400 0.416 0.431 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="lh_thumb_cmc_yaw" type="revolute">
+    <parent link="lh_hand_base_link"/>
+    <child link="lh_thumb_metacarpals_base2"/>
+    <origin xyz="0.010457 -0.022975 0.030794" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="0.0" upper="1.36" effort="3.0" velocity="1.00"/>
+  </joint>
+  <link name="lh_thumb_metacarpals">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_thumb_metacarpals-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_thumb_metacarpals-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_thumb_metacarpals-grey.stl"/>
+      </geometry>
+      <material name="hand_grey">
+        <color rgba="0.400 0.416 0.431 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="lh_thumb_cmc_pitch" type="revolute">
+    <parent link="lh_thumb_metacarpals_base2"/>
+    <child link="lh_thumb_metacarpals"/>
+    <origin xyz="0.0061649 -0.010678 -0.004891" rpy="1.152900 -0.000000 0.523600"/>
+    <axis xyz="-1 0 0"/>
+    <limit lower="0.0" upper="0.58" effort="3.5" velocity="1.00"/>
+  </joint>
+  <link name="lh_thumb_distal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_thumb_distal-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_thumb_distal-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_thumb_distal-grey.stl"/>
+      </geometry>
+      <material name="hand_grey">
+        <color rgba="0.400 0.416 0.431 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="lh_thumb_ip" type="revolute">
+    <parent link="lh_thumb_metacarpals"/>
+    <child link="lh_thumb_distal"/>
+    <origin xyz="0 0.0037776 0.045368" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="-1 0 0"/>
+    <limit lower="0.0" upper="1.08" effort="0.0" velocity="1.86"/>
+    <mimic joint="lh_thumb_cmc_pitch" multiplier="1.86" offset="0"/>
+  </joint>
+  <link name="lh_index_proximal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_proximal-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_proximal-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_proximal-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="lh_index_mcp_pitch" type="revolute">
+    <parent link="lh_hand_base_link"/>
+    <child link="lh_index_proximal"/>
+    <origin xyz="0.0024758 -0.02419 0.098779" rpy="0.052360 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="1.6" effort="2.7" velocity="1.00"/>
+  </joint>
+  <link name="lh_index_distal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_distal-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_distal-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_distal-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="lh_index_dip" type="revolute">
+    <parent link="lh_index_proximal"/>
+    <child link="lh_index_distal"/>
+    <origin xyz="-0.0052516 -0 0.036625" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="1.43" effort="0.0" velocity="0.89"/>
+    <mimic joint="lh_index_mcp_pitch" multiplier="0.89" offset="0"/>
+  </joint>
+  <link name="lh_middle_proximal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_proximal-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_proximal-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_proximal-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="lh_middle_mcp_pitch" type="revolute">
+    <parent link="lh_hand_base_link"/>
+    <child link="lh_middle_proximal"/>
+    <origin xyz="0.00052576 -0.00634 0.1027" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="1.6" effort="2.7" velocity="1.00"/>
+  </joint>
+  <link name="lh_middle_distal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_distal-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_distal-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_distal-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="lh_middle_dip" type="revolute">
+    <parent link="lh_middle_proximal"/>
+    <child link="lh_middle_distal"/>
+    <origin xyz="-0.0052516 -0 0.036625" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="1.43" effort="0.0" velocity="0.89"/>
+    <mimic joint="lh_middle_mcp_pitch" multiplier="0.89" offset="0"/>
+  </joint>
+  <link name="lh_ring_proximal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_proximal-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_proximal-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_proximal-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="lh_ring_mcp_pitch" type="revolute">
+    <parent link="lh_hand_base_link"/>
+    <child link="lh_ring_proximal"/>
+    <origin xyz="0.0010258 0.011135 0.098767" rpy="-0.052360 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="1.6" effort="2.7" velocity="1.00"/>
+  </joint>
+  <link name="lh_ring_distal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_distal-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_distal-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_distal-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="lh_ring_dip" type="revolute">
+    <parent link="lh_ring_proximal"/>
+    <child link="lh_ring_distal"/>
+    <origin xyz="-0.0052516 -0 0.036625" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="1.43" effort="0.0" velocity="0.89"/>
+    <mimic joint="lh_ring_mcp_pitch" multiplier="0.89" offset="0"/>
+  </joint>
+  <link name="lh_pinky_proximal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_proximal-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_proximal-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_proximal-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="lh_pinky_mcp_pitch" type="revolute">
+    <parent link="lh_hand_base_link"/>
+    <child link="lh_pinky_proximal"/>
+    <origin xyz="0.0024758 0.028372 0.092741" rpy="-0.087266 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="1.6" effort="2.7" velocity="1.00"/>
+  </joint>
+  <link name="lh_pinky_distal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_distal-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_distal-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/lh_finger_distal-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="lh_pinky_dip" type="revolute">
+    <parent link="lh_pinky_proximal"/>
+    <child link="lh_pinky_distal"/>
+    <origin xyz="-0.0052516 -0 0.036625" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="1.43" effort="0.0" velocity="0.89"/>
+    <mimic joint="lh_pinky_mcp_pitch" multiplier="0.89" offset="0"/>
+  </joint>
+  <link name="rh_hand_base_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_hand_base_link-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_hand_base_link-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_hand_base_link-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_hand_base_link-grey.stl"/>
+      </geometry>
+      <material name="hand_grey">
+        <color rgba="0.400 0.416 0.431 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="rh_hand_base_link_mount" type="fixed">
+    <parent link="r_hand"/>
+    <child link="rh_hand_base_link"/>
+    <origin xyz="0 0 -0.034" rpy="3.141593 0.000000 1.570796"/>
+  </joint>
+  <link name="rh_thumb_metacarpals_base2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_thumb_metacarpals_base2-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_thumb_metacarpals_base2-grey.stl"/>
+      </geometry>
+      <material name="hand_grey">
+        <color rgba="0.400 0.416 0.431 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="rh_thumb_cmc_yaw" type="revolute">
+    <parent link="rh_hand_base_link"/>
+    <child link="rh_thumb_metacarpals_base2"/>
+    <origin xyz="0.010457 0.022975 0.030794" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0 0 -1"/>
+    <limit lower="0" upper="1.36" effort="3.0" velocity="1.00"/>
+  </joint>
+  <link name="rh_thumb_metacarpals">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_thumb_metacarpals-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_thumb_metacarpals-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_thumb_metacarpals-grey.stl"/>
+      </geometry>
+      <material name="hand_grey">
+        <color rgba="0.400 0.416 0.431 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="rh_thumb_cmc_pitch" type="revolute">
+    <parent link="rh_thumb_metacarpals_base2"/>
+    <child link="rh_thumb_metacarpals"/>
+    <origin xyz="0.0061649 0.010678 -0.004891" rpy="-1.152900 -0.000000 -0.523600"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0" upper="0.58" effort="3.5" velocity="1.00"/>
+  </joint>
+  <link name="rh_thumb_distal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_thumb_distal-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_thumb_distal-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_thumb_distal-grey.stl"/>
+      </geometry>
+      <material name="hand_grey">
+        <color rgba="0.400 0.416 0.431 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="rh_thumb_ip" type="revolute">
+    <parent link="rh_thumb_metacarpals"/>
+    <child link="rh_thumb_distal"/>
+    <origin xyz="0 -0.0037776 0.045368" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0" upper="1.08" effort="0.0" velocity="1.86"/>
+    <mimic joint="rh_thumb_cmc_pitch" multiplier="1.86" offset="0"/>
+  </joint>
+  <link name="rh_index_proximal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_proximal-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_proximal-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_proximal-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="rh_index_mcp_pitch" type="revolute">
+    <parent link="rh_hand_base_link"/>
+    <child link="rh_index_proximal"/>
+    <origin xyz="0.0024758 0.02419 0.098779" rpy="-0.052360 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.60" effort="2.7" velocity="1.00"/>
+  </joint>
+  <link name="rh_index_distal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_distal-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_distal-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_distal-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="rh_index_dip" type="revolute">
+    <parent link="rh_index_proximal"/>
+    <child link="rh_index_distal"/>
+    <origin xyz="-0.0052516 0 0.036625" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.43" effort="0.0" velocity="0.89"/>
+    <mimic joint="rh_index_mcp_pitch" multiplier="0.89" offset="0"/>
+  </joint>
+  <link name="rh_middle_proximal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_proximal-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_proximal-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_proximal-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="rh_middle_mcp_pitch" type="revolute">
+    <parent link="rh_hand_base_link"/>
+    <child link="rh_middle_proximal"/>
+    <origin xyz="0.00052576 0.00634 0.1027" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.60" effort="2.7" velocity="1.00"/>
+  </joint>
+  <link name="rh_middle_distal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_distal-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_distal-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_distal-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="rh_middle_dip" type="revolute">
+    <parent link="rh_middle_proximal"/>
+    <child link="rh_middle_distal"/>
+    <origin xyz="-0.0052516 0 0.036625" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.43" effort="0.0" velocity="0.89"/>
+    <mimic joint="rh_middle_mcp_pitch" multiplier="0.89" offset="0"/>
+  </joint>
+  <link name="rh_ring_proximal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_proximal-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_proximal-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_proximal-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="rh_ring_mcp_pitch" type="revolute">
+    <parent link="rh_hand_base_link"/>
+    <child link="rh_ring_proximal"/>
+    <origin xyz="0.0010258 -0.011135 0.098767" rpy="0.052360 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.60" effort="2.7" velocity="1.00"/>
+  </joint>
+  <link name="rh_ring_distal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_distal-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_distal-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_distal-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="rh_ring_dip" type="revolute">
+    <parent link="rh_ring_proximal"/>
+    <child link="rh_ring_distal"/>
+    <origin xyz="-0.0052516 0 0.036625" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.43" effort="0.0" velocity="0.89"/>
+    <mimic joint="rh_ring_mcp_pitch" multiplier="0.89" offset="0"/>
+  </joint>
+  <link name="rh_pinky_proximal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_proximal-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_proximal-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_proximal-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="rh_pinky_mcp_pitch" type="revolute">
+    <parent link="rh_hand_base_link"/>
+    <child link="rh_pinky_proximal"/>
+    <origin xyz="0.0024758 -0.028372 0.092741" rpy="0.087266 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.60" effort="2.7" velocity="1.00"/>
+  </joint>
+  <link name="rh_pinky_distal">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.0010"/>
+      <inertia ixx="0.000001" iyy="0.000001" izz="0.000001" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_distal-black.stl"/>
+      </geometry>
+      <material name="hand_black">
+        <color rgba="0.110 0.114 0.125 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_distal-blue.stl"/>
+      </geometry>
+      <material name="hand_blue">
+        <color rgba="0.231 0.337 0.529 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/hand/rh_finger_distal-dark.stl"/>
+      </geometry>
+      <material name="hand_dark">
+        <color rgba="0.188 0.200 0.216 1"/>
+      </material>
+    </visual>
+  </link>
+  <joint name="rh_pinky_dip" type="revolute">
+    <parent link="rh_pinky_proximal"/>
+    <child link="rh_pinky_distal"/>
+    <origin xyz="-0.0052516 0 0.036625" rpy="0.000000 0.000000 0.000000"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.43" effort="0.0" velocity="0.89"/>
+    <mimic joint="rh_pinky_mcp_pitch" multiplier="0.89" offset="0"/>
   </joint>
 </robot>

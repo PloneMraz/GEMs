@@ -7,7 +7,9 @@ A URDF of the GEMs body, generated from the declared kinematic configuration, at
 | [`generate_urdf.py`](generate_urdf.py) | The generator, and the audit that holds the model to the declaration |
 | `gems.urdf` | Generated output — 32 links, 31 joints, all actuated, one box or cylinder for each segment. Do not hand-edit |
 | [`generate_looks.py`](generate_looks.py) | Dresses the same body in the shapes it is drawn with: [the two looks](#two-looks-without-the-shell-and-with-it). Needs numpy |
-| `gems-frame.urdf`, `meshes/frame/` | Generated output — the body without its shell, every part of [the frame](../mechanical/frame/README.md) in its place. Do not hand-edit |
+| `gems-frame.urdf`, `meshes/frame/` | Generated output — the body without its shell, every part of [the frame](../mechanical/frame/README.md) in its place, and hands whose fingers move. Do not hand-edit |
+| [`meshes/hand/`](meshes/hand/README.md) | The Linker Hand O6's own shape, its maker's work under Apache-2.0, made light by [`reduce_hand.py`](reduce_hand.py) |
+| `hand-shapes.json` | The hand's joint angles open, as a fist and round a 32 mm handle, written by [`hands.py --shapes`](../simulation/hands.py) |
 
 ```bash
 python3 hardware/sim-model/generate_urdf.py            # write gems.urdf
@@ -24,11 +26,12 @@ Python 3; `generate_urdf.py` needs the standard library only.
 
 | File | Shows | State |
 |---|---|---|
-| `gems-frame.urdf` | The body without its shell: the 1,364 solids of [`gems-frame.step`](../mechanical/frame/gems-frame.step), coloured by kind, turning with the joints | here |
+| `gems-frame.urdf` | The body without its shell: the solids of [`gems-frame.step`](../mechanical/frame/gems-frame.step), coloured by kind, turning with the joints; the two boxes that stand for the hands there are the hands themselves here | here |
 | `gems-shell.urdf` | The body in its shell | waits for the shell ([plan M-8, ID-2 and ID-7](../../plan/PLAN.md)) |
 
 The body underneath is the same: joints, limits, masses and collision shapes are those of `gems.urdf`, and the script checks it. It also puts all 31 joints in 40 random postures and compares where every part stands with [`frame.py`](../mechanical/frame/frame.py).
 
+- **The hands have fingers.** Each is the Linker Hand O6 in its [maker's shape](meshes/hand/README.md), on the joints of its [maker's model](../simulation/hand/README.md): six driven joints a hand, so 43 in all, and five more that follow them through `<mimic>`. `hands.py --check` compares where every finger part stands with the simulation. In `hand-shapes.json`, the fist and the hand round a handle are where the fingers came to rest in the simulation. They show the hand's shape; what it can hold is on the [simulation's page](../simulation/README.md#how-it-holds-things).
 - **Ten joints more, none of them driven.** The cranks and rods of hip roll and ankle pitch are links of one gram that follow their joint through `<mimic>`. A program that ignores `<mimic>` leaves them standing still or loose; use `gems.urdf` there.
 - **Cables do not bend.** Each piece moves with the link it is fixed to, in the shape it has standing.
 - **Meshes** are STL in metres, one file for each link and kind of part, named by a path relative to the URDF. Keep `meshes/` beside it. Modules are their envelopes, and plates and brackets illustration, as in the frame.
@@ -90,4 +93,4 @@ Impact, precise torque prediction, energy per step, or any claim about stability
 
 **The root is `pelvis`,** floating. Attach it to a world frame in whatever simulator you use; the model does not assume one.
 
-**Hands are one rigid link each**, a box of the length and width of GEMs-v0's hand held open, without its thumb ([kinematics §1.2](../kinematics.md#12-hands-and-why-they-are-counted-apart)). The fingers are left to the [maker's own model](https://github.com/linker-bot/linker-sim-assets), so the file carries the core 31 DOF.
+**Hands are one rigid link each**, a box of the length and width of GEMs-v0's hand held open, without its thumb ([kinematics §1.2](../kinematics.md#12-hands-and-why-they-are-counted-apart)). The fingers are left to the [maker's own model](https://github.com/linker-bot/linker-sim-assets), so `gems.urdf` carries the core 31 DOF; `gems-frame.urdf` has them, [to look at](#two-looks-without-the-shell-and-with-it).

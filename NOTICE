@@ -11,4 +11,6 @@ and documentation under CC-BY-4.0. See LICENSE.md.
 hardware/simulation/hand/ holds the simulation model of the Linker Hand O6,
 from https://github.com/linker-bot/linker-sim-assets (commit 139eb74),
 Copyright 2026 Linkerbot (Beijing) Technology Co., Ltd., under Apache-2.0,
-changed as hardware/simulation/hand/README.md says.
+changed as hardware/simulation/hand/README.md says; and
+hardware/sim-model/meshes/hand/ holds its visual meshes, from the same
+source, reduced as the README.md there says.

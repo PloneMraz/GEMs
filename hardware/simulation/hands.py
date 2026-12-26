@@ -5,15 +5,19 @@ GEMs-v0's hands in the simulated world: two Linker Hand O6 (spec 02.6, plan
 D-6), on their maker's model in hand/, each finger driven by a motor through a
 worm gear that holds with no torque.
 
-    python3 hardware/simulation/hands.py         # one hand by itself: what it holds
+    python3 hardware/simulation/hands.py            # one hand by itself: what it holds
+    python3 hardware/simulation/hands.py --shapes   # write ../sim-model/hand-shapes.json: the hand open, as a fist, round a handle
+    python3 hardware/simulation/hands.py --check    # the same angles again, and the hands of gems-frame.urdf where this file has them
 
 The motor is the maker's "geared-shaft-v2" (docs/asset-reference.md of
 linker-bot/linker-sim-assets), with two changes. How hard it closes comes from
 the hand's manual: 70 N for the five fingers together. And the motor's own drag
 sets how fast a finger runs, not how hard it presses once it stands still.
 """
+import json
 import math
 import pathlib
+import sys
 
 import mujoco
 import numpy as np
@@ -212,7 +216,101 @@ def bench(radius, way, most=600.0, mu=FRICTION, share=SHARE):
     return load, grip, 1000 * float(np.linalg.norm(x0 - x1))
 
 
-if __name__ == "__main__":
+def shape(radius=None):
+    """The left hand closed on a bar, held still in the palm and then let go, or on nothing: the six
+    motors' joints, rad, and the bar's centre from the hand's face, m. With nothing in it the fingers
+    stop at one another and at the palm, which they do not feel elsewhere in this file."""
+    spec = mujoco.MjSpec()
+    spec.option.timestep, spec.option.integrator = 0.001, mujoco.mjtIntegrator.mjINT_IMPLICITFAST
+    spec.option.cone, spec.option.impratio, spec.option.gravity = mujoco.mjtCone.mjCONE_ELLIPTIC, 10, [0, 0, 0]
+    attach(spec, None, "l", 0.0)
+    if radius:
+        at = np.array([0, -(FACE + radius), -0.078])
+        b = spec.worldbody.add_body(name="bar", pos=at)
+        b.add_freejoint()
+        b.add_geom(type=mujoco.mjtGeom.mjGEOM_CYLINDER, size=[radius, 0.10, 0], quat=[math.sqrt(0.5), 0, math.sqrt(0.5), 0], mass=0.3,
+                   friction=[FRICTION, 0.005, 0.0001], condim=4, contype=1, conaffinity=2)
+    else:
+        for g in spec.geoms:
+            g.contype = g.conaffinity = 1
+    m = spec.compile()
+    d, hand = mujoco.MjData(m), Hand(m, "l")
+    hand.open(d)
+    if radius:
+        bar, free = m.body("bar").id, m.dof_damping[-6:].copy()
+        m.dof_damping[-6:] = [40, 40, 40, 0.1, 0.1, 0.1]
+    for k in range(round(1000 * SETTLED)):
+        t = k * 0.001
+        hand.close(t / 2.0)
+        hand.step(d, 0.001)
+        if radius:
+            d.xfrc_applied[bar] = 0
+            if t < HELD:
+                turn = np.zeros(3)
+                mujoco.mju_quat2Vel(turn, d.xquat[bar], 1.0)
+                d.xfrc_applied[bar] = [*(2000 * (at - d.xpos[bar])), *(-5 * turn)]
+            elif k == round(HELD * 1000):
+                m.dof_damping[-6:] = free
+        mujoco.mj_step(m, d)
+    return d.qpos[hand.q].copy(), d.xpos[bar].copy() if radius else None
+
+
+def shapes():
+    """The hand's shapes to look at, for the URDF without the shell: angles by joint, the same on both sides."""
+    names = "thumb_cmc_yaw", "thumb_cmc_pitch", "index_mcp_pitch", "middle_mcp_pitch", "ring_mcp_pitch", "pinky_mcp_pitch"
+
+    def named(q):
+        return {n: round(max(float(v), 0.0), 3) for n, v in zip(names, q)}
+    q, bar = shape(BAR)
+    out = {"open": named(np.zeros(6)), "fist": named(shape()[0]), "handle": named(q),
+           "handle_radius_m": BAR, "handle_centre_in_left_hand_link_m": [round(float(v), 4) for v in bar - [0, 0, MOUNT]]}
+    return json.dumps(out, indent=1) + "\n"
+
+
+def drawn():
+    """How far any part of the two hands of gems-frame.urdf stands from where `attach` puts it, mm, over random shapes of the hand."""
+    look = mujoco.MjSpec.from_file(str(HERE.parent / "sim-model" / "gems-frame.urdf"))
+    look.compiler.fusestatic = False
+    seen = look.compile()
+    a, worst, rng = mujoco.MjData(seen), 0.0, np.random.default_rng(1)
+    for side in "lr":
+        spec = mujoco.MjSpec()
+        spec.worldbody.add_body(name="wrist", mass=1, inertia=[1, 1, 1])
+        attach(spec, "wrist", side, MOUNT)
+        m = spec.compile()
+        d = mujoco.MjData(m)
+        for _ in range(50):
+            for j in range(m.njnt):
+                if m.jnt(j).name.endswith(("cmc_yaw", "cmc_pitch", "mcp_pitch")):
+                    d.qpos[m.jnt_qposadr[j]] = rng.uniform(*m.jnt_range[j])
+            for e in range(m.neq):
+                d.qpos[m.jnt_qposadr[m.eq_obj1id[e]]] = m.eq_data[e, 1] * d.qpos[m.jnt_qposadr[m.eq_obj2id[e]]]
+            for j in range(m.njnt):
+                a.qpos[seen.joint(m.jnt(j).name[2:]).qposadr] = d.qpos[m.jnt_qposadr[j]]
+            mujoco.mj_kinematics(m, d)
+            mujoco.mj_kinematics(seen, a)
+            wrist = a.body(side + "_hand")
+            W = wrist.xmat.reshape(3, 3)
+            for b in range(m.nbody):
+                if "h_" in m.body(b).name:
+                    p = a.body(m.body(b).name[2:])
+                    here = W.T @ np.c_[p.xpos - wrist.xpos, p.xmat.reshape(3, 3)]
+                    worst = max(worst, np.abs(here - np.c_[d.xpos[b], d.xmat[b].reshape(3, 3)]).max() * 1000)
+    return worst
+
+
+if __name__ == "__main__" and {"--shapes", "--check"} & set(sys.argv):
+    at, new, bad = HERE.parent / "sim-model" / "hand-shapes.json", shapes(), False
+    if "--check" in sys.argv:
+        off = drawn()
+        same = at.exists() and at.read_text(encoding="utf-8") == new
+        print("hand-shapes.json %s\nthe hands of gems-frame.urdf: %.3f mm off this file's, at most 0.05: %s" % ("ok" if same else "is out of date - run hands.py --shapes", off, "ok" if off <= 0.05 else "MISMATCH"))
+        bad = not same or off > 0.05
+    else:
+        at.write_text(new, encoding="utf-8")
+        print("Wrote %s\n%s" % (at.name, new))
+    sys.exit(int(bad))
+elif __name__ == "__main__":
     from concurrent.futures import ProcessPoolExecutor
     bars = (0.0125, 0.016, 0.02, 0.025, 0.03)
     with ProcessPoolExecutor(4) as pool:

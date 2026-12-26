@@ -19,12 +19,20 @@ the link's own axes. The cranks and rods that drive the hips' roll and the
 ankles' pitch are links of a gram here, on joints that follow their master
 through <mimic>: a crank turns with its joint, and a rod turns back on the crank
 by as much, so it moves without turning. The loops of cable keep the shape they
-have in the standing body. Needs numpy.
+have in the standing body.
+
+The hands are the maker's own shape, the Linker Hand O6 (Apache-2.0, made light by
+reduce_hand.py into meshes/hand/), on the joints of its maker's model, placed as
+../simulation/hands.py attaches it: six driven joints a hand, and five more that
+follow them. Their links weigh a gram each, since the hand's mass is in the hand's
+link already. hand-shapes.json holds the hand's angles open, as a fist and round a
+handle, by the simulation. Needs numpy.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import pathlib
 import struct
@@ -49,11 +57,15 @@ LINK.update({k: k + "_link" for k in ("hip_roll", "hip_pitch", "wrist_yaw", "wri
 KINDS = {
     "module": (("module",), (.10, .115, .135)), "structure": (("plate",), (.62, .65, .69)), "bearing": (("bearing",), (.85, .87, .90)),
     "linkage": (("rod", "crank"), (.80, .42, .10)), "lock": (("lock",), (.72, .10, .08)), "pack": (("pack",), (.90, .55, .10)),
-    "board": (("box",), (.05, .32, .24)), "hand": (("hand",), (.55, .57, .60)), "fan": (("fan",), (.16, .30, .60)), "sensor": (("sensor",), (.45, .12, .40)),
+    "board": (("box",), (.05, .32, .24)), "fan": (("fan",), (.16, .30, .60)), "sensor": (("sensor",), (.45, .12, .40)),
     "antenna": (("antenna",), (.90, .75, .10)), "duct": (("duct",), (.35, .60, .75)), "cable": (("harness", "loop"), (.03, .03, .03)),
     "tray": (("tray",), (.55, .72, .82)), "pad": (("pad",), (.10, .50, .28)),
 }
 KIND = {c: k for k, (cats, _) in KINDS.items() for c in cats}
+HAND = HERE.parent / "simulation" / "hand"                # the maker's model of the O6
+MOUNT = 0.034                                            # m, the hand's face below the wrist's roll axis, as in ../simulation/hands.py
+TIPS = {"thumb_cmc_yaw": 3.0, "thumb_cmc_pitch": 3.5}    # Nm, of the fingertips' force by the hand's manual, as there; a finger 2.7
+HAND_COLOURS = {"blue": (59, 86, 135), "black": (28, 29, 32), "dark": (48, 51, 55), "grey": (102, 106, 110)}      # the maker's palette, sRGB
 srgb = lambda v: 12.92 * v if v <= .0031308 else 1.055 * v ** (1 / 2.4) - .055
 
 
@@ -110,7 +122,7 @@ def frame_parts():
     body = fr.Body()
     out = []
     for p, (c, r), d in zip(body.parts, body.at({}), body.data):
-        if p.get("end"):
+        if p.get("end") or p["name"] == "hand":          # the hand's envelope: the hand itself is there instead
             continue
         s = d[2]
         if p["cat"] == "module":                         # the envelope, from end to end, as generate_frame.py has it
@@ -156,6 +168,48 @@ def linkages(robot):
             follow(p + r, p + "hip_crank_link", flip(fr.RODS[r][4]), p + "hip_roll", -1)
 
 
+def rpy(w, x, y, z):
+    """A quaternion as the URDF's roll, pitch, yaw."""
+    return math.atan2(2 * (w * x + y * z), 1 - 2 * (x * x + y * y)), math.asin(max(-1, min(1, 2 * (w * y - z * x)))), math.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z))
+
+
+def hand(robot, side):
+    """The O6 on one wrist, with its maker's names, joints and limits."""
+    model = ET.parse(HAND / ("o6_%s.xml" % {"l": "left", "r": "right"}[side])).getroot()
+    part = json.loads((HERE / "meshes" / "hand" / "parts.json").read_text(encoding="utf-8"))
+    ratio = {}
+    for e in model.find("equality").findall("joint"):    # joint1 = ratio x joint2
+        c = [float(v) for v in e.get("polycoef").split()]
+        assert not any(c[:1] + c[2:]), e.get("joint1")
+        ratio[e.get("joint1")] = (e.get("joint2"), c[1])
+
+    def hang(b, parent, xyz, turn):
+        name, j = b.get("name"), b.find("joint")
+        gu.add_dummy(robot, name)
+        link = robot.findall("link")[-1]
+        for colour, file in part[name].items():
+            v = ET.SubElement(link, "visual")
+            ET.SubElement(v, "origin", xyz="0 0 0", rpy="0 0 0")
+            ET.SubElement(ET.SubElement(v, "geometry"), "mesh", filename="meshes/hand/" + file)
+            ET.SubElement(ET.SubElement(v, "material", name="hand_" + colour), "color", rgba="%.3f %.3f %.3f 1" % tuple(c / 255 for c in HAND_COLOURS[colour]))
+        out = ET.SubElement(robot, "joint", name=name + "_mount" if j is None else j.get("name"), type="fixed" if j is None else "revolute")
+        ET.SubElement(out, "parent", link=parent)
+        ET.SubElement(out, "child", link=name)
+        ET.SubElement(out, "origin", xyz=xyz, rpy="%.6f %.6f %.6f" % tuple(v + 0.0 for v in turn))
+        if j is not None:
+            ET.SubElement(out, "axis", xyz="%d %d %d" % tuple(float(v) for v in j.get("axis").split()))
+            lo, hi = j.get("range").split()
+            master, k = ratio.get(j.get("name"), (None, 1.0))
+            ET.SubElement(out, "limit", lower=lo, upper=hi, effort="%.1f" % (0 if master else TIPS.get(j.get("name")[3:], 2.7)), velocity="%.2f" % k)
+            if master:
+                ET.SubElement(out, "mimic", joint=master, multiplier="%g" % k, offset="0")
+        for c in b.findall("body"):
+            hang(c, name, c.get("pos"), rpy(*(float(v) for v in c.get("quat").split())))
+
+    # fingers down, the palm toward the body
+    hang(model.find("worldbody").find("body"), side + "_hand", "0 0 %g" % -MOUNT, (math.pi, 0, -math.pi / 2 if side == "l" else math.pi / 2))
+
+
 def poses(robot, q):
     """Link -> 4x4 in metres, the pelvis at the origin; q in radians by the driven joints' names."""
     out = {"pelvis": np.eye(4)}
@@ -163,7 +217,10 @@ def poses(robot, q):
         m = j.find("mimic")
         a = q.get(j.get("name"), 0.0) if m is None else float(m.get("multiplier")) * q.get(m.get("joint"), 0.0)
         t = np.eye(4)
-        t[:3, :3] = gu._rot([float(v) for v in j.find("axis").get("xyz").split()], a)
+        for axis, turn in zip(np.eye(3)[::-1], [float(v) for v in j.find("origin").get("rpy").split()][::-1]):
+            t[:3, :3] = t[:3, :3] @ np.array(gu._rot([float(v) for v in axis], turn))
+        if a:
+            t[:3, :3] = t[:3, :3] @ np.array(gu._rot([float(v) for v in j.find("axis").get("xyz").split()], a))
         t[:3, 3] = gu._xyz(j.find("origin"))
         out[j.find("child").get("link")] = out[j.find("parent").get("link")] @ t
     return out
@@ -184,7 +241,7 @@ def dress(look, parts):
     group = {}
     for p, t in parts:
         o = zero[urdf_link(p)][:3, 3]
-        group.setdefault((urdf_link(p), KIND["hand" if p["name"] == "hand" else p["cat"]]), []).append((t - (0, 0, BASE)) * MM - o)
+        group.setdefault((urdf_link(p), KIND[p["cat"]]), []).append((t - (0, 0, BASE)) * MM - o)
     files = {}
     for link in robot.findall("link"):
         for v in link.findall("visual"):
@@ -202,6 +259,8 @@ def dress(look, parts):
             ET.SubElement(m, "color", rgba="%.3f %.3f %.3f 1" % tuple(map(srgb, KINDS[k][1])))
             link.insert(at, v)
             at += 1
+    for side in "lr":
+        hand(robot, side)
     return robot, files
 
 
@@ -219,8 +278,13 @@ def audit(robot, files, body, parts):
     bare = lambda r: {e.get("name"): [ET.tostring(c) for c in e if c.tag != "visual"] for e in r if e.tag in ("link", "joint")}
     a, b = bare(plain), bare(robot)
     driven = [j for j in robot.findall("joint") if j.find("mimic") is None]
-    out = [("driven joints", len(driven), 31, len(driven) == 31), ("same body as gems.urdf", all(b.get(k) == v for k, v in a.items()), True, all(b.get(k) == v for k, v in a.items())),
-           ("solids", len(parts), 1364, len(parts) == 1364)]
+    fingers = [j for j in driven if j.get("name")[1:3] == "h_" and j.get("type") == "revolute"]
+    driven = [j for j in driven if j.get("type") == "revolute" and j not in fingers]
+    out = [("driven joints of the body", len(driven), 31, len(driven) == 31), ("and of the two hands", len(fingers), 12, len(fingers) == 12), ("same body as gems.urdf", all(b.get(k) == v for k, v in a.items()), True, all(b.get(k) == v for k, v in a.items())),
+           ("solids besides the hands", len(parts), 1362, len(parts) == 1362)]
+    shown = {m.get("filename") for m in robot.iter("mesh")} - set(files)
+    kept = {"meshes/hand/" + f.name for f in (HERE / "meshes" / "hand").glob("*.stl")}
+    out.append(("the hands' own files", len(kept), len(shown), shown == kept))
     n = sum(len(t) for t in files.values())
     out.append(("triangles in the files", n, sum(len(t) for _, t in parts), n == sum(len(t) for _, t in parts)))
     bad = sum(volume(t - t.mean((0, 1))) <= 0 for _, t in parts)

@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-26T07:45:22Z",
+    "timestamp": "2026-12-26T08:11:07Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -479,10 +479,10 @@
     },
     {
       "type": "application",
-      "bom-ref": "hardware/sim-model/generate_looks.py",
-      "name": "hardware/sim-model/generate_looks.py",
-      "version": "sha256:fa37c21f7044",
-      "description": "URDF of GEMs-v0 with the frame's parts as meshes",
+      "bom-ref": "hardware/sim-model/reduce_hand.py",
+      "name": "hardware/sim-model/reduce_hand.py",
+      "version": "sha256:0bdebcbb7808",
+      "description": "The bought hand's shape made light enough to show",
       "supplier": {
         "name": "Plone Mraz"
       },
@@ -496,7 +496,37 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "fa37c21f70442d7f6eb3101311148a762ad78e54454315793d6c8a799222999d"
+          "content": "0bdebcbb7808502b2d6c0907ba1cffd876359458f3d5f2941dc17064c06b08b2"
+        }
+      ],
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "gems:role",
+          "value": "design-tool"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "hardware/sim-model/generate_looks.py",
+      "name": "hardware/sim-model/generate_looks.py",
+      "version": "sha256:ad5afd40e595",
+      "description": "URDF of GEMs-v0 with the frame's parts and the hands as meshes",
+      "supplier": {
+        "name": "Plone Mraz"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ad5afd40e5956e0e8c6735148cea259a380c715e333bb30e4ac0caf146db7449"
         }
       ],
       "scope": "excluded",
@@ -541,7 +571,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:c40fa72e2f2f",
+      "version": "sha256:80d2c6171eac",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -556,7 +586,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c40fa72e2f2f66a4929f13cb69ddb065836ea0c90c7c8c0208746cb1d67d321b"
+          "content": "80d2c6171eac40d10e393875a786d9ac59e67a93b436cd71412677812495f76a"
         }
       ],
       "scope": "excluded",
@@ -631,6 +661,7 @@
         "scripts/gems_budget.py",
         "protocol/assess.py",
         "hardware/sim-model/generate_urdf.py",
+        "hardware/sim-model/reduce_hand.py",
         "hardware/sim-model/generate_looks.py",
         "hardware/mechanical/skeleton/generate_skeleton.py",
         "hardware/bom/build_bom.py",
@@ -749,6 +780,12 @@
       "ref": "hardware/sim-model/generate_urdf.py",
       "dependsOn": [
         "hardware/electrical/actuator_sizing.py",
+        "cpython"
+      ]
+    },
+    {
+      "ref": "hardware/sim-model/reduce_hand.py",
+      "dependsOn": [
         "cpython"
       ]
     },

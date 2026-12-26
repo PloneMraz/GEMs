@@ -1,0 +1,122 @@
+{
+ "lh_hand_base_link": {
+  "black": "lh_hand_base_link-black.stl",
+  "blue": "lh_hand_base_link-blue.stl",
+  "dark": "lh_hand_base_link-dark.stl",
+  "grey": "lh_hand_base_link-grey.stl"
+ },
+ "lh_index_distal": {
+  "black": "lh_finger_distal-black.stl",
+  "blue": "lh_finger_distal-blue.stl",
+  "dark": "lh_finger_distal-dark.stl"
+ },
+ "lh_index_proximal": {
+  "black": "lh_finger_proximal-black.stl",
+  "blue": "lh_finger_proximal-blue.stl",
+  "dark": "lh_finger_proximal-dark.stl"
+ },
+ "lh_middle_distal": {
+  "black": "lh_finger_distal-black.stl",
+  "blue": "lh_finger_distal-blue.stl",
+  "dark": "lh_finger_distal-dark.stl"
+ },
+ "lh_middle_proximal": {
+  "black": "lh_finger_proximal-black.stl",
+  "blue": "lh_finger_proximal-blue.stl",
+  "dark": "lh_finger_proximal-dark.stl"
+ },
+ "lh_pinky_distal": {
+  "black": "lh_finger_distal-black.stl",
+  "blue": "lh_finger_distal-blue.stl",
+  "dark": "lh_finger_distal-dark.stl"
+ },
+ "lh_pinky_proximal": {
+  "black": "lh_finger_proximal-black.stl",
+  "blue": "lh_finger_proximal-blue.stl",
+  "dark": "lh_finger_proximal-dark.stl"
+ },
+ "lh_ring_distal": {
+  "black": "lh_finger_distal-black.stl",
+  "blue": "lh_finger_distal-blue.stl",
+  "dark": "lh_finger_distal-dark.stl"
+ },
+ "lh_ring_proximal": {
+  "black": "lh_finger_proximal-black.stl",
+  "blue": "lh_finger_proximal-blue.stl",
+  "dark": "lh_finger_proximal-dark.stl"
+ },
+ "lh_thumb_distal": {
+  "black": "lh_thumb_distal-black.stl",
+  "blue": "lh_thumb_distal-blue.stl",
+  "grey": "lh_thumb_distal-grey.stl"
+ },
+ "lh_thumb_metacarpals": {
+  "blue": "lh_thumb_metacarpals-blue.stl",
+  "dark": "lh_thumb_metacarpals-dark.stl",
+  "grey": "lh_thumb_metacarpals-grey.stl"
+ },
+ "lh_thumb_metacarpals_base2": {
+  "dark": "lh_thumb_metacarpals_base2-dark.stl",
+  "grey": "lh_thumb_metacarpals_base2-grey.stl"
+ },
+ "rh_hand_base_link": {
+  "black": "rh_hand_base_link-black.stl",
+  "blue": "rh_hand_base_link-blue.stl",
+  "dark": "rh_hand_base_link-dark.stl",
+  "grey": "rh_hand_base_link-grey.stl"
+ },
+ "rh_index_distal": {
+  "black": "rh_finger_distal-black.stl",
+  "blue": "rh_finger_distal-blue.stl",
+  "dark": "rh_finger_distal-dark.stl"
+ },
+ "rh_index_proximal": {
+  "black": "rh_finger_proximal-black.stl",
+  "blue": "rh_finger_proximal-blue.stl",
+  "dark": "rh_finger_proximal-dark.stl"
+ },
+ "rh_middle_distal": {
+  "black": "rh_finger_distal-black.stl",
+  "blue": "rh_finger_distal-blue.stl",
+  "dark": "rh_finger_distal-dark.stl"
+ },
+ "rh_middle_proximal": {
+  "black": "rh_finger_proximal-black.stl",
+  "blue": "rh_finger_proximal-blue.stl",
+  "dark": "rh_finger_proximal-dark.stl"
+ },
+ "rh_pinky_distal": {
+  "black": "rh_finger_distal-black.stl",
+  "blue": "rh_finger_distal-blue.stl",
+  "dark": "rh_finger_distal-dark.stl"
+ },
+ "rh_pinky_proximal": {
+  "black": "rh_finger_proximal-black.stl",
+  "blue": "rh_finger_proximal-blue.stl",
+  "dark": "rh_finger_proximal-dark.stl"
+ },
+ "rh_ring_distal": {
+  "black": "rh_finger_distal-black.stl",
+  "blue": "rh_finger_distal-blue.stl",
+  "dark": "rh_finger_distal-dark.stl"
+ },
+ "rh_ring_proximal": {
+  "black": "rh_finger_proximal-black.stl",
+  "blue": "rh_finger_proximal-blue.stl",
+  "dark": "rh_finger_proximal-dark.stl"
+ },
+ "rh_thumb_distal": {
+  "black": "rh_thumb_distal-black.stl",
+  "blue": "rh_thumb_distal-blue.stl",
+  "grey": "rh_thumb_distal-grey.stl"
+ },
+ "rh_thumb_metacarpals": {
+  "blue": "rh_thumb_metacarpals-blue.stl",
+  "dark": "rh_thumb_metacarpals-dark.stl",
+  "grey": "rh_thumb_metacarpals-grey.stl"
+ },
+ "rh_thumb_metacarpals_base2": {
+  "dark": "rh_thumb_metacarpals_base2-dark.stl",
+  "grey": "rh_thumb_metacarpals_base2-grey.stl"
+ }
+}

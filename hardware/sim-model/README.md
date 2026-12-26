@@ -5,15 +5,33 @@ A URDF of the GEMs body, generated from the declared kinematic configuration, at
 | File | Contents |
 |---|---|
 | [`generate_urdf.py`](generate_urdf.py) | The generator, and the audit that holds the model to the declaration |
-| `gems.urdf` | Generated output — 32 links, 31 joints, all actuated. Do not hand-edit |
+| `gems.urdf` | Generated output — 32 links, 31 joints, all actuated, one box or cylinder for each segment. Do not hand-edit |
+| [`generate_looks.py`](generate_looks.py) | Dresses the same body in the shapes it is drawn with: [the two looks](#two-looks-without-the-shell-and-with-it). Needs numpy |
+| `gems-frame.urdf`, `meshes/frame/` | Generated output — the body without its shell, every part of [the frame](../mechanical/frame/README.md) in its place. Do not hand-edit |
 
 ```bash
 python3 hardware/sim-model/generate_urdf.py            # write gems.urdf
 python3 hardware/sim-model/generate_urdf.py --check    # audit only
 python3 hardware/sim-model/generate_urdf.py --mass 82.4 --out X.urdf   # the same body at another mass
+python3 hardware/sim-model/generate_looks.py           # write gems-frame.urdf and its meshes; --check compares only
 ```
 
-Python 3, standard library only.
+Python 3; `generate_urdf.py` needs the standard library only.
+
+## Two looks: without the shell and with it
+
+`gems.urdf` is made to be computed with, and draws each segment as one block. To look at, Plone asked for two more (2026-12-26):
+
+| File | Shows | State |
+|---|---|---|
+| `gems-frame.urdf` | The body without its shell: the 1,364 solids of [`gems-frame.step`](../mechanical/frame/gems-frame.step), coloured by kind, turning with the joints | here |
+| `gems-shell.urdf` | The body in its shell | waits for the shell ([plan M-8, ID-2 and ID-7](../../plan/PLAN.md)) |
+
+The body underneath is the same: joints, limits, masses and collision shapes are those of `gems.urdf`, and the script checks it. It also puts all 31 joints in 40 random postures and compares where every part stands with [`frame.py`](../mechanical/frame/frame.py).
+
+- **Ten joints more, none of them driven.** The cranks and rods of hip roll and ankle pitch are links of one gram that follow their joint through `<mimic>`. A program that ignores `<mimic>` leaves them standing still or loose; use `gems.urdf` there.
+- **Cables do not bend.** Each piece moves with the link it is fixed to, in the shape it has standing.
+- **Meshes** are STL in metres, one file for each link and kind of part, named by a path relative to the URDF. Keep `meshes/` beside it. Modules are their envelopes, and plates and brackets illustration, as in the frame.
 
 ## Generated, not written
 

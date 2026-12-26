@@ -44,7 +44,7 @@ BUNDLES = {
     "leg, to the thigh": (C, P4, S5, C),                     # motors and the thigh's string; 24 V and the locks; four lines of CAN: two of the joints, the foot's, the thigh's BMS
     "leg, past the knee": (C, P2, S5),
     "leg, to the foot": (S5, C),
-    "arm": (M3, M2, W),                                      # motors; the hand's 24 V; two lines of CAN, a pair each, where three are asked: the hand would share the wrist's (hardware/electrical 5; Plone, 2026-12-26); the arm has no locks
+    "arm": (M3, M2, W),                                      # motors; the hand's 24 V; two lines of CAN, a pair each: roll, yaw and elbow; the wrist and the hand (hardware/electrical 5; Plone, 2026-12-26); the arm has no locks
     "wrist": (W, W, W, W),                                   # sixteen thin cores: six for the last two motors, six for the hand's 24 V, a pair of CAN for each
     "wrist, to the hand": (W, W),                            # the hand's eight
     "waist, inner row": (C, S5, T, P15, P15),                # two rows of five through trunk roll and trunk pitch (waist.py); three power cables in all, three of CAN,

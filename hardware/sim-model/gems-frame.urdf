@@ -398,15 +398,6 @@
         <color rgba="0.955 0.881 0.349 1"/>
       </material>
     </visual>
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry>
-        <mesh filename="meshes/frame/head-cable.stl"/>
-      </geometry>
-      <material name="cable">
-        <color rgba="0.190 0.190 0.190 1"/>
-      </material>
-    </visual>
     <collision>
       <origin xyz="0.0310 0 0.0520" rpy="0 0 0"/>
       <geometry>

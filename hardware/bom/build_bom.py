@@ -213,7 +213,7 @@ UPG_PARENTS = {"GEM-18080", "GEM-18090"}
 
 # Parts only one version has, among those listed in tables below.
 ONLY_V1 = {"GEM-13020", "GEM-13021", "GEM-13022", "GEM-13023", "GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13310", "GEM-13320", "GEM-13340", "GEM-13350", "GEM-40050", "GEM-50040"}
-ONLY_V0 = {"GEM-19050", "GEM-13122", "GEM-13157", "GEM-13158", "GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155", "GEM-13156",
+ONLY_V0 = {"GEM-19050", "GEM-13262", "GEM-13122", "GEM-13157", "GEM-13158", "GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155", "GEM-13156",
            "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13171", "GEM-13180", "GEM-13190", "GEM-13311",
            "GEM-13312", "GEM-13313", "GEM-13314"}
 
@@ -487,11 +487,13 @@ def build(version="v0"):
     b.use(torso, compute)
     for pn, d, cat, lvl, ref, req, n in [
         ("GEM-13210", "Edge AI module", "OTS", "L2", "hardware/electrical 4", "40-130 W, 128 GB", ""),
-        ("GEM-13220", "Edge module carrier board", "OTS", "L1", "plan D-13, E-5", "12 V; the head's interface board, two USB 3, three network ports",
+        ("GEM-13220", "Edge module carrier board", "OTS", "L1", "plan D-13, E-5", "12 V; the head's interface board, " + ("two USB 3, " if v1 else "") + "three network ports",
          "92 x 108 mm; its place and cooling in the torso not drawn"),
-        ("GEM-13221", "USB breakout board of the carrier", "OTS", "L1", "plan D-13, E-5", "the carrier's second USB 3 port on a standard plug", ""),
+        ("GEM-13221", "USB breakout board of the carrier", "OTS", "L1", "plan D-13, E-5", "the carrier's second USB 3 port on a standard plug", "" if v1 else "spare since 2026-12-26: the head's two USB devices are on the real-time computer"),
         ("GEM-13230", "Real-time computer, EtherCAT master", "OTS", "L0", "spec 07.2; firmware/README",
          "balance 500 Hz, reflex 10 ms", "D-3, 2026-12-24: Linux with a real-time kernel. OPEN: its latency, measured under load on this board"),
+        ("GEM-13262", "Network switch, chest", "OTS", "L1", "plan D-13; hardware/electrical 3", "gigabit, three ports at least; from 12 V; at most 45 x 45 x 18 mm",
+         "joins the OBC and the edge module, so that one line crosses the neck (Plone, 2026-12-26). OPEN: a candidate only; its mass and height not known"),
         ("GEM-13270", "CAN to EtherCAT bridge", "OTS", "L0", "plan D-13, E-3; hardware/electrical 5", "six modules at 1 kHz, three to a CAN channel",
          "its latency counts in the 4.0 ms command stage" + ("" if v1 else ". OPEN: trunk roll's SEmotor module, whose bus is not known")),
         ("GEM-13240", "Audit log storage, 2 TB", "OTS", "L1", "spec 07.6", "~1600 h full tier; keeps what it was given when power fails", "in the real-time computer's M.2 slot; that it fits under the board not checked"),
@@ -503,7 +505,7 @@ def build(version="v0"):
         ("GEM-13261", "Carrier board of the OBC", "OTS", "L0", "spec 07.5; plan D-13", "two network ports; " + ("12 V" if v1 else "5 V; 68 x 55 mm, in the chest's left form"),
          "mass not found"),
     ]:
-        if pn in ONLY_V1 and not v1:
+        if pn in (ONLY_V0 if v1 else ONLY_V1):
             continue
         m, mb_ = SOURCED_MASS.get(pn, ("", ""))
         b.use(compute, b.part(pn, d, cat, "BUY" if cat == "OTS" else "MAKE", level=lvl,
@@ -720,7 +722,7 @@ def build(version="v0"):
         b.use(harness, b.part(pn, d, "CABLE", "MAKE", uom="SET", level="L0",
                               ref="hardware/electrical 5",
                               notes="" if v1 or pn not in ("GEM-19010", "GEM-19030") else
-                              "gauges and rows: hardware/electrical 6q, hardware/mechanical/frame/wires.py; the waist's way: waist.py; lengths and connectors IMPL"))
+                              "gauges and rows: hardware/electrical 6q, hardware/mechanical/frame/wires.py; the waist's way: waist.py, the neck's: neck.py; lengths and connectors IMPL"))
     if not v1:
         b.use(harness, b.part("GEM-19060", "Cable tray set, waist", "MFG", "MAKE", uom="SET", level="L0", ref="plan D-23, E-12",
                               notes="shelves, ceilings and walls between the layers of cables that roll at trunk yaw (hardware/mechanical/frame/waist.py); "

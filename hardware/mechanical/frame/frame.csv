@@ -36,16 +36,25 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "chest side plate -1",middle,torso,plate,"",0.0,-66.5,1380.0,120.0 x 5.0 x 194.0
 "chest floor, tongue",middle,torso,plate,"",104.0,-63.0,1280.0,28.0 x 12.0 x 6.0
 "chest floor, tongue's end",middle,torso,plate,"",111.3,-80.0,1280.0,13.4 x 22.0 x 6.0
-"chest top plate",middle,torso,plate,"",8.5,0.0,1474.0,107.0 x 138.0 x 6.0
+"chest top plate",middle,torso,plate,"",11.8,0.0,1474.0,100.5 x 91.0 x 6.0
+"chest top plate, side +1, behind the slot",middle,torso,plate,"",-31.0,57.2,1474.0,28.0 x 23.5 x 6.0
+"chest top plate, side +1, before the slot",middle,torso,plate,"",43.5,57.2,1474.0,37.0 x 23.5 x 6.0
+"chest top plate, side +1, beside the slot",middle,torso,plate,"",4.0,64.5,1474.0,42.0 x 9.0 x 6.0
+"chest top plate, side +1, beside the notch",middle,torso,plate,"",-41.8,28.8,1474.0,6.5 x 33.5 x 6.0
+"chest top plate, side -1, behind the slot",middle,torso,plate,"",-28.8,-57.2,1474.0,32.5 x 23.5 x 6.0
+"chest top plate, side -1, before the slot",middle,torso,plate,"",46.5,-57.2,1474.0,31.0 x 23.5 x 6.0
+"chest top plate, side -1, beside the slot",middle,torso,plate,"",9.2,-64.5,1474.0,43.5 x 9.0 x 6.0
+"chest top plate, side -1, beside the notch",middle,torso,plate,"",-41.8,-28.8,1474.0,6.5 x 33.5 x 6.0
 "chest yaw bridge",middle,torso,plate,"",0.0,0.0,1348.0,120.0 x 128.0 x 4.0
 "neck yaw",middle,torso,module,"EC-A3814-H14-107",0.0,0.0,1518.2,53.0 dia x 78.5
 "neck sleeve",middle,torso,plate,"",0.0,0.0,1506.0,60.0 dia x 58.0
 "neck hub",middle,neck,plate,"",0.0,0.0,1560.2,36.0 dia x 3.5
 "neck pitch",middle,neck,module,"EC-A3814-H14-107",0.0,0.0,1590.0,53.0 dia x 78.5
-"neck cradle",middle,neck,plate,"",0.0,-6.5,1560.8,32.0 x 77.0 x 3.5
-"neck cradle, end",middle,neck,plate,"",0.0,-42.5,1581.0,32.0 x 5.0 x 38.0
+"neck cradle",middle,neck,plate,"",0.0,-3.8,1560.8,32.0 x 71.5 x 3.5
+"neck cradle, corner",middle,neck,plate,"",0.0,-40.7,1562.0,32.0 x 7.0 x 3.5
+"neck cradle, end",middle,neck,plate,"",0.0,-42.0,1582.0,32.0 x 4.0 x 36.0
 "head arm",middle,head,plate,"",0.0,42.5,1604.0,36.0 x 5.0 x 52.0
-"head floor",middle,head,plate,"",20.0,0.0,1627.5,160.0 x 124.0 x 5.0
+"head floor",middle,head,plate,"",20.0,0.0,1627.5,160.0 x 104.0 x 5.0
 "hip rear bearing",each,pelvis,bearing,"6005",-79.0,90.0,918.0,55.0 dia x 12.0
 "hip front bearing",each,pelvis,bearing,"6005",79.0,90.0,918.0,55.0 dia x 12.0
 "hip rear bracket",each,pelvis,plate,"",-79.0,89.2,955.5,12.0 x 38.0 x 75.0
@@ -196,6 +205,7 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "pack, chest side -1",middle,torso,pack,"5 SA03 cells",8.8,-92.5,1305.5,153.6 x 46.0 x 60.0
 "BMS",middle,torso,box,"Orion Jr 2",107.0,0.0,1334.0,38.0 x 181.0 x 102.0
 "OBC and carrier",middle,torso,box,"CM5-DUAL-ETH-MINI",141.0,63.0,1337.0,25.0 x 55.0 x 68.0
+"network switch",middle,torso,box,"assumed size",139.0,0.0,1334.5,18.0 x 45.0 x 45.0
 "CAN bridges, chest",middle,torso,box,"assumed size",141.0,-63.0,1337.0,25.0 x 55.0 x 68.0
 "compute module and carrier",middle,torso,box,"assumed size",-10.0,0.0,1442.0,108.0 x 92.0 x 55.0
 "power board, front",middle,torso,box,"assumed size",60.5,-30.8,1318.0,49.0 x 58.5 x 52.0
@@ -278,8 +288,6 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "antenna, Wi-Fi 4",middle,head,antenna,"FXP523",-41.9,29.5,1598.0,20.0 x 0.4 x 19.8
 "harness, foot",each,foot,harness,"assumed size",74.0,126.0,33.0,8.0 dia x 48.0
 "harness, chest",middle,torso,harness,"assumed size",0.0,45.0,1318.0,16.0 dia x 48.0
-"harness, neck",middle,torso,harness,"assumed size",0.0,37.0,1507.5,10.0 dia x 51.0
-"harness, head",middle,head,harness,"assumed size",-36.0,0.0,1604.0,10.0 dia x 32.0
 "harness, splice box in the forearm",each,forearm,harness,"assumed size",-30.0,174.5,1073.3,18.0 x 24.0 x 16.0
 "harness, pelvis left, cable 1, 1",middle,pelvis,harness,"",42.8,36.3,999.2,5.5 dia x 10.3
 "harness, pelvis left, cable 1, 2",middle,pelvis,harness,"",33.0,35.7,1000.7,5.5 dia x 9.8
@@ -1001,6 +1009,97 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "loop, trunk yaw, cable 10, 15",middle,waist_pitch,loop,"CF98-02-04",50.7,79.5,1251.0,5.5 dia x 20.0
 "loop, trunk yaw, cable 10, 16",middle,waist_pitch,loop,"CF98-02-04",66.2,67.1,1251.0,5.5 dia x 20.0
 "loop, trunk yaw, cable 10, 17",middle,waist_pitch,loop,"CF98-02-04",74.5,58.6,1251.0,5.5 dia x 3.8
+"loop, neck, 12 and 24 V, 1",middle,torso,loop,"CF9-07-04",-19.3,56.2,1448.5,6.0 dia x 18.5
+"loop, neck, 12 and 24 V, 2",middle,torso,loop,"CF9-07-04",-9.0,52.7,1469.8,6.0 dia x 29.7
+"loop, neck, 12 and 24 V, 3",middle,torso,loop,"CF9-07-04",5.7,45.4,1496.8,6.0 dia x 33.4
+"loop, neck, 12 and 24 V, 4",middle,torso,loop,"CF9-07-04",17.1,40.1,1519.4,6.0 dia x 18.5
+"loop, neck, 12 and 24 V, 5",middle,torso,loop,"CF9-07-04",22.3,38.8,1537.0,6.0 dia x 18.5
+"loop, neck, 12 and 24 V, 6",middle,torso,loop,"CF9-07-04",24.2,40.2,1553.4,6.0 dia x 14.8
+"loop, neck, 12 and 24 V, 7",middle,torso,loop,"CF9-07-04",22.7,44.3,1569.3,6.0 dia x 18.5
+"loop, neck, 12 and 24 V, 8",middle,torso,loop,"CF9-07-04",16.8,50.9,1587.5,6.0 dia x 22.2
+"loop, neck, 12 and 24 V, 9",middle,torso,loop,"CF9-07-04",7.1,56.5,1606.6,6.0 dia x 22.2
+"loop, neck, 12 and 24 V, 10",middle,torso,loop,"CF9-07-04",-2.3,58.4,1624.5,6.0 dia x 18.5
+"loop, neck, 12 and 24 V, 11",middle,torso,loop,"CF9-07-04",-7.3,58.3,1636.5,6.0 dia x 7.4
+"loop, neck, network, 1",middle,torso,loop,"RM205-SBX-AWG30-4P",-4.2,58.2,1448.9,5.7 dia x 18.4
+"loop, neck, network, 2",middle,torso,loop,"RM205-SBX-AWG30-4P",0.7,53.2,1467.8,5.7 dia x 22.1
+"loop, neck, network, 3",middle,torso,loop,"RM205-SBX-AWG30-4P",12.0,44.2,1493.4,5.7 dia x 36.8
+"loop, neck, network, 4",middle,torso,loop,"RM205-SBX-AWG30-4P",23.3,37.0,1517.5,5.7 dia x 18.4
+"loop, neck, network, 5",middle,torso,loop,"RM205-SBX-AWG30-4P",28.8,35.2,1534.8,5.7 dia x 18.4
+"loop, neck, network, 6",middle,torso,loop,"RM205-SBX-AWG30-4P",31.2,36.4,1552.8,5.7 dia x 18.4
+"loop, neck, network, 7",middle,torso,loop,"RM205-SBX-AWG30-4P",30.0,40.2,1570.7,5.7 dia x 18.4
+"loop, neck, network, 8",middle,torso,loop,"RM205-SBX-AWG30-4P",24.5,46.2,1589.0,5.7 dia x 22.1
+"loop, neck, network, 9",middle,torso,loop,"RM205-SBX-AWG30-4P",13.5,53.7,1611.1,5.7 dia x 29.5
+"loop, neck, network, 10",middle,torso,loop,"RM205-SBX-AWG30-4P",2.7,58.6,1631.7,5.7 dia x 18.4
+"loop, neck, stop button, 1",middle,torso,loop,"RM205-AWG28-4C",0.0,53.4,1449.1,3.8 dia x 18.6
+"loop, neck, stop button, 2",middle,torso,loop,"RM205-AWG28-4C",6.0,50.4,1468.3,3.8 dia x 22.3
+"loop, neck, stop button, 3",middle,torso,loop,"RM205-AWG28-4C",19.8,42.1,1495.5,3.8 dia x 41.0
+"loop, neck, stop button, 4",middle,torso,loop,"RM205-AWG28-4C",32.5,34.1,1521.2,3.8 dia x 18.6
+"loop, neck, stop button, 5",middle,torso,loop,"RM205-AWG28-4C",37.2,32.0,1538.9,3.8 dia x 18.6
+"loop, neck, stop button, 6",middle,torso,loop,"RM205-AWG28-4C",38.4,32.8,1557.3,3.8 dia x 18.6
+"loop, neck, stop button, 7",middle,torso,loop,"RM205-AWG28-4C",36.0,36.6,1575.2,3.8 dia x 18.6
+"loop, neck, stop button, 8",middle,torso,loop,"RM205-AWG28-4C",29.5,43.2,1593.3,3.8 dia x 22.4
+"loop, neck, stop button, 9",middle,torso,loop,"RM205-AWG28-4C",17.7,52.2,1614.7,3.8 dia x 29.8
+"loop, neck, stop button, 10",middle,torso,loop,"RM205-AWG28-4C",7.2,58.4,1633.4,3.8 dia x 14.9
+"loop, neck, mobile antenna 1, 1",middle,torso,loop,"antenna coax",-10.3,50.2,1448.8,1.4 dia x 18.2
+"loop, neck, mobile antenna 1, 2",middle,torso,loop,"antenna coax",-4.9,48.8,1466.0,1.4 dia x 18.2
+"loop, neck, mobile antenna 1, 3",middle,torso,loop,"antenna coax",3.0,45.1,1483.9,1.4 dia x 21.8
+"loop, neck, mobile antenna 1, 4",middle,torso,loop,"antenna coax",10.9,38.5,1505.1,1.4 dia x 25.4
+"loop, neck, mobile antenna 1, 5",middle,torso,loop,"antenna coax",16.5,33.9,1525.6,1.4 dia x 18.2
+"loop, neck, mobile antenna 1, 6",middle,torso,loop,"antenna coax",19.7,33.8,1543.3,1.4 dia x 18.2
+"loop, neck, mobile antenna 1, 7",middle,torso,loop,"antenna coax",21.2,36.9,1561.1,1.4 dia x 18.2
+"loop, neck, mobile antenna 1, 8",middle,torso,loop,"antenna coax",20.7,42.7,1578.2,1.4 dia x 18.2
+"loop, neck, mobile antenna 1, 9",middle,torso,loop,"antenna coax",17.8,49.1,1592.9,1.4 dia x 14.5
+"loop, neck, mobile antenna 1, 10",middle,torso,loop,"antenna coax",12.4,53.7,1605.4,1.4 dia x 14.5
+"loop, neck, mobile antenna 1, 11",middle,torso,loop,"antenna coax",6.2,55.3,1616.3,1.4 dia x 10.9
+"loop, neck, mobile antenna 1, 12",middle,torso,loop,"antenna coax",-1.5,53.2,1630.4,1.4 dia x 21.8
+"loop, neck, depth camera, 1",middle,torso,loop,"GMSL2 coax",-4.7,-55.4,1453.0,2.8 dia x 29.5
+"loop, neck, depth camera, 2",middle,torso,loop,"GMSL2 coax",11.0,-48.5,1483.6,2.8 dia x 40.6
+"loop, neck, depth camera, 3",middle,torso,loop,"GMSL2 coax",23.5,-42.2,1511.6,2.8 dia x 22.1
+"loop, neck, depth camera, 4",middle,torso,loop,"GMSL2 coax",28.2,-39.7,1531.1,2.8 dia x 18.4
+"loop, neck, depth camera, 5",middle,torso,loop,"GMSL2 coax",29.0,-39.1,1549.4,2.8 dia x 18.4
+"loop, neck, depth camera, 6",middle,torso,loop,"GMSL2 coax",26.7,-40.4,1567.6,2.8 dia x 18.5
+"loop, neck, depth camera, 7",middle,torso,loop,"GMSL2 coax",20.7,-44.0,1586.5,2.8 dia x 22.1
+"loop, neck, depth camera, 8",middle,torso,loop,"GMSL2 coax",5.1,-54.4,1618.3,2.8 dia x 51.7
+"loop, neck, EtherCAT, 1",middle,torso,loop,"RM205-SBX-AWG28-2P",-0.6,-57.6,1451.5,5.4 dia x 26.2
+"loop, neck, EtherCAT, 2",middle,torso,loop,"RM205-SBX-AWG28-2P",15.2,-48.3,1482.0,5.4 dia x 45.0
+"loop, neck, EtherCAT, 3",middle,torso,loop,"RM205-SBX-AWG28-2P",29.5,-40.1,1511.3,5.4 dia x 22.5
+"loop, neck, EtherCAT, 4",middle,torso,loop,"RM205-SBX-AWG28-2P",34.8,-37.2,1530.9,5.4 dia x 18.7
+"loop, neck, EtherCAT, 5",middle,torso,loop,"RM205-SBX-AWG28-2P",36.0,-36.9,1549.4,5.4 dia x 18.7
+"loop, neck, EtherCAT, 6",middle,torso,loop,"RM205-SBX-AWG28-2P",33.8,-38.7,1567.8,5.4 dia x 18.7
+"loop, neck, EtherCAT, 7",middle,torso,loop,"RM205-SBX-AWG28-2P",27.5,-43.0,1586.9,5.4 dia x 22.5
+"loop, neck, EtherCAT, 8",middle,torso,loop,"RM205-SBX-AWG28-2P",10.8,-54.1,1618.4,5.4 dia x 52.5
+"loop, neck, IMU, 1",middle,torso,loop,"RM205-AWG28-4C",8.0,-56.5,1450.5,3.8 dia x 22.6
+"loop, neck, IMU, 2",middle,torso,loop,"RM205-AWG28-4C",17.8,-49.9,1473.9,3.8 dia x 30.1
+"loop, neck, IMU, 3",middle,torso,loop,"RM205-AWG28-4C",30.6,-41.0,1499.6,3.8 dia x 30.1
+"loop, neck, IMU, 4",middle,torso,loop,"RM205-AWG28-4C",39.4,-34.0,1521.2,3.8 dia x 18.8
+"loop, neck, IMU, 5",middle,torso,loop,"RM205-AWG28-4C",42.7,-31.1,1539.3,3.8 dia x 18.8
+"loop, neck, IMU, 6",middle,torso,loop,"RM205-AWG28-4C",42.6,-31.1,1557.9,3.8 dia x 18.8
+"loop, neck, IMU, 7",middle,torso,loop,"RM205-AWG28-4C",39.1,-34.1,1576.0,3.8 dia x 18.8
+"loop, neck, IMU, 8",middle,torso,loop,"RM205-AWG28-4C",31.9,-40.4,1594.2,3.8 dia x 22.6
+"loop, neck, IMU, 9",middle,torso,loop,"RM205-AWG28-4C",18.8,-52.2,1618.6,3.8 dia x 37.6
+"loop, neck, IMU, 10",middle,torso,loop,"RM205-AWG28-4C",8.9,-61.1,1636.7,3.8 dia x 7.5
+"loop, neck, mobile antenna 2, 1",middle,torso,loop,"antenna coax",-12.5,-55.5,1450.2,1.4 dia x 22.1
+"loop, neck, mobile antenna 2, 2",middle,torso,loop,"antenna coax",-1.8,-53.4,1471.5,1.4 dia x 25.8
+"loop, neck, mobile antenna 2, 3",middle,torso,loop,"antenna coax",11.1,-48.7,1493.3,1.4 dia x 25.8
+"loop, neck, mobile antenna 2, 4",middle,torso,loop,"antenna coax",20.5,-43.3,1512.6,1.4 dia x 18.4
+"loop, neck, mobile antenna 2, 5",middle,torso,loop,"antenna coax",24.9,-39.7,1530.0,1.4 dia x 18.4
+"loop, neck, mobile antenna 2, 6",middle,torso,loop,"antenna coax",25.9,-38.5,1548.2,1.4 dia x 18.4
+"loop, neck, mobile antenna 2, 7",middle,torso,loop,"antenna coax",23.5,-40.5,1566.2,1.4 dia x 18.4
+"loop, neck, mobile antenna 2, 8",middle,torso,loop,"antenna coax",17.7,-45.7,1584.8,1.4 dia x 22.1
+"loop, neck, mobile antenna 2, 9",middle,torso,loop,"antenna coax",6.1,-53.1,1608.8,1.4 dia x 33.2
+"loop, neck, mobile antenna 2, 10",middle,torso,loop,"antenna coax",-4.9,-58.3,1631.5,1.4 dia x 18.5
+"loop, neck, neck pitch's motor, 1",middle,torso,loop,"CF9-05-04",-38.0,12.0,1485.6,5.5 dia x 33.5
+"loop, neck, neck pitch's motor, 2",middle,torso,loop,"CF9-05-04",-27.6,23.6,1503.2,5.5 dia x 13.8
+"loop, neck, neck pitch's motor, 3",middle,torso,loop,"CF9-05-04",-24.1,26.8,1514.8,5.5 dia x 11.8
+"loop, neck, neck pitch's motor, 4",middle,torso,loop,"CF9-05-04",-22.9,26.4,1526.4,5.5 dia x 11.8
+"loop, neck, neck pitch's motor, 5",middle,torso,loop,"CF9-05-04",-23.8,22.3,1538.3,5.5 dia x 13.8
+"loop, neck, neck pitch's motor, 6",middle,torso,loop,"CF9-05-04",-28.5,9.1,1557.2,5.5 dia x 33.5
+"loop, neck, neck pitch's CAN, 1",middle,torso,loop,"RM205-AWG28-4C",-38.9,2.7,1485.7,3.8 dia x 34.0
+"loop, neck, neck pitch's CAN, 2",middle,torso,loop,"RM205-AWG28-4C",-31.7,16.8,1503.5,3.8 dia x 13.9
+"loop, neck, neck pitch's CAN, 3",middle,torso,loop,"RM205-AWG28-4C",-29.1,20.8,1515.3,3.8 dia x 11.9
+"loop, neck, neck pitch's CAN, 4",middle,torso,loop,"RM205-AWG28-4C",-28.0,20.6,1527.0,3.8 dia x 12.0
+"loop, neck, neck pitch's CAN, 5",middle,torso,loop,"RM205-AWG28-4C",-28.3,16.2,1539.0,3.8 dia x 13.9
+"loop, neck, neck pitch's CAN, 6",middle,torso,loop,"RM205-AWG28-4C",-30.6,1.4,1557.6,3.8 dia x 34.0
 "cable tray, shelf 1, 1",middle,waist_pitch,tray,"assumed size",64.7,43.9,1183.5,7.6 x 1.4 x 11.5
 "cable tray, shelf 1, 2",middle,waist_pitch,tray,"assumed size",57.6,52.9,1183.5,7.6 x 1.4 x 11.5
 "cable tray, shelf 1, 3",middle,waist_pitch,tray,"assumed size",49.2,60.8,1183.5,7.6 x 1.4 x 11.5

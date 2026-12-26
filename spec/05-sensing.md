@@ -35,6 +35,8 @@ The chain that keeps the body upright uses the inertial unit, the encoders and t
 
 **Reading.** The reading camera's lens is 61° wide and focuses from 0.1 m. If its 4K picture keeps the sensor's full width, it gives about 8.1 pixels per millimetre at 0.4 m, so 10-point print, its small letters some 1.8 mm high, spans 14 to 15 pixels. Whether that is enough is not sourced; a closer page gives more. The distance and the smallest print are open.
 
+**Where they plug in** (Plone, 2026-12-26). The reading camera and the microphones' board are on the USB ports of the real-time computer, beside them in the head, which passes picture and sound on over the body's network; the depth camera's own line goes down to the edge module in the chest. A USB 3 cable has no way through [the neck](../hardware/mechanical/frame/README.md#the-necks-cables). What it costs the real-time loop is to be measured ([electrical §3](../hardware/electrical/README.md#gems-v0s-links-and-keys-2026-12-24-plan-d-7-and-d-16)).
+
 ## 5.4 Aggregate rate against the link
 
 All channels together are **4.2 Gbps raw, nearly all of it sight**, against a link that carries about 1 Gbps at its best ([01](01-architecture.md#link)). The least the unit must compress is therefore **4.2 : 1**, and that fills the link with nothing to spare. The working figure is **8 : 1**, about 0.5 Gbps: half of the link's best. When the link gives less, resolution goes down before any sense is dropped ([07.4](07-firmware-and-software.md#74-what-software-must-guarantee)). What 8 : 1 costs the reading picture is not measured.

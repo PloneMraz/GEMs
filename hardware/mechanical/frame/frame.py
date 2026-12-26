@@ -387,18 +387,27 @@ def trunk():
     # a tongue of the floor, under the BMS, for the foot of the chest fuse's carrier (Plone, 2026-12-26)
     box("chest floor, tongue", "torso", "plate", (90, -69, 1277), (118, -57, 1283))
     box("chest floor, tongue's end", "torso", "plate", (104.6, -91, 1277), (118, -69, 1283))
-    box("chest top plate", "torso", "plate", (-45, -69, 1471), (62, 69, 1477))
+    # its top plate, cut out in three places for the neck's cables (neck.py): a slot on each side of the compute module and a notch at the rear
+    box("chest top plate", "torso", "plate", (-38.5, -45.5, 1471), (62, 45.5, 1477))
+    for s, (a, b) in ((1, (-17, 25)), (-1, (-12.5, 31))):
+        side = lambda n, x0, x1, y0, y1: box("chest top plate, side %+d, %s" % (s, n), "torso", "plate", (x0, min(s * y0, s * y1), 1471), (x1, max(s * y0, s * y1), 1477))
+        side("behind the slot", -45, a, 45.5, 69)
+        side("before the slot", b, 62, 45.5, 69)
+        side("beside the slot", a, b, 60, 69)
+        side("beside the notch", -45, -38.5, 12, 45.5)
     box("chest yaw bridge", "torso", "plate", (-60, -64, 1346), (60, 64, 1350))
     # neck
     module("neck yaw", "torso", "EC-A3814-H14-107", 2, (0, 0, 1479 + 39.25), 1)
     tube("neck sleeve", "torso", "plate", 2, 1477, 1535, 30, 27, (0, 0))
     cyl("neck hub", "neck", "plate", 2, 1558.5, 1562, 18, (0, 0))
     module("neck pitch", "neck", "EC-A3814-H14-107", 1, (0, 0, NECK_PITCH_Z), 1)
-    box("neck cradle", "neck", "plate", (-16, -45, 1559), (16, 32, 1562.5))
-    box("neck cradle, end", "neck", "plate", (-16, -45, 1562), (16, -40, 1600))
+    # its lower outer corner cut off, where the neck's cables pass (neck.py)
+    box("neck cradle", "neck", "plate", (-16, -39.5, 1559), (16, 32, 1562.5))
+    box("neck cradle, corner", "neck", "plate", (-16, -44.2, 1560.3), (16, -37.2, 1563.8), -math.pi / 4, (0, -40.7, 1562.05))
+    box("neck cradle, end", "neck", "plate", (-16, -44, 1564), (16, -40, 1600))
     # head
     box("head arm", "head", "plate", (-18, 40, 1578), (18, 45, 1630))
-    box("head floor", "head", "plate", (-60, -62, 1625), (100, 62, 1630))
+    box("head floor", "head", "plate", (-60, -52, 1625), (100, 52, 1630))       # no wider than the real-time PC on it: the neck's cables rise past both its sides
 
 
 # -- the pack ---------------------------------------------------------------------------
@@ -421,16 +430,15 @@ def block(name, link, lo, axes, n, end, closed=True):
 # -- the harness -------------------------------------------------------------------------
 # The cables, their rows and the loops beside the joints are in wires.py, which also checks each loop through its
 # joint's travel. Drawn here: the loops at rest, and the clamped runs whose way is known or was assumed before:
-# those of the chest, the neck, the head, the forearm and the foot, 5 mm in radius or 4, stand for rows not laid out.
+# those of the chest and the foot, 8 mm in radius and 4, stand for rows not laid out. The waist's are in waist.py, the neck's in neck.py.
 RUNS = {
     "foot": ("foot", (50, 126, 33), (98, 126, 33), 4),
     "chest": ("torso", (0, 45, 1294), (0, 45, 1342), 8),
-    "neck": ("torso", (0, 37, 1482), (0, 37, 1533), 5),
-    "head": ("head", (-36, 0, 1588), (-36, 0, 1620), 5),
 }
 
 
 def harness():
+    import neck
     import waist
     import wires
     for n, (link, a, b, r) in RUNS.items():
@@ -461,6 +469,8 @@ def harness():
     for n, link, a, b, w, t, thin, loop in wires.drawn():
         add(n, link, "loop" if loop else "harness", BAR, a, b, w, t, thin=thin)
     for n, link, a, b, r, moves, typ in waist.pieces():
+        add(n, link, "loop" if moves else "harness", "rod", a, b, r, 0.0, typ=typ)
+    for n, link, a, b, r, moves, typ in neck.pieces():
         add(n, link, "loop" if moves else "harness", "rod", a, b, r, 0.0, typ=typ)
     for n, link, a, b, w, t, thin in waist.trays():
         add(n, link, "tray", BAR, a, b, w, t, thin=thin, note="assumed size")
@@ -506,6 +516,7 @@ def boxes():
     box("BMS", T, "box", (88, -90.5, 1283), (126, 90.5, 1385), typ="Orion Jr 2")
     # the chest's front has two forms, left and right, as the concept draws it, and is hollow between them (Plone, 2026-12-25)
     box("OBC and carrier", T, "box", (128.5, 35.5, 1303), (153.5, 90.5, 1371), typ="CM5-DUAL-ETH-MINI", note="68 x 55 mm; its height assumed")
+    box("network switch", T, "box", (130, -22.5, 1312), (148, 22.5, 1357), note=A)       # joins the OBC and the Jetson, so that one line goes up to the head (Plone, 2026-12-26)
     box("CAN bridges, chest", T, "box", (128.5, -90.5, 1303), (153.5, -35.5, 1371), note=A)
     box("compute module and carrier", T, "box", (-64, -46, 1414.5), (44, 46, 1469.5), note=A)
     box("power board, front", T, "box", (36, -60, 1292), (85, -1.5, 1344), note=A)
@@ -635,7 +646,8 @@ def outline(b):
         c, a = w[i]
         q = b.data[i][3] @ a.T + c
         g = "neck" if p["name"].startswith("neck") and p["link"] != "head" and "pitch" not in p["name"] and "cradle" not in p["name"] else region(p["link"])
-        pts.setdefault(g, []).append((q, np.full(len(q), i)))
+        for g in ("neck", "head") if p["name"].startswith("loop, neck") else (g,):        # the neck's cables pass both
+            pts.setdefault(g, []).append((q, np.full(len(q), i)))
     out = []
     q, n = (np.concatenate(v) for v in zip(*pts["arm"]))
     for z, c in ARM_DRAWN.items():

@@ -28,6 +28,7 @@ CABLES = {
     "CFBUS-LB-040": ("4 x 0.25, screened, 100 ohm", 7.0, 50, 7.5, 6.0, 4.0),
     "RM205-AWG28-4C": ("4 x 0.1", 3.8, 16.7, 5.0, 5.0, 5.0),      # Dyden's page, read 2026-12-25: 361 ohm/km, bends to 19 mm, 1.2 A a core at 40 C
     "RM205-SBX-AWG28-2P": ("2 x 2 x 0.1, screened", 5.4, 30.2, 5.0, 5.0, 4.0),      # the same page; bends to 27 mm; its impedance is not printed, and that it may bend tighter clamped is assumed as of igus's bus cable
+    "RM205-SBX-AWG30-4P": ("4 x 2 x 0.05, screened", 5.7, 32.5, 29 / 5.7, 29 / 5.7, 29 / 5.7),      # the same page, read 2026-12-26; bends to 29 mm; four pairs, which gigabit Ethernet needs; no impedance printed
 }
 AMPS = {0.25: 5, 0.5: 10, 0.75: 14, 1.5: 21, 2.5: 30}        # its table 1, two or three loaded cores at 30 C
 HOT, FOUR = 0.82, 0.75                                       # at 50 C; five loaded cores, taken for four
@@ -36,7 +37,8 @@ RHO, HEAT = 0.0190, 3.45                                     # copper at 50 C, o
 OHM = {"RM205-AWG28-4C": 0.361 * 1.12}                       # ohm/m, where the maker prints it: taken as at 20 C, brought to 50 C as copper
 
 # What crosses each joint, in the order the cables lie in the row
-P4, P15, P2, P7, S5, C, E, W, T = "CF9-25-04", "CF9-15-04", "CF9-15-02", "CF9-07-04", "CF9-05-04", "CF98-02-04", "CFBUS-LB-040", "RM205-AWG28-4C", "RM205-SBX-AWG28-2P"
+P4, P15, P2, P7, S5, C, W, T = "CF9-25-04", "CF9-15-04", "CF9-15-02", "CF9-07-04", "CF9-05-04", "CF98-02-04", "RM205-AWG28-4C", "RM205-SBX-AWG28-2P"
+G = "RM205-SBX-AWG30-4P"
 BUNDLES = {
     "leg, to the thigh": (C, P4, S5, C),                     # motors and the thigh's string; 24 V and the locks; four lines of CAN: two of the joints, the foot's, the thigh's BMS
     "leg, past the knee": (C, P2, S5),
@@ -44,7 +46,6 @@ BUNDLES = {
     "arm": (P7, C, C),                                       # motors and the hand's 24 V; two of CAN, the hand's among them; the arm has no locks
     "wrist": (W, W, W, W),                                   # sixteen thin cores: six for the last two motors, six for the hand's 24 V, a pair of CAN for each
     "wrist, to the hand": (W, W),                            # the hand's eight
-    "neck, one side of two": (P7, E, E, S5),                 # 12 and 24 V; the joints' EtherCAT and one network; neck pitch. The other side: cameras, sound, antennas, one network
     "waist, inner row": (C, S5, T, P15, P15),                # two rows of five through trunk roll and trunk pitch (waist.py); three power cables in all, three of CAN,
     "waist, outer row": (C, C, S5, S5, P15),                 # three for 24 and 5 V and the coils, one thin one for EtherCAT
 }
@@ -89,7 +90,7 @@ LOOPS = {
 }
 LOOPS["hip roll, right"] = {**LOOPS["hip roll"], "mirror": True}        # on the pelvis, whose parts differ from side to side; the other loops of the limbs are drawn on both
 # Joints a bundle has to cross and for which no loop was found that keeps its cables' radius, touches nothing and leaves room for the next
-OPEN = ("neck yaw and neck pitch together", "shoulder pitch", "shoulder roll")
+OPEN = ("shoulder pitch", "shoulder roll")
 WALK = {"hip_roll": (-5, 8), "hip_pitch": (-45, 35), "hip_yaw": (-5, 5), "knee": (0, 75), "ankle_pitch": (-30, 26), "ankle_roll": (-8, 8), "trunk_roll": (-10, 10),
         "trunk_pitch": (-5, 20), "shoulder_yaw": (-10, 10), "elbow": (-75, 10), "wrist_yaw": (-10, 10), "wrist_pitch": (-10, 10), "wrist_roll": (-10, 10), "shoulder_roll": (0, 20)}
 
@@ -539,7 +540,7 @@ def main():
     print("the chest string's lead: %.0f mm from lug to board, least radius %.0f of %.0f mm" % (np.linalg.norm(np.diff(x, axis=0), axis=1).sum(), r, 3 * LEAD["across"]))
     bad += r < 3 * LEAD["across"]
     print("the loops' cables alone: %.2f kg" % kg)
-    print("the waist's ten cables, through trunk yaw among the rest: waist.py")
+    print("the waist's ten cables, through trunk yaw among the rest: waist.py; the neck's ten, through both its joints: neck.py")
     print("no loop found: " + ", ".join(OPEN))
     return bad
 

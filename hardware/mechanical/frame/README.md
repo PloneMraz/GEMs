@@ -61,7 +61,7 @@ With an ENCOS module at wrist pitch and the cables laid past it, the wrist came 
 - **In each thigh:** 12 cells, a fan for the knee, and before the cells the battery management and the fuse of that string (Plone, 2026-12-25; [electrical §6q](../../electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)).
 - **In each calf:** the ankle pitch module and [its own fan](#the-parts-placed-last), before the shank and under the module.
 
-**The chest's front has two forms, left and right**, as the concept draws it, 71 mm apart and nothing between them (Plone, 2026-12-25). Before, one box 109 mm wide stood in the middle. In the left stands the OBC, on a smaller carrier: Waveshare's [CM5-DUAL-ETH-MINI](https://www.waveshare.com/cm5-dual-eth-mini.htm), 68 × 55 mm, where the one chosen first is 109 × 91.5. In the right stand the bridges of the arms and the neck, which so are nearer to their joints. Both reach 154 mm ahead of the trunk's axis, as the one box did; a rounded cover over them would reach about 165 to 169, where 151 is drawn. Nothing hot stands there: the converters stay at the back.
+**The chest's front has two forms, left and right**, as the concept draws it, 71 mm apart (Plone, 2026-12-25); in the hollow between them stands only a small network switch, 45 × 45 × 18 mm *assumed* (Plone, 2026-12-26). Before, one box 109 mm wide stood in the middle. In the left stands the OBC, on a smaller carrier: Waveshare's [CM5-DUAL-ETH-MINI](https://www.waveshare.com/cm5-dual-eth-mini.htm), 68 × 55 mm, where the one chosen first is 109 × 91.5. In the right stand the bridges of the arms and the neck, which so are nearer to their joints. Both reach 154 mm ahead of the trunk's axis, as the one box did; a rounded cover over them would reach about 165 to 169, where 151 is drawn. Nothing hot stands there: the converters stay at the back.
 
 Sizes marked *assumed* in `frame.csv` have no source: the compute module's carrier, the height of the OBC's, the real-time PC, the power board, the contactor with its relays, the bridges, the reading camera, the microphones' board, the loudspeaker.
 
@@ -96,7 +96,7 @@ Placed on 2026-12-25 at Plone's word, so that the shell is drawn round everythin
 | Antennas | Two for mobile, one across the top of the chest before and one behind, 1.47 m up, 17 and 19 mm from the nearest metal; three for Wi-Fi on one strip behind the head, 12 mm from neck pitch's module and 6 from the harness (Plone, 2026-12-25) | Taoglas's [FXUB85](https://www.taoglas.com/datasheets/FXUB85.07.0150C.pdf), 164 × 21 mm, which asks for typically 20 mm from a ground, and [FXP523](https://www.taoglas.com/datasheets/FXP523.A.07.A.001.pdf), 80 × 20. In the head, at the router's height, there is no such distance |
 | Router | In the head, above the real-time PC, its network sockets to the front and its antenna sockets to the back since 2026-12-25; before, they faced the head's sides, 25 mm from the cover | Teltonika's drawing: 130.4 mm across, 42.6 high, 95 deep and 103.4 with the sockets |
 | Battery management and fuse of each thigh's string | At the front of the thigh, before its cells, 9 mm thick and 95 across; the fuse behind it, lying across on a plate that insulates, between the two rails (Plone, 2026-12-26) | Enepaq's; Mersen's outline, 81 mm over the blades by its maker's page. 1.4 mm are left from each blade to the aluminium rail, so the rails carry a film; the film, the plate and the bolts are *assumed* |
-| Harness | On the thigh, the calf and into the hip, flat rows of cables; in the foot, the chest, the neck and the head a run 8 to 16 mm thick | The rows from the makers' cables; the other runs *assumed* |
+| Harness | On the thigh, the calf and into the hip, flat rows of cables; through the [waist](#the-waists-cables) and the [neck](#the-necks-cables) each cable by itself; in the foot and the chest a run 8 and 16 mm thick | The rows and the cables from the makers' figures; the other runs *assumed* |
 
 **Between two links the harness hangs in a loop**: see [the next section](#the-harness-at-the-joints).
 
@@ -110,7 +110,7 @@ The cables are chosen by what they carry ([electrical §6q](../../electrical/REA
 
 ![The hips from behind: the cables come down between the two fans, hang in a loop behind each hip, go round its outer corner and down the thigh's outer side; green, the seat's pads](media/gems-frame-hips.webp)
 
-**Fourteen of the eighteen kinds of joint have a loop**; at trunk roll and trunk pitch the cables lie in two rows, one over the other, and at trunk yaw they [roll along the waist](#the-waists-cables):
+**Sixteen of the eighteen kinds of joint have their cables drawn through**; at trunk roll and trunk pitch the cables lie in two rows, one over the other, and at trunk yaw they [roll along the waist](#the-waists-cables); the neck's two joints share [one way](#the-necks-cables), not in this table:
 
 | Loop | Length | Least radius while walking, of what its cables ask | Over the whole travel, of what they ask now and then | Nearest part |
 |---|---|---|---|---|
@@ -138,8 +138,8 @@ The cables are chosen by what they carry ([electrical §6q](../../electrical/REA
   - wrist yaw's, in the last half degree of the elbow's 150: 0.8 mm.
 - **Shoulder yaw's loop was drawn again** (Plone, 2026-12-25). It had met the folded forearm, 5.5 mm deep, and the chest's side as soon as the arm swung about 5° inward; it now lies behind the upper arm and to its outer side, no longer before it, and passes at 1.3 mm.
 - **The loops make the limbs thicker**: the elbow, the thigh's top, the knee and the ankle [stand further outside the drawing](#against-the-concepts-outline) than before.
-- **No loop was found for the other four**: neck yaw with neck pitch, shoulder pitch and shoulder roll, for which no loop kept its cables' radius, touched nothing and left room for the next. The rows are not drawn either along the upper arm and up the neck.
-- **The cables cannot go through the middle of the modules there** (makers' drawings, 2026-12-25). Of the modules chosen for those five, for the wrist and for ankle roll, only the neck's, EC-A3814-H14-107, has a hole, 8 mm wide: one cable, where eight or more cross. No hole is drawn in EC-A4315-P2-36, EC-A4310-P2-36, EC-A10020-P1-12 or DM-J4340-2EC. ENCOS's hollow planetary modules have holes of 4 to 14 mm; the 14 mm one is 88 mm across where the present one is 56. A straight cable would also have to twist with the joint: igus allows its CF9 cables 90° either way over a metre, which over a module 60 to 80 mm long is 5 to 7°, and all these joints but the ankle's turn 40° or more.
+- **No loop was found at the shoulder's pitch and roll**: none kept its cables' radius, touched nothing and left room for the next. The row along the upper arm is not drawn either. The neck's two joints were on this list until 2026-12-26; their cables now have [a way of their own](#the-necks-cables).
+- **The cables cannot go through the middle of the modules there** (makers' drawings, 2026-12-25). Of the modules chosen for the shoulder, the neck, trunk yaw, the wrist and ankle roll, only the neck's, EC-A3814-H14-107, has a hole, 8 mm wide: one cable, where eight or more cross. No hole is drawn in EC-A4315-P2-36, EC-A4310-P2-36, EC-A10020-P1-12 or DM-J4340-2EC. ENCOS's hollow planetary modules have holes of 4 to 14 mm; the 14 mm one is 88 mm across where the present one is 56. A straight cable would also have to twist with the joint: igus allows its CF9 cables 90° either way over a metre, which over a module 60 to 80 mm long is 5 to 7°, and all these joints but the ankle's turn 40° or more.
 - **Wound round the axis like a clock's spring, the cables were tried at the shoulder** (2026-12-25), and are not drawn. Shoulder pitch turns 250°, and such a coil needs a ring out to about 83 mm in the gap between chest and arm. The gap stays free only while the arm hangs or lifts: drawn 10° inward, the upper arm sweeps through it from 50 mm out. Shoulder roll turns 220° and does have room, behind the shoulder: a drum 104 mm across and 23 long, which would stand 26 mm further back than the shoulder pitch module does now. How the cables enter and leave the drum is not worked out.
 - **A flat slip ring is the candidate for shoulder pitch** (Plone, 2026-12-25): a ring that passes the current through sliding contacts, so that no cable has to bend. It is not drawn. Round the module's end, 86 mm across, the gap between chest and arm leaves 8 mm as long as the arm swings inward no further than 10°; JARCH's [JSR-PS108-14S](https://www.throughboreslipring.com/sale-10900191-ultra-thin-pcb-slip-ring-14-circuits.html) is 5 mm thick, with a bore of 108 mm and 14 circuits of 10 A. Tried with a ring 116 mm across, shoulder roll stops 8° inward, 13 without it. Its maker does not print the outside diameter, the life of this model, what a circuit bears in pulses, or whether CAN passes; the arm asks 2.5 A steadily, 26 over a second and 68 in pulses.
 - The loops' shape leaves out the cables' weight, their stiffness out of the plane and the set they take.
@@ -168,6 +168,37 @@ The cables are chosen by what they carry ([electrical §6q](../../electrical/REA
 **The trays** keep the layers apart as they roll: a shelf under each, a ceiling over it and walls of 0.5 mm between. They are drawn and *assumed*; their material, how they are held and how the cables wear on them are open.
 
 **It fills the waist.** The cables stand 99 mm out on the left and 104 on the right, where the concept draws 94 to 99 half across: with the cover the waist is 1.12 times as wide as drawn at 1.18 m and 1.02 at 1.22, inside the drawing before. Round the parts, cover counted, it measures about 68 cm at its fullest, 1.20 m up, where 61 are drawn and 58 were before; **Plone accepted that** (2026-12-26). At its narrowest, 1.16 m up, it measures 49 cm; Plone allows up to 55 there if the parts come to need the room (2026-12-26).
+
+## The neck's cables
+
+![The neck from the front right and from behind on the left, the arms left out: red 12 and 24 V, blue the network on the left and EtherCAT on the right, green the thin cables of four cores, violet the depth camera, white the two mobile antennas, yellow neck pitch's motor; the thin blue rings are the concept's outline](media/gems-frame-neck.webp)
+
+**Ten cables, drawn whole and checked together** (Plone, 2026-12-26; [`neck.py`](neck.py)). Eight go up to the head, four in a flat row on each side of the neck, close to the axis neck pitch turns about, where the head's turning and nodding moves their ends least. Two end at neck pitch's own module and go up behind the neck, so that only neck yaw moves them.
+
+| Where | Cable | Type | Length, mm | Least radius, of what is asked, mm |
+|---|---|---|---|---|
+| Left | 12 and 24 V for the head | CF9, 4 × 0.75 mm² | 223 | 36 of 30 |
+| Left | Network | Dyden RM205, four screened pairs | 221 | 38 of 29 |
+| Left | Stop request button | Dyden RM205, 4 × 0.1 mm² | 224 | 28 of 19 |
+| Left | Mobile antenna, one | coaxial, 1.4 mm | 218 | 15 of 7, *assumed* |
+| Right | Depth camera | coaxial, 2.8 mm | 222 | 48 of 42 |
+| Right | The joints' EtherCAT | Dyden RM205, two screened pairs | 225 | 40 of 27 |
+| Right | Inertial unit | Dyden RM205, 4 × 0.1 mm² | 226 | 28 of 19 |
+| Right | Mobile antenna, the other | coaxial, 1.4 mm | 222 | 27 of 7, *assumed* |
+| Behind | Neck pitch's motor | CF9, 4 × 0.5 mm² | 118 | 34 of 27.5 |
+| Behind | Neck pitch's CAN | Dyden RM205, 4 × 0.1 mm² | 120 | 34 of 19 |
+
+**How it was checked.** Each cable hangs free between two clamps and takes the shape of least bending for its length, off the parts, off the other nine and inside the neck's cover. From upright the neck is turned step by step to 75° of yaw and 40° of pitch each way, 81 postures. The cables touch each other and the parts beside them lightly, by 0.3 mm at most in the reckoning. The cables' weight, their set, friction and their twist, up to 75° over the free length, are left out.
+
+**What it asked of the body** (Plone, the same day):
+
+- **The neck is thicker than drawn.** Over a cover of 5 mm that all its postures fit into, it measures 34 cm round at its foot and 36.5 under the chin, where about 27 are drawn. **Plone accepted that.** Less travel does not make it slimmer, and with 2 mm less room on the right the depth camera's cable bends too tightly.
+- **The lower clamps stand in the chest**, 1.44 m up, in the 18 mm between the compute module and the chest's side plates: with clamps on the top plate the cables were too short for what the head's turn takes. The top plate has a slot on each side for it, 42 × 14.5 and 43.5 × 14.5 mm, and a notch at the rear.
+- **The head's floor is 104 mm wide**, 124 before, no wider than the real-time PC on it, and the lower outer corner of neck pitch's cradle is cut off.
+- **The reading camera and the microphones' board plug into the real-time PC in the head**, not into the edge module in the chest: no way was found through the neck for a USB 3 cable, whose slimmest found asks for a radius of about 50 mm, by a search excerpt. What they cost the real-time loop is [to be measured](../../electrical/README.md#gems-v0s-links-and-keys-2026-12-24-plan-d-7-and-d-16).
+- **A small network switch stands in the hollow between the chest's two forms**, so that the OBC and the edge module share one line to the head.
+
+**Open.** The ways below the lower clamps and past the upper ones; the clamps' shape; the cables' twist and wear; the top plate's strength with the slots; the impedance of the thin network and EtherCAT cables, which their maker does not print; the bending radius of the antennas' leads.
 
 ## The seat
 
@@ -208,7 +239,8 @@ With 5 mm of cover a side:
 | **Calf, at its module** | 1.41–1.56, 1.22–1.34 before | 1.23 |
 | Calf, at its fan | 1.28–1.49, 1.12–1.34 before it | 1.15–1.38 |
 | Ankle | 1.37–1.45, 1.21–1.34 before the harness | 1.32 |
-| Head, neck | inside | inside |
+| Head | inside | inside |
+| Neck, upright | up to 1.30, inside before [its cables](#the-necks-cables) | inside; more round all postures, see there |
 
 **The foot stands forward of the ankle**, 85 mm behind it and 166 ahead. The concept draws less heel, 56 mm, which did not [hold the body](#the-heel); so the heel stands out 29 mm further than drawn. Until 2026-12-25 the ankle stood over the foot's middle. A slim ankle needs it: ankle roll's module lies ahead of the joint, in the instep. The instep is 100 mm high there, fuller than drawn, and with the lock it reaches to 33 mm from the toe's end.
 
@@ -300,13 +332,14 @@ H1's sole touches the floor from 53 mm behind the ankle, 23%, its heel being rou
 - The hand's mount: its front wall was widened from 28 to 36 mm and is asked for in 7075-T6 (Plone, 2026-12-26). By hand calculation it carries 204 MPa at wrist pitch's 27 Nm peak and 312 with wrist yaw's 36 Nm at once, against 503. The peaks are the modules' own; a fall on the hand is not in it, nor fatigue, and it has no shop drawing.
 - The joint locks' part, and with it their real length; hip yaw's has 12 mm.
 - **The room at the router's sockets.** Inside an oval as wide and deep as drawn, with a cover of 5 mm, 38 to 42 mm are free behind the middle antenna sockets and 20 behind the outer ones; 30 to 36 before the network sockets and about 15 before the power socket. Its maker keeps 45 and 30. The outer ones need angled plugs, and the power plug's fit is not shown.
-- What the antennas give so close to metal. The mobile antennas' cables, 500 mm, need 370 to 430 from the chest to the router with the neck at its furthest, so 70 at least are left; how they lie in the neck's loop is not drawn.
-- The harness at the [four kinds of joint without a loop](#the-harness-at-the-joints), and whether a slip ring serves shoulder pitch; and the rows between two loops that are not drawn.
+- What the antennas give so close to metal. The mobile antennas' cables, 500 mm, need 370 to 430 from the chest to the router with the neck at its furthest, so 70 at least are left; 218 and 222 of them now lie in [the neck's way](#the-necks-cables), and the rest, down to the strips and up to the sockets, is not drawn.
+- The harness at [shoulder pitch and shoulder roll](#the-harness-at-the-joints), and whether a slip ring serves the first; and the rows between two loops that are not drawn.
+- [The neck's cables](#the-necks-cables): what lies beyond their clamps, twist and wear, the top plate with its slots, the thin cables' impedance.
 - Whether the current sensor is the part whose drawing was taken; the sizes assumed for [the links between the pack's boxes and the fuses' carriers](#the-parts-placed-last); what the cells' terminals and their bars really take of the room kept for them; the way of the waist's power cables from the front power board to the monitors, and the room their solder and plugs take.
 - [The waist's cables](#the-waists-cables): the trays' material, hold and wear; the thin EtherCAT cable's impedance; the clamps, and the plugs at the board; the way from the contactor up to trunk roll's loop; the chest's floor in a fall, now that it has a slot.
 - **The chest's fuse in a fall, and the hole beside it, by hand formulas** (2026-12-26). The side plate at the lead's hole sees 124 MPa of the 276 of 6061-T6, 2.2 times, with the shoulder pitch module pushing it with 6.76 kN and 300 Nm at once; ENCOS prints these for like modules and none for this one (`--loads`). In a limp fall the trunk strikes at 4.9 m/s; stopped in 8 mm, which is assumed, that is 150 g, and the 60 g of fuse, lug and lead's end pull with 89 N: 40 MPa in the carrier, where a laminate of glass and epoxy, G10/FR4, [bears 310 across its length](https://indico.cern.ch/event/568427/contributions/2336556/attachments/1366767/2070787/8667K43_Properties_4.pdf). Whether the fuse itself bears 150 g its maker does not say in what was read.
 - The seat: how hard the body may sit down, the air of the pelvis' fans while it leans back or lies, what glues the foam, and the cover over the pads, which is the shell's.
 - Not placed: the slots and their filters, which are the shell's.
-- **The head's boxes have square corners.** Inside an oval as wide and deep as drawn, the router's would stand out by about 3% of its width and the real-time PC's, whose size is assumed, by 8; the plate under them by a third, and it can be cut round.
+- **The head's boxes have square corners.** Inside an oval as wide and deep as drawn, the router's would stand out by about 3% of its width and the real-time PC's, whose size is assumed, by 8; the plate under them did by a third before it was narrowed on 2026-12-26, and it can be cut round.
 - Bolted joints, screws and pins of the new modules; the structure itself.
 - A pack in three places: what a fall on the thigh does to the cells, and to the battery management before them.

@@ -213,7 +213,7 @@ UPG_PARENTS = {"GEM-18080", "GEM-18090"}
 
 # Parts only one version has, among those listed in tables below.
 ONLY_V1 = {"GEM-13221", "GEM-13020", "GEM-13021", "GEM-13022", "GEM-13023", "GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13310", "GEM-13320", "GEM-13340", "GEM-13350", "GEM-40050", "GEM-50040"}
-ONLY_V0 = {"GEM-19050", "GEM-13262", "GEM-13122", "GEM-13157", "GEM-13158", "GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155", "GEM-13156",
+ONLY_V0 = {"GEM-19050", "GEM-13262", "GEM-13122", "GEM-13157", "GEM-13158", "GEM-13159", "GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155", "GEM-13156",
            "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13171", "GEM-13180", "GEM-13190", "GEM-13311",
            "GEM-13312", "GEM-13313", "GEM-13314"}
 
@@ -455,6 +455,8 @@ def build(version="v0"):
          "one in each thigh, before the string's battery management (Plone, 2026-12-25), bolted to a plate that insulates between the thigh's rails (Plone, 2026-12-26)"),
         ("GEM-13158", "Current and voltage monitor", "OTS", "plan D-14, E-2; plan F-9", "30.0-50.4 V on the wire; 17 A in a core at a peak, 52 A with two cables lost; CAN",
          "three on the plus cores and three on the minus cores that carry the chest string's current down the waist, to show a broken one; the seventh reads the voltage behind the contactor; in the chest, on one printed holder (Plone, 2026-12-26)"),
+        ("GEM-13159", "Monitor connection board", "PCBA", "plan D-14, E-2", "72 x 40 x 1.6 mm; four copper layers, 70 and 105 um; 26 A in a core's track, 52 A in a joining plane",
+         "carries the seven monitors of GEM-13158 against the chest's right wall and joins them to the power connection board (Plone, 2026-12-26); does nothing but connect (CLAUDE.md 2); its joints to that board not drawn"),
         ("GEM-13155", "Coil driver", "OTS", "plan D-19, E-2; plan F-9", "24 V, 0.25 A to the contactor; the pre-charge relay",
          "switched by the real-time computer, fed through GEM-13156, so that both it and the BMS must allow; on the power connection board"),
         ("GEM-13156", "Relay, held by the BMS", "OTS", "plan D-19, E-2; plan F-9", "24 V coil, under the 0.175 A of the BMS's outputs; 0.25 A at 24 V",

@@ -19,7 +19,7 @@ GEMs-v0 senses what moving, interacting and doing basic work need: it sees, hear
 | Reading | one 4K, 30 fps, counted at 12 bit, autofocus | **2.99 Gbps** | e-con Systems See3CAM_130E; it compresses this itself |
 | Hearing | 4 microphones, 16 kHz, 16 bit | 0.001 Gbps | reSpeaker Flex XVF3800: finds where speech comes from and takes the unit's own voice out |
 | Voice | loudspeaker, 10 W | — | Dayton Audio CE40-4, driven by the microphones' board. Synthesis is the Main Controller's |
-| Proprioception | 43 joints × 4 channels + inertial unit, 1 kHz | 0.006 Gbps | **Must not be cut**: 5.5. The inertial unit is an Xsens MTi-630 |
+| Proprioception | 43 joints × 4 channels + inertial unit, 1 kHz; the six of the wrists 500 Hz ([07.2](07-firmware-and-software.md#72-real-time-requirements)) | 0.006 Gbps | **Must not be cut**: 5.5. The inertial unit is an Xsens MTi-630 |
 | Touch at the hands | the bought hand's own sensors ([04.6](04-shell.md#46-touch)) | negligible | |
 | Force under each sole | six axes, up to 5 kN and 200 Nm, 1 kHz | negligible | Sunrise Instruments M3564F, one between ankle and sole, 30 mm before the ankle ([the frame](../hardware/mechanical/frame/README.md#the-parts-placed-last)) |
 | Temperature of modules and contact surfaces | — | negligible | |

@@ -238,29 +238,36 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "fuse, chest, lower blade",middle,torso,box,"MF75B-4",95.5,-97.0,1277.7,12.8 x 2.0 x 15.0
 "fuse, chest, carrier",middle,torso,plate,"assumed size",95.5,-93.5,1298.0,18.0 x 5.0 x 60.0
 "fuse, chest, carrier's foot",middle,torso,plate,"assumed size",111.2,-93.5,1283.0,13.5 x 5.0 x 22.0
-"monitor, waist plus 1",middle,torso,box,"CAN-L4-BM",-31.0,-48.5,1311.0,3.0 x 22.0 x 30.0
-"monitor, waist plus 1, solder and wires",middle,torso,box,"assumed size",-28.0,-48.5,1311.0,3.0 x 20.0 x 22.0
-"monitor, waist plus 1, plug",middle,torso,box,"assumed size",-27.5,-44.0,1330.0,4.0 x 8.0 x 8.0
-"monitor, waist plus 2",middle,torso,box,"CAN-L4-BM",-21.0,-48.5,1311.0,3.0 x 22.0 x 30.0
-"monitor, waist plus 2, solder and wires",middle,torso,box,"assumed size",-18.0,-48.5,1311.0,3.0 x 20.0 x 22.0
-"monitor, waist plus 2, plug",middle,torso,box,"assumed size",-17.5,-44.0,1330.0,4.0 x 8.0 x 8.0
-"monitor, waist plus 3",middle,torso,box,"CAN-L4-BM",-11.0,-48.5,1311.0,3.0 x 22.0 x 30.0
-"monitor, waist plus 3, solder and wires",middle,torso,box,"assumed size",-8.0,-48.5,1311.0,3.0 x 20.0 x 22.0
-"monitor, waist plus 3, plug",middle,torso,box,"assumed size",-7.5,-44.0,1330.0,4.0 x 8.0 x 8.0
-"monitor, waist minus 1",middle,torso,box,"CAN-L4-BM",-1.0,-48.5,1311.0,3.0 x 22.0 x 30.0
-"monitor, waist minus 1, solder and wires",middle,torso,box,"assumed size",2.0,-48.5,1311.0,3.0 x 20.0 x 22.0
-"monitor, waist minus 1, plug",middle,torso,box,"assumed size",2.5,-44.0,1330.0,4.0 x 8.0 x 8.0
-"monitor, waist minus 2",middle,torso,box,"CAN-L4-BM",9.0,-48.5,1311.0,3.0 x 22.0 x 30.0
-"monitor, waist minus 2, solder and wires",middle,torso,box,"assumed size",12.0,-48.5,1311.0,3.0 x 20.0 x 22.0
-"monitor, waist minus 2, plug",middle,torso,box,"assumed size",12.5,-44.0,1330.0,4.0 x 8.0 x 8.0
-"monitor, waist minus 3",middle,torso,box,"CAN-L4-BM",19.0,-48.5,1311.0,3.0 x 22.0 x 30.0
-"monitor, waist minus 3, solder and wires",middle,torso,box,"assumed size",22.0,-48.5,1311.0,3.0 x 20.0 x 22.0
-"monitor, waist minus 3, plug",middle,torso,box,"assumed size",22.5,-44.0,1330.0,4.0 x 8.0 x 8.0
+"monitor board",middle,torso,box,"assumed size",-0.5,-61.7,1316.0,72.0 x 1.6 x 40.0
+"monitor, waist minus 3",middle,torso,box,"CAN-L4-BM",-31.0,-48.5,1311.0,3.0 x 22.0 x 30.0
+"monitor, waist minus 3, strip, lower",middle,torso,box,"assumed size",-29.1,-56.5,1301.0,0.8 x 8.9 x 6.0
+"monitor, waist minus 3, strip, upper",middle,torso,box,"assumed size",-29.1,-56.5,1321.0,0.8 x 8.9 x 6.0
+"monitor, waist minus 3, plug",middle,torso,box,"assumed size",-27.5,-44.0,1330.0,4.0 x 8.0 x 8.0
+"monitor, waist minus 2",middle,torso,box,"CAN-L4-BM",-21.0,-48.5,1311.0,3.0 x 22.0 x 30.0
+"monitor, waist minus 2, strip, lower",middle,torso,box,"assumed size",-19.1,-56.5,1301.0,0.8 x 8.9 x 6.0
+"monitor, waist minus 2, strip, upper",middle,torso,box,"assumed size",-19.1,-56.5,1321.0,0.8 x 8.9 x 6.0
+"monitor, waist minus 2, plug",middle,torso,box,"assumed size",-17.5,-44.0,1330.0,4.0 x 8.0 x 8.0
+"monitor, waist minus 1",middle,torso,box,"CAN-L4-BM",-11.0,-48.5,1311.0,3.0 x 22.0 x 30.0
+"monitor, waist minus 1, strip, lower",middle,torso,box,"assumed size",-9.1,-56.5,1301.0,0.8 x 8.9 x 6.0
+"monitor, waist minus 1, strip, upper",middle,torso,box,"assumed size",-9.1,-56.5,1321.0,0.8 x 8.9 x 6.0
+"monitor, waist minus 1, plug",middle,torso,box,"assumed size",-7.5,-44.0,1330.0,4.0 x 8.0 x 8.0
+"monitor, waist plus 3",middle,torso,box,"CAN-L4-BM",-1.0,-48.5,1311.0,3.0 x 22.0 x 30.0
+"monitor, waist plus 3, strip, lower",middle,torso,box,"assumed size",0.9,-56.5,1301.0,0.8 x 8.9 x 6.0
+"monitor, waist plus 3, strip, upper",middle,torso,box,"assumed size",0.9,-56.5,1321.0,0.8 x 8.9 x 6.0
+"monitor, waist plus 3, plug",middle,torso,box,"assumed size",2.5,-44.0,1330.0,4.0 x 8.0 x 8.0
+"monitor, waist plus 2",middle,torso,box,"CAN-L4-BM",9.0,-48.5,1311.0,3.0 x 22.0 x 30.0
+"monitor, waist plus 2, strip, lower",middle,torso,box,"assumed size",10.9,-56.5,1301.0,0.8 x 8.9 x 6.0
+"monitor, waist plus 2, strip, upper",middle,torso,box,"assumed size",10.9,-56.5,1321.0,0.8 x 8.9 x 6.0
+"monitor, waist plus 2, plug",middle,torso,box,"assumed size",12.5,-44.0,1330.0,4.0 x 8.0 x 8.0
+"monitor, waist plus 1",middle,torso,box,"CAN-L4-BM",19.0,-48.5,1311.0,3.0 x 22.0 x 30.0
+"monitor, waist plus 1, strip, lower",middle,torso,box,"assumed size",20.9,-56.5,1301.0,0.8 x 8.9 x 6.0
+"monitor, waist plus 1, strip, upper",middle,torso,box,"assumed size",20.9,-56.5,1321.0,0.8 x 8.9 x 6.0
+"monitor, waist plus 1, plug",middle,torso,box,"assumed size",22.5,-44.0,1330.0,4.0 x 8.0 x 8.0
 "monitor, behind the contactor",middle,torso,box,"CAN-L4-BM",29.0,-48.5,1311.0,3.0 x 22.0 x 30.0
-"monitor, behind the contactor, solder and wires",middle,torso,box,"assumed size",32.0,-48.5,1311.0,3.0 x 20.0 x 22.0
+"monitor, behind the contactor, strip, lower",middle,torso,box,"assumed size",30.9,-56.5,1301.0,0.8 x 8.9 x 6.0
+"monitor, behind the contactor, strip, upper",middle,torso,box,"assumed size",30.9,-56.5,1321.0,0.8 x 8.9 x 6.0
 "monitor, behind the contactor, plug",middle,torso,box,"assumed size",32.5,-44.0,1330.0,4.0 x 8.0 x 8.0
-"monitors' holder",middle,torso,plate,"assumed size",0.5,-48.5,1294.2,70.0 x 22.0 x 3.5
-"monitors' holder, wall",middle,torso,plate,"assumed size",0.5,-61.8,1301.2,70.0 x 4.5 x 17.5
+"monitors' foot",middle,torso,plate,"assumed size",0.5,-49.1,1294.2,70.0 x 23.3 x 3.5
 "partition between the two air paths",middle,torso,duct,"",-85.2,0.0,1358.0,31.5 x 128.0 x 2.4
 "antenna, mobile, front 1",middle,torso,antenna,"FXUB85",77.1,80.3,1470.0,21.0 x 0.4 x 1.0
 "antenna, mobile, front 2",middle,torso,antenna,"FXUB85",80.0,70.1,1470.0,21.0 x 0.4 x 20.3

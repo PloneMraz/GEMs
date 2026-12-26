@@ -440,20 +440,20 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "harness, pelvis right, cable 4, 17",middle,pelvis,harness,"",-96.0,-37.6,985.6,5.5 dia x 9.4
 "harness, pelvis right, cable 4, 18",middle,pelvis,harness,"",-96.8,-37.8,976.2,5.5 dia x 9.5
 "harness, chest string's lug",middle,torso,harness,"assumed size",95.9,-101.3,1329.6,9.0 dia x 22.0
-"harness, chest string's lead 1",middle,torso,harness,"HEAT 180 SiF 1 x 10",96.1,-101.3,1342.8,6.6 dia x 4.4
-"harness, chest string's lead 2",middle,torso,harness,"HEAT 180 SiF 1 x 10",95.3,-101.3,1347.2,6.6 dia x 4.6
-"harness, chest string's lead 3",middle,torso,harness,"HEAT 180 SiF 1 x 10",93.5,-101.4,1351.6,6.6 dia x 4.9
-"harness, chest string's lead 4",middle,torso,harness,"HEAT 180 SiF 1 x 10",90.5,-101.6,1355.6,6.6 dia x 5.2
-"harness, chest string's lead 5",middle,torso,harness,"HEAT 180 SiF 1 x 10",86.3,-102.2,1359.0,6.6 dia x 5.8
-"harness, chest string's lead 6",middle,torso,harness,"HEAT 180 SiF 1 x 10",80.8,-103.1,1361.5,6.6 dia x 6.6
-"harness, chest string's lead 7",middle,torso,harness,"HEAT 180 SiF 1 x 10",73.6,-104.7,1362.7,6.6 dia x 8.3
-"harness, chest string's lead 8",middle,torso,harness,"HEAT 180 SiF 1 x 10",64.7,-107.1,1361.8,6.6 dia x 10.4
-"harness, chest string's lead 9",middle,torso,harness,"HEAT 180 SiF 1 x 10",54.8,-109.5,1358.4,6.6 dia x 11.2
-"harness, chest string's lead 10",middle,torso,harness,"HEAT 180 SiF 1 x 10",44.9,-109.9,1353.5,6.6 dia x 11.0
-"harness, chest string's lead 11",middle,torso,harness,"HEAT 180 SiF 1 x 10",36.1,-106.4,1348.3,6.6 dia x 11.3
-"harness, chest string's lead 12",middle,torso,harness,"HEAT 180 SiF 1 x 10",29.3,-97.1,1343.7,6.6 dia x 14.5
-"harness, chest string's lead 13",middle,torso,harness,"HEAT 180 SiF 1 x 10",25.5,-79.8,1341.0,6.6 dia x 21.8
-"harness, chest string's lead 14",middle,torso,harness,"HEAT 180 SiF 1 x 10",24.5,-64.5,1340.2,6.6 dia x 9.0
+"harness, chest string's lead 1",middle,torso,harness,"HEAT 180 SiF 1 x 10",95.8,-101.2,1344.0,6.6 dia x 6.8
+"harness, chest string's lead 2",middle,torso,harness,"HEAT 180 SiF 1 x 10",93.8,-101.0,1350.2,6.6 dia x 6.3
+"harness, chest string's lead 3",middle,torso,harness,"HEAT 180 SiF 1 x 10",90.2,-100.5,1355.2,6.6 dia x 6.2
+"harness, chest string's lead 4",middle,torso,harness,"HEAT 180 SiF 1 x 10",85.4,-99.9,1358.9,6.6 dia x 6.2
+"harness, chest string's lead 5",middle,torso,harness,"HEAT 180 SiF 1 x 10",79.8,-99.1,1361.2,6.6 dia x 6.2
+"harness, chest string's lead 6",middle,torso,harness,"HEAT 180 SiF 1 x 10",73.8,-98.3,1362.0,6.6 dia x 6.1
+"harness, chest string's lead 7",middle,torso,harness,"HEAT 180 SiF 1 x 10",67.7,-97.4,1361.1,6.6 dia x 6.5
+"harness, chest string's lead 8",middle,torso,harness,"HEAT 180 SiF 1 x 10",60.9,-96.7,1358.5,6.6 dia x 8.0
+"harness, chest string's lead 9",middle,torso,harness,"HEAT 180 SiF 1 x 10",53.5,-95.7,1354.7,6.6 dia x 8.8
+"harness, chest string's lead 10",middle,torso,harness,"HEAT 180 SiF 1 x 10",46.0,-93.9,1350.3,6.6 dia x 8.9
+"harness, chest string's lead 11",middle,torso,harness,"HEAT 180 SiF 1 x 10",39.4,-90.3,1346.1,6.6 dia x 8.7
+"harness, chest string's lead 12",middle,torso,harness,"HEAT 180 SiF 1 x 10",34.2,-84.1,1342.7,6.6 dia x 9.2
+"harness, chest string's lead 13",middle,torso,harness,"HEAT 180 SiF 1 x 10",31.3,-74.7,1340.7,6.6 dia x 11.5
+"harness, chest string's lead 14",middle,torso,harness,"HEAT 180 SiF 1 x 10",30.5,-64.5,1340.2,6.6 dia x 9.0
 "harness, chest string's plus, strap",middle,torso,harness,"assumed size",16.5,-104.0,1273.2,170.0 x 12.0 x 2.5
 "harness, chest string's plus, strap, front",middle,torso,harness,"assumed size",95.3,-99.0,1279.2,12.4 x 2.0 x 9.5
 "harness, chest string's plus, strap, rear",middle,torso,harness,"assumed size",-69.8,-104.0,1281.0,2.5 x 12.0 x 18.0

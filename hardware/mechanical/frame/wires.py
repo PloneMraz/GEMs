@@ -322,9 +322,9 @@ def raised(q, pts=4):
 # The lead of the chest's string (Plone, 2026-12-26): Lapp's OELFLEX HEAT 180 SiF, one core of 10 mm2; its maker's bend: one at an end of
 # the core, 3 diameters, else 6. From the fuse's upper bolt through the current sensor, the hole in the chest's right side plate, to the power
 # board; two cubics, by their control points, after the lug's 22 mm
-LEAD = dict(across=6.6, lug=((95.5, -101.3, 1318.6), (96.3, -101.3, 1340.6)), end=(24.5, -60.0, 1340.2), hole=10.0,
-            curve=(((96.3, -101.3, 1340.6), (96.6, -101.3, 1349.8), (90.7, -100.8, 1361.5), (74.0, -104.5, 1363.0)),
-                   ((74.0, -104.5, 1363.0), (55.8, -108.6, 1364.7), (24.5, -127.0, 1340.2), (24.5, -69.0, 1340.2))))
+LEAD = dict(across=6.6, lug=((95.5, -101.3, 1318.6), (96.3, -101.3, 1340.6)), end=(30.5, -60.0, 1340.2), hole=10.0,
+            curve=(((96.3, -101.3, 1340.6), (96.3, -101.3, 1356.3), (80.5, -99.3, 1365.2), (67.8, -97.4, 1361.3)),
+                   ((67.8, -97.4, 1361.3), (54.46, -95.41, 1357.2), (30.5, -98.2, 1340.2), (30.5, -69.0, 1340.2))))
 
 
 RUNS = {"thigh": ("thigh", "hip yaw", "knee", "leg, to the thigh"), "calf": ("shank", "knee", (-6, 146, 290), "leg, past the knee"),       # outside the ankle module's crank, then in to the ankle
@@ -436,9 +436,13 @@ def lead(n=39):
     t = np.linspace(0, 1, n + 1)[:, None]
     p = [(1 - t) ** 3 * a + 3 * t * (1 - t) ** 2 * b + 3 * t * t * (1 - t) * c + t ** 3 * d for a, b, c, d in np.array(LEAD["curve"])]
     x = np.concatenate([p[0], p[1][1:], [LEAD["end"]]])
-    u, v = np.diff(x[:-1], axis=0)[:-1], np.diff(x[:-1], axis=0)[1:]
-    side = lambda q: np.linalg.norm(q, axis=1)
-    return x, float((side(u) * side(v) * side(u + v) / (2 * np.maximum(side(np.cross(u, v)), 1e-9))).min())
+    # the radius from the curves' own derivatives, their ends too: circles through the sampled points missed the tightest place, at a curve's end
+    t, side, r = np.linspace(0, 1, 2001)[:, None], lambda q: np.linalg.norm(q, axis=1), []
+    for a, b, c, d in np.array(LEAD["curve"]):
+        v = 3 * ((1 - t) ** 2 * (b - a) + 2 * t * (1 - t) * (c - b) + t ** 2 * (d - c))
+        w = 6 * ((1 - t) * (c - 2 * b + a) + t * (d - 2 * c + b))
+        r.append((side(v) ** 3 / np.maximum(side(np.cross(v, w)), 1e-9)).min())
+    return x, float(min(r))
 
 
 def cables():

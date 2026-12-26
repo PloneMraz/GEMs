@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-26T10:29:02Z",
+    "timestamp": "2026-12-26T12:04:20Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -241,7 +241,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/frame.py",
       "name": "hardware/mechanical/frame/frame.py",
-      "version": "sha256:1a921a584579",
+      "version": "sha256:10d0b9069845",
       "description": "GEMs-v0's frame: parts, joints, clearances and loads",
       "supplier": {
         "name": "Plone Mraz"
@@ -256,7 +256,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1a921a58457934f50d54e2b0b88a4b5b87529a77b1506d4867908fac7e0c0ee4"
+          "content": "10d0b9069845c47a7e263217bd77a56ad9eac96d518103b89b4185ed44e70c65"
         }
       ],
       "scope": "excluded",
@@ -271,7 +271,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/wires.py",
       "name": "hardware/mechanical/frame/wires.py",
-      "version": "sha256:2ea33e250c3a",
+      "version": "sha256:3e80f4822736",
       "description": "GEMs-v0's harness: cables, loops at the joints, what they clear",
       "supplier": {
         "name": "Plone Mraz"
@@ -286,7 +286,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "2ea33e250c3ad5594bd355c1b846994cd51a7e7b69602ccd012c06c25b238512"
+          "content": "3e80f482273663f08638a02727a82f81b74a21c7636b00ab69c19bde0f0c42b6"
         }
       ],
       "scope": "excluded",

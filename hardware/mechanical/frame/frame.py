@@ -745,7 +745,7 @@ def frame_of(p):
     v, l = b - a, np.linalg.norm(b - a)
     z = v / l
     if k == "rod":
-        x = np.cross(z, [0, 1.0, 0]) if abs(z[1]) < 0.9 else np.array([1.0, 0, 0])
+        x = np.cross(z, [0, 1.0, 0] if abs(z[1]) < 0.9 else [1.0, 0, 0])
         x /= np.linalg.norm(x)
         return (a + b) / 2, np.stack([x, np.cross(z, x), z], 1), ("cyl", d[2], l / 2 - d[3], 0.0)
     w, t = d[2], d[3]

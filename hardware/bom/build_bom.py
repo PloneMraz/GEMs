@@ -212,7 +212,7 @@ UPG_PARENTS = {"GEM-18080", "GEM-18090"}
 
 
 # Parts only one version has, among those listed in tables below.
-ONLY_V1 = {"GEM-13020", "GEM-13021", "GEM-13022", "GEM-13023", "GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13310", "GEM-13320", "GEM-13340", "GEM-13350", "GEM-40050", "GEM-50040"}
+ONLY_V1 = {"GEM-13221", "GEM-13020", "GEM-13021", "GEM-13022", "GEM-13023", "GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13310", "GEM-13320", "GEM-13340", "GEM-13350", "GEM-40050", "GEM-50040"}
 ONLY_V0 = {"GEM-19050", "GEM-13262", "GEM-13122", "GEM-13157", "GEM-13158", "GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155", "GEM-13156",
            "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13171", "GEM-13180", "GEM-13190", "GEM-13311",
            "GEM-13312", "GEM-13313", "GEM-13314"}
@@ -489,7 +489,7 @@ def build(version="v0"):
         ("GEM-13210", "Edge AI module", "OTS", "L2", "hardware/electrical 4", "40-130 W, 128 GB", ""),
         ("GEM-13220", "Edge module carrier board", "OTS", "L1", "plan D-13, E-5", "12 V; the head's interface board, " + ("two USB 3, " if v1 else "") + "three network ports",
          "92 x 108 mm; its place and cooling in the torso not drawn"),
-        ("GEM-13221", "USB breakout board of the carrier", "OTS", "L1", "plan D-13, E-5", "the carrier's second USB 3 port on a standard plug", "" if v1 else "spare since 2026-12-26: the head's two USB devices are on the real-time computer"),
+        ("GEM-13221", "USB breakout board of the carrier", "OTS", "L1", "plan D-13, E-5", "the carrier's second USB 3 port on a standard plug", ""),
         ("GEM-13230", "Real-time computer, EtherCAT master", "OTS", "L0", "spec 07.2; firmware/README",
          "balance 500 Hz, reflex 10 ms", "D-3, 2026-12-24: Linux with a real-time kernel. OPEN: its latency, measured under load on this board"),
         ("GEM-13262", "Network switch, chest", "OTS", "L1", "plan D-13; hardware/electrical 3", "gigabit, three ports at least; from 12 V; at most 45 x 45 x 18 mm",

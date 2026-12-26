@@ -60,7 +60,15 @@ The body is ventilated: forced air enters through slots at the pelvis, passes th
 
 **Nine fans of one kind, and none of the modules' own** (Plone, 2026-12-25, [plan D-18](../plan/PLAN.md#3-decisions-that-block-everything-else)). Two draw in at the rear of the pelvis, two blow out at the upper back, one serves the computers, and each leg has two: one in the thigh for the knee, one in the calf for the ankle's modules, since no way was found for air past the knee ([the frame](../hardware/mechanical/frame/README.md#the-parts-placed-last)). There were seven until the calves were given theirs, the same day. In the trunk the cover is the duct, with one sheet between its two paths. The joints shed 479 W walking like people at 1.0 m/s and 722 on a robot's gait, the stress case, which asks 1.42 m³/min through the hips and trunk and 0.46 through a lower leg, half past the knee and half through the calf, for air that warms by 15 K; the computers' branch asks 1.08 for 10 K. The fans run from the regulated 24 V rail, before the main contactor, so they keep their speed as the pack empties and go on cooling after the motors are cut.
 
-**Operating environment.** Ambient **20–40 °C**, indoors. No rain, no standing in water, no direct contact with strong heat. Protection against splashes is open. A replaceable filter behind each slot, checked before use.
+**Operating environment.** Ambient **20–40 °C**, indoors. No rain, no standing in water, no direct contact with strong heat. A replaceable filter behind each slot, checked before use.
+
+**Water is to be kept away from it** (Plone, 2026-12-26). The cover has slots, and nothing under it is protected against water, so GEMs-v0 claims no IP rating, and carries a warning that says so.
+
+| | |
+|---|---|
+| Taken to be harmless, not tested | Stepping on a wet patch; a damp cloth over the cover |
+| To be kept from it | Splashes, spills, rain, washing, standing in water |
+| Left to the drawing of the cover (plan M-8, M-11) | Slots shaped and placed so that drops running down the cover do not reach the electronics; where the warning stands |
 
 **Surface temperature.**
 

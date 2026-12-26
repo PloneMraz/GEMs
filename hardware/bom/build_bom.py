@@ -928,6 +928,7 @@ SBOM_SOURCES = [
     ("hardware/mechanical/frame/wires.py", "application", TOOL, "GEMs-v0's harness: cables, loops at the joints, what they clear", ["hardware/mechanical/frame/frame.py"]),
     ("hardware/mechanical/frame/waist.py", "application", TOOL, "GEMs-v0's waist cables: their way, lengths, radii, what they clear", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/frame/wires.py"]),
     ("hardware/mechanical/frame/generate_frame.py", "application", TOOL, "GEMs-v0's frame in CAD (FreeCAD)", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/modules/generate_modules.py"]),
+    ("hardware/mechanical/technical-drawings/generate_drawings.py", "application", TOOL, "GEMs-v0's technical drawings in DXF and SVG (FreeCAD, ezdxf)", ["hardware/mechanical/frame/frame.py"]),
     ("scripts/gems_budget.py", "application", TOOL, "Mass-energy-power budget model and spec check", ["hardware/electrical/actuator_sizing.py"]),
     ("protocol/assess.py", "application", TOOL, "Conformance assessment of the simulated body", ["reference/audit_log.py", "reference/agency.py", "scripts/gems_budget.py"]),
     ("hardware/sim-model/generate_urdf.py", "application", TOOL, "URDF generator and audit", ["hardware/electrical/actuator_sizing.py"]),

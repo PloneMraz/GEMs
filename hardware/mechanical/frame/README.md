@@ -16,6 +16,8 @@ Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plon
 | [`frame.csv`](frame.csv) | Where each part stands, millimetres above the floor, and its size |
 | [`render_frame.py`](render_frame.py) | The pictures, in Blender |
 
+The same frame in DXF, from the front, the left and the back, with its dimensions and joint axes: [technical drawings](../technical-drawings/README.md). They are drawn again whenever `gems-frame.step` changes.
+
 ## What Plone decided, and what came of it
 
 | Decided 2026-12-25 (D-23) | In the CAD |
@@ -165,7 +167,7 @@ The cables are chosen by what they carry ([electrical §6q](../../electrical/REA
 
 **The trays** keep the layers apart as they roll: a shelf under each, a ceiling over it and walls of 0.5 mm between. They are drawn and *assumed*; their material, how they are held and how the cables wear on them are open.
 
-**It fills the waist.** The cables stand 99 mm out on the left and 104 on the right, where the concept draws 94 to 99 half across: with the cover the waist is 1.12 times as wide as drawn at 1.18 m and 1.02 at 1.22, inside the drawing before. Round the parts, cover counted, it measures about 68 cm at its fullest, 1.20 m up, where 61 are drawn and 58 were before; **Plone accepted that** (2026-12-26).
+**It fills the waist.** The cables stand 99 mm out on the left and 104 on the right, where the concept draws 94 to 99 half across: with the cover the waist is 1.12 times as wide as drawn at 1.18 m and 1.02 at 1.22, inside the drawing before. Round the parts, cover counted, it measures about 68 cm at its fullest, 1.20 m up, where 61 are drawn and 58 were before; **Plone accepted that** (2026-12-26). At its narrowest, 1.16 m up, it measures 49 cm; Plone allows up to 55 there if the parts come to need the room (2026-12-26).
 
 ## The seat
 

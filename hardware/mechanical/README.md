@@ -2,7 +2,7 @@
 
 Material and mechanism selection against the specification. Every figure is sourced; §6 lists the references.
 
-What is fixed here is what the CAD will be made of and what the joints will be made from — the decisions that have to precede geometry. The CAD itself begins with the skeleton of plan M-1 in [`skeleton/`](skeleton/): joint frames and segment envelopes generated from the kinematics, in FreeCAD, audited against the URDF. The bought joint modules are drawn from their makers' drawings and laid out in [`modules/`](modules/), since 2026-11-24. GEMs-v0's whole frame, every part in its place, is in [`frame/`](frame/README.md) since 2026-12-25. No part of GEMs' own is drawn yet.
+What is fixed here is what the CAD will be made of and what the joints will be made from — the decisions that have to precede geometry. The CAD itself begins with the skeleton of plan M-1 in [`skeleton/`](skeleton/): joint frames and segment envelopes generated from the kinematics, in FreeCAD, audited against the URDF. The bought joint modules are drawn from their makers' drawings and laid out in [`modules/`](modules/), since 2026-11-24. GEMs-v0's whole frame, every part in its place, is in [`frame/`](frame/README.md) since 2026-12-25, and drawn in DXF, with its main dimensions and joint axes, in [`technical-drawings/`](technical-drawings/README.md) since 2026-12-26. No part of GEMs' own is drawn yet.
 
 **The CAD is GEMs-v0's** since 2026-12-24, and [GEMs-v1's](../../versions/v1/cad/README.md) is drawn by the same scripts. **The reasoning on this page is still GEMs-v1's**: "the reference" and "spec 02" to "spec 05" below mean GEMs-v1 and [its chapters](../../versions/v1/README.md).
 

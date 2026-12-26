@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-26T06:12:28Z",
+    "timestamp": "2026-12-26T07:23:43Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -359,6 +359,36 @@
     },
     {
       "type": "application",
+      "bom-ref": "hardware/mechanical/technical-drawings/generate_drawings.py",
+      "name": "hardware/mechanical/technical-drawings/generate_drawings.py",
+      "version": "sha256:464a7f46a909",
+      "description": "GEMs-v0's technical drawings in DXF and SVG (FreeCAD, ezdxf)",
+      "supplier": {
+        "name": "Plone Mraz"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "464a7f46a9091787431a3848718e7ee65b551ae6206f810683be055bbbfbae53"
+        }
+      ],
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "gems:role",
+          "value": "design-tool"
+        }
+      ]
+    },
+    {
+      "type": "application",
       "bom-ref": "scripts/gems_budget.py",
       "name": "scripts/gems_budget.py",
       "version": "sha256:24c04aab7a66",
@@ -481,7 +511,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:ce6f3de23f8b",
+      "version": "sha256:fa354591cd17",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -496,7 +526,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "ce6f3de23f8b81c24acf35c0806ddb08e8650b98630c1ad642a6a02d7be0365f"
+          "content": "fa354591cd17ce63e4e943d20aa470bc79988b167603a9f8fb41ddbe6b7b3f54"
         }
       ],
       "scope": "excluded",
@@ -567,6 +597,7 @@
         "hardware/mechanical/frame/wires.py",
         "hardware/mechanical/frame/waist.py",
         "hardware/mechanical/frame/generate_frame.py",
+        "hardware/mechanical/technical-drawings/generate_drawings.py",
         "scripts/gems_budget.py",
         "protocol/assess.py",
         "hardware/sim-model/generate_urdf.py",
@@ -657,6 +688,13 @@
       "dependsOn": [
         "hardware/mechanical/frame/frame.py",
         "hardware/mechanical/modules/generate_modules.py",
+        "cpython"
+      ]
+    },
+    {
+      "ref": "hardware/mechanical/technical-drawings/generate_drawings.py",
+      "dependsOn": [
+        "hardware/mechanical/frame/frame.py",
         "cpython"
       ]
     },

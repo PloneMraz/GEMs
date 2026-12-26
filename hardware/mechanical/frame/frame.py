@@ -511,15 +511,15 @@ def antennas():
 
 def power_board():
     """In two parts (Plone, 2026-12-26). The rear one stands, with the two converters behind it and their fins in the air just before the
-    fans; the front one lies over the ends of the waist's cables. The two converters, the relays, the regulators and the capacitors at their
+    fans; the front one lies over the ends of the waist's cables. The two converters, their heat sinks, the relays, the regulators and the capacitors at their
     makers' sizes, but where `note` says assumed."""
     A = "assumed size"
     b = lambda n, lo, hi, **k: box("power board, " + n, "torso", "box", lo, hi, **k)
     b("rear", (-35.1, -58.2, 1293), (-33.5, 62, 1344), note=A)
     b("rear, 12 V converter", (-49.5, -59.2, 1294), (-35.1, -0.8, 1330.8), typ="MPQ0125V3NBMC")
-    b("rear, 24 V converter", (-47.8, 0.2, 1294), (-35.1, 62, 1334.2), typ="200QBW4_4824S2.25")
-    b("rear, 12 V converter's fins", (-60, -59.2, 1294), (-49.5, -0.8, 1330.8), note=A)
-    b("rear, 24 V converter's fins", (-60, 0.2, 1294), (-47.8, 62, 1334.2), note=A)
+    b("rear, 24 V converter", (-47.8, 0.2, 1294), (-35.1, 62, 1334.2), typ="200QBW4_4824S2.25-HS")
+    b("rear, 12 V converter's heat sink", (-60.9, -58.95, 1294), (-49.5, -1.05, 1330.8), typ="547-45AB")
+    b("rear, 24 V converter's heat sink", (-62.8, 0.2, 1294), (-47.8, 62, 1334.2), typ="200QBW4_4824S2.25-HS")
     # the pins come through the board; the 12 V converter's are trimmed to 0.5 mm, for the monitors stand right before them
     b("rear, 12 V converter's pins, in", (-33.5, -56.2, 1302), (-33, -54.6, 1323), note=A)
     b("rear, 12 V converter's pins, out", (-33.5, -5.4, 1302), (-33, -3.8, 1323), note=A)

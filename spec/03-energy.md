@@ -54,7 +54,7 @@ By **cable**, the body seated or lying. At the 0.3C its cell's cycle life is sta
 |---|---|---|
 | Pack, 30.0–50.4 V, behind the contactor | The 31 joint modules | 46 A continuously, 139 A for 30 s |
 | 12 V | The edge module, the real-time computer, the depth camera, the microphones' board, the network switch, the 5 V rail | about 230 W, the switch not counted, of the converter's 300 |
-| 24 V | The two hands, the boards of the feet's force sensors, the coils of the contactor and relays, the router, the nine fans | 8.4 A, the converter's; the controller holds the two hands to 4.8 A together (Plone, 2026-12-26) |
+| 24 V | The two hands, the boards of the feet's force sensors, the coils of the contactor and relays, the router, the nine fans | 8.4 A, the converter's, and 7 for long, by its temperature (Plone, 2026-12-26); the controller holds the two hands to 4.8 A together (Plone, 2026-12-26) |
 | 5 V, two converters | One for the five CAN bridges, one for the OBC | 1.75 A; the OBC about 0.9 A typically, its most not read |
 | 3.3 V, always on | The beacon, which is the wake-up receiver too | about 0.1 mW with no load |
 

@@ -95,7 +95,7 @@ SOURCED_MASS = {
     "GEM-13120": ("0.21", "Orion Jr 2 specification: 7.6 oz, BMS only"),
     "GEM-13151": ("0.19", "Altran ALEV100 datasheet, rev. K: 0.19 kg"),
     "GEM-13161": ("0.080", "Murata MPQ0125V3NBMC datasheet: 80 g, without its heat sink"),
-    "GEM-13162": ("0.083", "Gaptec 200QBW4_2.25 datasheet: 83 g, without base plate or heat sink"),
+    "GEM-13162": ("0.114", "Gaptec 200QBW4_2.25 datasheet: 114 g with its maker's heat sink"),
     "GEM-13158": ("0.004", "Matek CAN-L4-BM, a dealer's page: 4 g"),
     "GEM-13163": ("0.0023", "Pololu D24V22F5, maker's page as excerpted by search: 2.3 g"),
     "GEM-13311": ("0.452", "Teltonika RUTC50 datasheet v1.33: 452 g, without its antennas"),
@@ -465,12 +465,12 @@ def build(version="v0"):
          "bought modules, one per rail: rails and count IMPL (plan E-4)"),
         ("GEM-13161", "DC-DC converter, 12 V", "OTS", "plan D-14, E-4", "30.0-50.4 V in; about 230 W at most",
          "the edge module, the real-time computer, the depth camera, the microphone board, the two 5 V converters; its control pin set once to start the converter when it is let go; at most 58.4 x 36.8 x 14.4 mm, cooled through its base plate by GEM-13164"),
-        ("GEM-13162", "DC-DC converter, 24 V", "OTS", "plan D-14, E-4", "30.0-50.4 V in; 8.4 A, the two hands held to 4.8 A together by the controller",
-         "two hands, 3 A each and 4.8 together (Plone, 2026-12-26); two boards of the sole sensors, 0.25 A each; the coils; the router, 20.2 W; the nine fans, 45 W; at most 61.8 x 40.2 x 12.7 mm, cooled through its case by GEM-13164"),
+        ("GEM-13162", "DC-DC converter, 24 V", "OTS", "plan D-14, E-4", "30.0-50.4 V in; 8.4 A, 7 for long; the two hands held to 4.8 A together by the controller",
+         "two hands, 3 A each and 4.8 together (Plone, 2026-12-26); two boards of the sole sensors, 0.25 A each; the coils; the router, 20.2 W; the nine fans, 45 W; at most 61.8 x 40.2 x 27.7 mm with the heat sink its maker sells on it"),
         ("GEM-13163", "DC-DC converter, 5 V", "OTS", "plan D-14, E-4", "12 V in; 1.82 A for the bridges and the monitors, 0.9 A typically for the OBC",
          "one for the five CAN bridges, 0.35 A each, and the seven monitors of GEM-13158, 10 mA each, one for the OBC, whose carrier takes 5 V only; the OBC's most is not read"),
-        ("GEM-13164", "Heat sink, converter", "OTS", "plan D-14, E-4", "about 2 K/W with 16 W at the 12 V converter and 1.5 with 20 W at the 24 V one, in air at 2 m/s; at most 10.5 and 12.2 mm high",
-         "OPEN: not chosen; one on each converter, before the upper back's fans; the 12 V converter has four M3 threads for it, the 24 V one none on that side (hardware/mechanical/frame)"),
+        ("GEM-13164", "Heat sink, converter", "OTS", "plan D-14, E-4", "about 2.1 K/W in air at 1.5 m/s, 16 W; at most 57.9 x 36.8 x 11.4 mm",
+         "on the 12 V converter's base plate, before the upper back's fans, by its four M3 threads; screws that go no deeper than 2.8 mm into them; the 24 V converter comes with its own (hardware/mechanical/frame)"),
         ("GEM-13170", "Always-on rail regulator", "OTS", "spec 03.6", "tens of microwatts",
          "no bought part checked against the quiescent budget yet (2026-11-05)"),
         ("GEM-13171", "Always-on rail regulator, 3.3 V", "OTS", "spec 03.4; spec 06.5", "30.0-50.4 V in; about 0.1 mW with no load",
@@ -485,7 +485,7 @@ def build(version="v0"):
         m, mb_ = SOURCED_MASS.get(pn, ("", ""))
         b.use(power, b.part(pn, d, cat, "MAKE" if cat != "OTS" else "BUY",
                             uom="SET" if pn in ("GEM-13150", "GEM-13160") else "EA", level="L1",
-                            mass=m, basis=mb_, ref=ref, req=req, notes=n), "2" if pn in ("GEM-13122", "GEM-13152", "GEM-13156", "GEM-13157", "GEM-13163", "GEM-13164") else "7" if pn == "GEM-13158" else "1")
+                            mass=m, basis=mb_, ref=ref, req=req, notes=n), "2" if pn in ("GEM-13122", "GEM-13152", "GEM-13156", "GEM-13157", "GEM-13163") else "7" if pn == "GEM-13158" else "1")
 
     compute = b.part("GEM-13200", "Compute assembly", "ASSY", "MAKE", level="L1", ref="plan E-5")
     b.use(torso, compute)

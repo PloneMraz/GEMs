@@ -12,7 +12,7 @@ The body itself, as a design. The skeleton, the catalogue of joint modules and t
 | [`mechanical/`](mechanical/) | Material and mechanism selection, sourced. CAD begun: the skeleton of plan M-1, generated from the kinematics and audited against the URDF, in [`mechanical/skeleton/`](mechanical/skeleton/); the joint modules drawn and laid out in [`mechanical/modules/`](mechanical/modules/); GEMs-v0's frame in [`mechanical/frame/`](mechanical/frame/) and its [technical drawings](mechanical/technical-drawings/README.md) in DXF | ◐ selection done, skeleton and module layout generated |
 | [`electrical/`](electrical/) | Actuator, power, compute and bus selection, sourced, with joint-by-joint actuator sizing | ◐ selection done |
 | [`sim-model/`](sim-model/) | URDF generated from the kinematics, with an audit that holds it to the declaration | ✅ |
-| [`simulation/`](simulation/README.md) | GEMs-v0 declared, generated as a MuJoCo model and run through its tasks and falls | ◐ thirteen tasks and three falls done; reaching, reading, writing and rising to come |
+| [`simulation/`](simulation/README.md) | GEMs-v0 declared, generated as a MuJoCo model and run through its tasks and falls | ◐ fifteen tasks and three falls done; reaching, reading, writing and rising to come |
 | [`design/`](design/) | How the body looks and what it can express: concept art now; industrial design and expression to follow (plan ID) | ◐ concept art |
 | [`bom/`](bom/) | EBOM, MBOM and SBOM of GEMs-v0, generated from the kinematics and checked against each other; approved manufacturer list with source and price where verified | ◐ 210 parts, one priced |
 

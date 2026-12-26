@@ -122,25 +122,29 @@ def grip(side):
     return np.array([0, (-1 if side == "l" else 1) * (FACE + BAR), -(MOUNT + 0.078)])
 
 
-def thing(spec, kind, kg, at, R, other):
+def thing(spec, kind, kg, at, R, other, name="thing"):
     """Something with a handle, free in the world: its handle's centre at `at`,
     `R` the axes of the hand that holds it. A bag and a crate start plumb. A crate
     has a level handle sticking out at each side, the second at `other`, and is
-    borne from below. The mass is all in the body of the thing."""
+    borne from below. A box hangs between the two hands, its handles running
+    forward at its sides. The mass is all in the body of the thing."""
     R = np.array(R)
-    if kind != "dumbbell":
+    if kind == "box":
+        R, at, w = np.eye(3), (np.asarray(at) + other) / 2, abs(at[1] - other[1]) / 2
+    elif kind != "dumbbell":
         R[:, 1] = np.cross([0, 0, 1], R[:, 0])
         R[:, 1] /= np.linalg.norm(R[:, 1])
         R[:, 2] = np.cross(R[:, 0], R[:, 1])
     q = np.zeros(4)
     mujoco.mju_mat2Quat(q, R.ravel())
-    b = spec.worldbody.add_body(name="thing", pos=at, quat=q)
-    b.add_freejoint(name="thing")
+    b = spec.worldbody.add_body(name=name, pos=at, quat=q)
+    b.add_freejoint(name=name)
+    mark = name[len("thing"):]
     box, rod = mujoco.mjtGeom.mjGEOM_BOX, mujoco.mjtGeom.mjGEOM_CYLINDER
     along = [math.sqrt(0.5), 0, math.sqrt(0.5), 0]
 
     def add(name, kind, size, pos, mass=0.0, quat=(1, 0, 0, 0)):
-        b.add_geom(name=name, type=kind, size=size, pos=pos, quat=quat, mass=mass, friction=[FRICTION, 0.005, 0.0001], condim=4,
+        b.add_geom(name=name + mark, type=kind, size=size, pos=pos, quat=quat, mass=mass, friction=[FRICTION, 0.005, 0.0001], condim=4,
                    contype=2, conaffinity=3, rgba=[0.75, 0.2, 0.15, 1])
     if kind == "dumbbell":              # steel: two discs of 90 mm, far enough out that the hand holds the handle and not they the hand
         add("handle", rod, [BAR, 0.085, 0], [0, 0, 0], 0.0, along)
@@ -151,6 +155,12 @@ def thing(spec, kind, kg, at, R, other):
         for k in (-1, 1):
             add("strap%+d" % k, box, [0.005, 0.01, 0.055], [k * 0.07, 0, -0.055])
         add("bag", box, [0.17, 0.045, 0.13], [0, 0, -0.24], kg)
+    elif kind == "box":                 # 24 cm deep and 20 high, its handles 50 mm above its middle
+        for k in (1, -1):
+            add("handle%+d" % k, rod, [BAR, 0.065, 0], [0, k * w, 0], 0.0, along)
+            for e in (1, -1):
+                add("post%+d%+d" % (k, e), box, [0.005, 0.028, 0.012], [e * 0.07, k * (w - 0.028), 0])
+        add("box", box, [0.12, w - 0.056, 0.10], [0, 0, -0.05], kg)
     else:                               # crate, its handles 50 mm above its middle
         x = float((np.asarray(other) - at) @ R[:, 0])
         for k, c in ((1, 0.0), (-1, x)):

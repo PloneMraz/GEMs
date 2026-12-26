@@ -210,9 +210,9 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "compute module and carrier",middle,torso,box,"assumed size",-10.0,0.0,1442.0,108.0 x 92.0 x 55.0
 "power board, rear",middle,torso,box,"assumed size",-34.3,1.9,1318.5,1.6 x 120.2 x 51.0
 "power board, rear, 12 V converter",middle,torso,box,"MPQ0125V3NBMC",-42.3,-30.0,1312.4,14.4 x 58.4 x 36.8
-"power board, rear, 24 V converter",middle,torso,box,"200QBW4_4824S2.25",-41.5,31.1,1314.1,12.7 x 61.8 x 40.2
-"power board, rear, 12 V converter's fins",middle,torso,box,"assumed size",-54.8,-30.0,1312.4,10.5 x 58.4 x 36.8
-"power board, rear, 24 V converter's fins",middle,torso,box,"assumed size",-53.9,31.1,1314.1,12.2 x 61.8 x 40.2
+"power board, rear, 24 V converter",middle,torso,box,"200QBW4_4824S2.25-HS",-41.5,31.1,1314.1,12.7 x 61.8 x 40.2
+"power board, rear, 12 V converter's heat sink",middle,torso,box,"547-45AB",-55.2,-30.0,1312.4,11.4 x 57.9 x 36.8
+"power board, rear, 24 V converter's heat sink",middle,torso,box,"200QBW4_4824S2.25-HS",-55.3,31.1,1314.1,15.0 x 61.8 x 40.2
 "power board, rear, 12 V converter's pins, in",middle,torso,box,"assumed size",-33.2,-55.4,1312.5,0.5 x 1.6 x 21.0
 "power board, rear, 12 V converter's pins, out",middle,torso,box,"assumed size",-33.2,-4.6,1312.5,0.5 x 1.6 x 21.0
 "power board, rear, 24 V converter's pins",middle,torso,box,"assumed size",-32.0,31.0,1314.0,3.0 x 54.0 x 36.0

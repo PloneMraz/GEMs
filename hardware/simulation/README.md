@@ -4,7 +4,7 @@ GEMs-v0, the root [version](../../versions/README.md) of the body, declared in o
 
 [![GEMs-v0 running its tasks in simulation](media/gems-v0.webp)](media/gems-v0.webm)
 
-*Simulation. The [film](media/gems-v0.webm) shows all sixteen tasks on an earlier body, 1.65 m tall, with a trunk of three segments, before the joints had friction and torque an error of 10%. The dark drums are the bought joint modules at their places; the coloured shapes are the simulation's segments, not a design of the outer form.*
+*Simulation. The [film](media/gems-v0.webm) shows the first sixteen tasks on an earlier body, 1.65 m tall, with a trunk of three segments, before the joints had friction and torque an error of 10%. The dark drums are the bought joint modules at their places; the coloured shapes are the simulation's segments, not a design of the outer form.*
 
 > [!IMPORTANT] **This is a paper design.** Nothing here has been built. A task done in this simulation says that the body, as declared, can do it with sensors as good as assumed here and a controller that knows its declared masses. It does not say that a built one would.
 
@@ -17,7 +17,7 @@ Moving, interacting and a few basic activities ([spec 01](../../spec/01-architec
 | **Move** | Stands, squats, takes a push, catches itself by a step most of the time, walks at 0.40 and 0.71 m/s, falls and ends lying still | **Catching itself by one step every time**; catching itself while walking or carrying, turning, stairs, rising from the floor |
 | **Interact** | Takes a push; senses its joints, its chest's motion and its soles | Sight, hearing, speech, touch at the hands: none is in the model |
 | **Grasp** | Closes the fingers of its [Linker Hand O6](../../spec/02-structure-and-motion.md#hands-and-fine-work) round a handle and [holds it by them alone](#how-it-holds-things) | Reaching for a thing and picking it up: the handle is put in the open hand. Anything without a handle. Feeling what it holds |
-| **Carry** | Its most, [6 kg in one hand and 12 in two](../../spec/02-structure-and-motion.md#load-cases): lifts 6 kg to arm's length; walks at 0.40 m/s with a 6 kg bag in one hand; squats, and walks, with a 12 kg crate in both | Catching itself with a load; setting it down |
+| **Carry** | Its most, [6 kg in one hand and 12 in two](../../spec/02-structure-and-motion.md#load-cases): lifts 6 kg to arm's length; walks at 0.40 m/s with a 6 kg bag in one hand, or in each; walks with a 12 kg box [held low](#carried-low); squats, and walks, with a 12 kg crate raised in both | Catching itself with a load; setting it down |
 | **Read** | No: the model has no camera | A camera and lens that resolve print at reading distance, light, and holding the page or the gaze still. The body brings the image; the Main Controller reads it |
 | **Write** | No | Holding a pen, the pen's force on the paper, and how finely the arm places its tip, the modules' backlash included |
 
@@ -56,7 +56,7 @@ python3 hardware/simulation/locks.py                  # which joints need a lock
 
 **The body is that of the [frame](../mechanical/frame/README.md) since 2026-12-25** ([plan D-23](../../plan/PLAN.md#3-decisions-that-block-everything-else)): 1.75 m, one waist joint, slimmer arms, the foot forward of the ankle, 85 mm behind it and 166 ahead (Plone, the same day; [why](../mechanical/frame/README.md#the-heel)), 12 cells in each thigh. This section's first table, `results.csv`, `falls.csv`, the falls' first table, the recovery steps' table and the locks are of that body. The controller is the one tuned for 1.65 m; only where the feet land and the postures for falling and kneeling were set again. **What is said to be from sweeps, from other draws or before the joints had friction is of earlier bodies, and so is the film.**
 
-In the tabled run twelve of the thirteen tasks are done, **the step forward is not**, taking two, and all three falls end lying still (MuJoCo 4.0.1, 2026-12-26: run again after moved fans, the current sensor in the chest and trunk yaw's limit of 80° had changed the model; every task ended as the day before, and no figure of the table moved by more than 4 points). The three right-hand columns are the joint that came nearest its module's limit. A task fails if the body falls, if any joint turns faster than its module can at 40.8 V, or if anything but a sole touches something, the hand and what it holds aside. One with a load also fails if the handle moves 20 mm in the hand. The three that ask for a recovery step fail if it takes more than one.
+In the tabled run fourteen of the fifteen tasks are done, **the step forward is not**, taking two, and all three falls end lying still (MuJoCo 4.0.1, 2026-12-26: run again after moved fans, the current sensor in the chest and trunk yaw's limit of 80° had changed the model; every task ended as the day before, and no figure of the table moved by more than 4 points; the last two of the fifteen were added after that, and the others came out the same to the last digit). The three right-hand columns are the joint that came nearest its module's limit. A task fails if the body falls, if any joint turns faster than its module can at 40.8 V, or if anything but a sole touches something, the hand and what it holds aside, and the thighs that strike a box held low. One with a load also fails if the handle moves 20 mm in the hand. The three that ask for a recovery step fail if it takes more than one.
 
 | Task | Peak torque | RMS over continuous torque | Speed |
 |---|---|---|---|
@@ -72,15 +72,17 @@ In the tabled run twelve of the thirteen tasks are done, **the step forward is n
 | The same walk, 80 N sideways for 0.1 s | hip yaw 63% | knee 55% | knee 39% |
 | Walk 16 steps at 0.71 m/s, stop | hip yaw 93% | hip pitch 77% | knee 64% |
 | Walk at 0.40 m/s, a 6 kg bag in the left hand | ankle roll 59% | knee 60% | knee 36% |
-| Walk at 0.39 m/s, a 12 kg crate in both hands | ankle roll 63% | elbow 87% | knee 33% |
+| Walk at 0.39 m/s, a 12 kg crate in both hands, raised | ankle roll 63% | elbow 87% | knee 33% |
+| Walk at 0.41 m/s, a 6 kg bag in each hand | ankle roll 64% | knee 64% | knee 38% |
+| Walk at 0.38 m/s, a 12 kg box held low | ankle roll 63% | hip pitch 62% | knee 31% |
 
-**The limits the [waist's cables](../mechanical/frame/README.md#the-waists-cables) set are not met** in any of the sixteen: trunk yaw turns at most 22° of its 80, and bent forward beyond 45°, which only the falls backward and sideways do, the trunk leans left at most 5° of the 15 allowed there. That is one draw each.
+**The limits the [waist's cables](../mechanical/frame/README.md#the-waists-cables) set are not met** in any of the eighteen: trunk yaw turns at most 22° of its 80, and bent forward beyond 45°, which only the falls backward and sideways do, the trunk leans left at most 5° of the 15 allowed there. That is one draw each.
 
-**The crate is carried with the forearms raised** since 2026-12-25 (Plone). On level forearms it asked the elbow 28.3 to 28.6 Nm RMS of the 25 it can give without end; [now 19 to 22](#how-it-holds-things).
+**The crate is held with the forearms raised** since 2026-12-25 (Plone), a posture for a minute or two since the day after; [carrying is done low](#carried-low). On level forearms it asked the elbow 28.3 to 28.6 Nm RMS of the 25 it can give without end; [now 19 to 22](#how-it-holds-things).
 
 **Modelled since 2026-12-24 with what the chosen parts bring**: friction in every joint, torque off by up to 10% since no joint measures it ([below](#what-it-senses)), the force sensors in the feet and an allowance for the fourteen joint locks, 0.24 kg at each large module and 0.05 at each small one, 2.4 in all. Since the locks, the inertial unit and the feet's sensors have [their places in the frame](../mechanical/frame/README.md#the-parts-placed-last), they weigh there in the simulation too, and so do the calves' two fans; the router is where it was turned to on the same day, and trunk roll stops at 20°; this section's first table, the recovery steps, the falls' first table and the locks were run again on that body, the six draws of the other tasks were not. The same was run once more with the slimmer [wrist](../mechanical/frame/README.md#the-wrist), DAMIAO's module at wrist pitch and 60° and 80° of travel, the locks too. That module's losses and inertia are not published; it has the EC-A4310's.
 
-The errors of the sensors, the masses, the torques and the friction are drawn from a seed. `results.csv` is one draw. The three that ask for a recovery step were run with sixty draws and are [not all done](#how-it-catches-itself). Fast walking, the squat and the walk with the crate were done in six draws of six, the other tasks in three of three. On the foot as first drawn for this body, 56 mm behind the ankle, fast walking fell in three of six.
+The errors of the sensors, the masses, the torques and the friction are drawn from a seed. `results.csv` is one draw. The three that ask for a recovery step were run with sixty draws and are [not all done](#how-it-catches-itself). Fast walking, the squat and the walk with the crate were done in six draws of six, the walks with two bags and with the box in eight of eight, the other tasks in three of three. On the foot as first drawn for this body, 56 mm behind the ankle, fast walking fell in three of six.
 
 **Where it stops without a step**, from sweeps of 2026-12-24 on the 1.65 m body, not in `results.csv`. Each push lasts 0.1 s, on the chest:
 
@@ -146,6 +148,25 @@ The table is of the body before D-23. On this one the tabled run moved the dumbb
 - **The thumb goes across before the hand closes.** Swung in from the side afterwards, it struck what stood beside the handle and pushed the load out of the palm.
 - **A bag in one hand is limited by the trunk, not by the hand.** It bends the trunk sideways, and trunk roll's module gives 16 Nm continuously. With 10 kg, the load first tried, it was asked for 33.5 Nm upright and 20 leaning 9° away; leaning 11° the bag or the hand struck the thigh. So the most is 6 kg (Plone, 2026-12-24). On that body it asked 12.3 to 14.6 Nm RMS of the 16. On this one, whose waist and shoulders stand differently, it asks 24 upright, about 4 on the mean leaning 9°, and 7.6 to 9.1 RMS walking so; 10 kg would ask 17 on the mean, still too much. Raising 6 kg to arm's length asks 12.6. How much is left rests on a friction nobody has published.
 - **Not shown:** reaching for a thing, finding it, and picking it up from a table or the floor; anything without a 32 mm handle; what the touch sensors would tell. A slow creep of the load, up to about 0.7 mm/s, is the solver's and not the hand's.
+
+### Carried low
+
+The everyday way to carry 12 kg (Plone, 2026-12-26), eight draws of each, all done:
+
+| | Two bags of 6 kg, one in each hand | A 12 kg box before the thighs |
+|---|---|---|
+| Posture | arms hanging, spread by 14°, the trunk upright | arms 28° forward, elbows bent 30°, the hands level under handles at the box's sides |
+| Speed | 0.41 m/s | 0.38 m/s |
+| Moved in the hand | 0.3–0.7 mm | 1.3–6.1 mm |
+| Elbow, RMS of 25 Nm | 4–5 | 11–14 |
+| Shoulder | roll, 12–13 of 25 | pitch, 24–26 of 50 |
+| Trunk pitch, RMS of 100 Nm | 7–10 | 53–58 |
+| Trunk roll, RMS of 16 Nm | 4–9 | 5–10 |
+
+- **Two bags balance each other**, so the trunk need not lean as it does with one. Spread by 10° or less, a bag met a leg.
+- **The box does not rest against the body, the thighs strike it**: at 296 to 381 N at the most, 6 to 9% of the time. In a draft with steps of 0.20 m in place of 0.30, 0.26 m/s, it was 180 to 262. With the elbows bent 60° nothing touched, but the elbow gave 20 Nm. The solver's bodies are rigid, so the forces are rough. A gait that spares the box is the controller's work.
+- **The box**, 24 cm deep, 20 high and 23 wide, is made up, and so are its handles, which run forward at its sides. With the elbows quite straight, or a single bag of 12 kg in both hands, nothing was tried.
+- What it does to the modules' heat is in [electrical §6p](../electrical/README.md#6p-gems-v0s-heat-and-its-fans--d-18-2026-12-25).
 
 ## How it catches itself
 

@@ -25,7 +25,7 @@ M = {"body": mat("module", (.10, .115, .135), .65, .40), "cap": mat("module cove
      "bearing": mat("bearing", (.85, .87, .90), 1.0, .18), "pack": mat("pack box", (.90, .55, .10), 0, .45, .30), "cell": mat("cell", (.80, .60, .18), .35, .38),
      "box": mat("computer, power part", (.05, .32, .24), .1, .5), "fan": mat("fan", (.16, .30, .60), .1, .5), "sensor": mat("sensor", (.45, .12, .40), .1, .45), "hand": mat("hand's envelope", (.55, .57, .60), .1, .6, .55),
      "lock": mat("joint lock, assumed", (.72, .10, .08), .2, .45), "antenna": mat("antenna", (.90, .75, .10), .1, .5), "duct": mat("air partition", (.35, .60, .75), 0, .6), "harness": mat("harness", (.03, .03, .03), 0, .7), "loop": mat("harness", (.03, .03, .03), 0, .7),
-     "tray": mat("cable tray", (.55, .72, .82), 0, .5, .45),
+     "tray": mat("cable tray", (.55, .72, .82), 0, .5, .45), "guide": mat("cable guide", (.35, .62, .85), 0, .4, .5),
      "pad": mat("seat pad, foam", (.10, .50, .28), 0, .8), "ring": mat("concept's outline", (.05, .30, .75), 0, .6)}
 def stl(p, name, m):
     # read here: Blender's own import grows slow with this many objects
@@ -45,7 +45,7 @@ for p in sorted(MD.glob("*__*.stl")):
     n, k = p.stem.split("__"); meshes.setdefault(n, []).append(stl(p, n + " " + k, M[k if k in M else "body"]))
 cellm, arms, cables = {}, [], []
 KIND = {"CF9-15-04": mat("power", (.75, .10, .05), 0, .5), "CF9-05-04": mat("24 and 5 V, coils", (.90, .60, .05), 0, .5), "RM205-SBX-AWG28-2P": mat("EtherCAT", (.10, .25, .80), 0, .5), "CF98-02-04": mat("CAN", (.08, .50, .20), 0, .5),
-        "RM205-SBX-AWG30-4P": mat("network", (.10, .25, .80), 0, .5), "CF9-07-04": mat("12 and 24 V", (.75, .10, .05), 0, .5), "RM205-AWG28-4C": mat("thin four cores", (.08, .50, .20), 0, .5), "GMSL2 coax": mat("camera", (.45, .15, .65), 0, .5), "antenna coax": mat("antenna", (.75, .75, .78), 0, .5)}
+        "RM205-SBX-AWG30-4P": mat("network", (.10, .25, .80), 0, .5), "CF9-07-04": mat("12 and 24 V", (.75, .10, .05), 0, .5), "RM205-AWG22-4C": mat("arm's motors", (.75, .10, .05), 0, .5), "RM205-AWG24-4C": mat("hand's 24 V", (.90, .60, .05), 0, .5), "RM205-AWG28-4C": mat("thin four cores", (.08, .50, .20), 0, .5), "GMSL2 coax": mat("camera", (.45, .15, .65), 0, .5), "antenna coax": mat("antenna", (.75, .75, .78), 0, .5)}
 for e in L["parts"]:
     n = (e["side"] + " " + e["name"]).strip()
     if e["cat"] == "module":
@@ -59,10 +59,10 @@ for e in L["parts"]:
             me = bpy.data.meshes.new("SA03"); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); bmesh.ops.scale(bm, vec=[v * MM for v in k], verts=bm.verts); bm.to_mesh(me); bm.free(); me.materials.append(M["cell"]); cellm[k] = me
         put("cell", cellm[k], "pack", turn @ Matrix.Translation(Vector(e["centre"]) * MM))
     else:
-        c = "hand" if e["name"] == "hand" else e["cat"]
+        c = "hand" if e["name"] == "hand" else "guide" if e["name"].startswith("cable guide") else e["cat"]
         o = put(n, stl(MD / (e["mesh"] + ".stl"), n, M[c]), "pack" if c == "pack" else "structure" if c in ("plate", "crank", "rod", "bearing") else "boxes", turn)
         if e["link"] in ARM: arms.append(o)
-        if "waist, " in n or "trunk yaw, cable" in n or n.startswith("loop, neck"): cables.append((o, KIND[e["typ"]]))
+        if "waist, " in n or "trunk yaw, cable" in n or e["name"].startswith(("loop, neck", "loop, shoulder", "loop, elbow", "harness, arm", "harness, left arm", "harness, right arm")): cables.append((o, KIND[e["typ"]]))
 # the concept's outline as rings: trunk's backs and fronts as read from the drawing
 BACK = {1436: (-74, 70), 1397: (-82, 112), 1340: (-88, 151), 1275: (-82, 123), 1225: (-76, 114), 1157: (-72, 73), 1110: (-85, 75), 1072: (-96, 80), 1033: (-105, 87), 995: (-108, 95), 938: (-108, 97)}
 def ring(z, cx, cy, a, b, p=2.6):
@@ -91,11 +91,12 @@ cd = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cd); sc.coll
 r = sc.render; r.engine = "BLENDER_EEVEE"; sc.eevee.taa_render_samples = 32; r.film_transparent = False; sc.view_settings.view_transform = "Khronos PBR Neutral"; r.image_settings.file_format = "PNG"
 V = dict(front=(0, 0, 1.86, (0, 0, .885), 1), side=(90, 0, 1.86, (0, 0, .885), 1), back=(180, 0, 1.86, (0, 0, .885), 1), whole=(32, 8, 1.86, (0, 0, .885), 1),
          chest=(32, 16, .62, (0, 0, 1.33), 0), chestback=(208, 16, .62, (0, 0, 1.33), 0), waist=(38, 14, .36, (0, 0, 1.225), 0), waistback=(-128, 12, .36, (0, 0, 1.18), 0), hips=(212, 14, .66, (0, 0, .87), 0), leg=(118, 6, .86, (.09, 0, .42), 0), ankle=(130, 14, .34, (.09, -.04, .12), 0), wrist=(196, 6, .36, (.225, 0, .965), 0), wristout=(120, 8, .36, (.225, 0, .965), 0),
-         neck=(-38, 10, .36, (0, 0, 1.545), 0), neckback=(148, 10, .36, (0, 0, 1.545), 0))
+         neck=(-38, 10, .36, (0, 0, 1.545), 0), neckback=(148, 10, .36, (0, 0, 1.545), 0),
+         shoulder=(24, 34, .42, (.09, 0, 1.385), 0), shoulderback=(142, 24, .42, (.15, 0, 1.33), 0))
 for n, (az, el, h, t, full) in V.items():
     if ONLY and n not in ONLY: continue
     for o in arms: o.hide_render = n.startswith(("waist", "neck"))          # they hang before it, and there the cables are told apart: red power, yellow 24 and 5 V, blue EtherCAT, green CAN
-    for o, m in cables: o.data.materials[0] = m if n.startswith(("waist", "neck")) else M["loop"]
+    for o, m in cables: o.data.materials[0] = m if n.startswith(("waist", "neck", "shoulder")) else M["loop"]
     cd.type = "ORTHO"; r.resolution_x, r.resolution_y = (760, 1500) if full else (1300, 1100); cd.ortho_scale = h if full else h * 1300 / 1100
     a, e = math.radians(az), math.radians(el); t = Vector(t); cam.location = t + Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))) * 4; cam.rotation_euler = (t - cam.location).to_track_quat("-Z", "Y").to_euler()
     r.filepath = str(OUT / ("frame_%s.png" % n)); bpy.ops.render.render(write_still=True)

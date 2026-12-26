@@ -198,17 +198,19 @@ The compression duty is **≥2:1 and realistically 8:1** of 15.8 Gbps raw ([spec
 
 ### GEMs-v0's chain (2026-12-24, plan D-3 and D-13)
 
-The joint modules of ENCOS speak CAN at 1 Mbps, so ENCOS's own bridge joins them to EtherCAT: one module drives six motors on two CAN channels at up to 1000 Hz ([35], p. 123). Thirty of the 31 joints are ENCOS's, and five bridges take exactly thirty, with none to spare.
+The joint modules of ENCOS speak CAN at 1 Mbps, so ENCOS's own bridge joins them to EtherCAT: one module drives six motors on two CAN channels at up to 1000 Hz ([35], p. 123). Thirty of the 31 joints hang on them, 28 ENCOS's and, since 2026-12-25, wrist pitch's two of DAMIAO's; five bridges take exactly thirty, with none to spare. The maker calls the bridge transparent, so it should pass another maker's frames as well; that is inferred, not tried.
 
 | EtherCAT subdevice | Joints |
 |---|---|
 | Bridge 1, bridge 2 | a leg each: six |
-| Bridge 3, bridge 4 | an arm each: six of its seven |
-| Bridge 5 | the seventh joint of each arm, trunk pitch and yaw, neck yaw and pitch |
+| Bridge 3, bridge 4 | an arm each: the six beyond shoulder pitch |
+| Bridge 5 | shoulder pitch of each arm, whose module stands in the chest, trunk pitch and yaw, neck yaw and pitch |
 
 **The feet's force sensors speak CAN, not EtherCAT** (2026-12-25). Their boards, M8123B2, have both by their maker's catalogue. EtherCAT's cable was the one of the leg's that bends least, 42 mm where the others need 22 to 34, and it alone made the loops at the hip, the knee and the ankle stand out of the body. Each board has a CAN line of its own; three frames of eight bytes carry six values of 32 bits, 0.41 ms of each at 1 Mbps. Which computer reads the line, and that the board gives 1 kHz on it, are open.
 
 **Three joints to a channel is what 1 kHz allows.** A command and a reply, each a CAN frame of eight bytes, 135 bits with the most stuffing, take 0.27 ms: three joints 0.81 ms, and a whole arm on one channel 1.9 ms.
+
+**Each arm has two lines of CAN, where three are asked** (found 2026-12-26). Six joints beyond shoulder pitch take two channels, and the hand a third; the [cable drawn along the arm](../mechanical/frame/README.md#the-arms-cables) has four cores, a pair for each of two. The three cables before it had cores enough. One way out needs no other cable: shoulder roll, shoulder yaw and the elbow keep a channel at 1 kHz, and the wrist's three joints share theirs with the hand. The bridge sends three frames a millisecond on each channel ([35], p. 123); with the wrist at 500 Hz, half of them are left for the hand. That asks that the bridge pass the hand's frames, that the hand speak at the modules' 1 Mbps, which its manual does not say, and that no two addresses be the same. None of it has been tried, and it is not decided. The other way is a cable of six cores, thicker and stiffer, for which the way through the shoulder has to be found again.
 
 **Open.** Trunk roll's module is SEmotor's, and the pages read name no bus for it: that joint is not reached yet. The inertial unit can go to a serial port of the real-time computer; that it carries 1 kHz there is not checked. The hands take CAN or RS-485, and the carrier has four CAN ports; which computer commands them is not decided.
 
@@ -947,16 +949,19 @@ The cables are in [`wires.py`](../mechanical/frame/wires.py), which prints the t
 | Hip, the thigh's string | the same cable's other two | 18.4 A | 12.7 | 35 A for 30 s | 0.4 V |
 | Past the knee | CF9, 2 × 1.5 mm² | 17.2 A | 2.4 | 9 A | 46 A, 0.7 V |
 | Ankle roll | CF9, 4 × 0.5 mm² | 8.2 A | 1.0 | 5 A | 23 A, 0.6 V |
-| Arm, motors and the hand | CF9, 4 × 0.75 mm² | 8.6 A | 2.5 and 3.0 | 26 A in a fall, 7 K | 68 A, 1.6 V |
+| Arm, motors | Dyden RM205, 4 × 0.3 mm², two cores each way | 3.1 A | 1.2 | 13 A in a fall, 13 K | 34 A, **7.0 V** |
+| Arm, the hand's 24 V | Dyden RM205, 4 × 0.2 mm², two cores each way | 2.2 A | 1.5 | 1.5 A | 0.5 V |
 | Wrist, its last two motors | Dyden RM205, 4 × 0.1 mm², three cores each way | 1.1 A | 0.1 | 2.0 A in a fall, 5 K | 12 A, 3.0 V |
 | Wrist, the hand's 24 V | the same, three cores each way | 1.1 A | 1.0 | 1.0 A | 0.2 V |
 | Waist | CF9, three of 4 × 1.5 mm² | 12.9 A each | 2.7 and 2.3 | 14 A each, 0.4 K | 48 A each, 1.2 V |
 
-The hip's motor cores are asked 3% over, on the fast walk with the pack at its lowest; its four cores together give off 76% of the heat they may, so it stands. **From the forearm to the hand the cables are thinner** (Plone, 2026-12-25): four Dyden RM205 of four cores [72], 3.8 mm each, in one flat row, where three cables of 5.5 mm went before. Six of the sixteen cores carry the last two motors, six the hand's 24 V, two pairs CAN; past wrist roll two cables go on to the hand. They bend to 19 mm. Their maker prints 1.2 A a core at 40 °C and 361 Ω/km; at 50 °C we reckon 1.1 A, without counting that they lie side by side. That leaves the hand's supply a tenth to spare, and nothing says what pulses such cores stand. They meet the arm's thicker cables in a splice box in the forearm, whose size, 18 × 24 × 16 mm, is assumed.
+The hip's motor cores are asked 3% over, on the fast walk with the pack at its lowest; its four cores together give off 76% of the heat they may, so it stands. **From the forearm to the hand the cables are thinner** (Plone, 2026-12-25): four Dyden RM205 of four cores [72], 3.8 mm each, in one flat row, where three cables of 5.5 mm went before. Six of the sixteen cores carry the last two motors, six the hand's 24 V, two pairs CAN; past wrist roll two cables go on to the hand. They bend to 19 mm. Their maker prints 1.2 A a core at 40 °C and 361 Ω/km; at 50 °C we reckon 1.1 A, without counting that they lie side by side. That leaves the hand's supply a tenth to spare, and nothing says what pulses such cores stand. They meet the arm's own three in a splice box in the forearm, whose size, 18 × 24 × 16 mm, is assumed.
+
+**The arm's cables are thinner too** (Plone, 2026-12-26): three RM205 with cores of 0.3, 0.2 and 0.1 mm² [72] where one CF9 of 0.75 and two CF98 went before, since those found [no way past the shoulder](../mechanical/frame/README.md#the-arms-cables). They are drawn whole, 1.2 to 1.3 m from the chest's board to the splice, and the voltage is reckoned over all of it; the 1.6 V this table gave before covered only 0.45 m. **At the 68 A of a fall's peak 7.0 V are lost there and back**, about a sixth of 40.8, at 50 °C and for the copper alone; at the 26 A of its second, 2.7. What the arm's modules still do at the lower voltage while it lasts is not reckoned. The maker prints nothing on pulses.
 
 **The waist's EtherCAT cable is a thinner candidate** (Plone, 2026-12-26): Dyden's RM205 with two screened pairs of 0.1 mm² [72], 5.4 mm where igus's is 7, bent to 27 mm where that asks 53, without which [the way through the waist](../mechanical/frame/README.md#the-waists-cables) was not found. Its maker prints no impedance and does not call it a network cable: whether it carries 100 Mbit/s over a metre is to be tried.
 
-CAN runs in CF98, 4 × 0.25 mm², which is no bus cable: at 1 Mbps over a body's length that is taken to do, not shown.
+CAN runs in CF98, 4 × 0.25 mm², and along the arm in RM205 of 0.1 mm², neither of them a bus cable: at 1 Mbps over a body's length that is taken to do, not shown.
 
 **A fall stays within what the pack gives, but for pulses.** The body braces itself on up to 57 A as the mean of a second at 40.8 V, 77 at 30 V, and the controller holds the whole to 139 A; pushed over sideways it still passes that for up to 56 ms in all, at 197 A at the most, and 222 at 30 V; backward for 8 ms, at 200 ([simulation](../simulation/README.md#what-the-pack-gives)). The contactor is made for 200 A, each thigh's battery management for 60 at a peak, of which a quarter of such a pulse asks 49 to 56. **Corrected on 2026-12-25:** this section first gave 144 to 200 A as a second's mean in a fall. Most of that was the test controller trembling, not what a fall needs.
 
@@ -1009,7 +1014,7 @@ At the steady current one lost cable changes 72 mV, and at 52 A 0.2 V.
 - [The neck's ten cables](../mechanical/frame/README.md#the-necks-cables), drawn since 2026-12-26 but not in the table above: the head's 12 and 24 V go in one cable of 4 × 0.75 mm², whose cores may carry 8.6 A; the real-time computer's supply is rated 6 A and the router takes 0.85. What the loudspeaker's amplifier adds at its peaks is not reckoned.
 - The neck's thin cables, candidates since 2026-12-26 (Plone), all of Dyden's RM205 [72]: two screened pairs of 0.1 mm², 5.4 mm, bent to 27, for EtherCAT, where igus's is 7 mm and 53; four screened pairs of 0.05 mm², 5.7 mm, bent to 29, for the network, since gigabit Ethernet needs four pairs and two carry 100 Mbit/s, less than the edge module sends up to the router; and four cores of 0.1 mm² for the stop request button, the inertial unit and neck pitch's CAN. Their maker prints no impedance and does not call them network cables: whether the line to the router holds a gigabit is to be tried.
 - The wrist's cables: CAN in cores with no stated impedance, the pulses, and the splice box.
-- **A slip ring at shoulder pitch**, in place of a loop: a [candidate](../mechanical/frame/README.md#the-harness-at-the-joints) (Plone, 2026-12-25). Motor current would need several of its circuits of 10 A side by side, and whether they bear 68 A in pulses and carry CAN at 1 Mbps is not printed.
+- **Two lines of CAN an arm where three are asked**, and what the arm's modules do with 7 V lost in a fall's peak: both above. A slip ring at shoulder pitch stays a [candidate](../mechanical/frame/README.md#the-harness-at-the-joints) (Plone, 2026-12-25), not needed since the cables have a way.
 - Connectors. The modules' drawings show one plug for power and CAN. ENCOS's debugging manual names the power plug, AMASS's XT30, 15 A continuously and 30 A at a peak [80]; whether a module asks for more in the simulation is not reckoned.
 - The harness's mass: the loops alone are 0.6 kg; the rest has no length yet, and stays in the fixed mass's allowance.
 
@@ -1093,7 +1098,7 @@ Joint torque requirements used by the sizing script: ankle peak 1.4 Nm/kg at pus
 | 69 | Littelfuse, [JLLN series, Class T](https://littelfuse.com/products/fuses/industrial-power-fuses/class-t-fuses/jlln/jlln060.aspx), read as search excerpts on 2026-12-25 |
 | 70 | igus, [chainflex catalogue, US edition, 2022](https://blog.igus.ca/wp-content/uploads/2024/04/US_CF2022_catalogue_US-size_screen.pdf): CF9, CF98 and CFBUS-LB, and its table of load-carrying capacity |
 | 71 | DAMIAO (达妙), joint motor selection manual, 2025-06-30, p. 11, DM-J4340-2EC, 48 V — the copy in [32], `datasheets/4_达妙_关节电机_20250630.pdf` |
-| 72 | Dyden, [Robotic cable RM205](https://en.dyden.co.jp/products/robotic-cable-rm205/), read on 2026-12-25 |
+| 72 | Dyden, [Robotic cable RM205](https://en.dyden.co.jp/products/robotic-cable-rm205/), read on 2026-12-25 and 26 |
 | 73 | LEM, [DHAB S/134 datasheet](https://www.lem.com/sites/default/files/products_datasheets/dhab_s_134.pdf): Hall effect, two ranges, the second ±200 A; 82 g; outline drawing |
 | 74 | Mersen, [M-fuse MF 100VDC datasheet](https://us.mersen.com/sites/default/files/medias/PIM/files/DS-m-fuse-MF-100VDC-EN.pdf), DS-DCBMMF100-10-0325, read on 2026-12-26: series MF-B, ratings, least breaking currents, melting curves, warmth, outline |
 | 75 | Cooper Bussmann, [high speed fuse application guide](https://assets.rs-online.com/v1699465952/Datasheets/e65cd74a1cb0b4c6feef03f134fb0206.pdf), read on 2026-12-26: overloads longer than 1 s up to 80, 70 or 60% of the melting current at that time, for less than once a month, less than twice a week, several times a day; under 1 s up to 70 and 60%, for the first two |

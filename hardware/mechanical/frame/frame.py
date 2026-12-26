@@ -65,6 +65,7 @@ LIMITS = {  # deg; signs of the left side in the URDF
     "trunk_roll": (-20, 20), "trunk_pitch": (-30, 60), "trunk_yaw": (-80, 80), "neck_yaw": (-75, 75), "neck_pitch": (-40, 40),
 }
 LEAN = 45, -15              # deg: bent forward beyond the first, the trunk leans left no further than the second, or its cables meet hip roll's lock (Plone, 2026-12-26)
+ROLL = -6, 170              # deg: how far shoulder roll goes, in and out, before the arm's cables meet something; the parts alone allow 13 in on the left, 10 on the right, and 180 out (Plone, 2026-12-26)
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 # link: parent, joint, a point of its axis, axis
 TREE = {
@@ -439,6 +440,7 @@ RUNS = {
 
 def harness():
     import neck
+    import shoulder
     import waist
     import wires
     for n, (link, a, b, r) in RUNS.items():
@@ -470,9 +472,9 @@ def harness():
         add(n, link, "loop" if loop else "harness", BAR, a, b, w, t, thin=thin)
     for n, link, a, b, r, moves, typ in waist.pieces():
         add(n, link, "loop" if moves else "harness", "rod", a, b, r, 0.0, typ=typ)
-    for n, link, a, b, r, moves, typ in neck.pieces():
+    for n, link, a, b, r, moves, typ in (*neck.pieces(), *shoulder.pieces()):
         add(n, link, "loop" if moves else "harness", "rod", a, b, r, 0.0, typ=typ)
-    for n, link, a, b, w, t, thin in waist.trays():
+    for n, link, a, b, w, t, thin in (*waist.trays(), *shoulder.guides()):
         add(n, link, "tray", BAR, a, b, w, t, thin=thin, note="assumed size")
 
 

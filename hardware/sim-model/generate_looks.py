@@ -281,7 +281,7 @@ def audit(robot, files, body, parts):
     fingers = [j for j in driven if j.get("name")[1:3] == "h_" and j.get("type") == "revolute"]
     driven = [j for j in driven if j.get("type") == "revolute" and j not in fingers]
     out = [("driven joints of the body", len(driven), 31, len(driven) == 31), ("and of the two hands", len(fingers), 12, len(fingers) == 12), ("same body as gems.urdf", all(b.get(k) == v for k, v in a.items()), True, all(b.get(k) == v for k, v in a.items())),
-           ("solids besides the hands", len(parts), 1473, len(parts) == 1473)]
+           ("solids besides the hands", len(parts), 2095, len(parts) == 2095)]
     shown = {m.get("filename") for m in robot.iter("mesh")} - set(files)
     kept = {"meshes/hand/" + f.name for f in (HERE / "meshes" / "hand").glob("*.stl")}
     out.append(("the hands' own files", len(kept), len(shown), shown == kept))

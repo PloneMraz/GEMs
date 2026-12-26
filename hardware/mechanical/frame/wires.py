@@ -27,23 +27,24 @@ CABLES = {
     "CF9-07-04": ("4 x 0.75", 6.0, 55, 5.0, 4.0, 3.0), "CF9-05-04": ("4 x 0.5", 5.5, 39, 5.0, 4.0, 3.0), "CF98-02-04": ("4 x 0.25", 5.5, 36, 4.0, 4.0, 4.0),
     "CFBUS-LB-040": ("4 x 0.25, screened, 100 ohm", 7.0, 50, 7.5, 6.0, 4.0),
     "RM205-AWG28-4C": ("4 x 0.1", 3.8, 16.7, 5.0, 5.0, 5.0),      # Dyden's page, read 2026-12-25: 361 ohm/km, bends to 19 mm, 1.2 A a core at 40 C
+    "RM205-AWG22-4C": ("4 x 0.3", 5.1, 36.1, 27 / 5.1, 27 / 5.1, 27 / 5.1), "RM205-AWG24-4C": ("4 x 0.2", 4.5, 25.8, 23 / 4.5, 23 / 4.5, 23 / 4.5),      # the same page, read 2026-12-26: bend to 27 and 23 mm
     "RM205-SBX-AWG28-2P": ("2 x 2 x 0.1, screened", 5.4, 30.2, 5.0, 5.0, 4.0),      # the same page; bends to 27 mm; its impedance is not printed, and that it may bend tighter clamped is assumed as of igus's bus cable
     "RM205-SBX-AWG30-4P": ("4 x 2 x 0.05, screened", 5.7, 32.5, 29 / 5.7, 29 / 5.7, 29 / 5.7),      # the same page, read 2026-12-26; bends to 29 mm; four pairs, which gigabit Ethernet needs; no impedance printed
 }
 AMPS = {0.25: 5, 0.5: 10, 0.75: 14, 1.5: 21, 2.5: 30}        # its table 1, two or three loaded cores at 30 C
 HOT, FOUR = 0.82, 0.75                                       # at 50 C; five loaded cores, taken for four
-THIN = 1.2 * math.sqrt((105 - 50) / (105 - 40))              # the Dyden's at 50 C, rated for 105; that four lie side by side is not counted
+THIN = {a: i * math.sqrt((105 - 50) / (105 - 40)) for a, i in ((0.1, 1.2), (0.2, 2.4), (0.3, 3.4))}      # the Dyden's at 50 C, rated for 105; that several lie side by side is not counted
 RHO, HEAT = 0.0190, 3.45                                     # copper at 50 C, ohm mm2/m; J/(cm3 K)
-OHM = {"RM205-AWG28-4C": 0.361 * 1.12}                       # ohm/m, where the maker prints it: taken as at 20 C, brought to 50 C as copper
+OHM = {"RM205-AWG28-4C": 0.361 * 1.12, "RM205-AWG24-4C": 0.1221 * 1.12, "RM205-AWG22-4C": 0.0692 * 1.12}                       # ohm/m, where the maker prints it: taken as at 20 C, brought to 50 C as copper
 
 # What crosses each joint, in the order the cables lie in the row
 P4, P15, P2, P7, S5, C, W, T = "CF9-25-04", "CF9-15-04", "CF9-15-02", "CF9-07-04", "CF9-05-04", "CF98-02-04", "RM205-AWG28-4C", "RM205-SBX-AWG28-2P"
-G = "RM205-SBX-AWG30-4P"
+G, M3, M2 = "RM205-SBX-AWG30-4P", "RM205-AWG22-4C", "RM205-AWG24-4C"
 BUNDLES = {
     "leg, to the thigh": (C, P4, S5, C),                     # motors and the thigh's string; 24 V and the locks; four lines of CAN: two of the joints, the foot's, the thigh's BMS
     "leg, past the knee": (C, P2, S5),
     "leg, to the foot": (S5, C),
-    "arm": (P7, C, C),                                       # motors and the hand's 24 V; two of CAN, the hand's among them; the arm has no locks
+    "arm": (M3, M2, W),                                      # motors; the hand's 24 V; two lines of CAN, a pair each, where three are asked: the hand would share the wrist's (hardware/electrical 5; Plone, 2026-12-26); the arm has no locks
     "wrist": (W, W, W, W),                                   # sixteen thin cores: six for the last two motors, six for the hand's 24 V, a pair of CAN for each
     "wrist, to the hand": (W, W),                            # the hand's eight
     "waist, inner row": (C, S5, T, P15, P15),                # two rows of five through trunk roll and trunk pitch (waist.py); three power cables in all, three of CAN,
@@ -80,17 +81,18 @@ LOOPS = {
        for n, p in (("inner", -86.0), ("outer", -93.7))},
     **{"trunk pitch, " + n: dict(joint="trunk_pitch", child="waist_pitch", axis="y", at=_W, turn=1, up=-1, bundle="waist, %s row" % n, a=(-59.46, 12.76, 92.15), b=(38.09, -19.64, 78.87), L=104.23, plane=p)
        for n, p in (("inner", -92.5), ("outer", -100.2))},
-    "shoulder yaw": dict(joint="shoulder_yaw", child="upper_arm", at=(0, 170, 1300), r=40.5, side=135, turn=1, bundle="arm", a=(-38, 40, 93), b=(-6, -78, -24), L=169.5),
-    # The elbow's ends behind the forearm's arm, from where the cables cross to the forearm's inner side. The three of the wrist follow
+    # The arm's three cables, from the shoulder's loop before the joint to the elbow's beside it, in one drawn way with what lies between
+    # (Plone, 2026-12-26; shoulder.py). They differ in thickness, so each is measured where it lies: order says on which side the thick one is.
+    "shoulder roll": dict(joint="shoulder_roll", child="arm_roll", axis="x", at=f.SHOULDER, turn=1, bundle="arm", a=(-17.58, 32.17, 52.38), b=(-6, -105.97, 66.12), L=157.57, plane=47.4, order=-1, travel=(-13, 180)),
+    "shoulder yaw": dict(joint="shoulder_yaw", child="upper_arm", at=(0, 170, 1300), r=42.62, side=81.6, turn=1, bundle="arm", a=(4.217, 20.99, 124.64), b=(-4.217, -40.2, -45), L=207.39, order=-1),
+    # The three of the wrist follow
     # one another: yaw ends where pitch begins, pitch lies on the free rear face of its module, and a fixed bend leads on to roll, behind the hand.
-    "elbow": dict(joint="elbow", child="forearm", axis="y", at=_E, turn=-1, bundle="arm", a=(35, 105.25, -77.84), b=(-26.56, -36.9, -2.22), L=179.2, plane=212),
+    "elbow": dict(joint="elbow", child="forearm", axis="y", at=_E, turn=-1, bundle="arm", a=(22.63, 93.22, 4.11), b=(-35.75, -29.26, -20.04), L=143.58, plane=212, order=1),
     "wrist yaw": dict(joint="wrist_yaw", child="wrist_yaw", at=(0, 170, 1000), r=34.82, side=-90, turn=1, bundle="wrist", a=(-42, 73.28, 93.33), b=(15.67, -27.4, 11), L=155.44),
     "wrist pitch": dict(joint="wrist_pitch", child="wrist_pitch", axis="y", at=(0, 170, f.WRIST_PITCH_Z), turn=-1, bundle="wrist", a=(15.15, 38.6, 11), b=(-23.97, -24.98, -68.19), L=78.64, plane=138.65),
     "wrist roll": dict(joint="wrist_roll", child="hand", axis="x", at=(0, 170, f.WRIST_ROLL_Z), turn=1, bundle="wrist, to the hand", a=(-11.73, 26.8, 88.63), b=(-19.24, -55.59, -65.32), L=129.87, plane=-42),
 }
 LOOPS["hip roll, right"] = {**LOOPS["hip roll"], "mirror": True}        # on the pelvis, whose parts differ from side to side; the other loops of the limbs are drawn on both
-# Joints a bundle has to cross and for which no loop was found that keeps its cables' radius, touches nothing and leaves room for the next
-OPEN = ("shoulder pitch", "shoulder roll")
 WALK = {"hip_roll": (-5, 8), "hip_pitch": (-45, 35), "hip_yaw": (-5, 5), "knee": (0, 75), "ankle_pitch": (-30, 26), "ankle_roll": (-8, 8), "trunk_roll": (-10, 10),
         "trunk_pitch": (-5, 20), "shoulder_yaw": (-10, 10), "elbow": (-75, 10), "wrist_yaw": (-10, 10), "wrist_pitch": (-10, 10), "wrist_roll": (-10, 10), "shoulder_roll": (0, 20)}
 
@@ -121,14 +123,19 @@ def bend(p0, h0, p1, h1, length, b, lam):
         if n < 1e-6:
             h = h0 + (h1 - h0) * S + b @ B
             line = np.array(p0, float)[:, None] + np.stack([np.cos(h), np.sin(h)]).cumsum(1) * length / N
-            return b, lam, length / np.abs(h1 - h0 + b @ DB).max(), line
+            return b, lam, length / np.abs(h1 - h0 + b @ DB).max(), line, (h1 - h0 + b @ DB) / length
     return None
 
 
 def shape(o, n=13):
     """The loop at n angles over the joint's travel: angles, least radii, lines in its own plane (across, along; the parent's clamp above)."""
+    return bent(o, n)[:3]
+
+
+def bent(o, n=13):
+    """The same, and how sharply the middle line turns at every point, 1/mm, to which side."""
     (x0, z0, t0), (x1, z1, t1), length = o["a"], o["b"], o["L"]
-    ang = np.linspace(*f.LIMITS[o["joint"]], n)
+    ang = np.linspace(*o.get("travel", f.LIMITS[o["joint"]]), n)
     m = int(np.argmin(np.abs(ang)))
     down, best = -math.pi / 2, None
     for seed in (1.5, -1.5):
@@ -148,8 +155,20 @@ def shape(o, n=13):
                 b, lam = q[:2]
                 got[i] = q
         if len(got) == n and (best is None or min(q[2] for q in got.values()) > best[1].min()):
-            best = ang, np.array([got[i][2] for i in range(n)]), np.stack([got[i][3] for i in range(n)])
+            best = ang, np.array([got[i][2] for i in range(n)]), np.stack([got[i][3] for i in range(n)]), np.stack([got[i][4] for i in range(n)])
     return best
+
+
+def offsets(bundle):
+    """How far each cable of a row lies from its middle line, mm."""
+    d = np.array([CABLES[c][1] for c in BUNDLES[bundle]])
+    return d.cumsum() - d / 2 - d.sum() / 2
+
+
+def each(o, sh):
+    """Each cable's own least radius over the loop's travel, and what it asks."""
+    k, off = sh[3][None], (offsets(o["bundle"]) * o["order"])[:, None, None]
+    return (1 / np.abs(k / np.maximum(1 - k * off, 0.05)).max((1, 2))), np.array([CABLES[c][1] * CABLES[c][3] for c in BUNDLES[o["bundle"]]])
 
 
 def place(o, line, w=0.0):
@@ -199,7 +218,7 @@ def near(o, sh, body, n=4):
 LOADS = {
     "leg to the thigh: motors": (P4, 18.9, 28.8, 110, 4, 0.55), "leg to the thigh: string": (P4, 12.7, 35, 35, 4, 0.80),
     "leg past the knee: motors": (P2, 2.4, 9.4, 46, 2, 0.60), "ankle roll": (S5, 1.0, 5.0, 23, 2, 0.35),
-    "arm: motors": (P7, 2.5, 26.3, 68, 4, 0.45), "arm: the hand": (P7, 3.0, 3.0, 3.0, 4, 0.75),
+    "arm: motors": (M3, 2.5 / 2, 26.3 / 2, 68 / 2, 4, 1.32), "arm: the hand": (M2, 3.0 / 2, 3.0 / 2, 3.0 / 2, 4, 1.29),      # two cores each way; the right arm's, the longer
     "wrist: its last two motors": (W, 0.32 / 3, 6.0 / 3, 36.7 / 3, 4, 0.30), "wrist: the hand": (W, 1.0, 1.0, 1.0, 4, 0.30),      # three cores each way
     "waist, three cables: chest's string": (P15, 8.0 / 3, 52 / 3, 52 / 3, 4, 1.0), "waist, three cables: motors up": (P15, 7.0 / 3, 40.4 / 3, 145 / 3, 4, 1.0),
 }
@@ -257,7 +276,7 @@ def swept(n, j, pts=4, step=10):
     par = tree[link][0]
     other = "" if link not in f.SIDE else "l" if o.get("mirror") else "r"
     sh, out, clear = shape(o, 13), {}, {}
-    lo, hi = f.LIMITS[j]
+    lo, hi = f.ROLL if j == "shoulder_roll" else f.LIMITS[j]
     for end in np.linspace(lo, hi, math.ceil((hi - lo) / step) + 1):
         for a, line in zip(sh[0], sh[2]):
             q = {**f.REST, **f.CLEAR.get(j, {}), **f.CLEAR.get(o["joint"], {}), j: float(end), o["joint"]: float(a)}
@@ -343,8 +362,8 @@ def _arc(p, d, e, r, n=5):
     return p + r * np.sin(a) * d + r * (1 - np.cos(a)) * e
 
 
-BEND = 24.5, 19.5            # mm: the arm's row bent flat behind the forearm, and the hand's two cables behind the roll module
-SPLICE = ((-39.0, 162.5, 1065.3), (-21.0, 186.5, 1081.3))      # where the arm's cables pass into the wrist's thinner ones; its size is assumed
+BEND = 19.5                  # mm: the hand's two cables, bent flat behind the roll module
+SPLICE = ((-39.0, 159.5, 1065.3), (-21.0, 183.5, 1081.3))      # where the arm's cables pass into the wrist's thinner ones; its size is assumed
 
 
 # The leg's row between hip roll's loop and hip pitch's: flat round the rear corner of the hip roll link, below its rod, then on edge
@@ -463,17 +482,14 @@ def bends():
     a = np.radians(np.linspace(0, JOIN, 5))
     z = o["b"][1] - CORNER * a * math.tan(math.radians(90 + o["b"][2]))
     yield "hip pitch to hip yaw", "hip_pitch", np.stack([o["b"][0] - CORNER * np.sin(a), o["plane"] - f.HIP[1] - CORNER * (1 - np.cos(a)), z], 1) + f.HIP, (0.0, 0.0, 1.0), o["bundle"]
-    e, y, p, r = (LOOPS[n] for n in ("elbow", "wrist yaw", "wrist pitch", "wrist roll"))
-    at = np.array([e["b"][0], e["plane"], e["at"][2] + e["b"][1]])
-    low = np.array([at[0], at[1], y["at"][2] + y["a"][1] + BEND[0]])
-    yield "bend behind the forearm", "forearm", np.concatenate([[at], _arc(low, np.array([0, 0, -1.0]), np.array([0, -1.0, 0]), BEND[0])]), (1.0, 0.0, 0.0), e["bundle"]
+    y, p, r = (LOOPS[n] for n in ("wrist yaw", "wrist pitch", "wrist roll"))
     g = y["a"][0] / y["r"] + math.radians(y["side"])
     to = np.array([y["at"][0] + y["r"] * math.cos(g), y["at"][1] + y["r"] * math.sin(g), y["at"][2] + y["a"][1]])
     yield "splice to wrist yaw", "forearm", np.array([to + np.array([-math.sin(g), math.cos(g), 0]) * (SPLICE[0][1] - to[1]) / math.cos(g), to]), (0.0, 0.0, 1.0), y["bundle"]
     h = math.radians(p["b"][2] - 90)
     d = np.array([math.cos(h), 0.0, math.sin(h)])
     at = np.array([p["b"][0], p["plane"], p["at"][2] + p["b"][1]])
-    yield "bend behind the wrist", "wrist_pitch", _arc(at, d, np.array([0, 1.0, 0]), BEND[1]), (-d[2], 0.0, d[0]), r["bundle"]
+    yield "bend behind the wrist", "wrist_pitch", _arc(at, d, np.array([0, 1.0, 0]), BEND), (-d[2], 0.0, d[0]), r["bundle"]
 
 
 def drawn(pieces=7):
@@ -485,6 +501,8 @@ def drawn(pieces=7):
         for i, (a, b, w) in enumerate(zip(line, line[1:], np.cross(np.diff(line, axis=0), wide))):
             yield "harness, %s %d" % (n, i + 1), link, tuple(map(float, a)), tuple(map(float, b)), *need(row)[:2], tuple(map(float, w)), False
     for n, o in LOOPS.items():
+        if "order" in o:                     # shoulder.py draws the arm's, cable by cable
+            continue
         ang, _, lines = shape(o, 13)
         p = place(o, lines[int(np.argmin(np.abs(ang)))])
         p = p[np.linspace(0, len(p) - 1, pieces + 1).round().astype(int)]
@@ -503,7 +521,7 @@ def main():
     for n, (c, steady, one, top, cores, way) in LOADS.items():
         a = float(CABLES[c][0].split("x")[1].split(",")[0])
         ohm = OHM.get(c, RHO / a)
-        most = AMPS[a] * HOT * (FOUR if cores > 3 else 1) if a in AMPS else THIN
+        most = AMPS[a] * HOT * (FOUR if cores > 3 else 1) if a in AMPS else THIN[a]
         print("  %-34s %4.2f  %5.1f A, asked %5.1f | %5.1f A, %4.1f K | %5.1f A, %4.2f V%s" % (n, a, most, steady, one, one ** 2 * ohm / a / HEAT, top, 2 * top * way * ohm, "" if steady <= most else "   over"))
     a, b, m = 18.9, 12.7, AMPS[2.5] * HOT * FOUR
     print("  the leg's cable as a whole gives off %.0f%% of the heat it may (%.1f A in two cores, %.1f in two)" % (100 * (a * a + b * b) / 2 / m ** 2, a, b))
@@ -544,15 +562,18 @@ def main():
     print("the chest string's lead: %.0f mm from lug to board, least radius %.0f of %.0f mm" % (np.linalg.norm(np.diff(x, axis=0), axis=1).sum(), r, 3 * LEAD["across"]))
     bad += r < 3 * LEAD["across"]
     print("the loops' cables alone: %.2f kg" % kg)
-    print("the waist's ten cables, through trunk yaw among the rest: waist.py; the neck's ten, through both its joints: neck.py")
-    print("no loop found: " + ", ".join(OPEN))
+    print("the waist's ten cables, through trunk yaw among the rest: waist.py; the neck's ten, through both its joints: neck.py; the arm's three, whole: shoulder.py")
     return bad
 
 
 def _loop(n):
     o = LOOPS[n]
-    sh = shape(o, 25)
+    sh = bent(o, 25)
     r = need(o["bundle"])[2:]
+    if "order" in o:
+        got, asked = each(o, sh)
+        d, who, at = near(o, sh, f.Body())
+        return n, "  %-20s %4d   each cable by itself, %s of %s   %4.1f mm, %s, %.0f deg" % (n, o["L"], "/".join("%.1f" % v for v in got), "/".join("%.0f" % v for v in asked), d, who, at), int(d < 0 or (got < asked).any())
     lo, hi = WALK[o["joint"]]
     walk = sh[1][(sh[0] >= lo) & (sh[0] <= hi)].min()
     ok = np.concatenate([sh[0][sh[1] >= r[1] - 0.5], [math.nan]])

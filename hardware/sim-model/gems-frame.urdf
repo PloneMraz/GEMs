@@ -437,6 +437,24 @@
         <color rgba="0.809 0.827 0.849 1"/>
       </material>
     </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/frame/l_shoulder_pitch_link-cable.stl"/>
+      </geometry>
+      <material name="cable">
+        <color rgba="0.190 0.190 0.190 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/frame/l_shoulder_pitch_link-tray.stl"/>
+      </geometry>
+      <material name="tray">
+        <color rgba="0.767 0.865 0.916 1"/>
+      </material>
+    </visual>
   </link>
   <joint name="l_shoulder_pitch" type="revolute">
     <parent link="torso"/>
@@ -1134,6 +1152,24 @@
       </geometry>
       <material name="structure">
         <color rgba="0.809 0.827 0.849 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/frame/r_shoulder_pitch_link-cable.stl"/>
+      </geometry>
+      <material name="cable">
+        <color rgba="0.190 0.190 0.190 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/frame/r_shoulder_pitch_link-tray.stl"/>
+      </geometry>
+      <material name="tray">
+        <color rgba="0.767 0.865 0.916 1"/>
       </material>
     </visual>
   </link>

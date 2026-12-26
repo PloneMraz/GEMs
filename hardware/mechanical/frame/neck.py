@@ -62,18 +62,18 @@ NC = 11                                  # control points of a curve of degree 4
 KNOTS = np.r_[[0.0] * 5, np.linspace(0, 1, NC - 3)[1:-1], [1.0] * 5]
 
 
-def basis(u, k=0, deg=4):
+def basis(u, k=0, deg=4, knots=KNOTS):
     """The B-splines' values, or their k-th derivatives, at u: one row for each u."""
     u = np.minimum(np.asarray(u, float), 1 - 1e-12)
-    n = [np.where((KNOTS[i] <= u) & (u < KNOTS[i + 1]), 1.0, 0.0) for i in range(len(KNOTS) - 1)]
+    n = [np.where((knots[i] <= u) & (u < knots[i + 1]), 1.0, 0.0) for i in range(len(knots) - 1)]
     for d in range(1, deg + 1):
         out = []
         for i in range(len(n) - 1):
-            a, b = KNOTS[i + d] - KNOTS[i], KNOTS[i + d + 1] - KNOTS[i + 1]
+            a, b = knots[i + d] - knots[i], knots[i + d + 1] - knots[i + 1]
             if d > deg - k:              # the last k raisings are derivatives
                 out.append(d * ((n[i] / a if a else 0.0) - (n[i + 1] / b if b else 0.0)))
             else:
-                out.append(((u - KNOTS[i]) / a * n[i] if a else 0.0) + ((KNOTS[i + d + 1] - u) / b * n[i + 1] if b else 0.0))
+                out.append(((u - knots[i]) / a * n[i] if a else 0.0) + ((knots[i + d + 1] - u) / b * n[i + 1] if b else 0.0))
         n = [np.broadcast_to(v, u.shape) for v in out]
     return np.stack(n, 1)
 

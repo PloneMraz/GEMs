@@ -512,7 +512,7 @@ def build(version="v0"):
                               mass=m, basis=mb_, ref=ref, req=req, notes=n),
               *(() if pn != "GEM-13270" else
                 ("", "per CAN bus segment, IMPL (bus load at the balance rate)") if v1 else
-                ("5", "30 ENCOS joints, six to a bridge (hardware/electrical 5)")))
+                ("5", "30 joints, 28 ENCOS's and wrist pitch's two of DAMIAO's, six to a bridge (hardware/electrical 5)")))
 
     comms = b.part("GEM-13300", "Communications assembly", "ASSY", "MAKE", level="L1", ref="spec 01 Link")
     b.use(torso, comms)
@@ -722,14 +722,15 @@ def build(version="v0"):
         b.use(harness, b.part(pn, d, "CABLE", "MAKE", uom="SET", level="L0",
                               ref="hardware/electrical 5",
                               notes="" if v1 or pn not in ("GEM-19010", "GEM-19030") else
-                              "gauges and rows: hardware/electrical 6q, hardware/mechanical/frame/wires.py; the waist's way: waist.py, the neck's: neck.py; lengths and connectors IMPL"))
+                              "gauges and rows: hardware/electrical 6q, hardware/mechanical/frame/wires.py; the waist's way: waist.py, the neck's: neck.py, the arm's: shoulder.py; lengths and connectors IMPL"))
     if not v1:
-        b.use(harness, b.part("GEM-19060", "Cable tray set, waist", "MFG", "MAKE", uom="SET", level="L0", ref="plan D-23, E-12",
-                              notes="shelves, ceilings and walls between the layers of cables that roll at trunk yaw (hardware/mechanical/frame/waist.py); "
+        b.use(harness, b.part("GEM-19060", "Cable tray and guide set, waist and shoulders", "MFG", "MAKE", uom="SET", level="L0", ref="plan D-23, E-12",
+                              notes="shelves, ceilings and walls between the layers of cables that roll at trunk yaw (hardware/mechanical/frame/waist.py), "
+                                    "two guides round each shoulder pitch module (shoulder.py); "
                                     "OPEN: material, fixing, wear"))
         b.use(harness, b.part("GEM-19050", "Slip ring, shoulder pitch", "OTS", "BUY", level="L0", ref="plan D-23, E-12",
                               req="flat, about 5 mm thick, bore 92 mm or more; the arm's motors, 2.5 A steady, 26 A over 1 s, 68 A in pulses; 24 V 3 A; CAN at 1 Mbps; 250 deg either way",
-                              notes="OPEN: a candidate, not drawn (hardware/mechanical/frame); in place of a loop of cables, for which there is no room"), "2")
+                              notes="a candidate, not drawn, and not needed since 2026-12-26, when a way was found for the arm's cables round the module (hardware/mechanical/frame/shoulder.py)"), "2")
 
     if v1:
         ground = b.part("GEM-30000", "Dock, seat form, with charging contacts", "ASSY", "MAKE",
@@ -934,6 +935,8 @@ SBOM_SOURCES = [
     ("hardware/mechanical/frame/frame.py", "application", TOOL, "GEMs-v0's frame: parts, joints, clearances and loads", ["hardware/mechanical/frame/wires.py", "hardware/mechanical/frame/waist.py", "hardware/mechanical/modules/bearings.py", "scripts/gems_budget.py", "hardware/electrical/actuator_sizing.py"]),
     ("hardware/mechanical/frame/wires.py", "application", TOOL, "GEMs-v0's harness: cables, loops at the joints, what they clear", ["hardware/mechanical/frame/frame.py"]),
     ("hardware/mechanical/frame/waist.py", "application", TOOL, "GEMs-v0's waist cables: their way, lengths, radii, what they clear", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/frame/wires.py"]),
+    ("hardware/mechanical/frame/neck.py", "application", TOOL, "GEMs-v0's neck cables: their way, lengths, radii, what they clear", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/frame/wires.py"]),
+    ("hardware/mechanical/frame/shoulder.py", "application", TOOL, "GEMs-v0's arm cables: their way, guides, lengths, radii, what they clear", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/frame/wires.py", "hardware/mechanical/frame/neck.py"]),
     ("hardware/mechanical/frame/generate_frame.py", "application", TOOL, "GEMs-v0's frame in CAD (FreeCAD)", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/modules/generate_modules.py"]),
     ("hardware/mechanical/technical-drawings/generate_drawings.py", "application", TOOL, "GEMs-v0's technical drawings in DXF and SVG (FreeCAD, ezdxf)", ["hardware/mechanical/frame/frame.py"]),
     ("scripts/gems_budget.py", "application", TOOL, "Mass-energy-power budget model and spec check", ["hardware/electrical/actuator_sizing.py"]),

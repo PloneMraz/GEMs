@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-26T12:04:20Z",
+    "timestamp": "2026-12-26T12:38:50Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -241,7 +241,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/frame.py",
       "name": "hardware/mechanical/frame/frame.py",
-      "version": "sha256:10d0b9069845",
+      "version": "sha256:854291697c94",
       "description": "GEMs-v0's frame: parts, joints, clearances and loads",
       "supplier": {
         "name": "Plone Mraz"
@@ -256,7 +256,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "10d0b9069845c47a7e263217bd77a56ad9eac96d518103b89b4185ed44e70c65"
+          "content": "854291697c94050b61ccf140bc1e9dc34a1b263140ba30d61764ed7f24952da8"
         }
       ],
       "scope": "excluded",
@@ -271,7 +271,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/wires.py",
       "name": "hardware/mechanical/frame/wires.py",
-      "version": "sha256:3e80f4822736",
+      "version": "sha256:aa908b519a58",
       "description": "GEMs-v0's harness: cables, loops at the joints, what they clear",
       "supplier": {
         "name": "Plone Mraz"
@@ -286,7 +286,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "3e80f482273663f08638a02727a82f81b74a21c7636b00ab69c19bde0f0c42b6"
+          "content": "aa908b519a58bfdce32b5da65b64f0156b3cd3bb1902245a0cacadaf68c46e08"
         }
       ],
       "scope": "excluded",
@@ -317,6 +317,66 @@
         {
           "alg": "SHA-256",
           "content": "8873cf918a187027a5de14cd3b422cf5ddbf62f9f8a21e3df217b0caba6560a0"
+        }
+      ],
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "gems:role",
+          "value": "design-tool"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "hardware/mechanical/frame/neck.py",
+      "name": "hardware/mechanical/frame/neck.py",
+      "version": "sha256:e4ac5db352c5",
+      "description": "GEMs-v0's neck cables: their way, lengths, radii, what they clear",
+      "supplier": {
+        "name": "Plone Mraz"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e4ac5db352c54eaf6c34fb12f2cf02c3ddcfbdc46ccdbda771014a3c81537745"
+        }
+      ],
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "gems:role",
+          "value": "design-tool"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "hardware/mechanical/frame/shoulder.py",
+      "name": "hardware/mechanical/frame/shoulder.py",
+      "version": "sha256:cdb974a9a8ac",
+      "description": "GEMs-v0's arm cables: their way, guides, lengths, radii, what they clear",
+      "supplier": {
+        "name": "Plone Mraz"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cdb974a9a8acd8e31ef8429981b5cbf0a3a50505dcb31daf36f39183cca5dc65"
         }
       ],
       "scope": "excluded",
@@ -511,7 +571,7 @@
       "type": "application",
       "bom-ref": "hardware/sim-model/generate_looks.py",
       "name": "hardware/sim-model/generate_looks.py",
-      "version": "sha256:e1cf90fcc277",
+      "version": "sha256:4625fa696883",
       "description": "URDF of GEMs-v0 with the frame's parts and the hands as meshes",
       "supplier": {
         "name": "Plone Mraz"
@@ -526,7 +586,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e1cf90fcc2773d81b7bf3dc94e2626d2299d843d4722b39886c4466a4ace60c5"
+          "content": "4625fa696883845228ae11d5f7412686709c2f6da6a66ea3e86fd33a1788d343"
         }
       ],
       "scope": "excluded",
@@ -571,7 +631,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:96ad513e9c81",
+      "version": "sha256:d15869f34622",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -586,7 +646,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "96ad513e9c81d27c891f534eea3eabc46178e141f3cdeb874a71edf07237763d"
+          "content": "d15869f346228975eed8a5b02bcd26acdc23172f70169d6afc22c916b6c8111f"
         }
       ],
       "scope": "excluded",
@@ -656,6 +716,8 @@
         "hardware/mechanical/frame/frame.py",
         "hardware/mechanical/frame/wires.py",
         "hardware/mechanical/frame/waist.py",
+        "hardware/mechanical/frame/neck.py",
+        "hardware/mechanical/frame/shoulder.py",
         "hardware/mechanical/frame/generate_frame.py",
         "hardware/mechanical/technical-drawings/generate_drawings.py",
         "scripts/gems_budget.py",
@@ -742,6 +804,23 @@
       "dependsOn": [
         "hardware/mechanical/frame/frame.py",
         "hardware/mechanical/frame/wires.py",
+        "cpython"
+      ]
+    },
+    {
+      "ref": "hardware/mechanical/frame/neck.py",
+      "dependsOn": [
+        "hardware/mechanical/frame/frame.py",
+        "hardware/mechanical/frame/wires.py",
+        "cpython"
+      ]
+    },
+    {
+      "ref": "hardware/mechanical/frame/shoulder.py",
+      "dependsOn": [
+        "hardware/mechanical/frame/frame.py",
+        "hardware/mechanical/frame/wires.py",
+        "hardware/mechanical/frame/neck.py",
         "cpython"
       ]
     },

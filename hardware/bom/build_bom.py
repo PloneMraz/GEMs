@@ -715,8 +715,11 @@ def build(version="v0"):
         b.use(harness, b.part(pn, d, "CABLE", "MAKE", uom="SET", level="L0",
                               ref="hardware/electrical 5",
                               notes="" if v1 or pn not in ("GEM-19010", "GEM-19030") else
-                              "gauges and rows: hardware/electrical 6q, hardware/mechanical/frame/wires.py; lengths and connectors IMPL"))
+                              "gauges and rows: hardware/electrical 6q, hardware/mechanical/frame/wires.py; the waist's way: waist.py; lengths and connectors IMPL"))
     if not v1:
+        b.use(harness, b.part("GEM-19060", "Cable tray set, waist", "MFG", "MAKE", uom="SET", level="L0", ref="plan D-23, E-12",
+                              notes="shelves, ceilings and walls between the layers of cables that roll at trunk yaw (hardware/mechanical/frame/waist.py); "
+                                    "OPEN: material, fixing, wear"))
         b.use(harness, b.part("GEM-19050", "Slip ring, shoulder pitch", "OTS", "BUY", level="L0", ref="plan D-23, E-12",
                               req="flat, about 5 mm thick, bore 92 mm or more; the arm's motors, 2.5 A steady, 26 A over 1 s, 68 A in pulses; 24 V 3 A; CAN at 1 Mbps; 250 deg either way",
                               notes="OPEN: a candidate, not drawn (hardware/mechanical/frame); in place of a loop of cables, for which there is no room"), "2")
@@ -921,8 +924,9 @@ SBOM_SOURCES = [
     ("hardware/mechanical/modules/bearings.py", "application", TOOL, "Joint bearings: places, loads and clearances", ["hardware/electrical/actuator_sizing.py"]),
     ("hardware/mechanical/modules/generate_modules.py", "application", TOOL, "Joint modules, GEMs-v1's layout and generator in CAD (FreeCAD)", ["hardware/mechanical/modules/bearings.py", "scripts/gems_budget.py", "hardware/mechanical/skeleton/generate_skeleton.py", "hardware/sim-model/generate_urdf.py"]),
     ("hardware/mechanical/modules/fasteners.py", "application", TOOL, "Screws and pins at the modules' faces against their peak torque", ["hardware/mechanical/modules/generate_modules.py", "hardware/electrical/actuator_sizing.py"]),
-    ("hardware/mechanical/frame/frame.py", "application", TOOL, "GEMs-v0's frame: parts, joints, clearances and loads", ["hardware/mechanical/frame/wires.py", "hardware/mechanical/modules/bearings.py", "scripts/gems_budget.py", "hardware/electrical/actuator_sizing.py"]),
+    ("hardware/mechanical/frame/frame.py", "application", TOOL, "GEMs-v0's frame: parts, joints, clearances and loads", ["hardware/mechanical/frame/wires.py", "hardware/mechanical/frame/waist.py", "hardware/mechanical/modules/bearings.py", "scripts/gems_budget.py", "hardware/electrical/actuator_sizing.py"]),
     ("hardware/mechanical/frame/wires.py", "application", TOOL, "GEMs-v0's harness: cables, loops at the joints, what they clear", ["hardware/mechanical/frame/frame.py"]),
+    ("hardware/mechanical/frame/waist.py", "application", TOOL, "GEMs-v0's waist cables: their way, lengths, radii, what they clear", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/frame/wires.py"]),
     ("hardware/mechanical/frame/generate_frame.py", "application", TOOL, "GEMs-v0's frame in CAD (FreeCAD)", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/modules/generate_modules.py"]),
     ("scripts/gems_budget.py", "application", TOOL, "Mass-energy-power budget model and spec check", ["hardware/electrical/actuator_sizing.py"]),
     ("protocol/assess.py", "application", TOOL, "Conformance assessment of the simulated body", ["reference/audit_log.py", "reference/agency.py", "scripts/gems_budget.py"]),

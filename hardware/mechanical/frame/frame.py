@@ -37,6 +37,7 @@ HIP = (0.0, 90.0, 918.0)
 KNEE_Z, ANKLE_Z = 494.0, 70.0
 SHOULDER = (0.0, 170.0, 1405.0)
 LEAD_HOLE = (24.5, 1340.2, 10.0)     # through the right chest side plate, for the lead of the chest's string: x, z, across (wires.LEAD)
+SLOT = (61.0, 88.0), (-0.5, 35.5)    # in the chest's floor, for the waist's cables: x, y (waist.py)
 ELBOW_Z = 1140.0
 WRIST_PITCH_Z, WRIST_ROLL_Z = 934.0, 875.0
 TRUNK_ROLL_Z, TRUNK_PITCH_Z = 1092.0, 1204.0
@@ -61,8 +62,9 @@ LIMITS = {  # deg; signs of the left side in the URDF
     "ankle_pitch": (-30, 50), "ankle_roll": (-20, 20),
     "shoulder_pitch": (-180, 70), "shoulder_roll": (-40, 180), "shoulder_yaw": (-90, 90), "elbow": (-150, 50),
     "wrist_yaw": (-90, 90), "wrist_pitch": (-60, 60), "wrist_roll": (-80, 80),
-    "trunk_roll": (-20, 20), "trunk_pitch": (-30, 60), "trunk_yaw": (-90, 90), "neck_yaw": (-75, 75), "neck_pitch": (-40, 40),
+    "trunk_roll": (-20, 20), "trunk_pitch": (-30, 60), "trunk_yaw": (-80, 80), "neck_yaw": (-75, 75), "neck_pitch": (-40, 40),
 }
+LEAN = 45, -15              # deg: bent forward beyond the first, the trunk leans left no further than the second, or its cables meet hip roll's lock (Plone, 2026-12-26)
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 # link: parent, joint, a point of its axis, axis
 TREE = {
@@ -110,7 +112,7 @@ PARTS = []
 
 
 def add(name, link, cat, kind, *d, **k):
-    """cat: module, bearing, rod, crank, plate, cell, box, fan, sensor, pad."""
+    """cat: module, bearing, rod, crank, plate, cell, box, fan, sensor, pad, tray."""
     PARTS.append(dict(name=name, link=link, cat=cat, kind=kind, d=d, **k))
 
 
@@ -355,16 +357,24 @@ def trunk():
     cyl("trunk pitch journal", "waist_roll", "plate", 1, o - 61 - e, o - 50 - e, 12.4, (0, TRUNK_PITCH_Z))
     ring("trunk pitch bearing", "waist_pitch", 1, o - 61 - e, "61905", (0, TRUNK_PITCH_Z), 4)
     box("waist arm, output", "waist_pitch", "plate", (-26, o + 43.5, 1178), (26, o + 50, 1275))
-    box("waist arm, bearing", "waist_pitch", "plate", (-26, o - 61 - e, 1228), (26, o - 52 - e, 1275))
-    box("waist arm, bearing's sides", "waist_pitch", "plate", (-26, o - 67 - e, 1182), (26, o - 62 - e, 1275))
-    box("waist top plate", "waist_pitch", "plate", (-34, o - 67 - e, 1268), (34, o + 50, 1275))
+    # this arm and the top plate's end over it 36 mm wide, 52 and 68 before, so that the cables going up into the chest pass them (Plone, 2026-12-26)
+    box("waist arm, bearing", "waist_pitch", "plate", (-18, o - 61 - e, 1228), (18, o - 52 - e, 1275))
+    box("waist arm, bearing's sides", "waist_pitch", "plate", (-26, o - 67 - e, 1182), (26, o - 62 - e, 1230))
+    box("waist arm, bearing's sides, neck", "waist_pitch", "plate", (-18, o - 67 - e, 1230), (18, o - 62 - e, 1275))
+    box("waist top plate", "waist_pitch", "plate", (-34, -55, 1268), (34, o + 50, 1275))
+    box("waist top plate, right end", "waist_pitch", "plate", (-18, o - 67 - e, 1268), (18, -55, 1275))
     # yaw
     module("trunk yaw", "waist_pitch", "EC-A4315-P2-36", 2, (0, 0, 1276 + 34.75), 1)
     tube("trunk yaw sleeve", "waist_pitch", "plate", 2, 1275, 1292, 34.8, 28.5, (0, 0))
     ring("trunk yaw ring", "torso", 2, 1277, br.PITCH, (0, 0), 4)
     cyl("trunk yaw hub", "torso", "plate", 2, 1346, 1350, 26, (0, 0))
     # chest
-    box("chest floor, front", "torso", "plate", (54, -69, 1277), (90, 69, 1283))
+    # in the front of the floor a slot of 27 x 36 mm, for the waist's ten cables (Plone, 2026-12-26)
+    (x0, x1), (y0, y1) = SLOT
+    box("chest floor, front", "torso", "plate", (54, -69, 1277), (90, y0, 1283))
+    box("chest floor, front, left of the slot", "torso", "plate", (54, y1, 1277), (90, 69, 1283))
+    box("chest floor, front, behind the slot", "torso", "plate", (54, y0, 1277), (x0, y1, 1283))
+    box("chest floor, front, before the slot", "torso", "plate", (x1, y0, 1277), (90, y1, 1283))
     box("chest floor, rear", "torso", "plate", (-64, -69, 1277), (-54, 69, 1283))
     for s in (1, -1):
         box("chest floor, side %+d" % s, "torso", "plate", (-64, min(s * 54, s * 69), 1277), (78, max(s * 54, s * 69), 1283))
@@ -416,6 +426,7 @@ RUNS = {
 
 
 def harness():
+    import waist
     import wires
     for n, (link, a, b, r) in RUNS.items():
         add("harness, " + n, link, "harness", "rod", tuple(map(float, a)), tuple(map(float, b)), float(r), 0.0, note="assumed size")
@@ -444,6 +455,10 @@ def harness():
             add("harness, chest string's link, across %d%s" % (i + 1, n), "torso", "harness", "rod", a, b, 2.1, 0.0, typ="4 mm2", note="assumed size")
     for n, link, a, b, w, t, thin, loop in wires.drawn():
         add(n, link, "loop" if loop else "harness", BAR, a, b, w, t, thin=thin)
+    for n, link, a, b, r, moves, typ in waist.pieces():
+        add(n, link, "loop" if moves else "harness", "rod", a, b, r, 0.0, typ=typ)
+    for n, link, a, b, w, t, thin in waist.trays():
+        add(n, link, "tray", BAR, a, b, w, t, thin=thin, note="assumed size")
 
 
 def strip(name, link, length, w, z, a, b, cx, front, typ, p=2.4):
@@ -488,7 +503,9 @@ def boxes():
     box("OBC and carrier", T, "box", (128.5, 35.5, 1303), (153.5, 90.5, 1371), typ="CM5-DUAL-ETH-MINI", note="68 x 55 mm; its height assumed")
     box("CAN bridges, chest", T, "box", (128.5, -90.5, 1303), (153.5, -35.5, 1371), note=A)
     box("compute module and carrier", T, "box", (-64, -46, 1414.5), (44, 46, 1469.5), note=A)
-    box("power board, front", T, "box", (36, -60, 1292), (85, 60, 1344), note=A)
+    box("power board, front", T, "box", (36, -60, 1292), (85, -1.5, 1344), note=A)
+    box("power board, front, left", T, "box", (36, 28.5, 1292), (85, 60, 1344), note=A)
+    box("power board, front, behind the cables", T, "box", (36, -1.5, 1292), (60, 28.5, 1344), note=A)       # cut out before it, where the waist's cables come up
     box("power board, rear", T, "box", (-60, -60, 1292), (-37, 60, 1344), note=A)
     for s in (1, -1):
         # 15 mm behind the power board, 11 behind the chest's floor: 10 nearer, they shut four fifths of the fan's ring (hardware/electrical 6p)
@@ -871,8 +888,10 @@ def touching(a, b):
 def clashes(body, w, tol=0.5, moved=None):
     out = []
     n = len(body.parts)
+    np = _np()
+    c, r = np.array([o for o, _ in w]), np.array([d[4] for d in body.data])
     for i in range(n):
-        for j in range(i + 1, n):
+        for j in i + 1 + np.flatnonzero(np.linalg.norm(c[i + 1:] - c[i], axis=1) <= r[i + 1:] + r[i] + 1.0):       # the others stand too far apart to meet
             a, b = body.parts[i], body.parts[j]
             if moved is not None and moved[i] == moved[j]:
                 continue

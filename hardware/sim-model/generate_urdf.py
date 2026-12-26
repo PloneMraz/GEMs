@@ -120,7 +120,7 @@ MECH = {
     "elbow": (-2.62, 0.87),             # 200 deg: 50 deg past straight
     "hip_pitch": (-2.09, 0.87),         # 170 deg: 50 deg of extension
     "knee": (-1.05, 2.44),              # 200 deg: 60 deg past straight; lock at 0
-    "trunk_yaw": (-1.57, 1.57),         # 180 deg
+    "trunk_yaw": (-1.40, 1.40),         # 160 deg: as far as the waist's cables let it (Plone, 2026-12-26)
 }
 SOFT_K_POSITION, SOFT_K_VELOCITY = 100.0, 1.5   # placeholders; the profile is CTRL
 EFFORT, VELOCITY = 200.0, 8.0

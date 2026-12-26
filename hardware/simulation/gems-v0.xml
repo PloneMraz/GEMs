@@ -32,7 +32,7 @@
           <inertial pos="0 0 0.1068" mass="0.485" fullinertia="0.000290283 0.000290283 0.00019012 0 0 0"/>
           <geom name="module_trunk_yaw" type="cylinder" size="0.028" fromto="0 0 0.07205 0 0 0.14155" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
           <body name="torso" pos="0 0 0">
-            <joint name="trunk_yaw" type="hinge" axis="0 0 1" range="-1.57 1.57" damping="0.5" armature="0.0324" frictionloss="1.1"/>
+            <joint name="trunk_yaw" type="hinge" axis="0 0 1" range="-1.4 1.4" damping="0.5" armature="0.0324" frictionloss="1.1"/>
             <inertial pos="0.0202872 -0.000166933 0.168128" mass="16.9829" fullinertia="0.152584 0.123812 0.156892 0.000342221 0.0025628 -9.95887e-05"/>
             <geom name="torso" pos="0.032 0 0.167" rgba="0.4 0.44 0.52 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="box" size="0.127 0.135 0.105"/>
             <geom name="module_neck_yaw" type="cylinder" size="0.0265" fromto="0 0 0.27495 0 0 0.35345" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>

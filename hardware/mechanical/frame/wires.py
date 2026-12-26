@@ -21,12 +21,13 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import numpy as np
 import frame as f
 
-# igus chainflex, US catalogue 2022: cores x mm2, greatest diameter mm, kg/km, least bending radius in diameters: moving all the time, now and then
+# igus chainflex, US catalogue 2022: cores x mm2, greatest diameter mm, kg/km, least bending radius in diameters: moving all the time, now and then, clamped
 CABLES = {
-    "CF9-25-04": ("4 x 2.5", 8.5, 151, 5.0, 4.0), "CF9-15-04": ("4 x 1.5", 7.5, 92, 5.0, 4.0), "CF9-15-02": ("2 x 1.5", 6.5, 56, 5.0, 4.0),
-    "CF9-07-04": ("4 x 0.75", 6.0, 55, 5.0, 4.0), "CF9-05-04": ("4 x 0.5", 5.5, 39, 5.0, 4.0), "CF98-02-04": ("4 x 0.25", 5.5, 36, 4.0, 4.0),
-    "CFBUS-LB-040": ("4 x 0.25, screened, 100 ohm", 7.0, 50, 7.5, 6.0),
-    "RM205-AWG28-4C": ("4 x 0.1", 3.8, 16.7, 5.0, 5.0),      # Dyden's page, read 2026-12-25: 361 ohm/km, bends to 19 mm, 1.2 A a core at 40 C
+    "CF9-25-04": ("4 x 2.5", 8.5, 151, 5.0, 4.0, 3.0), "CF9-15-04": ("4 x 1.5", 7.5, 92, 5.0, 4.0, 3.0), "CF9-15-02": ("2 x 1.5", 6.5, 56, 5.0, 4.0, 3.0),
+    "CF9-07-04": ("4 x 0.75", 6.0, 55, 5.0, 4.0, 3.0), "CF9-05-04": ("4 x 0.5", 5.5, 39, 5.0, 4.0, 3.0), "CF98-02-04": ("4 x 0.25", 5.5, 36, 4.0, 4.0, 4.0),
+    "CFBUS-LB-040": ("4 x 0.25, screened, 100 ohm", 7.0, 50, 7.5, 6.0, 4.0),
+    "RM205-AWG28-4C": ("4 x 0.1", 3.8, 16.7, 5.0, 5.0, 5.0),      # Dyden's page, read 2026-12-25: 361 ohm/km, bends to 19 mm, 1.2 A a core at 40 C
+    "RM205-SBX-AWG28-2P": ("2 x 2 x 0.1, screened", 5.4, 30.2, 5.0, 5.0, 4.0),      # the same page; bends to 27 mm; its impedance is not printed, and that it may bend tighter clamped is assumed as of igus's bus cable
 }
 AMPS = {0.25: 5, 0.5: 10, 0.75: 14, 1.5: 21, 2.5: 30}        # its table 1, two or three loaded cores at 30 C
 HOT, FOUR = 0.82, 0.75                                       # at 50 C; five loaded cores, taken for four
@@ -35,7 +36,7 @@ RHO, HEAT = 0.0190, 3.45                                     # copper at 50 C, o
 OHM = {"RM205-AWG28-4C": 0.361 * 1.12}                       # ohm/m, where the maker prints it: taken as at 20 C, brought to 50 C as copper
 
 # What crosses each joint, in the order the cables lie in the row
-P4, P15, P2, P7, S5, C, E, W = "CF9-25-04", "CF9-15-04", "CF9-15-02", "CF9-07-04", "CF9-05-04", "CF98-02-04", "CFBUS-LB-040", "RM205-AWG28-4C"
+P4, P15, P2, P7, S5, C, E, W, T = "CF9-25-04", "CF9-15-04", "CF9-15-02", "CF9-07-04", "CF9-05-04", "CF98-02-04", "CFBUS-LB-040", "RM205-AWG28-4C", "RM205-SBX-AWG28-2P"
 BUNDLES = {
     "leg, to the thigh": (C, P4, S5, C),                     # motors and the thigh's string; 24 V and the locks; four lines of CAN: two of the joints, the foot's, the thigh's BMS
     "leg, past the knee": (C, P2, S5),
@@ -44,8 +45,8 @@ BUNDLES = {
     "wrist": (W, W, W, W),                                   # sixteen thin cores: six for the last two motors, six for the hand's 24 V, a pair of CAN for each
     "wrist, to the hand": (W, W),                            # the hand's eight
     "neck, one side of two": (P7, E, E, S5),                 # 12 and 24 V; the joints' EtherCAT and one network; neck pitch. The other side: cameras, sound, antennas, one network
-    "waist, power and EtherCAT": (P15, E),                   # the stiffest of the waist's cables in a row of its own
-    "waist, one side of two": (P15, P15, E, C, S5),          # the other side: one power cable, two of CAN, one of 24 and 5 V, one of the coils
+    "waist, inner row": (C, S5, T, P15, P15),                # two rows of five through trunk roll and trunk pitch (waist.py); three power cables in all, three of CAN,
+    "waist, outer row": (C, C, S5, S5, P15),                 # three for 24 and 5 V and the coils, one thin one for EtherCAT
 }
 
 
@@ -73,10 +74,11 @@ LOOPS = {
     "knee": dict(joint="knee", child="shank", axis="y", at=_K, turn=-1, bundle="leg, past the knee", a=(13, 121, 46), b=(-3, -35, -16), L=181, plane=146),
     "ankle pitch": dict(joint="ankle_pitch", child="ankle", axis="y", at=_A, turn=-1, bundle="leg, to the foot", a=(-8, 66, -26), b=(20, -15, 50), L=95, plane=125),
     "ankle roll": dict(joint="ankle_roll", child="foot", axis="x", at=_A, turn=1, bundle="leg, to the foot", a=(-25, 19, 340), b=(35, -4, 521), L=104, plane=-58, also={"ankle_pitch": (-30, 0, 50)}),
-    "trunk roll, left": dict(joint="trunk_roll", child="waist_roll", axis="x", at=(0, 0, f.TRUNK_ROLL_Z), turn=-1, up=-1, bundle="waist, power and EtherCAT", a=(24.3, 41.4, -35.8), b=(47, -76.3, 50.4), L=133.1, plane=-81.8),
-    "trunk roll, right": dict(joint="trunk_roll", child="waist_roll", axis="x", at=(0, 0, f.TRUNK_ROLL_Z), turn=-1, up=-1, bundle="waist, power and EtherCAT", a=(-22.2, 45.7, 28.9), b=(-55.8, -74.7, -54.7), L=139, plane=-81.6),
-    "trunk pitch, left": dict(joint="trunk_pitch", child="waist_pitch", axis="y", at=_W, turn=1, up=-1, bundle="waist, one side of two", a=(61, 28, -77), b=(-67, -45, -33), L=152, plane=60),
-    "trunk pitch, right": dict(joint="trunk_pitch", child="waist_pitch", axis="y", at=_W, turn=1, up=-1, bundle="waist, one side of two", a=(-72, 4, 107), b=(45, -56, 21), L=145, plane=-92),
+    # The waist's ten cables lie in two rows behind and beside it, one over the other, and go on as one to trunk yaw (Plone, 2026-12-26; waist.py)
+    **{"trunk roll, " + n: dict(joint="trunk_roll", child="waist_roll", axis="x", at=(0, 0, f.TRUNK_ROLL_Z), turn=-1, up=-1, bundle="waist, %s row" % n, a=(-1.7, 30.03, -3.97), b=(-35.87, -99.2, -73.29), L=146.11, plane=p)
+       for n, p in (("inner", -86.0), ("outer", -93.7))},
+    **{"trunk pitch, " + n: dict(joint="trunk_pitch", child="waist_pitch", axis="y", at=_W, turn=1, up=-1, bundle="waist, %s row" % n, a=(-59.46, 12.76, 92.15), b=(38.09, -19.64, 78.87), L=104.23, plane=p)
+       for n, p in (("inner", -92.5), ("outer", -100.2))},
     "shoulder yaw": dict(joint="shoulder_yaw", child="upper_arm", at=(0, 170, 1300), r=40.5, side=135, turn=1, bundle="arm", a=(-38, 40, 93), b=(-6, -78, -24), L=169.5),
     # The elbow's ends behind the forearm's arm, from where the cables cross to the forearm's inner side. The three of the wrist follow
     # one another: yaw ends where pitch begins, pitch lies on the free rear face of its module, and a fixed bend leads on to roll, behind the hand.
@@ -87,7 +89,7 @@ LOOPS = {
 }
 LOOPS["hip roll, right"] = {**LOOPS["hip roll"], "mirror": True}        # on the pelvis, whose parts differ from side to side; the other loops of the limbs are drawn on both
 # Joints a bundle has to cross and for which no loop was found that keeps its cables' radius, touches nothing and leaves room for the next
-OPEN = ("trunk yaw", "neck yaw and neck pitch together", "shoulder pitch", "shoulder roll")
+OPEN = ("neck yaw and neck pitch together", "shoulder pitch", "shoulder roll")
 WALK = {"hip_roll": (-5, 8), "hip_pitch": (-45, 35), "hip_yaw": (-5, 5), "knee": (0, 75), "ankle_pitch": (-30, 26), "ankle_roll": (-8, 8), "trunk_roll": (-10, 10),
         "trunk_pitch": (-5, 20), "shoulder_yaw": (-10, 10), "elbow": (-75, 10), "wrist_yaw": (-10, 10), "wrist_pitch": (-10, 10), "wrist_roll": (-10, 10), "shoulder_roll": (0, 20)}
 
@@ -198,7 +200,7 @@ LOADS = {
     "leg past the knee: motors": (P2, 2.4, 9.4, 46, 2, 0.60), "ankle roll": (S5, 1.0, 5.0, 23, 2, 0.35),
     "arm: motors": (P7, 2.5, 26.3, 68, 4, 0.45), "arm: the hand": (P7, 3.0, 3.0, 3.0, 4, 0.75),
     "wrist: its last two motors": (W, 0.32 / 3, 6.0 / 3, 36.7 / 3, 4, 0.30), "wrist: the hand": (W, 1.0, 1.0, 1.0, 4, 0.30),      # three cores each way
-    "waist, three cables: chest's string": (P15, 8.0 / 3, 52 / 3, 52 / 3, 4, 0.45), "waist, three cables: motors up": (P15, 7.0 / 3, 40.4 / 3, 145 / 3, 4, 0.45),
+    "waist, three cables: chest's string": (P15, 8.0 / 3, 52 / 3, 52 / 3, 4, 1.0), "waist, three cables: motors up": (P15, 7.0 / 3, 40.4 / 3, 145 / 3, 4, 1.0),
 }
 
 
@@ -537,6 +539,7 @@ def main():
     print("the chest string's lead: %.0f mm from lug to board, least radius %.0f of %.0f mm" % (np.linalg.norm(np.diff(x, axis=0), axis=1).sum(), r, 3 * LEAD["across"]))
     bad += r < 3 * LEAD["across"]
     print("the loops' cables alone: %.2f kg" % kg)
+    print("the waist's ten cables, through trunk yaw among the rest: waist.py")
     print("no loop found: " + ", ".join(OPEN))
     return bad
 

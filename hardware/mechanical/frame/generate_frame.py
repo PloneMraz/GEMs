@@ -179,6 +179,7 @@ def build(mode, mesh):
                     st, ln, wd = b["axes"]
                     off, d = [0.0] * 3, [0.0] * 3
                     off[st] = (k - (b["n"] - 1) / 2) * fr.PITCH
+                    off[ln] = b["shift"]
                     d[st], d[ln], d[wd] = fr.CELL[2], fr.CELL[0], fr.CELL[1]
                     out.append(dict(name="cell", cat="cell", side=side, link=b["link"], centre=[float(v) for v in c + r @ off], size=[float(v) for v in d]))
         rings = []

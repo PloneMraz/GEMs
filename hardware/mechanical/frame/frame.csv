@@ -29,6 +29,8 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "chest side plate +1",middle,torso,plate,"",0.0,66.5,1380.0,120.0 x 5.0 x 194.0
 "chest floor, side -1",middle,torso,plate,"",7.0,-61.5,1280.0,142.0 x 15.0 x 6.0
 "chest side plate -1",middle,torso,plate,"",0.0,-66.5,1380.0,120.0 x 5.0 x 194.0
+"chest floor, tongue",middle,torso,plate,"",104.0,-63.0,1280.0,28.0 x 12.0 x 6.0
+"chest floor, tongue's end",middle,torso,plate,"",111.3,-80.0,1280.0,13.4 x 22.0 x 6.0
 "chest top plate",middle,torso,plate,"",8.5,0.0,1474.0,107.0 x 138.0 x 6.0
 "chest yaw bridge",middle,torso,plate,"",0.0,0.0,1348.0,120.0 x 128.0 x 4.0
 "neck yaw",middle,torso,module,"EC-A3814-H14-107",0.0,0.0,1518.2,53.0 dia x 78.5
@@ -82,8 +84,15 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "knee housing plate, root",each,thigh,plate,"",12.5,59.4,554.5,75.0 x 6.8 x 5.0
 "fan, thigh",each,thigh,fan,"fan 80 x 80 x 25",56.5,90.0,608.0,25.0 x 80.0 x 80.0
 "BMS, thigh",each,thigh,box,"Tiny BMS s516 30 A",73.5,90.0,682.0,9.0 x 95.0 x 65.0
-"fuse, thigh",each,thigh,box,"JLLN040",56.0,90.0,667.0,22.0 x 40.0 x 22.0
-"pack, thigh",each,thigh,pack,"12 SA03 cells",11.5,90.0,636.3,60.0 x 102.0 x 145.6
+"fuse, thigh",each,thigh,box,"MDC08B50B",56.1,90.0,665.3,10.2 x 38.0 x 22.6
+"fuse, thigh, blade inner",each,thigh,box,"MDC08B50B",56.3,60.2,665.3,2.6 x 21.6 x 20.6
+"fuse, thigh, bolt inner",each,thigh,box,"assumed size",61.3,59.0,665.5,7.4 x 13.0 x 13.0
+"fuse, thigh, film inner",each,thigh,box,"assumed size",58.5,48.2,665.5,15.0 x 0.5 x 29.0
+"fuse, thigh, blade outer",each,thigh,box,"MDC08B50B",56.3,119.8,665.3,2.6 x 21.6 x 20.6
+"fuse, thigh, bolt outer",each,thigh,box,"assumed size",61.3,121.0,665.5,7.4 x 13.0 x 13.0
+"fuse, thigh, film outer",each,thigh,box,"assumed size",58.5,131.8,665.5,15.0 x 0.5 x 29.0
+"fuse, thigh, carrier",each,thigh,plate,"assumed size",48.5,90.0,665.5,5.0 x 84.0 x 29.0
+"pack, thigh",each,thigh,pack,"12 SA03 cells",11.5,90.0,636.2,60.0 x 102.0 x 148.1
 "knee",each,thigh,module,"EC-A10020-P2-24",0.0,96.0,494.0,124.0 dia x 66.0
 "knee lock",each,thigh,lock,"assumed size",0.0,37.5,494.0,100.0 dia x 20.0
 "knee hub",each,shank,plate,"",0.0,137.2,494.0,68.0 dia x 7.5
@@ -171,9 +180,9 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "hand mount, front",each,hand,plate,"",33.6,170.0,864.0,4.7 x 28.0 x 46.0
 "hand mount",each,hand,plate,"",7.0,170.0,843.5,58.0 x 36.0 x 5.0
 "hand",each,hand,box,"Linker Hand O6",0.0,170.0,752.5,76.0 x 40.0 x 177.0
-"pack, chest middle",middle,torso,pack,"14 SA03 cells",12.3,0.0,1382.0,145.6 x 118.0 x 60.0
-"pack, chest side +1",middle,torso,pack,"5 SA03 cells",12.8,92.5,1305.5,145.6 x 46.0 x 60.0
-"pack, chest side -1",middle,torso,pack,"5 SA03 cells",12.8,-92.5,1305.5,145.6 x 46.0 x 60.0
+"pack, chest middle",middle,torso,pack,"14 SA03 cells",8.3,0.0,1382.0,153.6 x 118.0 x 60.0
+"pack, chest side +1",middle,torso,pack,"5 SA03 cells",8.8,92.5,1305.5,153.6 x 46.0 x 60.0
+"pack, chest side -1",middle,torso,pack,"5 SA03 cells",8.8,-92.5,1305.5,153.6 x 46.0 x 60.0
 "BMS",middle,torso,box,"Orion Jr 2",107.0,0.0,1334.0,38.0 x 181.0 x 102.0
 "OBC and carrier",middle,torso,box,"CM5-DUAL-ETH-MINI",141.0,63.0,1337.0,25.0 x 55.0 x 68.0
 "CAN bridges, chest",middle,torso,box,"assumed size",141.0,-63.0,1337.0,25.0 x 55.0 x 68.0
@@ -184,7 +193,7 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "fan, pelvis +1",middle,pelvis,fan,"fan 80 x 80 x 25",-104.0,84.0,1015.0,25.0 x 80.0 x 80.0
 "fan, upper back -1",middle,torso,fan,"fan 80 x 80 x 25",-87.5,-42.0,1316.0,25.0 x 80.0 x 80.0
 "fan, pelvis -1",middle,pelvis,fan,"fan 80 x 80 x 25",-104.0,-84.0,1015.0,25.0 x 80.0 x 80.0
-"fan, computers",middle,torso,fan,"fan 80 x 80 x 25",-78.5,0.0,1400.0,25.0 x 80.0 x 80.0
+"fan, computers",middle,torso,fan,"fan 80 x 80 x 25",-82.5,0.0,1400.0,25.0 x 80.0 x 80.0
 "contactor and relays",middle,pelvis,box,"assumed size",77.0,62.0,1038.0,54.0 x 70.0 x 48.0
 "CAN bridges, pelvis",middle,pelvis,box,"assumed size",69.0,-38.0,1027.5,56.0 x 40.0 x 35.0
 "real-time PC",middle,head,box,"assumed size",5.0,0.0,1652.0,102.0 x 102.0 x 40.0
@@ -205,7 +214,8 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "fuse, chest, upper blade",middle,torso,box,"MF75B-4",95.5,-97.0,1318.3,12.8 x 2.0 x 15.0
 "fuse, chest, lower blade",middle,torso,box,"MF75B-4",95.5,-97.0,1277.7,12.8 x 2.0 x 15.0
 "fuse, chest, carrier",middle,torso,plate,"assumed size",95.5,-93.5,1298.0,18.0 x 5.0 x 60.0
-"partition between the two air paths",middle,torso,duct,"",-81.0,0.0,1358.0,40.0 x 128.0 x 2.4
+"fuse, chest, carrier's foot",middle,torso,plate,"assumed size",111.2,-93.5,1283.0,13.5 x 5.0 x 22.0
+"partition between the two air paths",middle,torso,duct,"",-85.2,0.0,1358.0,31.5 x 128.0 x 2.4
 "antenna, mobile, front 1",middle,torso,antenna,"FXUB85",77.1,80.3,1470.0,21.0 x 0.4 x 1.0
 "antenna, mobile, front 2",middle,torso,antenna,"FXUB85",80.0,70.1,1470.0,21.0 x 0.4 x 20.3
 "antenna, mobile, front 3",middle,torso,antenna,"FXUB85",84.4,50.4,1470.0,21.0 x 0.4 x 20.2
@@ -400,8 +410,18 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "harness, chest string's lead 12",middle,torso,harness,"HEAT 180 SiF 1 x 10",29.3,-97.1,1343.7,6.6 dia x 14.5
 "harness, chest string's lead 13",middle,torso,harness,"HEAT 180 SiF 1 x 10",25.5,-79.8,1341.0,6.6 dia x 21.8
 "harness, chest string's lead 14",middle,torso,harness,"HEAT 180 SiF 1 x 10",24.5,-64.5,1340.2,6.6 dia x 9.0
-"harness, chest string's plus, strap",middle,torso,harness,"assumed size",93.6,-99.0,1277.4,15.8 x 2.0 x 12.0
-"harness, chest string's minus, strap",middle,torso,harness,"assumed size",74.0,-32.5,1348.0,12.0 x 3.0 x 8.0
+"harness, chest string's plus, strap",middle,torso,harness,"assumed size",16.5,-104.0,1273.2,170.0 x 12.0 x 2.5
+"harness, chest string's plus, strap, front",middle,torso,harness,"assumed size",95.3,-99.0,1279.2,12.4 x 2.0 x 9.5
+"harness, chest string's plus, strap, rear",middle,torso,harness,"assumed size",-69.8,-104.0,1281.0,2.5 x 12.0 x 18.0
+"harness, chest string's minus, strap",middle,torso,harness,"assumed size",-61.5,-40.0,1343.0,2.6 x 12.0 x 18.0
+"harness, chest string's link, middle to left",middle,torso,harness,"assumed size",-69.8,62.0,1369.0,2.5 x 32.0 x 12.0
+"harness, chest string's link, middle to left, down",middle,torso,harness,"assumed size",-69.8,72.0,1344.0,2.5 x 12.0 x 38.0
+"harness, chest string's link, across 1",middle,torso,harness,"4 mm2",-65.0,0.0,1349.6,4.2 dia x 144.0
+"harness, chest string's link, across 1, right",middle,torso,harness,"4 mm2",-65.0,-72.0,1342.5,4.2 dia x 14.1
+"harness, chest string's link, across 1, left",middle,torso,harness,"4 mm2",-65.0,72.0,1342.5,4.2 dia x 14.1
+"harness, chest string's link, across 2",middle,torso,harness,"4 mm2",-65.0,0.0,1344.8,4.2 dia x 154.0
+"harness, chest string's link, across 2, right",middle,torso,harness,"4 mm2",-65.0,-77.0,1340.2,4.2 dia x 9.3
+"harness, chest string's link, across 2, left",middle,torso,harness,"4 mm2",-65.0,77.0,1340.2,4.2 dia x 9.3
 "harness, thigh",each,thigh,harness,"",3.9,159.4,643.4,25.0 x 8.5 x 65.4
 "harness, calf",each,shank,harness,"",-4.5,146.0,374.5,17.5 x 6.5 x 169.0
 "harness, calf, lower",each,shank,harness,"",-7.0,135.5,213.0,17.5 x 6.5 x 155.4

@@ -219,8 +219,15 @@ def leg():
     box("fan, thigh", "thigh", "fan", (44, y(-40), KNEE_Z + 74), (69, y(40), KNEE_Z + 154), typ="fan 80 x 80 x 25")
     # the thigh's own string: its battery management on the rails' front, over the fan, which takes its heat; its fuse behind it
     box("BMS, thigh", "thigh", "box", (69, y(-47.5), KNEE_Z + 155.5), (78, y(47.5), KNEE_Z + 220.5), typ="Tiny BMS s516 30 A")
-    box("fuse, thigh", "thigh", "box", (45, y(-20), KNEE_Z + 162), (67, y(20), KNEE_Z + 184), typ="JLLN040", note="with its holder: assumed size")
-    block("pack, thigh", "thigh", (-18.5, y(-51), KNEE_Z + 69.5), (1, 2, 0), 12)
+    # lying across, bolted to a plate that insulates, between the rails, which carry a film before its blades (Plone, 2026-12-26)
+    S, z = dict(typ="MDC08B50B"), KNEE_Z
+    box("fuse, thigh", "thigh", "box", (51, y(-19), z + 160), (61.2, y(19), z + 182.6), **S)
+    for n, u, v, w, k in (("inner", -40.6, -19, -42, -31), ("outer", 19, 40.6, 41.5, 31)):
+        box("fuse, thigh, blade " + n, "thigh", "box", (55, y(u), z + 161), (57.6, y(v), z + 181.6), **S)
+        box("fuse, thigh, bolt " + n, "thigh", "box", (57.6, y(k - 6.5), z + 165), (65, y(k + 6.5), z + 178), note="assumed size")
+        box("fuse, thigh, film " + n, "thigh", "box", (51, y(w), z + 157), (66, y(w + 0.5), z + 186), note="assumed size")
+    box("fuse, thigh, carrier", "thigh", "plate", (46, y(-42), z + 157), (51, y(42), z + 186), note="assumed size")
+    block("pack, thigh", "thigh", (-18.5, y(-51), KNEE_Z + 68.2), (1, 2, 0), 12, END + 0.5, closed=False)       # the thigh's floor and flange close its ends
     module("knee", "thigh", "EC-A10020-P2-24", 1, (0, hy, KNEE_Z), 1, LOCK)
 
     # shank
@@ -362,6 +369,9 @@ def trunk():
     for s in (1, -1):
         box("chest floor, side %+d" % s, "torso", "plate", (-64, min(s * 54, s * 69), 1277), (78, max(s * 54, s * 69), 1283))
         box("chest side plate %+d" % s, "torso", "plate", (-60, min(s * 64, s * 69), 1283), (60, max(s * 64, s * 69), 1477), hole=LEAD_HOLE if s < 0 else None)
+    # a tongue of the floor, under the BMS, for the foot of the chest fuse's carrier (Plone, 2026-12-26)
+    box("chest floor, tongue", "torso", "plate", (90, -69, 1277), (118, -57, 1283))
+    box("chest floor, tongue's end", "torso", "plate", (104.6, -91, 1277), (118, -69, 1283))
     box("chest top plate", "torso", "plate", (-45, -69, 1471), (62, 69, 1477))
     box("chest yaw bridge", "torso", "plate", (-60, -64, 1346), (60, 64, 1350))
     # neck
@@ -379,16 +389,18 @@ def trunk():
 # -- the pack ---------------------------------------------------------------------------
 # Amprius SA03, 139.0 x 52.5 x 6.32 mm at 30% charge; in the pack 139.6 x 54.0 on a pitch of 8 (pack.csv's); walls of 3 mm
 CELL, PITCH, WALL = (139.6, 54.0, 7.07), 8.0, 3.0
+END = 8.0                                # the cells have both terminals at one end: the room kept there for tabs, bars and film, assumed
 BLOCKS = []
 
 
-def block(name, link, lo, axes, n):
-    """n cells in a walled box from `lo`; axes: along which of x, y, z they are stacked, long, wide."""
+def block(name, link, lo, axes, n, end, closed=True):
+    """n cells in a walled box from `lo`; axes: along which of x, y, z they are stacked, long, wide; end: the room at the terminals, below 0
+    where they are at the low end; closed: with walls of its own at both ends, not between two plates of the frame."""
     d = [0.0, 0.0, 0.0]
     st, ln, wd = axes
-    d[st], d[ln], d[wd] = n * PITCH + 2 * WALL, CELL[0] + 2 * WALL, CELL[1] + 2 * WALL
+    d[st], d[ln], d[wd] = n * PITCH + 2 * WALL, CELL[0] + 2 * WALL * closed + abs(end), CELL[1] + 2 * WALL
     box(name, link, "pack", lo, tuple(a + b for a, b in zip(lo, d)), typ="%d SA03 cells" % n, cells=n)
-    BLOCKS.append(dict(name=name, link=link, lo=lo, size=tuple(d), axes=axes, n=n))
+    BLOCKS.append(dict(name=name, link=link, lo=lo, size=tuple(d), axes=axes, n=n, shift=-end / 2))
 
 
 # -- the harness -------------------------------------------------------------------------
@@ -416,8 +428,20 @@ def harness():
     add("harness, chest string's lug", "torso", "harness", "rod", *wires.LEAD["lug"], 4.5, 0.0, note="assumed size")
     for i, (a, b) in enumerate(zip(line, line[1:])):
         add("harness, chest string's lead %d" % (i + 1), "torso", "harness", "rod", tuple(map(float, a)), tuple(map(float, b)), wires.LEAD["across"] / 2, 0.0, typ="HEAT 180 SiF 1 x 10")
-    box("harness, chest string's plus, strap", "torso", "harness", (85.7, -100, 1271.4), (101.5, -98, 1283.4), note="assumed size")
-    box("harness, chest string's minus, strap", "torso", "harness", (68, -34, 1344), (80, -31, 1352), note="assumed size")
+    # between the pack's boxes in the chest (Plone, 2026-12-26), at their rear, where the cells' terminals are. From minus to plus: the middle
+    # box's seven pairs, the left box's two and one cell of the third, whose other stands in the right box, then the right's two. So the whole
+    # current goes from the middle to the left, and half of it on each of the two wires across
+    s = lambda n, lo, hi: box("harness, chest string's " + n, "torso", "harness", lo, hi, note="assumed size")
+    s("plus, strap", (-68.5, -110, 1272), (101.5, -98, 1274.5))
+    s("plus, strap, front", (89.1, -100, 1274.5), (101.5, -98, 1284))
+    s("plus, strap, rear", (-71, -110, 1272), (-68.5, -98, 1290))
+    s("minus, strap", (-62.8, -46, 1334), (-60.2, -34, 1352))
+    s("link, middle to left", (-71, 46, 1363), (-68.5, 78, 1375))
+    s("link, middle to left, down", (-71, 66, 1325), (-68.5, 78, 1363))
+    for i, z in enumerate((1349.6, 1344.8)):
+        ends = [(-65.0, t * (72.0 + 5 * i), z) for t in (-1, 1)]
+        for n, a, b in (("", *ends), (", right", ends[0], (*ends[0][:2], 1335.5)), (", left", ends[1], (*ends[1][:2], 1335.5))):
+            add("harness, chest string's link, across %d%s" % (i + 1, n), "torso", "harness", "rod", a, b, 2.1, 0.0, typ="4 mm2", note="assumed size")
     for n, link, a, b, w, t, thin, loop in wires.drawn():
         add(n, link, "loop" if loop else "harness", BAR, a, b, w, t, thin=thin)
 
@@ -455,9 +479,9 @@ def antennas():
 
 def boxes():
     """The pack in the chest, computers, power parts, fans, the head's contents. The makers' sizes, but where `note` says assumed."""
-    block("pack, chest middle", "torso", (-60.5, -59, 1352), (1, 0, 2), 14)
+    block("pack, chest middle", "torso", (-60.5 - END, -59, 1352), (1, 0, 2), 14, -END)
     for s in (1, -1):
-        block("pack, chest side %+d" % s, "torso", (-60, 69.5 if s > 0 else -115.5, 1275.5), (1, 0, 2), 5)
+        block("pack, chest side %+d" % s, "torso", (-60 - END, 69.5 if s > 0 else -115.5, 1275.5), (1, 0, 2), 5, -END)
     T, H, V, A = "torso", "head", "pelvis", "assumed size"
     box("BMS", T, "box", (88, -90.5, 1283), (126, 90.5, 1385), typ="Orion Jr 2")
     # the chest's front has two forms, left and right, as the concept draws it, and is hollow between them (Plone, 2026-12-25)
@@ -471,7 +495,7 @@ def boxes():
         box("fan, upper back %+d" % s, T, "fan", (-100, min(s * 2, s * 82), 1276), (-75, max(s * 2, s * 82), 1356), typ="fan 80 x 80 x 25")
         # apart, to leave the hips' cables the room between them
         box("fan, pelvis %+d" % s, V, "fan", (-116.5, min(s * 44, s * 124), 975), (-91.5, max(s * 44, s * 124), 1055), typ="fan 80 x 80 x 25")
-    box("fan, computers", T, "fan", (-91, -40, 1360), (-66, 40, 1440), typ="fan 80 x 80 x 25")
+    box("fan, computers", T, "fan", (-95, -40, 1360), (-70, 40, 1440), typ="fan 80 x 80 x 25")
     box("contactor and relays", V, "box", (50, 27, 1014), (104, 97, 1062), note=A)
     box("CAN bridges, pelvis", V, "box", (41, -58, 1010), (97, -18, 1045), note=A)
     box("real-time PC", H, "box", (-46, -51, 1632), (56, 51, 1672), note=A)
@@ -497,7 +521,8 @@ def boxes():
     box("fuse, chest, upper blade", T, "box", (89.1, -98, 1310.8), (101.9, -96, 1325.8), **S)
     box("fuse, chest, lower blade", T, "box", (89.1, -98, 1270.2), (101.9, -96, 1285.2), **S)
     box("fuse, chest, carrier", T, "plate", (86.5, -96, 1268), (104.5, -91, 1328), note=A)
-    box("partition between the two air paths", T, "duct", (-101, -64, 1356.8), (-61, 64, 1359.2))
+    box("fuse, chest, carrier's foot", T, "plate", (104.5, -96, 1272), (118, -91, 1294), note=A)
+    box("partition between the two air paths", T, "duct", (-101, -64, 1356.8), (-69.5, 64, 1359.2))
     antennas()
     harness()
 
@@ -818,11 +843,11 @@ def touching(a, b):
         return True
     if a["cat"] == b["cat"] == "harness" and a["link"] == b["link"]:       # one row, in pieces
         return True
-    if na.startswith("fuse, chest") and nb.startswith("fuse, chest"):       # the fuse bolted to its carrier
+    if any(na.startswith(k) and nb.startswith(k) for k in ("fuse, chest", "fuse, thigh")):       # a fuse bolted to its carrier
         return True
     x, y = (na, nb) if na.startswith("harness, chest string's") else (nb, na)
     if x.startswith("harness, chest string's"):       # it ends at the fuse, the pack and the board, and passes the side plate through its hole
-        if y.startswith("fuse, chest") or y in ("power board, front", "chest side plate -1") or "strap" in x and y.startswith("pack, chest"):
+        if y.startswith("fuse, chest") or y in ("power board, front", "chest side plate -1") or ("strap" in x or "link" in x) and y.startswith(("pack, chest", "power board, rear")):
             return True
     if a["cat"] == b["cat"] == "antenna" or na.startswith("current sensor") and nb.startswith("current sensor") or {na, nb} == {"hip yaw lock", "hip bridge"}:       # the bridge is bored through for the module, and so for its lock
         return True

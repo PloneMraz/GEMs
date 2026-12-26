@@ -56,7 +56,7 @@ python3 hardware/simulation/locks.py                  # which joints need a lock
 
 **The body is that of the [frame](../mechanical/frame/README.md) since 2026-12-25** ([plan D-23](../../plan/PLAN.md#3-decisions-that-block-everything-else)): 1.75 m, one waist joint, slimmer arms, the foot forward of the ankle, 85 mm behind it and 166 ahead (Plone, the same day; [why](../mechanical/frame/README.md#the-heel)), 12 cells in each thigh. This section's first table, `results.csv`, `falls.csv`, the falls' first table, the recovery steps' table and the locks are of that body. The controller is the one tuned for 1.65 m; only where the feet land and the postures for falling and kneeling were set again. **What is said to be from sweeps, from other draws or before the joints had friction is of earlier bodies, and so is the film.**
 
-In the tabled run twelve of the thirteen tasks are done, **the step forward is not**, taking two, and all three falls end lying still (MuJoCo 4.0.1, 2026-12-25). The three right-hand columns are the joint that came nearest its module's limit. A task fails if the body falls, if any joint turns faster than its module can at 40.8 V, or if anything but a sole touches something, the hand and what it holds aside. One with a load also fails if the handle moves 20 mm in the hand. The three that ask for a recovery step fail if it takes more than one.
+In the tabled run twelve of the thirteen tasks are done, **the step forward is not**, taking two, and all three falls end lying still (MuJoCo 4.0.1, 2026-12-26: run again after moved fans, the current sensor in the chest and trunk yaw's limit of 80° had changed the model; every task ended as the day before, and no figure of the table moved by more than 4 points). The three right-hand columns are the joint that came nearest its module's limit. A task fails if the body falls, if any joint turns faster than its module can at 40.8 V, or if anything but a sole touches something, the hand and what it holds aside. One with a load also fails if the handle moves 20 mm in the hand. The three that ask for a recovery step fail if it takes more than one.
 
 | Task | Peak torque | RMS over continuous torque | Speed |
 |---|---|---|---|
@@ -65,14 +65,16 @@ In the tabled run twelve of the thirteen tasks are done, **the step forward is n
 | Squat 0.30 m with a 12 kg crate, and up | elbow 33% | elbow 84% | knee 9% |
 | Standing, 200 N forward on the chest for 0.1 s | ankle pitch 28% | knee 34% | neck pitch 21% |
 | Standing, 250 N sideways for 0.1 s | ankle roll 44% | trunk roll 46% | ankle roll 29% |
-| Standing, a sudden 0.6 m/s forward: **not done, it took two steps** | hip roll 75% | ankle roll 47% | neck pitch 69% |
-| Standing, a sudden 0.6 m/s backward | **hip pitch, hip yaw 100%** | hip pitch 77% | hip yaw 94% |
-| Standing, a sudden 0.5 m/s sideways | **hip pitch 100%** | trunk roll 82% | trunk yaw 96% |
+| Standing, a sudden 0.6 m/s forward: **not done, it took two steps** | hip roll 71% | ankle roll 44% | neck pitch 69% |
+| Standing, a sudden 0.6 m/s backward | **hip pitch, hip yaw 100%** | hip pitch 78% | hip yaw 94% |
+| Standing, a sudden 0.5 m/s sideways | **hip pitch 100%** | trunk roll 82% | trunk yaw 95% |
 | Walk 16 steps at 0.40 m/s, stop | ankle roll 58% | knee 55% | knee 36% |
 | The same walk, 80 N sideways for 0.1 s | hip yaw 63% | knee 55% | knee 39% |
 | Walk 16 steps at 0.71 m/s, stop | hip yaw 93% | hip pitch 77% | knee 64% |
 | Walk at 0.40 m/s, a 6 kg bag in the left hand | ankle roll 59% | knee 60% | knee 36% |
 | Walk at 0.39 m/s, a 12 kg crate in both hands | ankle roll 63% | elbow 87% | knee 33% |
+
+**The limits the [waist's cables](../mechanical/frame/README.md#the-waists-cables) set are not met** in any of the sixteen: trunk yaw turns at most 22° of its 80, and bent forward beyond 45°, which only the falls backward and sideways do, the trunk leans left at most 5° of the 15 allowed there. That is one draw each.
 
 **The crate is carried with the forearms raised** since 2026-12-25 (Plone). On level forearms it asked the elbow 28.3 to 28.6 Nm RMS of the 25 it can give without end; [now 19 to 22](#how-it-holds-things).
 
@@ -127,7 +129,7 @@ Segments, module drums and held loads collide with one another and with the floo
 
 The hands are the maker's own model of the Linker Hand O6, with its six motors to a hand and the worm gears that do not turn back. What they hold is a body by itself, which only the fingers, the palm and friction keep from falling. Before a run begins the thing is kept in place while the open hand closes on its handle, and is then let go.
 
-The table is of the body before D-23. On this one the tabled run moved the dumbbell 5.0 mm; the bag moved 0.3 to 0.9 mm over three draws, and the crate 0.4 to 1.9 over six of each task.
+The table is of the body before D-23. On this one the tabled run moved the dumbbell 4.9 mm; the bag moved 0.3 to 0.9 mm over three draws, and the crate 0.4 to 1.9 over six of each task.
 
 | Held | How | Moved in the hand, over six draws |
 |---|---|---|
@@ -188,9 +190,9 @@ How fast each part met the floor, m/s, against the same push with the motors dea
 
 | Pushed over | Head | Trunk | Hands |
 |---|---|---|---|
-| Forward, 350 N | **0.00** against 2.76 | 0.60 against 0.00 | 2.67 against 1.68 |
-| Backward, 400 N | **0.14** against 5.43 | 0.29 against 4.86 | 2.53 against 2.57 |
-| Sideways, 450 N | **0.00** against 0.87 | 0.35 against 0.00 | 0.87 against 2.01 |
+| Forward, 350 N | **0.00** against 2.70 | 0.00 against 0.00 | 2.66 against 1.65 |
+| Backward, 400 N | **0.14** against 5.43 | 0.29 against 4.85 | 2.53 against 2.57 |
+| Sideways, 450 N | **0.00** against 0.91 | 0.35 against 0.00 | 0.85 against 2.00 |
 
 **That is one draw. Over sixty to each side the head is mostly spared, not always** (2026-12-25), with the current held to [what the pack gives](#what-the-pack-gives):
 

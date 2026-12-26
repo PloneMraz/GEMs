@@ -845,7 +845,7 @@ Each pair is the mechanical work counted net, as if braking came back to the bus
 |---|---|---|---|
 | Bus | **30.0 V** | **40.8 V** | **50.4 V** |
 
-59 Ah; 58 A continuously at 1C, 2.4 kW at nominal, and 174 A for 30 s at 3C, 7.1 kW; charge at C/3, 20 A, at most. Full, it stays under the 53 V the Delta fan takes and 5% over the 48 V the modules are rated at; the modules' own voltage limits are not printed in the sheets read. 14 in series, 47.6 V nominal, would have been 58.8 V full, past the fan.
+59 Ah; 58 A continuously at 1C, 2.4 kW at nominal, and 174 A for 30 s at 3C, 7.1 kW; charge at C/3, 20 A, at most. Full, it stays under the 53 V the Delta fan takes and 5% over the 48 V the modules are rated at; the modules' own voltage limits are not printed in the sheets read. *Since 2026-12-26: ENCOS's modules work from 20 to 57 V, raise an alarm from 57 to 60 and may be damaged above it, by its debugging manual [80]; so 30.0 to 50.4 V is within them. The limits of trunk roll's and wrist pitch's modules, of other makers, were not found.* 14 in series, 47.6 V nominal, would have been 58.8 V full, past the fan.
 
 **What it costs the joints: speed.** The sheets give a module's speed at 48 V. Scaled with the voltage — an estimate, since a motor's speed under load falls further — `actuator_sizing.py` checks each joint at 40.8 V and reports how far down each motion holds:
 
@@ -972,7 +972,7 @@ The lead is one core of 10 mm², Lapp's ÖLFLEX HEAT 180 SiF, 6.6 mm across and 
 - It does not guard the hip's cores of 2.5 mm² against an overload, only against a short: it lets 85 A pass for 100 s, and the battery management cuts in before, at 60 A at a peak.
 
 **Two guards for the waist's cables** (Plone, 2026-12-26), since the chest's fuse guards them only from about 135 A up, all three whole: there it melts before they reach 100 °C. Between 75 and 135 A they would reach it in one to four minutes.
-- **The chest string's battery management is set to 70 A for 30 s.** The controller's 139 A are the whole body's, and hold this string to 70 only while the three strings share evenly; the BMS sees the string's own current. A fall's pulses, 111 A for 56 ms in this string, have to pass.
+- **The chest string is held to 70 A for 30 s**, in two parts, since the Orion Jr 2 has no limit with a time in it: its manual gives one continuous limit, where the larger Orion BMS 2 has a pulse limit and its length too [79]. So the BMS's limit is 70 A, without a time, and the controller, which reads the string's current from the BMS, keeps the 30 s. The controller's 139 A are the whole body's, and hold this string to 70 only while the three strings share evenly; the BMS sees the string's own current. Above its limit it lets the contactor open, if its output is set to enforce the limit, and it stays off until reset or until it is set to come back. It goes by the average current [79]; over how long, its maker does not print, so whether a fall's pulse passes, 111 A for 56 ms in this string, is not known.
 - **A broken cable is found by the voltage lost along the waist**: the voltage in the chest less that in the pelvis, against the current. One core each way in each of the three cables carries the string's current. By our own estimate of their warming, 70 A for 30 s, of which 52 go down, bring the cores to 59 °C, with one cable lost to 70; with two lost the last reaches 146, past its 100, and is at 103 even at the cells' steady current, 23 A with 17 down. Neither the fuse nor the BMS sees that.
 
 | Lost there and back over 0.45 m, copper alone | Three cables | Two | One |
@@ -982,17 +982,20 @@ The lead is one core of 10 mm², Lapp's ÖLFLEX HEAT 180 SiF, 6.6 mm across and 
 
 At the steady current one lost cable changes 32 mV, little to count on; at 52 A 0.1 V, and the second lost cable 0.3. So the check is made while the current is high, and the contacts' own share, not known, is measured on the body when it is new.
 
+**Two voltages read apart do not show it** (found 2026-12-26). The BMS adds up its cells' voltages, each to 5 mV or 0.25% [44][79]: 60 to 100 mV over twelve, as much as the first lost cable changes. And nothing in the pelvis reads a voltage: ENCOS's modules answer on CAN with their position, speed, current, power and acceleration, and of the voltage give only a fault when it is too high or too low [80]. This section said before that they report it. The loss has to be measured directly, or the current of each cable beside the other two's.
+
 **Three ways to join the strings were weighed** (Plone chose the second, 2026-12-25). One battery management in the chest, with 13 sense wires over each hip: against its maker's rule. **One in each thigh**, beside its cells: four power cores and one CAN line cross the hip. All 48 cells in one string: the whole pack's 46 A, both ways, over each hip, in cores of 10 mm² and a cable of 16.5 mm that bends to 66 at the least.
 
 **Open.**
 - For the thigh's battery management: how long its 60 A may last, on which side its switch is, whether its maker lets packs stand in parallel, and what parts two strings of unequal voltage until they are level: closing a switch between them has nothing to limit the current.
-- What measures the voltage in the pelvis, and how finely: the modules report their bus voltage, behind the contactor and the hips' cables, and how exactly was not looked up. And by which of the BMS's settings 70 A for 30 s holds while a fall's pulse passes.
+- What shows a broken cable in the waist: a part that measures the voltage lost along it, or each cable's current, is not chosen.
+- Over how long the BMS averages the current before it lets the contactor open: to be asked of its maker, or measured.
 - The wires that let the locks go: no lock is chosen, so their current is not known. They are given two cores.
 - The neck's cables: two network lines, the cameras', the microphones' and two antennas' go through it, and only half are in the table.
 - Thinner cables for the neck. The wrist's RM205 also comes with four cores of 0.2 mm² in 4.5 mm, bent to 23, 2.4 A a core at 40 °C, and with two screened pairs of 0.1 mm² in 5.4 mm, bent to 27, where the EtherCAT cable is 7 mm and 53. Its maker prints no impedance and does not call the pairs a network cable. A candidate; nothing is changed at the neck.
 - The wrist's cables: CAN in cores with no stated impedance, the pulses, and the splice box.
 - **A slip ring at shoulder pitch**, in place of a loop: a [candidate](../mechanical/frame/README.md#the-harness-at-the-joints) (Plone, 2026-12-25). Motor current would need several of its circuits of 10 A side by side, and whether they bear 68 A in pulses and carry CAN at 1 Mbps is not printed.
-- Connectors. The modules' drawings show one plug for power and CAN, whose type the maker does not name.
+- Connectors. The modules' drawings show one plug for power and CAN. ENCOS's debugging manual names the power plug, AMASS's XT30, 15 A continuously and 30 A at a peak [80]; whether a module asks for more in the simulation is not reckoned.
 - The harness's mass: the loops alone are 0.6 kg; the rest has no length yet, and stays in the fixed mass's allowance.
 
 ## 7. References
@@ -1082,3 +1085,5 @@ Joint torque requirements used by the sizing script: ankle peak 1.4 Nm/kg at pus
 | 76 | Lapp, [ÖLFLEX HEAT 180 SiF](https://products.lappgroup.com/online-catalogue/power-and-control-cables/expanded-ambient-temperatures/silicone-single-cores/oelflex-heat-180-sif.html?format=pdf), read on 2026-12-26: 10 mm², 6.6 mm, −50 to 180 °C, 300/500 V; bends to 6 diameters fixed, 3 for one bend at the core's end |
 | 77 | Mersen, [MDC08B datasheet](https://us.mersen.com/sites/default/files/medias/PIM/files/DS-MDC08B-DC-Distribution-Fuse-Mersen-EN.pdf) and [outline drawing](https://us.mersen.com/sites/default/files/medias/PIM/files/OUT-1209620.pdf), read on 2026-12-26: ratings, least breaking currents; the body 38 × 22.6 mm |
 | 78 | Mersen, [average melting time-current curve CU-1209527](https://us.mersen.com/sites/default/files/medias/PIM/files/CU-1209527.pdf), revision C, 2024-02-23, read off the plot on 2026-12-26 |
+| 79 | Ewert Energy Systems, [Orion Jr. 2 operation manual](https://www.orionbms.com/manuals/pdf/jr2_operational_manual.pdf), 2018-08-30: current limits, relay outputs; [*What's new*](https://www.orionbms.com/downloads/documents/jr2_whats_new.pdf): cell voltages to ±5 mV, the pack's voltage added up from them; [*Discharge or charge relay turns off too soon*](https://orionbms.com/?p=2357): the average current; [Orion BMS 2 operation manual](https://www.orionbms.com/manuals/pdf/orionbms2_operational_manual.pdf), 2018-01-09: pulse limits. All read on 2026-12-26 |
+| 80 | ENCOS (Nanjing), debugging manual (调试技术手册) V1.19EAP, 2026-06-17, §3.4 supply voltage and plug, §9.3 what can be asked of a module, §10 its answers and faults: a copy in [lolcheng/motor_controller](https://github.com/lolcheng/motor_controller), `encos_ws/docs/vendor`, read on 2026-12-26 |

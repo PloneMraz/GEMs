@@ -99,12 +99,12 @@ The summary at the top of each `EBOM.md` is the current count. At the time of wr
 
 | | GEMs-v0 | GEMs-v1 |
 |---|---|---|
-| Part numbers | 229 | 238 |
+| Part numbers | 230 | 238 |
 | of them software images, consumables | 7, 5 | 10, 6 |
 | Left open; on the upgrade path | 0; 0 | 2; 9 |
-| Operations, routings | 372, 58 | 390, 59 |
+| Operations, routings | 373, 58 | 390, 59 |
 | Parts with candidates only | 34 | 34 |
-| Mass from known figures | 48.2 of 77.9 kg | 57.9 of 102.3 kg |
+| Mass from known figures | 48.3 of 77.9 kg | 57.9 of 102.3 kg |
 
 In both, the Jetson T5000 module is selected and the price of the AKH70-16, on eight candidate lines, is verified. GEMs-v0 adds its hand, the Linker Hand O6, selected and priced on 2026-12-24, and its sensors, selected the same day: two of the seven kinds priced, the two cameras (plan D-12). Its computers followed the same day (plan D-3, D-13), of which the OBC's module has a verified price, and its power parts (plan D-14), of which the contactor, the 12 V converter and the 5 V regulator have one; its router and its beacon radio (plan D-16, D-7) have none, but the router's mobile antennas and the adapters of its Wi-Fi ones have, since 2026-12-25; nor have its fans, threadlocker, thermal pad and cable ties (plan D-18), its cover's plastic and its last power parts (plan D-19); of the leg's bearings, rods and rod ends, the stop request button, the foam, the protectors, the filter and the heat-shrink (plan D-20) one has, the ring of hip pitch. The rest is blank rather than guessed.
 
@@ -135,7 +135,7 @@ GEMs-v1's mass loop holds **20 kg** of fixed mass — compute, sensors, hands, t
 | **Parts with a figure** | | **7.6–11.2** | |
 
 **Parts with no figure:**
-- Foam padding at pinch points and over hot modules (`GEM-18110`): Rogers PORON XRD is 0.14–0.40 kg/m² per millimetre; GEMs-v0's, BISCO HT-800 at 3.18 mm, is 1.12 kg/m² (plan D-20). GEMs-v1's thickness and the area padded in both are `⟦IMPL⟧` (plan M-8); the protectors above now cover where falls land, so this is no longer the whole 1.60 m².
+- Foam padding at pinch points and over hot modules (`GEM-18110`): Rogers PORON XRD is 0.14–0.40 kg/m² per millimetre; GEMs-v0's, BISCO HT-800 at 3.18 mm, is 1.12 kg/m² (plan D-20). GEMs-v1's thickness and the area padded in both are `⟦IMPL⟧` (plan M-8); the seat's four pads of the same foam, 12.7 mm thick, are 0.023 m² and 0.10 kg (`GEM-18115`); the protectors above now cover where falls land, so this is no longer the whole 1.60 m².
 - Tactile skin (`GEM-18140`, 1.55 m²): HexSkin's vendor states no mass. For scale only: a 1.75 mm sheet over 1.55 m² weighs 2.7 kg at a density of 1 g/cm³; its density is not stated either.
 - Harness (`GEM-19010`–`19040`): no figure, and no published mass for a humanoid's harness was found. GEMs-v0's cables are sized since 2026-12-25: the loops at its joints weigh 0.6 kg, the rest has no length yet.
 - Compute: the SDR and the on-board computer; the carrier board, the real-time computer, the bridges and the storage have GEMs-v0's figures since 2026-12-24, about 0.42 kg, not in the table above. The edge module's cooling, for up to 130 W, is in the ventilation sub-assembly since 2026-11-24 (`GEM-18500`, spec 04.8): one fan of the compute branch is counted there; its heat sink is not.

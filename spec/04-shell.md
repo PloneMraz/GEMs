@@ -24,6 +24,8 @@ EN 1621-1 drops 5 kg onto the protector at no more than 50 J and passes Level 2 
 
 **At pinch points, and between the cover and hot modules: foam**, Rogers BISCO HT-800, a silicone, **3.18 mm** thick, 1.12 kg/m² (Plone, 2026-12-25, plan D-20) [56]. It bears −55 to 200 °C and is UL 94 V-0. PORON XRD, the candidate before it, is a urethane; other PORON foams are held to 90 °C in continuous use [57], and a module's housing may reach 100. The area is `⟦IMPL⟧`.
 
+**Under the seat: the same foam, 12.7 mm thick** (Plone, 2026-12-26). Two pads of 88 × 88 mm under the hips, on which the body sits, and two of 70 × 56 mm behind them, which touch before the pelvis' fans when it leans back or lies ([the seat](../hardware/mechanical/frame/README.md#the-seat)). Seated, each lower pad bears about 254 N, 33 kPa. They make sitting soft; they are no protector for a fall, and how hard the body may sit down is open.
+
 **Foam alone does not make a safe surface.** By our own reckoning, with a module at 100 °C, a room at 40, foam and cover touching each other and the module, and 10 W/m²K outside, the plastic settles at about 80 to 83 °C: under the temperature at which it bends, and far over the 48 °C a hand may touch ([4.8](#48-ventilation-and-surface-temperature)). So the foam keeps parts apart where they must meet, and the air that flows between cover and module has to do the cooling.
 
 ## 4.2 Cover

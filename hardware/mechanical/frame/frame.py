@@ -109,7 +109,7 @@ PARTS = []
 
 
 def add(name, link, cat, kind, *d, **k):
-    """cat: module, bearing, rod, crank, plate, cell, box, fan, sensor."""
+    """cat: module, bearing, rod, crank, plate, cell, box, fan, sensor, pad."""
     PARTS.append(dict(name=name, link=link, cat=cat, kind=kind, d=d, **k))
 
 
@@ -490,12 +490,38 @@ def boxes():
 
 
 
+# The seat (Plone, 2026-12-26): BISCO HT-800, the thickest sheet its maker lists; the pads' half length along x and their width.
+FOAM, PAD_X, PAD_Y = 12.7, 44.0, (46.0, 134.0)
+SADDLE = 3.0, 848.7                      # mm: its plate, and how high its underside stands
+
+
+def seat():
+    """Four pads of foam, each with a small gap before what it guards. Two under the hip pitch modules, on the hip roll link, so that
+    they do not swing with the thigh: seated, they are the lowest there is. Two behind the hips, on a bar at the end of the pelvis'
+    keel: lying or leaning back, they come before the pelvis' fans."""
+    (t, z), (y0, y1), x = SADDLE, PAD_Y, 57.0
+    top = z + t
+    box("seat saddle", "hip_roll", "plate", (-x, y0, z), (x, y1, top))
+    for n, s in (("front", 1), ("rear", -1)):
+        lo = lambda a, b: (min(s * a, s * b), max(s * a, s * b))
+        for m, (a, b), zz in (("step", lo(x - t, x), (top, 861)), ("shelf", lo(x, 72), (858, 861)), ("cheek", lo(65, 72), (861, HIP[2] - 35))):
+            box("seat saddle, %s %s" % (m, n), "hip_roll", "plate", (a, y0, zz[0]), (b, y1, zz[1]))
+    box("seat pad, lower", "hip_roll", "pad", (-PAD_X, y0, z - FOAM), (PAD_X, y1, z), typ="HT-800, 12.7 mm")
+    box("seat bar", "pelvis", "plate", (-109.3, -48, 926), (-104.3, 48, 966))
+    box("seat bar, stem", "pelvis", "plate", (-104.3, -6, 926), (-85, 6, 966))
+    for n, s in (("left", 1), ("right", -1)):
+        y = sorted((s * 48, s * 118))
+        box("seat bar, " + n, "pelvis", "plate", (-109.3, y[0], 915), (-104.3, y[1], 971))
+        box("seat pad, upper " + n, "pelvis", "pad", (-109.3 - FOAM, y[0], 915), (-109.3, y[1], 971), typ="HT-800, 12.7 mm")
+
+
 def everything():
     if not PARTS:
         trunk()
         leg()
         arm()
         boxes()
+        seat()
     out = []
     for p in PARTS:
         if p["link"] in SIDE or p["link"] in RODS or p["link"] == "pelvis" and p["name"].startswith("hip ") or p["name"].startswith("shoulder pitch"):
@@ -781,6 +807,8 @@ def touching(a, b):
         return True
     if a["cat"] == b["cat"] == "antenna" or na.startswith("current sensor") and nb.startswith("current sensor") or {na, nb} == {"hip yaw lock", "hip bridge"}:       # the bridge is bored through for the module, and so for its lock
         return True
+    if na.startswith("seat") and nb.startswith("seat") and a["link"] == b["link"]:       # a pad glued to its plate
+        return True
     if a["link"] == b["link"]:
         return a["cat"] == b["cat"] == "module" and na.split(",")[0] == nb.split(",")[0] or {a["cat"], b["cat"]} <= {"plate", "crank", "bearing", "module"} and ("plate" in (a["cat"], b["cat"]) or "crank" in (a["cat"], b["cat"])) or a["cat"] == b["cat"] == "rod"
     pair = lambda x, y: (x in na and y in nb) or (x in nb and y in na)
@@ -872,7 +900,13 @@ def loads():
     b = lambda n: (br.BEARINGS.get(n) or br.RINGS.get(n))[3]
     dp = lambda n: br.RINGS[n][4]
     one = lambda f, nm, a, l: f * a / l + nm / l            # two bearings l mm apart, the force a from the far one
+    # seated, the thighs level and the feet on the floor: the body's middle 142 mm before the hips, the feet 424
+    sat = kg * br.G * (1 - 142.0 / (HIP[2] - KNEE_Z)) / 2
+    long, wide = 130.0, PAD_Y[1] - PAD_Y[0]
     return [
+        ("seat_foam", "seated: the lower pad's foam, kPa, against its 67 at 25%", sat / (2 * PAD_X * wide) * 1000, 67.0, 1.5),
+        ("seat_saddle", "seated: the saddle in bending, 6061-T6, MPa", sat * long / 8 / (wide * SADDLE[0] ** 2 / 6), 276.0, 3.0),
+        ("seat_bar", "leaning back with 200 N on one upper pad: its bar in bending, MPa", 200 * 83.0 / (40 * 5.0 ** 2 / 6), 276.0, 2.0),
         ("ankle_rod", "ankle rod end SA 10 C, at the ends of the travel, kN", rod, ROD_KN, 1.0),
         ("ankle_pitch", "ankle pitch's bearing 6005: ground, rod, ankle roll, kN", (ground + mid) / 2 + need["ankle_roll"] / 46.0, b("6005"), 1.5),
         ("calf", "calf module's own bearing, force and bending as shares", mid / 6.76 + mid * arm_f / 300.0, 1.0, 1.0),

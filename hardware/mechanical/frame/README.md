@@ -2,16 +2,16 @@
 
 ![The frame from the front, the side, the back and three-quarters, with the concept's outline as blue rings](media/gems-frame-views.webp)
 
-Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plone, 2026-12-25; plan D-21 and [D-23](../../../plan/PLAN.md#3-decisions-that-block-everything-else)): 31 joint modules, the bearings and the linkages, 48 cells, the computers and power parts, nine fans, the sensors, room for the 14 joint locks (red), the antennas (yellow) and the harness with its loops (black). The blue rings are the concept's outline at 1.75 m, its foot set flat.
+Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plone, 2026-12-25; plan D-21 and [D-23](../../../plan/PLAN.md#3-decisions-that-block-everything-else)): 31 joint modules, the bearings and the linkages, 48 cells, the computers and power parts, nine fans, the sensors, room for the 14 joint locks (red), the antennas (yellow), the seat's four pads (green) and the harness with its loops (black). The blue rings are the concept's outline at 1.75 m, its foot set flat.
 
-> **What this is, and what it is not yet.** It is a layout, checked for what overlaps and how far each joint turns. The URDF, the sizing of the modules, the simulation and the bill of materials follow it since 2026-12-25. Plates, tubes and brackets are illustration: they show where the structure can pass, not parts to make, and none has been reckoned for strength but what holds [the wrist](#the-wrist), by hand formulas.
+> **What this is, and what it is not yet.** It is a layout, checked for what overlaps and how far each joint turns. The URDF, the sizing of the modules, the simulation and the bill of materials follow it since 2026-12-25. Plates, tubes and brackets are illustration: they show where the structure can pass, not parts to make, and none has been reckoned for strength but what holds [the wrist](#the-wrist) and [the seat's pads](#the-seat), by hand formulas.
 
 | File | Contents |
 |---|---|
 | [`frame.py`](frame.py) | The list of parts, the joints, the checks: `python3 frame.py`, `--loads`, `--outline`, `--air`. Needs numpy |
 | [`wires.py`](wires.py) | The harness: what its cables carry, each loop's bending radius and what stands nearest to it. Needs numpy |
 | [`generate_frame.py`](generate_frame.py) | Builds the list in FreeCAD, checks the solids against each other again, writes the two files below |
-| [`gems-frame.step`](gems-frame.step) | The frame in CAD, 771 solids, modules as their envelopes |
+| [`gems-frame.step`](gems-frame.step) | The frame in CAD, 793 solids, modules as their envelopes |
 | [`frame.csv`](frame.csv) | Where each part stands, millimetres above the floor, and its size |
 | [`render_frame.py`](render_frame.py) | The pictures, in Blender |
 
@@ -100,15 +100,15 @@ Placed on 2026-12-25 at Plone's word, so that the shell is drawn round everythin
 
 The cables are chosen by what they carry ([electrical §6q](../../electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)) and lie side by side in a flat row, 11 to 33 mm wide and one cable thick. Across a joint the row hangs in a loop between two clamps. [`wires.py`](wires.py) bends each loop over the joint's travel, looks for the tightest place, and measures how near it comes to every other part (2026-12-25).
 
-![The hips from behind: the cables come down between the two fans, hang in a loop behind each hip, go round its outer corner and down behind the thigh](media/gems-frame-hips.webp)
+![The hips from behind: the cables come down between the two fans, hang in a loop behind each hip, go round its outer corner and down the thigh's outer side; green, the seat's pads](media/gems-frame-hips.webp)
 
 **Thirteen of the eighteen kinds of joint have a loop**; at trunk roll and trunk pitch the cables are split into two:
 
 | Loop | Length | Least radius while walking, of what its cables ask | Over the whole travel, of what they ask now and then | Nearest part |
 |---|---|---|---|---|
-| Hip roll, one on each side of the pelvis | 142 mm | 49 of 45 mm | 41 of 37 | 3.2 mm |
-| Hip pitch | 164 | 44 of 45 | 37 of 37 | 2.4 |
-| Hip yaw | 225 | 46 of 45 | 38 of 37 | 15 |
+| Hip roll, one on each side of the pelvis | 143 mm | 50 of 45 mm | 39 of 37 | 3.0 mm |
+| Hip pitch | 144 | 48 of 45 | 37 of 37 | 5.2 |
+| Hip yaw | 163 | 46 of 45 | 37 of 37 | 2.0 |
 | Knee | 181 | 60 of 34 | 30 of 28 | 0.8 |
 | Ankle pitch | 95 | 34 of 30 | 34 of 25 | 3.2 |
 | Ankle roll, behind the heel, at every angle of ankle pitch | 104 | 30 of 30 | 27 of 25 | 2.6 |
@@ -120,9 +120,9 @@ The cables are chosen by what they carry ([electrical §6q](../../electrical/REA
 | Wrist pitch, on the module's rear face | 79 | 26 of 25 | 25 of 25 | 0.8 |
 | Wrist roll, behind the hand | 130 | 32 of 21 | 22 of 21 | 2.1 |
 
-- **The leg's cables pass behind the hip** (Plone, 2026-12-26), from the contactor to the thigh in one drawn way. In the pelvis the four run two over two, tied, about 15 mm square, to the rear, and spread and bend down there between the two fans, which stand 42 mm further out for it. Behind the hip they lie flat in hip roll's loop, go round the rear corner of the hip roll link under its rod, and on into hip pitch's loop on the outer side and hip yaw's behind the thigh. In front there was no way: the raised thigh sweeps all that lies more than 99 mm before the joint. On the right the first 14 mm, round the CAN bridges and to the contactor, are not drawn.
+- **The leg's cables pass behind the hip** (Plone, 2026-12-26), from the contactor to the thigh in one drawn way. In the pelvis the four run two over two, tied, about 15 mm square, to the rear, and spread and bend down there between the two fans, which stand 42 mm further out for it. Behind the hip they lie flat in hip roll's loop, go round the rear corner of the hip roll link under its rod, and on into hip pitch's loop on the outer side and, almost straight, hip yaw's below it. In front there was no way: the raised thigh sweeps all that lies more than 99 mm before the joint. On the right the first 14 mm, round the CAN bridges and to the contactor, are not drawn.
 - **They are tried with the hip's three joints turned at once**, 324 postures, of which 306 are clear of the body itself: nothing meets the cables, and the least room is 1.7 mm, to hip roll's rod. **Hip pitch keeps its radius over all its travel**, a deep squat among it; the loop before kept it only to 85° of flexion.
-- **What it cost**: the loop behind the thigh. The thigh's top [stands outside the drawing](#against-the-concepts-outline) at the back and to the side, where it was inside before.
+- **Hip yaw's loop keeps to the thigh's outer side** (Plone, 2026-12-26). As first drawn the same day it hung behind the thigh, 90 mm from the hip's axis, and a seated body would have rested on it. Now it is 57 mm from the axis with the thigh level and the foot straight ahead, and [the seat's pads](#the-seat) touch first. The thigh's top is slimmer for it.
 - **Several loops pass a part at less than a millimetre.** That is clear on paper and too little for a real one, whose cables sag and are not all alike.
 - **A neighbouring joint can bring a part into a loop.** So each loop is also tried while every joint next to it goes through the whole of its travel, in steps of 10°, one limb moving alone. Until 2026-12-25 the neighbours were tried only at the ends, where two parts often meet already; that hid that the raised thigh cut into hip roll's loop, up to 7.5 mm deep, before it was moved behind the hip. Two are left where the cables meet a part and the parts do not meet each other:
   - shoulder yaw's, with the arm 10° inward, raised 60° forward and the upper arm turned near 90°: 2.8 mm into the charging inlet. At 7° inward nothing is met;
@@ -135,6 +135,24 @@ The cables are chosen by what they carry ([electrical §6q](../../electrical/REA
 - **A flat slip ring is the candidate for shoulder pitch** (Plone, 2026-12-25): a ring that passes the current through sliding contacts, so that no cable has to bend. It is not drawn. Round the module's end, 86 mm across, the gap between chest and arm leaves 8 mm as long as the arm swings inward no further than 10°; JARCH's [JSR-PS108-14S](https://www.throughboreslipring.com/sale-10900191-ultra-thin-pcb-slip-ring-14-circuits.html) is 5 mm thick, with a bore of 108 mm and 14 circuits of 10 A. Tried with a ring 116 mm across, shoulder roll stops 8° inward, 13 without it. Its maker does not print the outside diameter, the life of this model, what a circuit bears in pulses, or whether CAN passes; the arm asks 2.5 A steadily, 26 over a second and 68 in pulses.
 - The loops' shape leaves out the cables' weight, their stiffness out of the plane and the set they take.
 
+## The seat
+
+Plone asked on 2026-12-26 for the space at the buttocks: light damping pads and a small gap. There are four, of the silicone foam already chosen for the pinch points, BISCO HT-800, in the thickest sheet its maker lists, 12.7 mm.
+
+| | Lower, two | Upper, two |
+|---|---|---|
+| Where | Under the hip pitch module, on the hip roll link, so that they do not swing with the thigh | Behind the hip, under the pelvis' fans |
+| Size | 88 × 88 mm | 70 × 56 mm |
+| Held by | A saddle of 3 mm sheet, screwed to the link's front and rear plates | A bar 5 mm thick, on the end of the pelvis' keel |
+| Gap before what it guards | 4 mm to the module | 2 mm to the cables below, about 20 above |
+| Task | The body sits on them | Leaning back or lying, they touch before the fans |
+
+**Seated with the thighs level**, the lower pads are the lowest there is, 82 mm under the hip's axis. The saddle follows at 69, the hip pitch and knee modules at 62, hip yaw's cables at 57. No part and no cable meets the pads or what holds them in any of the hip's 306 clear postures, and no joint lost travel.
+
+**What they carry, by hand formulas** (`--loads`). The feet on the floor, the arms bent, the body's middle stands 142 mm before the hips and the feet 424, so each lower pad bears 254 N: 33 kPa, half of the 67 its data sheet gives as the foam's compression force deflection. The saddle sees 31 MPa, and the upper pads' bar 100 with 200 N on one pad, against 276, the handbook's yield of 6061-T6. The 200 N are assumed.
+
+**It is a seat, not a protector.** By our own estimate the foam takes up a drop of about 1 cm; a harder one goes through it into the saddle. The pads weigh 0.10 kg and what holds them about 0.56, in aluminium; both sit inside the allowances for foam and structure, so the body's 77.9 kg do not change. The upper pads stand 5.5 mm behind the fans, which leaves their air that much of a way when the body leans on a wall.
+
 ## Against the concept's outline
 
 With 5 mm of cover a side:
@@ -143,7 +161,7 @@ With 5 mm of cover a side:
 |---|---|---|
 | Shoulders | 1.12 | |
 | Chest | 0.94–1.04 | 0.97–1.22; 1.11–1.21 at the upper back's fans, 1.07–1.17 before they moved back |
-| Hips, at the joint | up to 1.03, 1.07 before the cables went behind | 1.17 |
+| Hips, at the joint | up to 1.04, 1.07 before the cables went behind | 1.17; 1.07 at the seat's upper pads, 1.04 before them |
 | Hips, above the joint | up to 1.28, 1.17 before the locks | up to 1.30 |
 | Waist | inside | up to 1.35, 1.28 before the harness |
 | Upper arm | 1.14, as before the harness; 1.30 with the first loop at shoulder yaw | 1.05, 0.90 before |
@@ -151,7 +169,7 @@ With 5 mm of cover a side:
 | Forearm | 1.25, 1.17 before | 1.16 |
 | Wrist | 1.44, 1.64 before | 1.33, 1.42 before |
 | Thigh, above the knee | up to 1.19 | inside |
-| Thigh, at its top | up to 1.25, 1.18 before its cables went behind the hip | up to 1.15, inside before |
+| Thigh, at its top | up to 1.21; 1.25 for a few hours, with the loop behind the thigh, 1.18 before | inside |
 | **Knee** | 1.44, 1.35 before the harness, 1.13 before the locks | 1.23 |
 | **Calf, at its module** | 1.41–1.56, 1.22–1.34 before | 1.23 |
 | Calf, at its fan | 1.28–1.49, 1.12–1.34 before it | 1.15–1.38 |
@@ -248,6 +266,7 @@ H1's sole touches the floor from 53 mm behind the ankle, 23%, its heel being rou
 - What the antennas give so close to metal. The mobile antennas' cables, 500 mm, need 370 to 430 from the chest to the router with the neck at its furthest, so 70 at least are left; how they lie in the neck's loop is not drawn.
 - The harness at the [five kinds of joint without a loop](#the-harness-at-the-joints), and whether a slip ring serves shoulder pitch; and the rows between two loops that are not drawn.
 - The lead of the chest's string and its fuse, which are not drawn; whether the current sensor is the part whose drawing was taken.
+- The seat: how hard the body may sit down, the air of the pelvis' fans while it leans back or lies, what glues the foam, and the cover over the pads, which is the shell's.
 - Not placed: the slots and their filters, which are the shell's.
 - **The head's boxes have square corners.** Inside an oval as wide and deep as drawn, the router's would stand out by about 3% of its width and the real-time PC's, whose size is assumed, by 8; the plate under them by a third, and it can be cut round.
 - Bolted joints, screws and pins of the new modules; the structure itself.

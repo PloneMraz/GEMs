@@ -65,10 +65,11 @@ def need(bundle):
 # turn: which way a positive angle takes the child; up -1: the parent is below; also: a second joint and where it stands while this one turns.
 _K, _A, _E, _W = (0, 90, f.KNEE_Z), (0, 90, f.ANKLE_Z), (0, 170, f.ELBOW_Z), (0, 0, f.TRUNK_PITCH_Z)
 LOOPS = {
-    # The hip's three lie behind the joint, where the raised thigh does not come, one leading on to the next.
-    "hip roll": dict(joint="hip_roll", child="hip_roll", axis="x", at=f.HIP, turn=1, bundle="leg, to the thigh", a=(-62, 53.5, 4.5), b=(45.5, -13.01, 108), L=141.6, plane=-97),
-    "hip pitch": dict(joint="hip_pitch", child="hip_pitch", axis="y", at=f.HIP, turn=-1, bundle="leg, to the thigh", a=(-31.6, 4.8, 66.4), b=(-26.3, -109.2, -83.8), L=164.4, plane=170.2),
-    "hip yaw": dict(joint="hip_yaw", child="thigh", at=(0, 90, 770), r=87.3, side=120.2, turn=1, bundle="leg, to the thigh", a=(0, 36.85, 83.8), b=(-18.5, -107.5, -40), L=225),
+    # The hip's three lie behind the joint, where the raised thigh does not come, one leading on to the next; the last keeps to the
+    # thigh's outer side, so that the body does not sit on it.
+    "hip roll": dict(joint="hip_roll", child="hip_roll", axis="x", at=f.HIP, turn=1, bundle="leg, to the thigh", a=(-62, 53.5, 4.5), b=(45.5, -13.2, 110), L=142.5, plane=-97),
+    "hip pitch": dict(joint="hip_pitch", child="hip_pitch", axis="y", at=f.HIP, turn=-1, bundle="leg, to the thigh", a=(-22.59, 5.7, 55.83), b=(-2.2, -113.1, -46.2), L=143.95, plane=172.9),
+    "hip yaw": dict(joint="hip_yaw", child="thigh", at=(0, 90, 770), r=82.95, side=92.63, turn=1, bundle="leg, to the thigh", a=(0, 33.36, 46.2), b=(1.4, -98.2, -32.5), L=163.1),
     "knee": dict(joint="knee", child="shank", axis="y", at=_K, turn=-1, bundle="leg, past the knee", a=(13, 121, 46), b=(-3, -35, -16), L=181, plane=146),
     "ankle pitch": dict(joint="ankle_pitch", child="ankle", axis="y", at=_A, turn=-1, bundle="leg, to the foot", a=(-8, 66, -26), b=(20, -15, 50), L=95, plane=125),
     "ankle roll": dict(joint="ankle_roll", child="foot", axis="x", at=_A, turn=1, bundle="leg, to the foot", a=(-25, 19, 340), b=(35, -4, 521), L=104, plane=-58, also={"ankle_pitch": (-30, 0, 50)}),
@@ -201,7 +202,7 @@ LOADS = {
 }
 
 
-ON = {"wrist yaw", "wrist pitch"}                            # one row, the second begins where the first ends
+ON = {"wrist yaw", "wrist pitch"}, {"hip pitch", "hip yaw"}   # one row, the second begins where the first ends
 
 
 def posed(q, body, n=4):
@@ -216,7 +217,7 @@ def posed(q, body, n=4):
         rows.append((name, x @ m[:3, :3].T + m[:3, 3], d))
     for i, (name, x, d) in enumerate(rows):
         got = [(f.distance(dat[2], (x - c) @ ax).min() - d / 2, p["name"]) for (c, ax), p, dat in zip(at, body.parts, body.data) if p["cat"] not in ("harness", "loop")]
-        got += [(np.linalg.norm(x[:, None] - y[None], axis=2).min() - (d + e) / 2, "loop, " + k) for j, (k, y, e) in enumerate(rows) if j != i and {name, k} != ON]
+        got += [(np.linalg.norm(x[:, None] - y[None], axis=2).min() - (d + e) / 2, "loop, " + k) for j, (k, y, e) in enumerate(rows) if j != i and {name, k} not in ON]
         out.append((*min(got), name))
     return min(out)
 
@@ -337,8 +338,8 @@ SPLICE = ((-39.0, 162.5, 1065.3), (-21.0, 186.5, 1081.3))      # where the arm's
 
 # The leg's row between hip roll's loop and hip pitch's: flat round the rear corner of the hip roll link, below its rod, then on edge
 # up and over to the next clamp. Radii of the two bends, mm; how steeply it climbs at the corner's end and halfway, deg; how far out it lies.
-CORNER, EDGE, CLIMB, OUT = 35.0, 37.5, (18.0, 20.9), 80.2
-JOIN = 30.2                  # deg: from hip pitch's loop the row bends inward by this, at the corner's radius, to hip yaw's
+CORNER, EDGE, CLIMB, OUT = 35.0, 37.5, (20.0, 22.8), 82.9
+JOIN = 2.63                  # deg: from hip pitch's loop the row bends inward by this, at the corner's radius, to hip yaw's
 
 
 def corner():

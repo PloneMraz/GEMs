@@ -635,6 +635,13 @@ def build(version="v0"):
                             req="keeps fingers out of the joints; UL 94 V-0 from 1.5 mm; kept off modules at up to 100 C, for it bends under load at 90 to 100",
                             notes="injection-moulded by a bought service to the GEMs drawing (plan D-19, M-8); not drawn; the material in avl.csv"),
               "%.2f" % armour_mass(at["coverage"], 1.0, skin_area(at["height"])), "65%% of %.1f m2" % skin_area(at["height"]))
+        b.use(shell, b.part("GEM-18115", "Seat pads, silicone foam 12.7 mm, four", "MATL", "BUY", uom="M2", mass="4.47",
+                            basis="per m2: 12.7 mm at 352 kg/m3, HT-800 data sheet",
+                            level="L1", ref="spec 04.1; plan D-23",
+                            req="seated, the body rests on them and on no cable or module; bear a module's 100 C beside them",
+                            notes="cut to the frame's drawing (hardware/mechanical/frame): two of 88 x 88 mm under the hip pitch modules, two of 70 x 56 behind the hips; "
+                                  "their saddles and bar belong to the structure; glue not chosen"),
+              "0.0233", "two of 88 x 88 mm, two of 70 x 56")
     if v1:      # GEMs-v0's cover is its outermost surface (plan D-21)
         b.use(shell, b.part("GEM-18130", "Outer textile cover set, aramid fabric", "MFG", "MAKE",
                             uom="SET", mass="%.2f" % (0.200 * SKIN_M2),

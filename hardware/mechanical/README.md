@@ -111,7 +111,7 @@ Against 1.6 m² of skin area at 1.65 m, at the coverage bands of [spec 02.4](../
 | Layer | Bought candidate | Areal density |
 |---|---|---|
 | Impact padding, where a fall lands | Certified protectors (2026-11-23): D3O Diablo L2 at knees, elbows, shoulders and hips, EN 1621-1 Level 2, 9.5 mm [35]; D3O BP4 L1 at the back, EN 1621-2 Level 1, 16 mm [37]; alternate Ghost L2, 11 mm [36]. Placed where a humanoid's falls do damage [23] | **1.10 kg** as a set, ~0.36 m²; 1.26 kg with the alternate |
-| Impact padding, pinch points and heat break | Rogers PORON XRD, foam [14]; GEMs-v0 has Rogers BISCO HT-800, 3.18 mm, 1.12 kg/m², since 2026-12-25 [56]; Figure 03 and 1X NEO use multi-density foam and a polymer lattice [11][12][13] | 0.14–0.40 kg/m² per mm, typical; thickness `⟦IMPL⟧` |
+| Impact padding, pinch points and heat break | Rogers PORON XRD, foam [14]; GEMs-v0 has Rogers BISCO HT-800, 3.18 mm, 1.12 kg/m², since 2026-12-25, and 12.7 mm under [its seat](frame/README.md#the-seat) [56]; Figure 03 and 1X NEO use multi-density foam and a polymer lattice [11][12][13] | 0.14–0.40 kg/m² per mm, typical; thickness `⟦IMPL⟧` |
 | Armour shell | Hybrid laminate, UHMWPE (Sinofibra SJ100-240H [24]) with aramid spike plies, moulded to the GEMs drawing | 7.5 kg/m² in the loop; 7.22 from the data sheets |
 | Tactile skin | Ensuring Technology HexSkin [20] | `⟦IMPL⟧` — not stated by the vendor |
 | Textile | Aramid outer-shell fabric, TenCate Nomex Advance Truecolor AV 9400 [27], EN ISO 15025 compliant, certified to EN 469; the requirement is EN ISO 15025 since 2026-11-24, NFPA 1970 (2025) [19] moving with group 3 of spec 01 to the upgrade path | **0.20 kg/m²** |

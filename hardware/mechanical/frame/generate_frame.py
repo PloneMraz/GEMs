@@ -101,13 +101,15 @@ def build(mode, mesh):
     ok("modules", n["module"], 31, n["module"] == 31)
     ok("fans", n["fan"], 9, n["fan"] == 9)
     ok("joint locks", n["lock"], 14, n["lock"] == 14)
+    pads = sum(p["cat"] == "pad" for p, *_ in shapes)
+    ok("seat pads", pads, 4, pads == 4)
     cells = sum(p.get("cells", 0) for p, *_ in shapes)
     ok("cells", cells, gm.gb.PACK_SERIES * gm.AT["parallel"], cells == gm.gb.PACK_SERIES * gm.AT["parallel"])
     size = all(abs(fr.SIZE[k][0] - v["od"]) + abs(fr.SIZE[k][1] - v["length"]) < 1e-6 for k, v in gm.MODULES.items() if k in fr.SIZE)
     ok("envelopes = ../modules", size, True, size)
     # what FreeCAD's own geometry says of the overlaps, for the pairs that come near
     bad = []
-    big = [(p, o, o.BoundBox) for p, o, *_ in shapes if p["cat"] in ("module", "lock", "pack", "box", "fan", "sensor", "antenna", "duct", "harness", "rod")]
+    big = [(p, o, o.BoundBox) for p, o, *_ in shapes if p["cat"] in ("module", "lock", "pack", "box", "fan", "sensor", "antenna", "duct", "harness", "rod", "pad")]
     for i in range(len(big)):
         for j in range(i + 1, len(big)):
             one = [big[k][0]["cat"] == "harness" or big[k][0]["name"].startswith("current sensor") for k in (i, j)]

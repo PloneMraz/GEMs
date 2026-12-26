@@ -70,7 +70,7 @@ Structure, actuation and energy sit on a single coupled loop — function raises
 | Rest | motors off, on a support | asleep for **~years**, bounded by the cells' self-discharge |
 | Protection | its own falls and everyday knocks | handgun rounds, stab and everyday impact, as one multi-layer package |
 | Load | at most 6 kg in one hand, 12 kg in two | 15 and 20 kg |
-| Gait | walking, up to 1.0 m/s | running, 2.5 m/s for 60 s |
+| Gait | walking, up to 0.7 m/s | running, 2.5 m/s for 60 s |
 | Sensing | sight, depth, hearing, its own motion, touch at the hands and soles: 4.2 Gbps raw | adds skin, sight in stereo 4K, thermal sight, smell, taste, radio: **16–67 Gbps** raw |
 | Actuation | a bought module declared at each joint, from its maker's sheet; peak power is limited by **the source, not the actuators** | the same, with stronger modules at the knee, ankle and trunk yaw |
 

@@ -230,8 +230,8 @@ STATIC = {
     "C-7":  (NEEDS_HW, "needs a structure to resist with"),
     "C-10": (NEEDS_HW, "needs a radio to transmit from, a loop to write loop_state, and "
                        "a meter to measure quiescent power with"),
-    "C-11": (NOT_IMPL, "tier 1 needs a secure element and, on the bought modules, "
-                       "firmware GEMs can sign, which it cannot; tier 2 a commissioning "
+    "C-11": (NOT_IMPL, "tier 1 needs measured boot on GEMs's own computers and beacon, "
+                       "and the list of bought nodes that are declared; tier 2 a commissioning "
                        "baseline taken from real sensors, tier 3 actuators to "
                        "challenge; none exists"),
     "C-13": (NEEDS_HW, "needs firmware on a target board"),

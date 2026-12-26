@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-26T08:11:07Z",
+    "timestamp": "2026-12-26T09:18:39Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -421,7 +421,7 @@
       "type": "application",
       "bom-ref": "protocol/assess.py",
       "name": "protocol/assess.py",
-      "version": "sha256:4082c595147b",
+      "version": "sha256:94e7ecd9d5b0",
       "description": "Conformance assessment of the simulated body",
       "supplier": {
         "name": "Plone Mraz"
@@ -436,7 +436,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4082c595147b85f21aa9776636161ff999f24b2f10a9ec790fe28f63f7b4824d"
+          "content": "94e7ecd9d5b01e62fbe38dfa52fbb2c12fcf840cd09d2936e44a9ccceb8a5f71"
         }
       ],
       "scope": "excluded",

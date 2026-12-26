@@ -1,6 +1,6 @@
 # GEMs Platform Conformance Protocol
 
-**Version 0.2 — draft** (2026-11-21: C-1 to C-9 restated as chapter 08 now states them, after RSIL §4 and §10; C-17 to C-21 added).
+**Version 0.2 — draft** (2026-11-21: C-1 to C-9 restated as chapter 08 now states them, after RSIL §4 and §10; C-17 to C-21 added; 2026-12-26: C-11's tier 1 limited to firmware that can be signed or measured, the rest declared).
 
 ## 1. Introduction
 
@@ -109,15 +109,15 @@ Procedures are stated to the level that fixes what is being tested. Rigs, tolera
 
 ### 7.3 C-11 — integrity attestation
 
-**Procedure.** Three tiers, all required.
+**Procedure.** Three tiers. Tiers 2 and 3 are required of every sensor and actuator. Tier 1 is required of every node whose firmware the implementer builds, or whose boot can be measured. A node that runs its maker's firmware and allows neither MUST be declared: by name, with the version of its firmware as recorded at commissioning.
 
-1. **Signature.** Verify measured-boot signatures for every sensor and actuator node against the root of trust.
+1. **Signature.** Verify the measured-boot signatures of the nodes tier 1 is required of against the root of trust. For each declared node, compare the version it reports, where it reports one, with the one recorded.
 2. **Physical fingerprint.** Compare current sensor noise and offset signatures, as the body returns them, against the commissioning baseline held off the body. The comparison is made off the body. Deviation beyond declared tolerance is a flag, not a pass.
 3. **Active challenge.** Command an actuator through a known displacement; the corresponding encoder MUST report it within tolerance. Cross-check IMU, joint encoders and vision for mutual agreement.
 
-**Pass.** All three tiers clear.
+**Pass.** Every tier clears on every node it is required of, and every node that tier 1 leaves out is declared. The conformance record MUST list the declared nodes, and MUST NOT present them as signed.
 
-**Scope of the result.** A pass supports the conclusion *the sensor–actuator chain is consistent with itself as commissioned*. It does **not** establish resistance to an adversary with physical access, and a conformance record MUST NOT present it as such.
+**Scope of the result.** A pass supports the conclusion *the sensor–actuator chain is consistent with itself as commissioned*. It does **not** establish that a declared node's firmware is unaltered, nor resistance to an adversary with physical access, and a conformance record MUST NOT present it as such.
 
 ### 7.4 C-10 — low-power trace
 

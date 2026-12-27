@@ -72,8 +72,6 @@ The drive board is inside each bought actuator module, and the firmware on it is
 | Task | To | Waits for |
 |---|---|---|
 | GEMs-v0's trunk kept from leaning left beyond 15° while it is bent forward more than 45°, 20 otherwise, and trunk yaw within 80° each way: past that hip roll's lock or the frame meets the waist's cables (D-23, Plone, 2026-12-26) ([the frame](../hardware/mechanical/frame/README.md#the-waists-cables)) | L4 | E-12 |
-| GEMs-v0's upper arms kept off the waist's cables (D-23, Plone, 2026-12-27): beside and behind the body, shoulder pitch further back than 25° forward, neither inward of straight down; with the trunk leaning back more than 15° and turned more than 45°, both at least 8° outward ([the frame](../hardware/mechanical/frame/README.md#the-waists-cables)) | L4 | E-12 |
-| GEMs-v0's arms kept out of its own waist (D-23, Plone, 2026-12-27): the waist with its cables, clamps and cover counts as one solid body, turning and bending with the trunk, and no part of an arm, wrist and hand included, is led into it; the two limits above stop the elbows only. Its shape is taken from the frame with 5 mm of cover until the shell is drawn; the distance kept, `⟦CTRL⟧` ([the frame](../hardware/mechanical/frame/README.md#the-waists-cables)) | L4 | E-12 |
 | Balance at ≥ 500 Hz: centre-of-mass and ZMP regulation, whole-body torque distribution within joint limits | L4 | — |
 | Making up for what each joint's reducer keeps, from its measured curve and the way it turns, without setting the joint trembling at rest (D-17) | L4 | F-3 |
 | Step recovery — no command asks for the step, so it is declared: a faculty by a fixed law, or a reflex the Main Controller loads (RSIL §7.5; binding §2.4). Which, to be decided here | L4 | — |

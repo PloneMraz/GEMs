@@ -54,7 +54,15 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "neck cradle, corner",middle,neck,plate,"",0.0,-40.7,1562.0,32.0 x 7.0 x 3.5
 "neck cradle, end",middle,neck,plate,"",0.0,-42.0,1582.0,32.0 x 4.0 x 36.0
 "head arm",middle,head,plate,"",0.0,42.5,1604.0,36.0 x 5.0 x 52.0
-"head floor",middle,head,plate,"",20.0,0.0,1627.5,160.0 x 104.0 x 5.0
+"harness, microphones' flat cable, 1",middle,head,harness,"",65.7,0.0,1624.3,16.6 x 13.0 x 0.5
+"harness, microphones' flat cable, 2",middle,head,harness,"",57.6,0.0,1652.3,0.5 x 13.0 x 55.4
+"harness, microphones' flat cable, 3",middle,head,harness,"",70.5,0.0,1679.8,25.1 x 13.0 x 0.5
+"harness, microphones' flat cable, 4",middle,head,harness,"",82.8,0.0,1703.5,0.5 x 13.0 x 47.0
+"harness, microphones' flat cable, 5",middle,head,harness,"",72.2,0.0,1726.8,20.5 x 13.0 x 0.5
+"head floor",middle,head,plate,"",-1.8,0.0,1627.5,116.4 x 104.0 x 5.0
+"head floor, front",middle,head,plate,"",79.5,0.0,1627.5,41.1 x 104.0 x 5.0
+"head floor, left of the slot",middle,head,plate,"",57.6,30.0,1627.5,2.5 x 44.0 x 5.0
+"head floor, right of the slot",middle,head,plate,"",57.6,-30.0,1627.5,2.5 x 44.0 x 5.0
 "hip rear bearing",each,pelvis,bearing,"6005",-79.0,90.0,918.0,55.0 dia x 12.0
 "hip front bearing",each,pelvis,bearing,"6005",79.0,90.0,918.0,55.0 dia x 12.0
 "hip rear bracket",each,pelvis,plate,"",-79.0,89.2,955.5,12.0 x 38.0 x 75.0
@@ -206,8 +214,53 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "BMS",middle,torso,box,"Orion Jr 2",107.0,0.0,1334.0,38.0 x 181.0 x 102.0
 "OBC and carrier",middle,torso,box,"CM5-DUAL-ETH-MINI",141.0,63.0,1337.0,25.0 x 55.0 x 68.0
 "network switch",middle,torso,box,"assumed size",139.0,0.0,1334.5,18.0 x 45.0 x 45.0
-"CAN bridges, chest",middle,torso,box,"assumed size",141.0,-63.0,1337.0,25.0 x 55.0 x 68.0
-"compute module and carrier",middle,torso,box,"assumed size",-10.0,0.0,1442.0,108.0 x 92.0 x 55.0
+"CAN bridges, chest, 1",middle,torso,box,"EtherCAT to CAN",131.6,-63.0,1337.0,9.2 x 40.0 x 64.0
+"CAN bridges, chest, 2",middle,torso,box,"EtherCAT to CAN",141.8,-63.0,1337.0,9.2 x 40.0 x 64.0
+"CAN bridges, chest, 3",middle,torso,box,"EtherCAT to CAN",152.0,-63.0,1337.0,9.2 x 40.0 x 64.0
+"compute module, carrier",middle,torso,box,"AGX302",-13.5,0.0,1428.0,108.0 x 92.0 x 2.0
+"compute module, power plug",middle,torso,box,"AGX302",34.1,-28.7,1420.3,19.9 x 14.2 x 13.4
+"compute module, network plugs",middle,torso,box,"AGX302",35.6,1.3,1421.1,12.8 x 34.2 x 11.8
+"compute module, plug, left",middle,torso,box,"AGX302",-7.1,38.6,1421.7,21.9 x 6.7 x 10.7
+"compute module, plugs, rear left",middle,torso,box,"AGX302",-61.6,25.8,1422.9,14.3 x 19.5 x 8.2
+"compute module, plug, rear right",middle,torso,box,"AGX302",-62.1,-29.0,1422.9,13.3 x 12.4 x 8.2
+"compute module, Jetson T5000",middle,torso,box,"Jetson T5000",-13.5,0.0,1440.8,100.0 x 87.0 x 15.3
+"compute module, heat sink",middle,torso,box,"ATS-NVP-3739-C1-R0",-13.5,0.0,1458.5,100.8 x 87.0 x 20.0
+"air guide, under the carrier, left",middle,torso,duct,"",-21.0,44.2,1419.1,86.0 x 1.5 x 14.8
+"air guide, under the carrier, front",middle,torso,duct,"",21.2,-1.3,1419.1,1.5 x 89.6 x 14.8
+"air guide, under the carrier, right",middle,torso,duct,"",29.5,-46.9,1419.1,15.0 x 1.5 x 14.8
+"air guide, right channel, front",middle,torso,duct,"",37.8,-55.0,1441.3,1.5 x 17.9 x 59.3
+"air guide, right channel, front, by the sink",middle,torso,duct,"",37.8,-44.8,1450.2,1.5 x 2.6 x 41.7
+"air guide, right channel, front, beside the pack",middle,torso,duct,"",37.8,-61.6,1385.6,1.5 x 4.8 x 52.2
+"air guide, left channel, rear",middle,torso,duct,"",-64.7,53.0,1450.2,1.5 x 19.0 x 41.7
+"air guide, left channel, rear, below",middle,torso,duct,"",-64.7,53.8,1419.1,1.4 x 17.5 x 14.8
+"air guide, left channel, rear, by the carrier",middle,torso,duct,"",-64.7,54.3,1427.9,1.4 x 16.4 x 2.8
+"air guide, left channel, rear, beside the pack",middle,torso,duct,"",-64.7,60.9,1385.6,1.5 x 3.3 x 52.2
+"air guide, fan's chamber, left, below the link",middle,torso,duct,"",-64.8,63.2,1361.0,9.5 x 1.5 x 3.0
+"air guide, fan's chamber, rear left, below the link",middle,torso,duct,"",-70.2,52.1,1361.0,1.5 x 23.8 x 3.0
+"air guide, fan's chamber, left",middle,torso,duct,"",-64.8,63.2,1423.2,9.5 x 1.5 x 95.5
+"air guide, fan's chamber, rear left",middle,torso,duct,"",-70.2,52.1,1407.8,1.5 x 23.8 x 64.7
+"air guide, fan's chamber, right",middle,torso,duct,"",-64.8,-63.2,1415.2,9.5 x 1.5 x 111.5
+"air guide, fan's chamber, rear right",middle,torso,duct,"",-70.2,-52.1,1399.8,1.5 x 23.8 x 80.7
+"air guide, fan's chamber, rear, above",middle,torso,duct,"",-70.2,0.0,1455.6,1.5 x 128.0 x 30.8
+"air guide, lid",middle,torso,duct,"",-60.5,0.0,1471.8,21.0 x 128.0 x 1.5
+"air guide, lid, left",middle,torso,duct,"",-47.6,36.0,1471.8,4.8 x 56.0 x 1.5
+"air guide, lid, right",middle,torso,duct,"",-47.6,-38.5,1471.8,4.8 x 51.0 x 1.5
+"air guide, right channel, floor",middle,torso,duct,"",-13.5,-61.6,1404.8,101.0 x 4.8 x 1.5
+"air guide, foam strip over the fins, left",middle,torso,duct,"",-13.5,41.8,1469.8,100.8 x 3.5 x 2.4
+"air guide, foam strip over the fins, front",middle,torso,duct,"",35.2,-1.8,1469.8,3.4 x 83.5 x 2.4
+"air guide, foam strip under the module, left",middle,torso,duct,"",-13.1,42.0,1431.1,99.9 x 2.9 x 4.0
+"air guide, foam strip under the module, front",middle,torso,duct,"",35.2,-1.4,1431.1,3.4 x 83.9 x 4.0
+"rack, shelf",middle,pelvis,plate,"",68.5,-9.8,1001.5,35.0 x 74.3 x 3.0
+"rack, shelf, rear",middle,pelvis,plate,"",42.0,0.0,1001.5,18.0 x 62.0 x 3.0
+"rack, shelf, front",middle,pelvis,plate,"",93.0,-2.3,1001.5,14.0 x 59.3 x 3.0
+"rack, shelf, spacer on the keel",middle,pelvis,plate,"",60.5,0.0,996.5,49.0 x 20.0 x 7.0
+"rack, shelf, foot",middle,pelvis,plate,"",31.5,0.0,1015.0,3.0 x 54.0 x 30.0
+"rack, web, left",middle,pelvis,plate,"",67.3,26.1,1021.5,37.4 x 2.3 x 37.0
+"rack, tray, relay",middle,pelvis,plate,"",67.3,41.1,1013.2,37.4 x 27.7 x 2.5
+"rack, upright, left",middle,pelvis,plate,"",49.7,40.6,1033.2,2.2 x 26.7 x 37.5
+"rack, upright, right",middle,pelvis,plate,"",68.5,-48.1,1026.0,35.0 x 2.2 x 52.0
+"rack, upper shelf, left",middle,pelvis,plate,"",67.0,60.5,1053.2,42.0 x 35.0 x 2.5
+"rack, upper shelf, right",middle,pelvis,plate,"",66.0,-77.8,1053.2,40.0 x 61.5 x 2.5
 "power board, rear",middle,torso,box,"assumed size",-34.3,1.9,1318.5,1.6 x 120.2 x 51.0
 "power board, rear, 12 V converter",middle,torso,box,"MPQ0125V3NBMC",-42.3,-30.0,1312.4,14.4 x 58.4 x 36.8
 "power board, rear, 24 V converter",middle,torso,box,"200QBW4_4824S2.25-HS",-41.5,31.1,1314.1,12.7 x 61.8 x 40.2
@@ -267,15 +320,20 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "fan, upper back -1",middle,torso,fan,"fan 80 x 80 x 25",-87.5,-42.0,1316.0,25.0 x 80.0 x 80.0
 "fan, pelvis -1",middle,pelvis,fan,"fan 80 x 80 x 25",-104.0,-84.0,1015.0,25.0 x 80.0 x 80.0
 "fan, computers",middle,torso,fan,"fan 80 x 80 x 25",-82.5,0.0,1400.0,25.0 x 80.0 x 80.0
-"contactor and relays",middle,pelvis,box,"assumed size",77.0,62.0,1038.0,54.0 x 70.0 x 48.0
-"CAN bridges, pelvis",middle,pelvis,box,"assumed size",69.0,-38.0,1027.5,56.0 x 40.0 x 35.0
-"real-time PC",middle,head,box,"assumed size",5.0,0.0,1652.0,102.0 x 102.0 x 40.0
-"router",middle,head,box,"RUTC50",34.0,0.0,1698.3,95.0 x 130.4 x 42.6
-"router, antenna sockets",middle,head,box,"RUTC50",-17.7,0.0,1699.0,8.4 x 112.0 x 32.0
+"contactor",middle,pelvis,box,"ALEV100-CN",71.0,-1.8,1026.1,58.0 x 52.5 x 46.2
+"relay, charging",middle,pelvis,box,"G9EJ-1-E, candidate",73.0,41.0,1030.0,44.0 x 27.0 x 31.0
+"relay, pre-charge",middle,pelvis,box,"G9EJ-1-E, candidate",68.0,62.5,1068.0,44.0 x 31.0 x 27.0
+"resistor, pre-charge",middle,pelvis,box,"HS50 3R3",64.5,-39.0,1017.0,49.0 x 15.0 x 28.0
+"CAN bridges, pelvis, 1",middle,pelvis,box,"EtherCAT to CAN",66.0,-76.5,1061.1,40.0 x 64.0 x 9.2
+"CAN bridges, pelvis, 2",middle,pelvis,box,"EtherCAT to CAN",66.0,-76.5,1073.3,40.0 x 64.0 x 9.2
+"real-time PC",middle,head,box,"UPN-ADLNI3-A10-1664",5.0,0.0,1654.6,101.6 x 101.6 x 45.2
+"router",middle,head,box,"RUTC50",34.0,0.0,1703.8,95.0 x 130.4 x 42.6
+"router, antenna sockets",middle,head,box,"RUTC50",-17.7,0.0,1704.5,8.4 x 112.0 x 32.0
 "depth camera",middle,head,sensor,"Gemini 335Lg",74.5,0.0,1650.0,29.0 x 124.0 x 36.0
-"reading camera",middle,head,sensor,"assumed size",83.5,0.0,1617.0,15.0 x 80.0 x 10.0
-"microphones",middle,head,sensor,"assumed size",30.0,0.0,1729.0,70.0 dia x 12.0
-"loudspeaker",middle,head,sensor,"assumed size",67.5,0.0,1592.0,25.0 x 40.0 x 24.0
+"reading camera",middle,head,sensor,"See3CAM_130E",80.8,0.0,1613.5,9.7 x 80.0 x 15.0
+"microphones",middle,head,sensor,"reSpeaker Flex, circular",30.0,0.0,1730.0,72.5 dia x 3.0
+"microphones' core board",middle,head,sensor,"reSpeaker Flex, core board",47.1,0.0,1617.6,54.2 x 70.5 x 12.2
+"loudspeaker",middle,head,sensor,"CE40-4",80.0,0.0,1591.5,40.0 dia x 23.0
 "IMU",middle,torso,sensor,"MTi-630",46.0,0.0,1483.5,28.0 x 31.5 x 13.0
 "stop request button",middle,torso,sensor,"82-5153.1124",68.8,0.0,1425.0,22.0 dia x 33.5
 "charging inlet",middle,torso,box,"C003-B1",104.2,103.4,1310.2,28.5 x 18.8 x 28.5

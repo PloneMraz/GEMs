@@ -408,7 +408,11 @@ def trunk():
     box("neck cradle, end", "neck", "plate", (-16, -44, 1564), (16, -40, 1600))
     # head
     box("head arm", "head", "plate", (-18, 40, 1578), (18, 45, 1630))
-    box("head floor", "head", "plate", (-60, -52, 1625), (100, 52, 1630))       # no wider than the real-time PC on it: the neck's cables rise past both its sides
+    # the microphones' flat cable, 13 wide: from their core board up through a slot in the head's floor, between the real-time PC and the depth camera, and round the router
+    for i, (x, z) in enumerate((((57.4, 74), (1624.1, 1624.6)), ((57.4, 57.9), (1624.6, 1680)), ((57.9, 83), (1679.5, 1680)), ((82.5, 83), (1680, 1727)), ((62, 82.5), (1726.5, 1727)))):
+        box("harness, microphones' flat cable, %d" % (i + 1), "head", "harness", (x[0], -6.5, z[0]), (x[1], 6.5, z[1]))
+    for n, lo, hi in (("", (-60, -52), (56.4, 52)), (", front", (58.9, -52), (100, 52)), (", left of the slot", (56.4, 8), (58.9, 52)), (", right of the slot", (56.4, -52), (58.9, -8))):
+        box("head floor" + n, "head", "plate", (*lo, 1625), (*hi, 1630))       # no wider than the real-time PC on it: the neck's cables rise past both its sides
 
 
 # -- the pack ---------------------------------------------------------------------------
@@ -567,6 +571,67 @@ def power_board():
     b("front, arms' plugs", (62.5, 52, 1320), (83.6, 60, 1332), note=A)
 
 
+def compute():
+    """The edge module on its carrier: the carrier and its plugs from its maker's model, the module 15.29 high on standoffs of 4.2."""
+    c = lambda n, x, y, z, **k: box("compute module, " + n, "torso", "box", (x[0], y[0], z[0]), (x[1], y[1], z[1]), **k)
+    x0, z0 = 40.5, 1427.0        # the carrier's front edge and its underside
+    e = lambda a, b: (x0 - b, x0 - a)        # its maker's model counts from the edge with the tall plugs
+    c("carrier", e(0, 108), (-46, 46), (z0, z0 + 2), typ="AGX302")
+    for n, (a, b), (u, v), h in (("power plug", (-3.6, 16.3), (-35.8, -21.6), 13.4), ("network plugs", (-1.5, 11.3), (-15.8, 18.4), 11.8), ("plug, left", (36.6, 58.5), (35.3, 42), 10.7),
+                                 ("plugs, rear left", (94.96, 109.3), (16, 35.5), 8.2), ("plug, rear right", (96, 109.3), (-35.2, -22.8), 8.2)):
+        c(n, e(a, b), (u, v), (z0 - h, z0), typ="AGX302")
+    c("Jetson T5000", e(4, 104), (-43.5, 43.5), (z0 + 6.2, z0 + 21.5), typ="Jetson T5000")
+    c("heat sink", e(3.6, 104.4), (-43.5, 43.5), (z0 + 21.5, z0 + 41.5), typ="ATS-NVP-3739-C1-R0")
+
+
+def guide():
+    """Sheet that sends the computers' air across the heat sink (Plone, 2026-12-27), whose fins run from left to right, inferred from its
+    maker's picture: in by the channel on the left, through the fins, out by the one on the right, and under the carrier back to the fan.
+    4 cm2 stay open round the fins; the slot of the neck's cables on the right has to be closed by a brush, which is not drawn."""
+    g = lambda n, x, y, z: box("air guide, " + n, "torso", "duct", (x[0], y[0], z[0]), (x[1], y[1], z[1]))
+    lo, up, top, low = (1411.7, 1426.5), (1429.3, 1471), 1471, 1359.5
+    g("under the carrier, left", (-64, 22), (43.5, 45), lo)
+    g("under the carrier, front", (20.5, 22), (-46.1, 43.5), lo)
+    g("under the carrier, right", (22, 37), (-47.6, -46.1), lo)
+    g("right channel, front", (37, 38.5), (-64, -46.1), (1411.7, top))
+    g("right channel, front, by the sink", (37, 38.5), (-46.1, -43.5), up)
+    g("right channel, front, beside the pack", (37, 38.5), (-64, -59.2), (low, 1411.7))
+    g("left channel, rear", (-65.4, -63.9), (43.5, 62.5), up)
+    g("left channel, rear, below", (-65.4, -64), (45, 62.5), lo)
+    g("left channel, rear, by the carrier", (-65.4, -64), (46.1, 62.5), (1426.5, 1429.3))
+    g("left channel, rear, beside the pack", (-65.4, -63.9), (59.2, 62.5), (low, 1411.7))
+    for n, s in (("left", 1), ("right", -1)):
+        side = lambda a, b: (min(s * a, s * b), max(s * a, s * b))
+        for part, z in (((", below the link", (low, 1362.5)), ("", (1375.5, top))) if s > 0 else (("", (low, top)),)):  # the chest string's link passes on the left
+            g("fan's chamber, " + n + part, (-69.5, -60), side(62.5, 64), z)
+            g("fan's chamber, rear " + n + part, (-71, -69.5), side(40.2, 64), (z[0], min(z[1], 1440.2)))
+    g("fan's chamber, rear, above", (-71, -69.5), (-64, 64), (1440.2, top))
+    g("lid", (-71, -50), (-64, 64), (top, top + 1.5))
+    g("lid, left", (-50, -45.2), (8, 64), (top, top + 1.5))
+    g("lid, right", (-50, -45.2), (-64, -13), (top, top + 1.5))
+    g("right channel, floor", (-64, 37), (-64, -59.2), (1404, 1405.5))
+    for n, lo, hi in (("over the fins, left", (-63.9, 40, 1468.6), (36.9, 43.5, 1471)), ("over the fins, front", (33.5, -43.5, 1468.6), (36.9, 40, 1471)),
+                      ("under the module, left", (-63, 40.5, 1429.1), (36.9, 43.4, 1433.1)), ("under the module, front", (33.5, -43.4, 1429.1), (36.9, 40.5, 1433.1))):
+        box("air guide, foam strip " + n, "torso", "duct", lo, hi)
+
+
+def rack():
+    """What holds the contactor, its relays, the resistor and the two bridges: a shelf on the keel, and an
+    upright on each side of it with a smaller shelf (Plone, 2026-12-27). A band round trunk roll's module touched the waist's cables. Screws not drawn."""
+    p = lambda n, x, y, z: box("rack, " + n, "pelvis", "plate", (x[0], y[0], z[0]), (x[1], y[1], z[1]))
+    p("shelf", (51, 86), (-47, 27.3), (1000, 1003))
+    p("shelf, rear", (33, 51), (-31, 31), (1000, 1003))      # no wider: the legs' cables pass on both sides
+    p("shelf, front", (86, 100), (-32, 27.3), (1000, 1003))
+    p("shelf, spacer on the keel", (36, 85), (-10, 10), (993, 1000))
+    p("shelf, foot", (30, 33), (-27, 27), (1000, 1030))
+    p("web, left", (48.6, 86), (25, 27.3), (1003, 1040))
+    p("tray, relay", (48.6, 86), (27.3, 55), (1012, 1014.5))     # the left leg's cables pass under it
+    p("upright, left", (48.6, 50.8), (27.3, 54), (1014.5, 1052))
+    p("upright, right", (51, 86), (-49.2, -47), (1000, 1052))
+    p("upper shelf, left", (46, 88), (43, 78), (1052, 1054.5))
+    p("upper shelf, right", (46, 86), (-108.5, -47), (1052, 1054.5))
+
+
 def boxes():
     """The pack in the chest, computers, power parts, fans, the head's contents. The makers' sizes, but where `note` says assumed."""
     block("pack, chest middle", "torso", (-60.5 - END, -59, 1352), (1, 0, 2), 14, -END)
@@ -577,8 +642,11 @@ def boxes():
     # the chest's front has two forms, left and right, as the concept draws it, and is hollow between them (Plone, 2026-12-25)
     box("OBC and carrier", T, "box", (128.5, 35.5, 1303), (153.5, 90.5, 1371), typ="CM5-DUAL-ETH-MINI", note="68 x 55 mm; its height assumed")
     box("network switch", T, "box", (130, -22.5, 1312), (148, 22.5, 1357), note=A)       # joins the OBC and the Jetson, so that one line goes up to the head (Plone, 2026-12-26)
-    box("CAN bridges, chest", T, "box", (128.5, -90.5, 1303), (153.5, -35.5, 1371), note=A)
-    box("compute module and carrier", T, "box", (-64, -46, 1414.5), (44, 46, 1469.5), note=A)
+    for i in range(3):
+        box("CAN bridges, chest, %d" % (i + 1), T, "box", (127 + 10.2 * i, -83, 1305), (136.19 + 10.2 * i, -43, 1369), typ="EtherCAT to CAN")
+    compute()
+    guide()
+    rack()
     power_board()
     for s in (1, -1):
         # 15 mm behind the power board, 11 behind the chest's floor: 10 nearer, they shut four fifths of the fan's ring (hardware/electrical 6p)
@@ -586,16 +654,21 @@ def boxes():
         # apart, to leave the hips' cables the room between them
         box("fan, pelvis %+d" % s, V, "fan", (-116.5, min(s * 44, s * 124), 975), (-91.5, max(s * 44, s * 124), 1055), typ="fan 80 x 80 x 25")
     box("fan, computers", T, "fan", (-95, -40, 1360), (-70, 40, 1440), typ="fan 80 x 80 x 25")
-    box("contactor and relays", V, "box", (50, 27, 1014), (104, 97, 1062), note=A)
-    box("CAN bridges, pelvis", V, "box", (41, -58, 1010), (97, -18, 1045), note=A)
-    box("real-time PC", H, "box", (-46, -51, 1632), (56, 51, 1672), note=A)
+    box("contactor", V, "box", (42, -28, 1003), (100, 24.5, 1049.2), typ="ALEV100-CN")
+    box("relay, charging", V, "box", (51, 27.5, 1014.5), (95, 54.5, 1045.5), typ="G9EJ-1-E, candidate")
+    box("relay, pre-charge", V, "box", (46, 47, 1054.5), (90, 78, 1081.5), typ="G9EJ-1-E, candidate")
+    box("resistor, pre-charge", V, "box", (40, -46.5, 1003), (89, -31.5, 1031), typ="HS50 3R3")
+    for i in range(2):
+        box("CAN bridges, pelvis, %d" % (i + 1), V, "box", (46, -108.5, 1056.5 + 12.2 * i), (86, -44.5, 1065.69 + 12.2 * i), typ="EtherCAT to CAN")
+    box("real-time PC", H, "box", (-45.8, -50.8, 1632), (55.8, 50.8, 1677.15), typ="UPN-ADLNI3-A10-1664")
     # its sockets are on the two long faces: the network's to the front, the antennas' to the back; 5 mm under it for flat cables
-    box("router", H, "box", (-13.5, -65.2, 1677), (81.5, 65.2, 1719.6), typ="RUTC50")
-    box("router, antenna sockets", H, "box", (-21.9, -56, 1683), (-13.5, 56, 1715), typ="RUTC50")
+    box("router", H, "box", (-13.5, -65.2, 1682.5), (81.5, 65.2, 1725.1), typ="RUTC50")
+    box("router, antenna sockets", H, "box", (-21.9, -56, 1688.5), (-13.5, 56, 1720.5), typ="RUTC50")
     box("depth camera", H, "sensor", (60, -62, 1632), (89, 62, 1668), typ="Gemini 335Lg")
-    box("reading camera", H, "sensor", (76, -40, 1612), (91, 40, 1622), note=A)
-    cyl("microphones", H, "sensor", 2, 1723, 1735, 35, (30, 0), note=A)
-    box("loudspeaker", H, "sensor", (55, -20, 1580), (80, 20, 1604), note=A)
+    box("reading camera", H, "sensor", (76, -40, 1606), (85.67, 40, 1621), typ="See3CAM_130E", note="its lens not counted")
+    cyl("microphones", H, "sensor", 2, 1728.5, 1731.5, 36.25, (30, 0), typ="reSpeaker Flex, circular")
+    box("microphones' core board", H, "sensor", (20, -35.25, 1611.5), (74.2, 35.25, 1623.7), typ="reSpeaker Flex, core board")
+    cyl("loudspeaker", H, "sensor", 2, 1580, 1603, 20, (80, 0), typ="CE40-4")
     box("IMU", T, "sensor", (32, -15.75, 1477), (60, 15.75, 1490), typ="MTi-630")
     cyl("stop request button", T, "sensor", 0, 52, 85.5, 11, (0, 1425), typ="82-5153.1124")
     box("charging inlet", T, "box", (90, 94, 1296), (118.5, 112.8, 1324.5), typ="C003-B1")

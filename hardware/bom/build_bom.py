@@ -88,6 +88,9 @@ SOURCED_MASS = {
     "GEM-16040": ("0.19", "Sunrise Instruments M3564F, maker's catalogue: 0.19 kg, without its board"),
     "GEM-17040": ("0.19", "Sunrise Instruments M3564F, maker's catalogue: 0.19 kg, without its board"),
     "GEM-14940": ("0.37", "Linker Hand O6 manual V1.2: 370 g; what its touch sensors add is not stated"),
+    "GEM-13152": ("0.045", "Omron G9EJ-1-E, maker's page as excerpted by search: about 45 g"),
+    "GEM-13195": ("0.13", "own reckoning from the drawn plates in aluminium, screws not counted"),
+    "GEM-13211": ("0.168", "ATS-NVP-3739-C1-R0, maker's table at a distributor: 168 g"),
     "GEM-13220": ("0.136", "Connect Tech AGX302, maker's page: 136 g, board only"),
     "GEM-13230": ("0.20", "AAEON UP Squared Pro 7000 datasheet, 2024-12-31: 0.20 kg net"),
     "GEM-13240": ("0.009", "Transcend MTE712P datasheet: 9 g"),
@@ -214,7 +217,7 @@ UPG_PARENTS = {"GEM-18080", "GEM-18090"}
 # Parts only one version has, among those listed in tables below.
 ONLY_V1 = {"GEM-13221", "GEM-13020", "GEM-13021", "GEM-13022", "GEM-13023", "GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13310", "GEM-13320", "GEM-13340", "GEM-13350", "GEM-40050", "GEM-50040"}
 ONLY_V0 = {"GEM-19050", "GEM-13262", "GEM-13122", "GEM-13157", "GEM-13158", "GEM-13159", "GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155", "GEM-13156",
-           "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13164", "GEM-13171", "GEM-13180", "GEM-13181", "GEM-13182", "GEM-13190", "GEM-13311",
+           "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13164", "GEM-13171", "GEM-13180", "GEM-13181", "GEM-13182", "GEM-13190", "GEM-13195", "GEM-13211", "GEM-13311",
            "GEM-13312", "GEM-13313", "GEM-13314"}
 
 
@@ -446,8 +449,8 @@ def build(version="v0"):
         ("GEM-13151", "Contactor, motor bus", "OTS", "plan D-14, E-2", "30.0-50.4 V; %.0f A continuous, %.0f A for 30 s; current both ways; 24 V coil" % (CELL_AH * at["parallel"], 3 * CELL_AH * at["parallel"]),
          "the motors are behind it, the computers and sensors before it"),
         ("GEM-13152", "Relay, pre-charge and charging", "OTS", "plan D-14, E-2", "60 V; 14 A; current both ways; 24 V coil",
-         "one closes first, through the resistor; one joins the charging inlet to the pack"),
-        ("GEM-13153", "Pre-charge resistor", "OTS", "plan D-19, E-2", "3.3 ohm, 50 W: 15 A at the first moment, under the relay's 20",
+         "one closes first, through the resistor; one joins the charging inlet to the pack. OPEN: a candidate only since 2026-12-27; the Littelfuse chosen before finds no place in the pelvis, and the contacts of Omron's, which does, have polarity"),
+        ("GEM-13153", "Pre-charge resistor", "OTS", "plan D-19, E-2", "3.3 ohm, 50 W: 15 A at the first moment, all that the relay candidate carries",
          "OPEN: its value is held until the input capacitance and idle current of the 31 joint modules are measured; no maker states them"),
         ("GEM-13154", "Fuse, chest string", "OTS", "plan D-14, E-2", "50.4 V DC; carries %.0f A for 30 s; breaks from the 250 A an empty string gives at the least to the short circuit of the whole pack" % (3 * CELL_AH * 2),
          "bolted to a plate that insulates, at the pack's right-hand box in the chest (Plone, 2026-12-26). The cells' maker gives at most 20 mOhm a cell: the whole pack at least 0.84 kA, no upper bound known"),
@@ -483,6 +486,8 @@ def build(version="v0"):
          "on the monitor connection board, one to each half of the power connection board (Plone, 2026-12-27); OPEN: its maker's drawing not opened, its current read on dealers' pages only"),
         ("GEM-13190", "Charging inlet", "OTS", "spec 03.5", "about %.0f A at 0.3C" % (0.3 * CELL_AH * at["parallel"]),
          "magnetic, two power and four signal contacts; its contacts are dead until the charging relay closes; on the chest's left side, low (hardware/mechanical/frame)"),
+        ("GEM-13195", "Rack, contactor and relays", "MFG", "plan D-14, M-2; hardware/mechanical/frame", "holds the contactor, two relays, the pre-charge resistor and two CAN bridges in the pelvis; clear of the waist's cables and the hips",
+         "a shelf on the keel, an upright on each side with a smaller shelf, a tray for the charging relay, aluminium of 2.2 to 3 mm (Plone, 2026-12-27); screws not drawn"),
     ]:
         if pn in (ONLY_V0 if v1 else ONLY_V1):
             continue
@@ -495,8 +500,10 @@ def build(version="v0"):
     b.use(torso, compute)
     for pn, d, cat, lvl, ref, req, n in [
         ("GEM-13210", "Edge AI module", "OTS", "L2", "hardware/electrical 4", "40-130 W, 128 GB", ""),
+        ("GEM-13211", "Heat sink, edge module", "OTS", "L1", "plan D-13; hardware/electrical 6p", "130 W in air of 40 C with the module at 80 C at the most; at most 20 mm high; no fan of its own",
+         "straight fins, in the air of the computers' fan by GEM-18550 (Plone, 2026-12-27). OPEN: which way the fins run, inferred from a picture; its curve read as a search excerpt only"),
         ("GEM-13220", "Edge module carrier board", "OTS", "L1", "plan D-13, E-5", "12 V; the head's interface board, " + ("two USB 3, " if v1 else "") + "three network ports",
-         "92 x 108 mm; its place and cooling in the torso not drawn"),
+         "92 x 108 mm; its place and cooling in the torso not drawn" if v1 else "92 x 108 mm, 113 with its plugs; of the plugs at its front only the outermost has room past the stop button"),
         ("GEM-13221", "USB breakout board of the carrier", "OTS", "L1", "plan D-13, E-5", "the carrier's second USB 3 port on a standard plug", ""),
         ("GEM-13230", "Real-time computer, EtherCAT master", "OTS", "L0", "spec 07.2; firmware/README",
          "balance 500 Hz, reflex 10 ms", "D-3, 2026-12-24: Linux with a real-time kernel. OPEN: its latency, measured under load on this board"),
@@ -692,9 +699,16 @@ def build(version="v0"):
         b.use(vent, b.part("GEM-18540", "Fan bracket, calf", "MFG", "MAKE", level="L1", ref="hardware/mechanical/frame",
                            req="holds the calf's fan by its frame's holes to the shank's tube; screwed on, so that the fan comes off for cleaning",
                            notes="two strips of aluminium, 12 x 2.5 mm, each on two feet; by hand calculation about 43 MPa at 50 g"), "2", "1 per calf")
+        b.use(vent, b.part("GEM-18550", "Air guide, edge module", "MFG", "MAKE", uom="SET", level="L1", ref="hardware/mechanical/frame; hardware/electrical 6p",
+                           mass="0.033", basis="own reckoning from the drawn sheets, 1.5 mm of plastic at 1.2 g/cm3, foam not counted",
+                           req="leads the computers' air across the heat sink GEM-13211 and back to the fan; at most about 5 cm2 open round the fins; flame retardant",
+                           notes="sheets and four strips of foam (Plone, 2026-12-27); to be drawn again if the fins run the other way"))
+        b.use(vent, b.part("GEM-18560", "Brush strip, slot of the neck's cables", "OTS", "BUY", level="L0", ref="hardware/mechanical/frame",
+                           req="closes the right slot in the chest's top plate, 43.5 x 14.5 mm, round four moving cables, to about 1 cm2 open; does not wear them",
+                           notes="OPEN: none chosen, not drawn; without it about 6 cm2 more stay open round the fins"))
     b.use(vent, b.part("GEM-18520", "Air filter media, slot filters", "MATL", "BUY", uom="M2",
                        level="L1", ref="spec 04.8",
-                       req="on every intake and exhaust slot; flame retardant; ~1 m/s face velocity",
+                       req="on every intake and exhaust slot; flame retardant; ~1 m/s face velocity" + ("" if v1 else "; at the computers' intake at least 190 cm2 (hardware/electrical 6p)"),
                        notes="mass per m2 not stated by the candidate's maker; replacement interval IMPL "
                              "(maintenance, spec 04.8); candidates in avl.csv"),
           "0.14", "intake and exhaust of each branch at 1 m/s face velocity, 1.0 m/s walking")

@@ -93,13 +93,24 @@ V = dict(front=(0, 0, 1.86, (0, 0, .885), 1), side=(90, 0, 1.86, (0, 0, .885), 1
          chest=(32, 16, .62, (0, 0, 1.33), 0), chestback=(208, 16, .62, (0, 0, 1.33), 0), waist=(38, 14, .36, (0, 0, 1.225), 0), waistback=(-128, 12, .36, (0, 0, 1.18), 0), hips=(212, 14, .66, (0, 0, .87), 0), leg=(118, 6, .86, (.09, 0, .42), 0), ankle=(130, 14, .34, (.09, -.04, .12), 0), wrist=(196, 6, .36, (.225, 0, .965), 0), wristout=(120, 8, .36, (.225, 0, .965), 0),
          cores=(38, 34, .150, (-.010, -.066, 1.318), 0),
          neck=(-38, 10, .36, (0, 0, 1.545), 0), neckback=(148, 10, .36, (0, 0, 1.545), 0),
-         shoulder=(24, 34, .42, (.09, 0, 1.385), 0), shoulderback=(142, 24, .42, (.15, 0, 1.33), 0))
+         shoulder=(24, 34, .42, (.09, 0, 1.385), 0), shoulderback=(142, 24, .42, (.15, 0, 1.33), 0),
+         guide=(215, 38, .19, (-.01, 0, 1.435), 0), rack=(-40, 14, .23, (.055, -.012, 1.045), 0))
+# These two come last and show only what is named, in colours of their own.
+SHOW = dict(guide=("air guide", "compute module", "pack, chest middle", "partition"),
+            rack=("rack", "contactor", "relay, ", "resistor", "CAN bridges, pelvis", "trunk roll", "hip roll", "hip keel", "waist roll", "hip pitch"))
+TINT = {"air guide": (.12, .45, .90), "air guide, foam": (.95, .70, .05), "rack": (.12, .45, .90), "contactor": (.75, .12, .06), "relay, ": (.95, .55, .05), "resistor": (.55, .55, .60),
+        "CAN bridges, pelvis": (.08, .45, .18), "compute module, carrier": (.05, .32, .24), "compute module, Jetson": (.35, .75, .05), "compute module, heat": (.70, .74, .80)}
 for n, (az, el, h, t, full) in V.items():
     if ONLY and n not in ONLY: continue
     for o in arms: o.hide_render = n.startswith(("waist", "neck"))          # they hang before it, and there the cables are told apart: red power, yellow 24 and 5 V, blue EtherCAT, green CAN
     for o in (*C["pack"].objects, *C["outline"].objects): o.hide_render = n == "cores"          # the pack stands over the cores' loops, the boxes below before them
     for o in C["boxes"].objects:
         if o.name.startswith(("BMS", "fuse, chest", "network switch", "OBC", "CAN bridges, chest", "current sensor", "harness, right arm", "harness, left arm")): o.hide_render = n == "cores"
+    if n in SHOW:
+        for o in [o for c in C.values() for o in c.objects]:
+            o.hide_render = not o.name.startswith(SHOW[n]) or o in arms or (n == "guide" and "lid" in o.name)
+            for k, c in TINT.items():
+                if o.name.startswith(k): o.data.materials.clear(); o.data.materials.append(mat("tint " + k, c, .1, .45))
     for o, m in cables: o.data.materials[0] = m if n.startswith(("waist", "neck", "shoulder", "cores")) else M["loop"]
     cd.type = "ORTHO"; r.resolution_x, r.resolution_y = (760, 1500) if full else (1300, 1100); cd.ortho_scale = h if full else h * 1300 / 1100
     a, e = math.radians(az), math.radians(el); t = Vector(t); cam.location = t + Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))) * 4; cam.rotation_euler = (t - cam.location).to_track_quat("-Z", "Y").to_euler()

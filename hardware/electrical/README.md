@@ -144,8 +144,8 @@ chest string ─ fuse ─┬─────────────────�
 | Contactor | Altran ALEV100-CN | 100 A, 200 A for 3 minutes, current both ways, 0.19 kg. Its 24 V coil: the 48 V one closes from 38.4 V, and the pack falls to 30 [46] |
 | Current sensor | Orion BMS CS134200, ±200 A, for the Jr 2 | The BMS counts charge only with its maker's Hall sensor. Its maker asks for 10% over the peak: 153 A against 139 [59]. By its number and its two ranges it is taken for LEM's DHAB S/134, 82 g [73]; its seller does not say so |
 | Coils' driver | TI TPS274160B, and 2 × Omron G5NB-1A-E DC24 | The BMS's outputs carry 0.175 A and the contactor's coil takes 0.25. Four channels, 5–36 V, inputs from 2 V, the current of each coil read back, a clamp for the coil when it is let go [60]; how they are joined is below |
-| Pre-charge resistor | Arcol HS50, 50 W, 3.3 Ω | 15 A at the first moment, under the relay's 20; the value is held, not final |
-| Pre-charge and charging relays | 2 × Littelfuse DCNHF20NH24-Q | 20 A both ways; the maker's page read only as a search excerpt |
+| Pre-charge resistor | Arcol HS50, 50 W, 3.3 Ω | 15 A at the first moment, which is all the relay candidate's 15 and was under the 20 of the one before; the value is held, not final |
+| Pre-charge and charging relays | *Candidate* since 2026-12-27 (Plone): 2 × Omron G9EJ-1-E DC24; Littelfuse's DCNHF20NH24-Q before | 44 × 27 × 31 mm, about 45 g, 15 A at 400 V DC, coil 50 mA [96], where the charger gives 13.5 A at the most. Littelfuse's carries 20 A both ways, but [the pelvis has no place for two](../mechanical/frame/README.md#the-boxes-at-their-makers-sizes). **Omron's contacts have polarity**: they have to be wired for the current that charges, and what they do when current goes back is not read. Both by search excerpts only |
 | Fuse, each thigh's string | Mersen MDC08B50B, 50 A (Plone, 2026-12-26); Littelfuse's JLLN040 the candidate before [69] | Carries the string's 35 A for 30 s, breaks 10 kA at 80 V DC, and surely breaks what an empty string gives at the least, 125 A ([§6q](#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)) [77] |
 | Fuse, the chest's string | Mersen MF75B-4, 75 A (Plone, 2026-12-26); Littelfuse's JLLN125 before | Carries the string's 70 A for 30 s, breaks 20 kA at 100 V DC, and surely breaks what an empty string gives at the least, 250 A ([§6q](#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)). The pack's short circuit is at least 0.84 kA — 50.4 V over 60 mΩ, the most the cells' maker allows [4] — with no upper bound known |
 | Monitors of current and voltage | 7 × Matek CAN-L4-BM (Plone, 2026-12-26) | 0–85 V, 150 A, over CAN; six show a broken core in the waist, one the voltage behind the contactor ([§6q](#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)) [81] |
@@ -968,11 +968,26 @@ The legs' and trunk's housings would need 7 to 34 W/m²K, 34 also on the 1.65 m 
 - **Main path**: two fans side by side at each end, 0.71 m³/min each in the stress case, where one gives about 88 Pa. A clean filter takes about 8.5 at 0.71 m/s; a full one 65 more.
 - **What stands before the fans** (2026-12-26), by an estimate and not a flow simulation: a potential flow through the trunk's cover on grids of 4 and 5 mm, the dynamic pressure at the narrowest place taken as lost. The upper back's fans stood 5 mm behind the power board and the chest's plates, which shut four fifths of their ring: 80 to 110 Pa of the 176 that two fans in a row give, so that with a full filter next to nothing was left for ducts and louvres. **10 mm further back it is about 20** (Plone). The pelvis' fans went 42 mm outward, for [the hips' cables](../mechanical/frame/README.md#the-harness-at-the-joints), at no cost: 4 Pa at the fan and not 3, and the air past the hip modules slightly faster, 1.4 m/s at hip roll and 0.44 at hip pitch.
 - **Each leg has two**, since no air passes the knee ([the frame](../mechanical/frame/README.md#the-parts-placed-last); Plone, 2026-12-25): the thigh's fan for the knee, 70 W and 0.23 m³/min in the stress case, 0.33 in our own fast walk; the calf's for the ankle's two modules, 72 W and 0.24, and 69 W and 0.23 on people's gait, where they are the leg's hottest. Each gives over 120 Pa there, where the one fan for the whole leg gave 109 at 0.46.
-- **Computers**: about 83 Pa at 0.94.
+- **Computers**: about 83 Pa at 0.94, reckoned before [the edge module's heat sink](#the-edge-modules-heat-sink-2026-12-27) was drawn, past which the fan gives about 0.5.
 - **Noise**: 45 + 10·log₁₀ 9 = **54.5 dB(A)** at full speed, 53.5 with seven, under the 57 of spec 04.8.
 - **Supply**: 45 W, 1.9 A, on the regulated 24 V rail before the contactor. A fan on the pack would slow down as it empties, and stop with the motors.
 
 **What it does not settle.** The pressure that ducts and louvres take. What makes the PWM that sets the speed. **Ankle roll's module** stands in the instep, where neither of the leg's fans reaches; by the table above it needs 0.33 to 0.70 times its bench's cooling. **Bent knees**: our own test driver walks with them, and its knees need 1.06 to 1.20 times the bench's cooling, and in the fast walk 1.87, hip pitch then 2.59 and hip yaw 1.33; that is the controller's to better. **The elbow with 12 kg in warm air**, above.
+
+### The edge module's heat sink (2026-12-27)
+
+The edge module gives off up to 130 W and may not pass 80 °C at its plate. Its heat sink is ATS's ATS-NVP-3739-C1-R0 (Plone), passive, 20 mm high, 168 g [94], in the air of the computers' fan, which [a guide](../mechanical/frame/README.md#the-boxes-at-their-makers-sizes) leads across it. **By our own estimate, not a measurement or a flow simulation**, with 130 W and air of 40 °C at the slot:
+
+| Filter at the computers' intake | Clean | Full, 65 Pa more at 0.71 m/s |
+|---|---|---|
+| 190 cm² | 76 °C | **80 °C**, nothing left |
+| 128 cm² | 76 °C | 83 °C |
+| 64 cm² | 77 °C | 92 °C |
+
+- **So this intake needs a filter of at least 190 cm²**, which the cover has to give it (plan M-8), and the module has to slow itself down when it nears its limit. In cooler air it is as many degrees cooler.
+- **How it was reckoned.** Laminar flow between 41 fins, counted on a picture as their thickness was; it gives 0.45, 0.32, 0.27, 0.23 and 0.21 K/W at 200 to 600 ft/min, where the maker's curve has 0.45, 0.32, 0.25, 0.21 and 0.18 [95]. 0.03 K/W for the joint to the module. The two side channels take about as much pressure as the fins, 30 to 46 Pa each; louvres 8 at 0.5 m³/min; the fan's curve from above.
+- **The fan then gives about 0.5 m³/min, of which 0.28 passes the fins**; the rest goes through the 5 cm² left open round them, 4 by the drawing and 1 through a brush that is not chosen. With 7 cm² open the module is 1 to 2 K warmer.
+- **The 0.94 m³/min asked above is no longer met.** It was for 190 W and 10 K; of these, the real-time computer's 35 are given off in the head, as the router's are, up to 20, and **no way for the head's air is drawn**. The pack's middle box now has moving air over its top and along its left, not on its right.
 
 ## 6q. GEMs-v0's wires and its three strings — E-12, D-14, 2026-12-25
 
@@ -1166,3 +1181,6 @@ Joint torque requirements used by the sizing script: ankle peak 1.4 Nm/kg at pus
 | 91 | Amass, [LC30 SPEC2](https://www.china-amass.net/uploads/Amass-LC30-SPEC2.pdf), version 2022V1, read on 2026-12-27: the LCB30's current by wire and temperature rise, contact, outline, order codes LCB30PB-M for a board and LCB30-F for a cable |
 | 92 | Lapp, sheets of its H05V-K and H07V-K single cores in a dealer's catalogue, [page 207](https://sg.c.misumi-ec.com/book/LAP1_ENG_E01/pdf/0207.pdf) and [page 211](https://my.c.misumi-ec.com/book/LAP1_ENG_E01/pdf/0211.pdf), read on 2026-12-27: least bending radius by EN 50565-1 |
 | 93 | Würth Elektronik, [WP-THRBU terminals with a through hole](https://www.we-online.com/en/components/products/WP-THRBU_THROUGH-HOLE), read on 2026-12-27: 74650094R, M4, 10 mm wide, 3.5 high, eight pins; its current, 85 A, only on dealers' pages |
+| 94 | Advanced Thermal Solutions, [table of heat sinks for NVIDIA Jetson Thor](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8458/ATS-NVA-3752-C2-R0-Datasheet.pdf), in the data sheet of ATS-NVA-3752-C2-R0 at a distributor, read on 2026-12-27: sizes, masses, power, noise |
+| 95 | Advanced Thermal Solutions, [ATS-NVP-3739-C1-R0 data sheet](https://www.qats.com/DataSheet/ATS-NVP-3739-C1-R0), thermal resistance against air speed, as a search excerpted it on 2026-12-27; the site refused to be read |
+| 96 | Omron, [G9EJ-1-E](https://components.omron.com/product-detail?partNumber=G9EJ-1-E), and dealers' pages of it, as a search excerpted them on 2026-12-27: outline, mass, contacts, their polarity, coil; the maker's page refused to be read |

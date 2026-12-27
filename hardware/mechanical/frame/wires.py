@@ -420,7 +420,7 @@ def smooth(k, v, x):
     return v[i] * (1 + 2 * t) * (1 - t) ** 2 + v[i + 1] * t * t * (3 - 2 * t) + h[i] * (g[i] * t * (1 - t) ** 2 - g[i + 1] * t * t * (1 - t))
 
 
-def pelvis(n=281):
+def pelvis(n=281, cut=True):
     """The four cables over the pelvis on the left: each one's core count, and its middle line from the contactor to hip roll's loop."""
     a, plane, r = LOOPS["hip roll"]["a"], LOOPS["hip roll"]["plane"], OVER["r"]
     x = np.linspace(OVER["x"][-1], OVER["x"][0], 170)
@@ -440,7 +440,8 @@ def pelvis(n=281):
     ease = lambda v: np.where(v < 0.5, 2 * np.clip(v, 0, 1) ** 2, 1 - 2 * (1 - np.clip(v, 0, 1)) ** 2)[:, None]
     out, down = ease(u / OVER["part"]), ease((u - 1) / OVER["part"] + 1)         # so that no cable passes through another
     for c, across, up, row in OVER["row"]:
-        yield c, line + side * (across * (1 - out) + (a[0] + row - y[-1]) * out) + top * up * (1 - down) + f.HIP
+        q = line + side * (across * (1 - out) + (a[0] + row - y[-1]) * out) + top * up * (1 - down) + f.HIP
+        yield c, q[(q[:, 0] < -80) & (q[:, 2] <= 983.3)] if c == P4 and cut else q         # the power cable ends under the bars (bars.py)
 
 
 def bundle():

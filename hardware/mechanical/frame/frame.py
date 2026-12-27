@@ -443,6 +443,7 @@ RUNS = {
 
 
 def harness():
+    import bars
     import leads
     import neck
     import shoulder
@@ -479,6 +480,8 @@ def harness():
         add(n, link, "loop" if moves else "harness", "rod", a, b, r, 0.0, typ=typ)
     for n, link, a, b, r in leads.pieces():
         add(n, link, "harness", "rod", a, b, r, 0.0, typ="FLRY-B 2.5" if r < 2 else "", note="" if r < 2 else "assumed size")
+    for n, a, b, r, typ in bars.pieces():
+        add(n, "pelvis", "harness", "rod", a, b, r, 0.0, typ=typ)
     for n, link, a, b, r, moves, typ in (*neck.pieces(), *shoulder.pieces()):
         add(n, link, "loop" if moves else "harness", "rod", a, b, r, 0.0, typ=typ)
     for n, link, a, b, w, t, thin in (*waist.trays(), *shoulder.guides()):
@@ -640,7 +643,7 @@ def rack():
     p = lambda n, x, y, z: box("rack, " + n, "pelvis", "plate", (x[0], y[0], z[0]), (x[1], y[1], z[1]))
     p("shelf", (51, 86), (-47, 27.3), (1000, 1003))
     p("shelf, rear", (33, 51), (-31, 31), (1000, 1003))      # no wider: the legs' cables pass on both sides
-    p("shelf, front", (86, 100), (-32, 27.3), (1000, 1003))
+    p("shelf, front", (86, 100), (-24, 18), (1000, 1003))
     p("shelf, spacer on the keel", (36, 85), (-10, 10), (993, 1000))
     p("shelf, foot", (30, 33), (-27, 27), (1000, 1030))
     p("web, left", (48.6, 86), (25, 27.3), (1003, 1040))
@@ -795,6 +798,8 @@ def everything():
         leg()
         arm()
         boxes()
+        import bars
+        bars.place(sys.modules[__name__])
         seat()
     out = []
     for p in PARTS:
@@ -1089,6 +1094,10 @@ def touching(a, b):
         if y.startswith("fuse, chest") or y == "chest side plate -1" or y.startswith("power board, front, plus lead") or ("strap" in x or "link" in x) and y.startswith(("pack, chest", "power board, rear")):
             return True
     if a["cat"] == b["cat"] == "antenna" or na.startswith("current sensor") and nb.startswith("current sensor") or {na, nb} == {"hip yaw lock", "hip bridge"}:       # the bridge is bored through for the module, and so for its lock
+        return True
+    if na.startswith("bars, ") and nb.startswith("bars, "):       # bolted together; bars.py checks what has to stand apart
+        return True
+    if "contactor" in (na, nb)[na.startswith("bars, lug")] and "contactor" in (na, nb)[nb.startswith("bars, lug")]:       # on the contactor's own screws
         return True
     if na.startswith("seat") and nb.startswith("seat") and a["link"] == b["link"]:       # a pad glued to its plate
         return True

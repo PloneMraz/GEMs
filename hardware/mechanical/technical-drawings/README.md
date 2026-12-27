@@ -15,7 +15,7 @@ The technical drawings of GEMs-v0, in DXF for any CAD program and as pictures on
 
 [Open this sheet at full size](gems-v0-ga-01.svg)
 
-The frame stands 1,732 mm high, in a body declared at 1.75 m, and measures 560 mm across the hands with the arms hanging 7° out. Round the trunk, with 5 mm of cover counted, a tape would read 92 cm at the chest, 68 at the fullest of the waist, 49 at its narrowest and 84 at the hips.
+The frame stands 1,732 mm high, in a body declared at 1.75 m, and measures 560 mm across the hands with the arms hanging 7° out. Round the trunk, with 5 mm of cover counted, a tape would read 93 cm at the chest, 68 at the fullest of the waist, 49 at its narrowest and 84 at the hips.
 
 ## Joint axes
 

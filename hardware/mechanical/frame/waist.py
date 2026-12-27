@@ -167,7 +167,9 @@ def loop(joint, row, place, angle):
         SHAPES[joint] = w.shape(o, 91)
     ang, _, line = SHAPES[joint]
     # the rows lie the same way up in both; the pitch loop is seen from the other side
-    return w.place(o, line[int(np.argmin(np.abs(ang - angle)))], slots(row)[place])
+    # trunk roll's row counts from its other end, so its slots are mirrored too: until 2026-12-27 the order was turned round and the widths were not
+    x = -slots(row)[4 - place] if joint == "trunk roll" else slots(row)[place]
+    return w.place(o, line[int(np.argmin(np.abs(ang - angle)))], x)
 
 
 def whole(q):

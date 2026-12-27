@@ -91,6 +91,7 @@ SOURCED_MASS = {
     "GEM-13152": ("0.045", "Omron G9EJ-1-E data sheet J195-E1-06: about 45 g"),
     "GEM-13195": ("0.13", "own reckoning from the drawn plates in aluminium, screws not counted"),
     "GEM-13196": ("0.010", "own reckoning from the drawn plates in aluminium, screws not counted"),
+    "GEM-13197": ("0.055", "own reckoning from the drawn bars in copper, 35 g, bracket in aluminium and plate and spacers in glass-fibre laminate, studs and nuts not counted"),
     "GEM-13211": ("0.168", "ATS-NVP-3739-C1-R0, maker's table at a distributor: 168 g"),
     "GEM-13220": ("0.136", "Connect Tech AGX302, maker's page: 136 g, board only"),
     "GEM-13230": ("0.20", "AAEON UP Squared Pro 7000 datasheet, 2024-12-31: 0.20 kg net"),
@@ -218,7 +219,7 @@ UPG_PARENTS = {"GEM-18080", "GEM-18090"}
 # Parts only one version has, among those listed in tables below.
 ONLY_V1 = {"GEM-13221", "GEM-13020", "GEM-13021", "GEM-13022", "GEM-13023", "GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13310", "GEM-13320", "GEM-13340", "GEM-13350", "GEM-40050", "GEM-50040"}
 ONLY_V0 = {"GEM-19050", "GEM-13262", "GEM-13122", "GEM-13157", "GEM-13158", "GEM-13159", "GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155", "GEM-13156",
-           "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13164", "GEM-13165", "GEM-13166", "GEM-13167", "GEM-13168", "GEM-13169", "GEM-13171", "GEM-13172", "GEM-13180", "GEM-13181", "GEM-13182", "GEM-13190", "GEM-13195", "GEM-13196", "GEM-13211", "GEM-13311",
+           "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13164", "GEM-13165", "GEM-13166", "GEM-13167", "GEM-13168", "GEM-13169", "GEM-13171", "GEM-13172", "GEM-13180", "GEM-13181", "GEM-13182", "GEM-13190", "GEM-13195", "GEM-13196", "GEM-13197", "GEM-13211", "GEM-13311",
            "GEM-13312", "GEM-13313", "GEM-13314"}
 
 
@@ -503,6 +504,8 @@ def build(version="v0"):
          "a shelf on the keel, a plate on end on it to which the contactor is bolted, lying, an upright on the right with a smaller shelf, a tray on the left for the relay, aluminium of 2.2 to 3 mm (Plone, 2026-12-27); screws not drawn"),
         ("GEM-13196", "Bracket, charging relay", "MFG", "plan D-14, M-2; hardware/mechanical/frame", "holds the charging relay by its two screws, on the BMS in the chest",
          "aluminium of 2 mm, two ears and a foot (Plone, 2026-12-27); OPEN: how it is held on the BMS"),
+        ("GEM-13197", "Bus bar set, pelvis", "MFG", "plan D-14, E-12; hardware/mechanical/frame", "the pack's plus, the motors' plus and the common minus, 40.6 A steady, 122 A for 30 s; joins the power cables of the waist and the legs to the contactor and does nothing else",
+         "three bars of copper 10 x 3 mm with pressed-in studs M4 and M5, on a plate of insulation on a bracket at the keel's rear end (Plone, 2026-12-27; bars.py); OPEN: the plate's material, a cover over the live copper, the feeds of the trunk roll and hip roll modules"),
     ]:
         if pn in (ONLY_V0 if v1 else ONLY_V1):
             continue
@@ -771,6 +774,11 @@ def build(version="v0"):
                               req="50.4 V; 13.5 A while charging, 15.3 A at the first moment of pre-charging; bends once to 2 diameters",
                               notes="six leads of one core of 2.5 mm2, FLRY-B, 3.0 mm across, 11 to 223 mm long (hardware/mechanical/frame/leads.py), with four flag receptacles 6.3 x 0.8 for the relays' tabs, two M5 and two M3 ring lugs; how they end at the inlet and the resistor: IMPL; "
                                     "OPEN: the receptacles' and lugs' makers; the coils' wires and the inlet's four signal wires, not drawn"))
+        b.use(harness, b.part("GEM-19080", "Lead set, contactor to the bus bars", "CABLE", "MAKE", uom="SET", level="L0", ref="plan D-14, E-12",
+                              mass="0.094", basis="0.42 m as drawn at 118 g/m, Lapp's page, and 44 g of lugs by Klauke's catalogue",
+                              req="50.4 V; 40.6 A steady, 122 A for 30 s; bends to 3.2 diameters",
+                              notes="two leads of one core of 10 mm2, 196 and 228 mm (hardware/mechanical/frame/bars.py), with the 14 lugs that join them and the cores of the waist's and the legs' power cables to the bars GEM-13197 and to the contactor; "
+                                    "OPEN: the wire the contactor's maker asks for; sleeves over the lugs"))
         b.use(harness, b.part("GEM-19050", "Slip ring, shoulder pitch", "OTS", "BUY", level="L0", ref="plan D-23, E-12",
                               req="flat, about 5 mm thick, bore 92 mm or more; the arm's motors, 2.5 A steady, 26 A over 1 s, 68 A in pulses; 24 V 3 A; CAN at 1 Mbps; 250 deg either way",
                               notes="a candidate, not drawn, and not needed since 2026-12-26, when a way was found for the arm's cables round the module (hardware/mechanical/frame/shoulder.py)"), "2")
@@ -980,6 +988,7 @@ SBOM_SOURCES = [
     ("hardware/mechanical/frame/waist.py", "application", TOOL, "GEMs-v0's waist cables: their way, lengths, radii, what they clear", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/frame/wires.py"]),
     ("hardware/mechanical/frame/cores.py", "application", TOOL, "GEMs-v0's waist cables: their cores in the chest, bends, what they clear", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/frame/waist.py", "hardware/mechanical/frame/wires.py"]),
     ("hardware/mechanical/frame/leads.py", "application", TOOL, "GEMs-v0's charging and pre-charge leads: their way, lengths, bends, what they clear", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/frame/cores.py", "hardware/mechanical/frame/shoulder.py"]),
+    ("hardware/mechanical/frame/bars.py", "application", TOOL, "GEMs-v0's bus bars in the pelvis: places, the cores' and leads' ways, bends, what they clear", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/frame/cores.py", "hardware/mechanical/frame/waist.py"]),
     ("hardware/mechanical/frame/neck.py", "application", TOOL, "GEMs-v0's neck cables: their way, lengths, radii, what they clear", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/frame/wires.py"]),
     ("hardware/mechanical/frame/shoulder.py", "application", TOOL, "GEMs-v0's arm cables: their way, guides, lengths, radii, what they clear", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/frame/wires.py", "hardware/mechanical/frame/neck.py"]),
     ("hardware/mechanical/frame/generate_frame.py", "application", TOOL, "GEMs-v0's frame in CAD (FreeCAD)", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/modules/generate_modules.py"]),

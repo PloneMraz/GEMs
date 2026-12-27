@@ -536,7 +536,7 @@ def power_board():
     b("rear, minus strap's terminal", (-60.2, -46, 1335), (-35.1, -34, 1341), note=A)
     for n, z in (("12", 1294), ("24", 1310.5)):
         b("rear, input capacitor, %s V" % n, (-30.5, 36.5, z), (-14.5, 61.5, z + 16), typ="220 uF, 100 V")
-    b("rear, output capacitor, 12 V", (-30.5, 41.5, 1327), (-18, 61.5, 1339.5), note=A)
+    b("rear, output capacitor, 12 V", (-30.5, 24.3, 1327.5), (-22.5, 35.8, 1335.5), typ="ULR477M1CF1A")
     b("rear, output capacitor, 24 V", (-30.5, 24, 1316), (-20.5, 36.5, 1326), typ="220 uF, 35 V")
     b("bar between the two", (-33.5, 57.5, 1340.5), (36, 61.5, 1343.5), note=A)
     # cut out where the lugs of the motors' cores and the 28 thin cores come up from below (Plone, 2026-12-27)
@@ -560,7 +560,17 @@ def power_board():
     b("front, plus lead's terminal, head", (36, -57.4, 1334), (46, -54, 1344), note=A)
     b("front, plus lead's terminal, arm", (27, -59.4, 1336.5), (36, -51, 1343.5), note=A)
     b("front, plus lead's terminal, screw", (37.5, -54, 1336), (44.5, -50.6, 1343), note=A)
-    b("front, branch fuses", (38, -49.5, 1320), (52, 36.3, 1337), note=A)
+    # eight blade fuses for what hangs on the pack and for the edge module, ten small ones for the rest of the 12 and 24 V; which branch has which is a count of our own
+    for i in range(8):
+        y = -49.5 + 7.1 * i
+        b("front, fuse %d, holder" % (i + 1), (38, y, 1320), (54, y + 6.73, 1327.4), typ="Keystone 3568")
+        b("front, fuse %d" % (i + 1), (40.55, y + 1.47, 1327.4), (51.45, y + 5.27, 1336.2), typ="0997")
+    for i in range(6):
+        x, y = 38 + 5.4 * (i % 3), 8 + 11 * (i // 3)
+        b("front, small fuse %d" % (i + 1), (x, y, 1320), (x + 5.03, y + 10.62, 1324.24), typ="154 OMNI-BLOK")
+    b("front, small fuse 7", (38, 30.4, 1320), (48.62, 35.43, 1324.24), typ="154 OMNI-BLOK")
+    for i in range(3):          # under the board
+        b("front, small fuse %d" % (i + 8), (38 + 5.4 * i, 8, 1314.16), (43.03 + 5.4 * i, 18.62, 1318.4), typ="154 OMNI-BLOK")
     for n, y in (("discharge", 38.3), ("charge", 46.8)):
         b("front, relay, " + n, (38, y, 1320), (58.5, y + 7.2, 1335.3), typ="G5NB-1A-E")
     for n, y in (("bridges", -58), ("OBC", -38)):
@@ -616,8 +626,8 @@ def guide():
 
 
 def rack():
-    """What holds the contactor, its relays, the resistor and the two bridges: a shelf on the keel, and an
-    upright on each side of it with a smaller shelf (Plone, 2026-12-27). A band round trunk roll's module touched the waist's cables. Screws not drawn."""
+    """What holds the contactor, its relays, the resistor and the two bridges: a shelf on the keel, and a
+    tray on the left of it and an upright with a smaller shelf on the right (Plone, 2026-12-27). A band round trunk roll's module touched the waist's cables. Screws not drawn."""
     p = lambda n, x, y, z: box("rack, " + n, "pelvis", "plate", (x[0], y[0], z[0]), (x[1], y[1], z[1]))
     p("shelf", (51, 86), (-47, 27.3), (1000, 1003))
     p("shelf, rear", (33, 51), (-31, 31), (1000, 1003))      # no wider: the legs' cables pass on both sides
@@ -625,11 +635,22 @@ def rack():
     p("shelf, spacer on the keel", (36, 85), (-10, 10), (993, 1000))
     p("shelf, foot", (30, 33), (-27, 27), (1000, 1030))
     p("web, left", (48.6, 86), (25, 27.3), (1003, 1040))
-    p("tray, relay", (48.6, 86), (27.3, 55), (1012, 1014.5))     # the left leg's cables pass under it
-    p("upright, left", (48.6, 50.8), (27.3, 54), (1014.5, 1052))
+    p("tray, relay", (48.6, 95), (27.3, 55), (1015, 1017.5))     # the left leg's cables pass under it
     p("upright, right", (51, 86), (-49.2, -47), (1000, 1052))
-    p("upper shelf, left", (46, 88), (43, 78), (1052, 1054.5))
     p("upper shelf, right", (46, 86), (-108.5, -47), (1052, 1054.5))
+
+
+def relay(name, link, at, way):
+    """Omron's G9EJ-1-E as its maker draws it: 44 along its flange, 27 across, 31 high and 11 more for the four tabs. `way` says along which axes these three lie."""
+    def b(n, lo, hi):
+        q = {a: (at["xyz".index(a)] + lo[i], at["xyz".index(a)] + hi[i]) for i, a in enumerate(way)}
+        box(name + n, link, "box", tuple(q[a][0] for a in "xyz"), tuple(q[a][1] for a in "xyz"), typ="G9EJ-1-E, candidate")
+    b("", (6.5, 0, 0), (37.5, 27, 31))
+    b(", flange -", (0, 9.5, 1), (6.5, 17.5, 3))
+    b(", flange +", (37.5, 9.5, 1), (44, 17.5, 3))
+    for v in (5.8, 21.2):
+        b(", tab, contact %d" % v, (9.2, v - 3.15, 31), (10, v + 3.15, 42))
+        b(", tab, coil %d" % v, (27.35, v - 0.4, 31), (33.65, v + 0.4, 42))
 
 
 def boxes():
@@ -655,8 +676,13 @@ def boxes():
         box("fan, pelvis %+d" % s, V, "fan", (-116.5, min(s * 44, s * 124), 975), (-91.5, max(s * 44, s * 124), 1055), typ="fan 80 x 80 x 25")
     box("fan, computers", T, "fan", (-95, -40, 1360), (-70, 40, 1440), typ="fan 80 x 80 x 25")
     box("contactor", V, "box", (42, -28, 1003), (100, 24.5, 1049.2), typ="ALEV100-CN")
-    box("relay, charging", V, "box", (51, 27.5, 1014.5), (95, 54.5, 1045.5), typ="G9EJ-1-E, candidate")
-    box("relay, pre-charge", V, "box", (46, 47, 1054.5), (90, 78, 1081.5), typ="G9EJ-1-E, candidate")
+    relay("relay, pre-charge", V, (51, 27.5, 1017.5), "xyz")
+    # beside the inlet, on its way to the front power board: in the pelvis the waist would have had to carry the charging current twice
+    relay("relay, charging", T, (80, 64, 1388), "xzy")
+    box("relay, charging, bracket", T, "plate", (86, 62, 1385), (118, 64, 1415))
+    for n, x in (("-", (80, 86)), ("+", (118, 124))):
+        box("relay, charging, bracket's ear " + n, T, "plate", (x[0], 62, 1395), (x[1], 64, 1407))
+    box("relay, charging, bracket's foot", T, "plate", (88, 64, 1385), (118, 90, 1387))      # on the BMS; how it is held there is assumed
     box("resistor, pre-charge", V, "box", (40, -46.5, 1003), (89, -31.5, 1031), typ="HS50 3R3")
     for i in range(2):
         box("CAN bridges, pelvis, %d" % (i + 1), V, "box", (46, -108.5, 1056.5 + 12.2 * i), (86, -44.5, 1065.69 + 12.2 * i), typ="EtherCAT to CAN")

@@ -94,12 +94,13 @@ V = dict(front=(0, 0, 1.86, (0, 0, .885), 1), side=(90, 0, 1.86, (0, 0, .885), 1
          cores=(38, 34, .150, (-.010, -.066, 1.318), 0),
          neck=(-38, 10, .36, (0, 0, 1.545), 0), neckback=(148, 10, .36, (0, 0, 1.545), 0),
          shoulder=(24, 34, .42, (.09, 0, 1.385), 0), shoulderback=(142, 24, .42, (.15, 0, 1.33), 0),
-         guide=(215, 38, .19, (-.01, 0, 1.435), 0), rack=(-40, 14, .23, (.055, -.012, 1.045), 0))
+         guide=(215, 38, .19, (-.01, 0, 1.435), 0), rack=(38, 22, .20, (-.012, -.06, 1.045), 0), charge=(48, 24, .20, (.055, -.09, 1.35), 0), fuses=(35, 48, .14, (0, -.055, 1.325), 0))
 # These two come last and show only what is named, in colours of their own.
-SHOW = dict(guide=("air guide", "compute module", "pack, chest middle", "partition"),
+SHOW = dict(charge=("relay, charging", "charging inlet", "BMS", "power board, front", "harness, left arm"), fuses=("power board, front",),
+            guide=("air guide", "compute module", "pack, chest middle", "partition"),
             rack=("rack", "contactor", "relay, ", "resistor", "CAN bridges, pelvis", "trunk roll", "hip roll", "hip keel", "waist roll", "hip pitch"))
-TINT = {"air guide": (.12, .45, .90), "air guide, foam": (.95, .70, .05), "rack": (.12, .45, .90), "contactor": (.75, .12, .06), "relay, ": (.95, .55, .05), "resistor": (.55, .55, .60),
-        "CAN bridges, pelvis": (.08, .45, .18), "compute module, carrier": (.05, .32, .24), "compute module, Jetson": (.35, .75, .05), "compute module, heat": (.70, .74, .80)}
+TINT = {"charging inlet": (.75, .12, .06), "power board, front, fuse": (.95, .55, .05), "power board, front, small fuse": (.55, .20, .75), "air guide": (.12, .45, .90), "air guide, foam": (.95, .70, .05), "rack": (.12, .45, .90), "contactor": (.75, .12, .06), "relay, ": (.95, .55, .05), "resistor": (.55, .55, .60),
+        "CAN bridges, pelvis": (.08, .45, .18), "compute module, carrier": (.05, .32, .24), "compute module, Jetson": (.35, .75, .05), "compute module, heat": (.70, .74, .80), "relay, charging, bracket": (.12, .45, .90)}
 for n, (az, el, h, t, full) in V.items():
     if ONLY and n not in ONLY: continue
     for o in arms: o.hide_render = n.startswith(("waist", "neck"))          # they hang before it, and there the cables are told apart: red power, yellow 24 and 5 V, blue EtherCAT, green CAN

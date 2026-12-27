@@ -38,7 +38,7 @@ Motors go off only where a passive structure carries the body: resting is not av
 
 ## 3.5 Charging
 
-By **cable**, the body seated or lying. At the 0.3C its cell's cycle life is stated for, a full charge draws about 0.6 kW and takes a little over three hours. The charger is a Delta-Q IC650 for 48 V, run by the battery management over CAN: at most 13.5 A, under the 15 A the cells take, so about 3.5 hours or more. The cable holds to the body by magnets and pulls away at about 20 N, so a tug does not drag the body; its connector is not made to be joined live, and its contacts stay dead until the battery management closes the charging relay (Plone, 2026-12-24, plan D-14). A small 12 V supply from the same mains tells the battery management that the cable is in. Where it sits on the body is open. A dock is a later version's ([GEMs-v1](../versions/v1/spec/03-energy.md#35-dock)).
+By **cable**, the body seated or lying. At the 0.3C its cell's cycle life is stated for, a full charge draws about 0.6 kW and takes a little over three hours. The charger is a Delta-Q IC650 for 48 V, run by the battery management over CAN: at most 13.5 A, under the 15 A the cells take, so about 3.5 hours or more. The cable holds to the body by magnets and pulls away at about 20 N, so a tug does not drag the body; its connector is not made to be joined live, and its contacts stay dead until the battery management closes the charging relay (Plone, 2026-12-24, plan D-14). A small 12 V supply from the same mains tells the battery management that the cable is in. It sits [on the chest's left side](../hardware/mechanical/frame/README.md#the-parts-placed-last), 1.31 m up. A dock is a later version's ([GEMs-v1](../versions/v1/spec/03-energy.md#35-dock)).
 
 ## 3.8 Hard constraints
 

@@ -27,7 +27,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 STEP = HERE.parent / "frame" / "gems-frame.step"
 ENV = "GEMS_DRAWING_VIEW", "GEMS_DRAWING_OUT"
-DATE = "2026-12-26"
+DATE = "2026-12-27"
 VIEWS = {"front": (1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0), "left": (0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0), "back": (-1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0)}
 
 

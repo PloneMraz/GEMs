@@ -256,10 +256,8 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "rack, shelf, spacer on the keel",middle,pelvis,plate,"",60.5,0.0,996.5,49.0 x 20.0 x 7.0
 "rack, shelf, foot",middle,pelvis,plate,"",31.5,0.0,1015.0,3.0 x 54.0 x 30.0
 "rack, web, left",middle,pelvis,plate,"",67.3,26.1,1021.5,37.4 x 2.3 x 37.0
-"rack, tray, relay",middle,pelvis,plate,"",67.3,41.1,1013.2,37.4 x 27.7 x 2.5
-"rack, upright, left",middle,pelvis,plate,"",49.7,40.6,1033.2,2.2 x 26.7 x 37.5
+"rack, tray, relay",middle,pelvis,plate,"",71.8,41.1,1016.2,46.4 x 27.7 x 2.5
 "rack, upright, right",middle,pelvis,plate,"",68.5,-48.1,1026.0,35.0 x 2.2 x 52.0
-"rack, upper shelf, left",middle,pelvis,plate,"",67.0,60.5,1053.2,42.0 x 35.0 x 2.5
 "rack, upper shelf, right",middle,pelvis,plate,"",66.0,-77.8,1053.2,40.0 x 61.5 x 2.5
 "power board, rear",middle,torso,box,"assumed size",-34.3,1.9,1318.5,1.6 x 120.2 x 51.0
 "power board, rear, 12 V converter",middle,torso,box,"MPQ0125V3NBMC",-42.3,-30.0,1312.4,14.4 x 58.4 x 36.8
@@ -272,7 +270,7 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "power board, rear, minus strap's terminal",middle,torso,box,"assumed size",-47.7,-40.0,1338.0,25.1 x 12.0 x 6.0
 "power board, rear, input capacitor, 12 V",middle,torso,box,"220 uF, 100 V",-22.5,49.0,1302.0,16.0 x 25.0 x 16.0
 "power board, rear, input capacitor, 24 V",middle,torso,box,"220 uF, 100 V",-22.5,49.0,1318.5,16.0 x 25.0 x 16.0
-"power board, rear, output capacitor, 12 V",middle,torso,box,"assumed size",-24.2,51.5,1333.2,12.5 x 20.0 x 12.5
+"power board, rear, output capacitor, 12 V",middle,torso,box,"ULR477M1CF1A",-26.5,30.0,1331.5,8.0 x 11.5 x 8.0
 "power board, rear, output capacitor, 24 V",middle,torso,box,"220 uF, 35 V",-25.5,30.2,1321.0,10.0 x 12.5 x 10.0
 "power board, bar between the two",middle,torso,box,"assumed size",1.2,59.5,1342.0,69.5 x 4.0 x 3.0
 "power board, front",middle,torso,box,"assumed size",61.0,-29.2,1319.2,50.0 x 60.4 x 1.6
@@ -306,7 +304,32 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "power board, front, plus lead's terminal, head",middle,torso,box,"assumed size",41.0,-55.7,1339.0,10.0 x 3.4 x 10.0
 "power board, front, plus lead's terminal, arm",middle,torso,box,"assumed size",31.5,-55.2,1340.0,9.0 x 8.4 x 7.0
 "power board, front, plus lead's terminal, screw",middle,torso,box,"assumed size",41.0,-52.3,1339.5,7.0 x 3.4 x 7.0
-"power board, front, branch fuses",middle,torso,box,"assumed size",45.0,-6.6,1328.5,14.0 x 85.8 x 17.0
+"power board, front, fuse 1, holder",middle,torso,box,"Keystone 3568",46.0,-46.1,1323.7,16.0 x 6.7 x 7.4
+"power board, front, fuse 1",middle,torso,box,"0997",46.0,-46.1,1331.8,10.9 x 3.8 x 8.8
+"power board, front, fuse 2, holder",middle,torso,box,"Keystone 3568",46.0,-39.0,1323.7,16.0 x 6.7 x 7.4
+"power board, front, fuse 2",middle,torso,box,"0997",46.0,-39.0,1331.8,10.9 x 3.8 x 8.8
+"power board, front, fuse 3, holder",middle,torso,box,"Keystone 3568",46.0,-31.9,1323.7,16.0 x 6.7 x 7.4
+"power board, front, fuse 3",middle,torso,box,"0997",46.0,-31.9,1331.8,10.9 x 3.8 x 8.8
+"power board, front, fuse 4, holder",middle,torso,box,"Keystone 3568",46.0,-24.8,1323.7,16.0 x 6.7 x 7.4
+"power board, front, fuse 4",middle,torso,box,"0997",46.0,-24.8,1331.8,10.9 x 3.8 x 8.8
+"power board, front, fuse 5, holder",middle,torso,box,"Keystone 3568",46.0,-17.7,1323.7,16.0 x 6.7 x 7.4
+"power board, front, fuse 5",middle,torso,box,"0997",46.0,-17.7,1331.8,10.9 x 3.8 x 8.8
+"power board, front, fuse 6, holder",middle,torso,box,"Keystone 3568",46.0,-10.6,1323.7,16.0 x 6.7 x 7.4
+"power board, front, fuse 6",middle,torso,box,"0997",46.0,-10.6,1331.8,10.9 x 3.8 x 8.8
+"power board, front, fuse 7, holder",middle,torso,box,"Keystone 3568",46.0,-3.5,1323.7,16.0 x 6.7 x 7.4
+"power board, front, fuse 7",middle,torso,box,"0997",46.0,-3.5,1331.8,10.9 x 3.8 x 8.8
+"power board, front, fuse 8, holder",middle,torso,box,"Keystone 3568",46.0,3.6,1323.7,16.0 x 6.7 x 7.4
+"power board, front, fuse 8",middle,torso,box,"0997",46.0,3.6,1331.8,10.9 x 3.8 x 8.8
+"power board, front, small fuse 1",middle,torso,box,"154 OMNI-BLOK",40.5,13.3,1322.1,5.0 x 10.6 x 4.2
+"power board, front, small fuse 2",middle,torso,box,"154 OMNI-BLOK",45.9,13.3,1322.1,5.0 x 10.6 x 4.2
+"power board, front, small fuse 3",middle,torso,box,"154 OMNI-BLOK",51.3,13.3,1322.1,5.0 x 10.6 x 4.2
+"power board, front, small fuse 4",middle,torso,box,"154 OMNI-BLOK",40.5,24.3,1322.1,5.0 x 10.6 x 4.2
+"power board, front, small fuse 5",middle,torso,box,"154 OMNI-BLOK",45.9,24.3,1322.1,5.0 x 10.6 x 4.2
+"power board, front, small fuse 6",middle,torso,box,"154 OMNI-BLOK",51.3,24.3,1322.1,5.0 x 10.6 x 4.2
+"power board, front, small fuse 7",middle,torso,box,"154 OMNI-BLOK",43.3,32.9,1322.1,10.6 x 5.0 x 4.2
+"power board, front, small fuse 8",middle,torso,box,"154 OMNI-BLOK",40.5,13.3,1316.3,5.0 x 10.6 x 4.2
+"power board, front, small fuse 9",middle,torso,box,"154 OMNI-BLOK",45.9,13.3,1316.3,5.0 x 10.6 x 4.2
+"power board, front, small fuse 10",middle,torso,box,"154 OMNI-BLOK",51.3,13.3,1316.3,5.0 x 10.6 x 4.2
 "power board, front, relay, discharge",middle,torso,box,"G5NB-1A-E",48.2,41.9,1327.7,20.5 x 7.2 x 15.3
 "power board, front, relay, charge",middle,torso,box,"G5NB-1A-E",48.2,50.4,1327.7,20.5 x 7.2 x 15.3
 "power board, front, 5 V, bridges",middle,torso,box,"D24V22F5",47.9,-49.1,1314.4,17.8 x 17.8 x 8.0
@@ -321,8 +344,24 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "fan, pelvis -1",middle,pelvis,fan,"fan 80 x 80 x 25",-104.0,-84.0,1015.0,25.0 x 80.0 x 80.0
 "fan, computers",middle,torso,fan,"fan 80 x 80 x 25",-82.5,0.0,1400.0,25.0 x 80.0 x 80.0
 "contactor",middle,pelvis,box,"ALEV100-CN",71.0,-1.8,1026.1,58.0 x 52.5 x 46.2
-"relay, charging",middle,pelvis,box,"G9EJ-1-E, candidate",73.0,41.0,1030.0,44.0 x 27.0 x 31.0
-"relay, pre-charge",middle,pelvis,box,"G9EJ-1-E, candidate",68.0,62.5,1068.0,44.0 x 31.0 x 27.0
+"relay, pre-charge",middle,pelvis,box,"G9EJ-1-E, candidate",73.0,41.0,1033.0,31.0 x 27.0 x 31.0
+"relay, pre-charge, flange -",middle,pelvis,box,"G9EJ-1-E, candidate",54.2,41.0,1019.5,6.5 x 8.0 x 2.0
+"relay, pre-charge, flange +",middle,pelvis,box,"G9EJ-1-E, candidate",91.8,41.0,1019.5,6.5 x 8.0 x 2.0
+"relay, pre-charge, tab, contact 5",middle,pelvis,box,"G9EJ-1-E, candidate",60.6,33.3,1054.0,0.8 x 6.3 x 11.0
+"relay, pre-charge, tab, coil 5",middle,pelvis,box,"G9EJ-1-E, candidate",81.5,33.3,1054.0,6.3 x 0.8 x 11.0
+"relay, pre-charge, tab, contact 21",middle,pelvis,box,"G9EJ-1-E, candidate",60.6,48.7,1054.0,0.8 x 6.3 x 11.0
+"relay, pre-charge, tab, coil 21",middle,pelvis,box,"G9EJ-1-E, candidate",81.5,48.7,1054.0,6.3 x 0.8 x 11.0
+"relay, charging",middle,torso,box,"G9EJ-1-E, candidate",102.0,79.5,1401.5,31.0 x 31.0 x 27.0
+"relay, charging, flange -",middle,torso,box,"G9EJ-1-E, candidate",83.2,66.0,1401.5,6.5 x 2.0 x 8.0
+"relay, charging, flange +",middle,torso,box,"G9EJ-1-E, candidate",120.8,66.0,1401.5,6.5 x 2.0 x 8.0
+"relay, charging, tab, contact 5",middle,torso,box,"G9EJ-1-E, candidate",89.6,100.5,1393.8,0.8 x 11.0 x 6.3
+"relay, charging, tab, coil 5",middle,torso,box,"G9EJ-1-E, candidate",110.5,100.5,1393.8,6.3 x 11.0 x 0.8
+"relay, charging, tab, contact 21",middle,torso,box,"G9EJ-1-E, candidate",89.6,100.5,1409.2,0.8 x 11.0 x 6.3
+"relay, charging, tab, coil 21",middle,torso,box,"G9EJ-1-E, candidate",110.5,100.5,1409.2,6.3 x 11.0 x 0.8
+"relay, charging, bracket",middle,torso,plate,"",102.0,63.0,1400.0,32.0 x 2.0 x 30.0
+"relay, charging, bracket's ear -",middle,torso,plate,"",83.0,63.0,1401.0,6.0 x 2.0 x 12.0
+"relay, charging, bracket's ear +",middle,torso,plate,"",121.0,63.0,1401.0,6.0 x 2.0 x 12.0
+"relay, charging, bracket's foot",middle,torso,plate,"",103.0,77.0,1386.0,30.0 x 26.0 x 2.0
 "resistor, pre-charge",middle,pelvis,box,"HS50 3R3",64.5,-39.0,1017.0,49.0 x 15.0 x 28.0
 "CAN bridges, pelvis, 1",middle,pelvis,box,"EtherCAT to CAN",66.0,-76.5,1061.1,40.0 x 64.0 x 9.2
 "CAN bridges, pelvis, 2",middle,pelvis,box,"EtherCAT to CAN",66.0,-76.5,1073.3,40.0 x 64.0 x 9.2

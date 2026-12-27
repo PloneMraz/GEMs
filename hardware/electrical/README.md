@@ -134,7 +134,7 @@ chest string ─ fuse ─┬─────────────────�
                      ├─ 12 V ─ computers, cameras, microphones ─ 5 V ─ CAN bridges, OBC
                      ├─ 24 V ─ hands, foot sensors, coils, router, fans
                      ├─ contactor (pre-charge relay and resistor beside it) ─ 31 joint modules
-                     └─ charging relay ─ inlet ┄ cable ┄ charger
+                     └─ fuse, 20 A ─ charging relay ─ inlet ┄ cable ┄ charger
 ```
 
 | Part | Chosen | What decided it |
@@ -144,8 +144,9 @@ chest string ─ fuse ─┬─────────────────�
 | Contactor | Altran ALEV100-CN | 100 A, 200 A for 3 minutes, current both ways, 0.19 kg. Its 24 V coil: the 48 V one closes from 38.4 V, and the pack falls to 30 [46] |
 | Current sensor | Orion BMS CS134200, ±200 A, for the Jr 2 | The BMS counts charge only with its maker's Hall sensor. Its maker asks for 10% over the peak: 153 A against 139 [59]. By its number and its two ranges it is taken for LEM's DHAB S/134, 82 g [73]; its seller does not say so |
 | Coils' driver | TI TPS274160B, and 2 × Omron G5NB-1A-E DC24 | The BMS's outputs carry 0.175 A and the contactor's coil takes 0.25. Four channels, 5–36 V, inputs from 2 V, the current of each coil read back, a clamp for the coil when it is let go [60]; how they are joined is below |
-| Pre-charge resistor | Arcol HS50, 50 W, 3.3 Ω | 15 A at the first moment, which is all the relay candidate's 15 and was under the 20 of the one before; the value is held, not final |
-| Pre-charge and charging relays | *Candidate* since 2026-12-27 (Plone): 2 × Omron G9EJ-1-E DC24; Littelfuse's DCNHF20NH24-Q before | 44 × 27 × 31 mm, about 45 g, 15 A at 400 V DC, coil 50 mA [96], where the charger gives 13.5 A at the most. Littelfuse's carries 20 A both ways, but [the pelvis has no place for two](../mechanical/frame/README.md#the-boxes-at-their-makers-sizes). **Omron's contacts have polarity**: they have to be wired for the current that charges, and what they do when current goes back is not read. Both by search excerpts only |
+| Pre-charge resistor | Arcol HS50, 50 W, 3.3 Ω | 15.3 A at the first moment from a full pack; the relay's sheet gives 25 A into capacitors, 100,000 times [96]; the value is held, not final |
+| Pre-charge and charging relays | 2 × Omron G9EJ-1-E-UVD DC24 (Plone, 2026-12-27); Littelfuse's DCNHF20NH24-Q before | 15 A for long, where the charger gives 13.5 at the most, 30 for 20 s; −40 to 70 °C; 45 g; coil 50 mA [96]. Littelfuse's carries 20 A both ways, but [the pelvis has no place for two](../mechanical/frame/README.md#the-boxes-at-their-makers-sizes). Its polarity is [no obstacle](#gems-v0s-relays-and-the-branches-fuses-2026-12-27) |
+| Fuse of the charging branch | 20 A (Plone, 2026-12-27); Littelfuse's MINI 58V, 0997020, the *candidate* | Without it only the chest's 75 A guarded a short at the inlet. Breaks 1000 A at 58 V DC [97]; the pack gives at least 0.84 kA, with no upper bound known |
 | Fuse, each thigh's string | Mersen MDC08B50B, 50 A (Plone, 2026-12-26); Littelfuse's JLLN040 the candidate before [69] | Carries the string's 35 A for 30 s, breaks 10 kA at 80 V DC, and surely breaks what an empty string gives at the least, 125 A ([§6q](#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)) [77] |
 | Fuse, the chest's string | Mersen MF75B-4, 75 A (Plone, 2026-12-26); Littelfuse's JLLN125 before | Carries the string's 70 A for 30 s, breaks 20 kA at 100 V DC, and surely breaks what an empty string gives at the least, 250 A ([§6q](#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)). The pack's short circuit is at least 0.84 kA — 50.4 V over 60 mΩ, the most the cells' maker allows [4] — with no upper bound known |
 | Monitors of current and voltage | 7 × Matek CAN-L4-BM (Plone, 2026-12-26) | 0–85 V, 150 A, over CAN; six show a broken core in the waist, one the voltage behind the contactor ([§6q](#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)) [81] |
@@ -162,9 +163,25 @@ chest string ─ fuse ─┬─────────────────�
 
 **Pre-charging.** No maker of the modules states their input capacitance. At 1000 µF each, an assumption, the 31 hold 31 mF: through 3.3 Ω they fill in about 0.5 s, and 39 J goes into the resistor. For scale, a user of another motor drive, the ODrive S1, is told 328 µF [63]. The modules' own current while idle is not stated either: the lightest rows of ENCOS's tables [35] add up to at most about 1.7 A, which would leave some 6 V across the resistor when the contactor closes. A shorted bus would put 0.77 kW into it, so the real-time computer gives up after a set time. The resistor's data sheet, with the overload it bears, could not be read.
 
+#### GEMs-v0's relays and the branches' fuses (2026-12-27)
+
+**The relays' polarity.** Their maker's data sheet [96] promises the full switching figures for one direction only, and says what is left in the other: 15 A broken at 400 V DC, a thousand times at the least, eight times the voltage here. So each is wired for the current it has to carry: the pre-charge relay's plus to the pack, the charging relay's plus to the inlet. What comes back is small: into the pre-charge resistor when the joints are driven from outside, and into a charger that is switched off.
+- **Their coils** ask for a varistor, or a diode and a Zener diode; a diode alone slows the contact. The pre-charge relay's is let go by the driver, which has a clamp of its own; the charging relay's is not, so it needs one, which is not chosen.
+- **In a fall** an open contact may close for a moment: from 98 m/s², about 10 g, in one direction, where a closed one holds to 490. The charging relay would then put the pack's voltage on the inlet's bare contacts for that moment, at most 50.4 V.
+- **Looked at and left**: Omron's G5PZ-1A-X [98], which has no polarity, carries 20 A, weighs 15 g and bears 85 °C. It exists only for a circuit board, and its sheet warns that a load of capacitors may shorten its life without giving a figure.
+
+**The branches' fuses**, all *candidates*:
+
+| Branches, by our own count | Fuse | What decided it |
+|---|---|---|
+| Eight: the 12 and 24 V converters, the BMS with the 3.3 V, the charging, the motors of either arm and of the neck, at the pack's voltage; the edge module at 12 V, 10.8 A at 130 W | Littelfuse MINI 58V, 2 to 30 A, in Keystone's 3568 holder, 30 A | 58 V DC, breaks 1000 A; 135% of its rating melts it in 0.75 to 600 s, 200% in 0.15 to 5 [97][99] |
+| Ten: the other branches of 12 and 24 V | Littelfuse 154 OMNI-BLOK, up to 10 A | 125 V, 10.6 × 5 × 4.2 mm, changed without soldering [100] |
+
+Whether the fuse of a shorted 12 V branch melts before the converter latches off, and all three computers with it, is not known: the converter's limit is not set, and may be set to 40 A at the most [86]. The 12 V converter's output capacitor has a *candidate* too, X-CON's ULR477M1CF1A, 470 µF, 16 V, 11 mΩ, 8 × 11.5 mm [101], of the series its maker names.
+
 **Why the converters changed** (Plone, 2026-12-26). XP Power's two are half bricks, 57.9 × 61.0 × 12.7 mm without their heat sinks [47], and the room for the power board is 52 mm high. It had stood in the frame as a box of assumed size, which hid it. Two quarter bricks stand side by side there, just before the upper back's fans ([the frame](../mechanical/frame/README.md#the-parts-placed-last)).
 
-- **The 24 V rail has 8.4 A for a need of about 9.6** if all peaks at once: the hands 3 A each, the feet's boards 0.5, the router 0.84, the fans 1.9, the contactor's coil and the small relays 0.3. So the controller holds the two hands to 4.8 A together (Plone). A hand takes 0.1 A at rest, 0.4 on average moving with no load and 3 at most, by its seller's table [88]; whether the first holds for a hand that grips is not said, though its worm gears need no current to hold. The coil current of the pre-charge and charging relays is not found. Past 110 to 150% of its current the converter shuts down and tries again by itself [87], with the router and the fans on it.
+- **The 24 V rail has 8.4 A for a need of about 9.6** if all peaks at once: the hands 3 A each, the feet's boards 0.5, the router 0.84, the fans 1.9, the contactor's coil and the small relays 0.3. So the controller holds the two hands to 4.8 A together (Plone). A hand takes 0.1 A at rest, 0.4 on average moving with no load and 3 at most, by its seller's table [88]; whether the first holds for a hand that grips is not said, though its worm gears need no current to hold. The pre-charge and charging relays take 50 mA each [96], within that 0.3. Past 110 to 150% of its current the converter shuts down and tries again by itself [87], with the router and the fans on it.
 - **Their heat** is about 16 W at 230 W of 12 V, where the half brick shed 28, and 20 W at 200 W of 24 V. With the heat sinks chosen, in air at 50 °C, by our own estimate from Wakefield's figure:
 
   | Air at the fins | 12 V, 230 W | 24 V, 5.5 A | 24 V, 7 A | 24 V, 8.4 A |
@@ -180,7 +197,7 @@ chest string ─ fuse ─┬─────────────────�
 
 **Looked at and left**, for the whole pack: Enepaq's Tiny BMS switches 50 A continuously and 150 A for under 10 s. Its smaller version is the candidate for a thigh's string since 2026-12-25. RoboteQ's BMS1060 does the BMS's, contactor's and charging relay's work in 0.25 kg, but a seller marks its current version as not for new designs.
 
-**Open.** The pre-charge resistor's value, by measurement. What reads the driver's current, an analog signal, and whether its clamp bears the energy of the contactor's coil, whose inductance is not published. What keeps the 24 V rail on for the charging relay while a resting or empty body charges. How soon the voltage behind the contactor shows it open, which the last step but one of [the stop command](../../spec/07-firmware-and-software.md#78-the-stop-command) needs: a [monitor](#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25) reads it since 2026-12-26 (Plone). The contactor's maker sells it with an auxiliary contact too, rated from 100 mA at 8 V [46]; the version chosen has none. Where braking energy goes when the pack is full. What the 12 V converter really takes when switched off, of which its maker gives only the most.
+**Open.** The pre-charge resistor's value, by measurement. What reads the driver's current, an analog signal, and whether its clamp bears the energy of the contactor's coil, whose inductance is not published. What keeps the 24 V rail on for the charging relay while a resting or empty body charges. How soon the voltage behind the contactor shows it open, which the last step but one of [the stop command](../../spec/07-firmware-and-software.md#78-the-stop-command) needs: a [monitor](#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25) reads it since 2026-12-26 (Plone). The contactor's maker sells it with an auxiliary contact too, rated from 100 mA at 8 V [46]; the version chosen has none. Where braking energy goes when the pack is full. What the 12 V converter really takes when switched off, of which its maker gives only the most. The part that clamps the charging relay's coil, and whether a branch's fuse melts before the 12 V converter [latches off](#gems-v0s-relays-and-the-branches-fuses-2026-12-27).
 
 ## 4. Compute
 
@@ -1183,4 +1200,9 @@ Joint torque requirements used by the sizing script: ankle peak 1.4 Nm/kg at pus
 | 93 | Würth Elektronik, [WP-THRBU terminals with a through hole](https://www.we-online.com/en/components/products/WP-THRBU_THROUGH-HOLE), read on 2026-12-27: 74650094R, M4, 10 mm wide, 3.5 high, eight pins; its current, 85 A, only on dealers' pages |
 | 94 | Advanced Thermal Solutions, [table of heat sinks for NVIDIA Jetson Thor](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8458/ATS-NVA-3752-C2-R0-Datasheet.pdf), in the data sheet of ATS-NVA-3752-C2-R0 at a distributor, read on 2026-12-27: sizes, masses, power, noise |
 | 95 | Advanced Thermal Solutions, [ATS-NVP-3739-C1-R0 data sheet](https://www.qats.com/DataSheet/ATS-NVP-3739-C1-R0), thermal resistance against air speed, as a search excerpted it on 2026-12-27; the site refused to be read |
-| 96 | Omron, [G9EJ-1-E](https://components.omron.com/product-detail?partNumber=G9EJ-1-E), and dealers' pages of it, as a search excerpted them on 2026-12-27: outline, mass, contacts, their polarity, coil; the maker's page refused to be read |
+| 96 | Omron, [G9EJ-1-E data sheet](https://www.hobbielektronika.hu/forum/getfile.php?id=416308), J195-E1-06, at a third party, read on 2026-12-27: coil, contacts, polarity, capacitor load, shock, outline; the maker's own page refused to be read |
+| 97 | Littelfuse, [MINI blade fuse rated 58 V](https://static.chipdip.ru/lib/602/DOC012602646.pdf), series 0997, at a distributor, read on 2026-12-27: ratings, breaking capacity, melting times, outline |
+| 98 | Omron, [G5PZ-X data sheet](https://static.chipdip.ru/lib/907/DOC042907643.pdf), K339-E1-04, at a distributor, read on 2026-12-27 |
+| 99 | Keystone, [catalogue page 42](https://www.keyelco.com/userAssets/file/M65p42.pdf), read on 2026-12-27: holder 3568 for mini blade fuses |
+| 100 | Littelfuse, [154 series OMNI-BLOK](https://sy-dep-epc-lpc.web.cern.ch/components/datasheets/epc-lpc%20%28converters%29/0154500DRT_Fuse_%28Littelfuse%29.pdf), revised 2020-09-16, a copy at CERN, read on 2026-12-27: ratings, outline |
+| 101 | X-CON, [catalogue of polymer capacitors](https://static.chipdip.ru/lib/925/DOC012925292.pdf), series ULR, at a distributor, read on 2026-12-27 |

@@ -155,7 +155,7 @@ The cables are chosen by what they carry ([electrical §6q](../../electrical/REA
 **What it asked of the body** (Plone, the same day):
 
 - **Trunk yaw turns 80° each way**, 90 before. At 90 the cables going up into the chest cut 8 mm into the arm that holds trunk pitch's bearing.
-- **Bent forward more than 45°, the trunk leans left no further than 15°**, 20 otherwise: there hip roll's lock comes up into the cables. The controller has to hold it.
+- **Bent forward more than 45°, the trunk leans left no further than 15°**, 20 otherwise: there hip roll's lock comes up into the cables. It is a [limitation of the body](../../../spec/02-structure-and-motion.md#26-actuation-and-manipulation), which no single joint's limit shows.
 - **All the cables of trunk pitch hang on the right**, in two rows; before, half hung on the left, where the cables now roll.
 - **The arm at trunk pitch's bearing is 36 mm wide above 1.23 m**, 52 before, and the top plate's end over it as wide. By a hand formula it sees 32 MPa.
 - **A slot of 27 × 36 mm in the front of the chest's floor.** The front power board lies 10 mm over the cables' ends and needs no cut since 2026-12-26 (Plone). By our own plate model the floor sees 94 MPa at the worst with the slot and 91 without, as drawn, with 144 Nm of trunk pitch and 79 of roll together, against 276; not a fall.
@@ -230,7 +230,7 @@ Tried over 15 million postures, 12,600 of each arm with 595 of the trunk, in ste
 
 **What it asked of the body** (Plone, the same day):
 
-- **Shoulder roll goes from 6° inward to 170° outward.** Further in, the forearm's cables meet the router with the arm overhead, or the right elbow's loop the waist's cables with the arm drawn back; further out, shoulder yaw's loop meets the guide. The parts alone allow 13° in on the left, 10 on the right, and 180 out. The controller has to hold it.
+- **Shoulder roll goes from 6° inward to 170° outward.** Further in, the forearm's cables meet the router with the arm overhead, or the right elbow's loop the waist's cables with the arm drawn back; further out, shoulder yaw's loop meets the guide. The parts alone allow 13° in on the left, 10 on the right, and 180 out. It is a [limitation of the body](../../../spec/02-structure-and-motion.md#26-actuation-and-manipulation), narrower than the travel the joint is declared with.
 - **The upper arm is thicker below the shoulder and thinner above the elbow.** With a cover of 5 mm it measures 31.3 cm round at 1.325 m up, where it was 26.1, and 22.2 at 1.25, where it was 25.6. **Plone accepted that.** The shoulders stay 412 mm across.
 - **The chest's upper front stands further out**, up to 1.28 times the drawn depth at 1.42 m, 1.14 before, where the CAN cables go over the BMS; it stays inside the straight line from the chest's front to the antennas.
 

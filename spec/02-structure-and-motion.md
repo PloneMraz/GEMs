@@ -112,7 +112,11 @@ The leg figures are per kilogram of body: walking, stairs and rising ([electrica
 
 **The wrist is slimmer still since the same day** (Plone): wrist pitch has DAMIAO's DM-J4340-2EC, 7 mm shorter, and bends **60° each way**; wrist roll turns **80° each way**. They were 70 and 90, and the difference is what the cables' loops need to pass there ([the frame](../hardware/mechanical/frame/README.md#the-wrist)). In [simulation](../hardware/simulation/README.md) no task asks wrist pitch for more than 13 of its 27 Nm. Its maker prints no play, no losses, no rating of its bearing, and 24 to 48 V of supply, where a full pack stands at 50.4: open.
 
-**Trunk yaw turns 80° each way** since 2026-12-26 (Plone), 90 before, and bent forward more than 45° the trunk leans left no further than 15°, 20 otherwise. Both leave room for the [cables of the waist](../hardware/mechanical/frame/README.md#the-waists-cables); the controller holds the second. Shoulder roll is held the same way, to 6° inward and 170° outward, for [the arm's cables](../hardware/mechanical/frame/README.md#the-arms-cables) (Plone, 2026-12-26).
+**Limitations of this body: how far its cables let the trunk and the shoulders go** (Plone, 2026-12-26). Past these angles a part meets the cables, or the cables a part; the second and the third are narrower than the travel the joints are declared with, so the limits of single joints do not show them:
+
+- **Trunk yaw turns 80° each way**, 90 before: beyond, the frame cuts into the [cables of the waist](../hardware/mechanical/frame/README.md#the-waists-cables).
+- **Bent forward more than 45°, the trunk leans left no further than 15°**, 20 otherwise: beyond, hip roll's lock comes up into the same cables.
+- **Shoulder roll goes 6° inward and 170° outward**: beyond, [the arm's cables](../hardware/mechanical/frame/README.md#the-arms-cables) meet the router, the waist's cables or a cable guide.
 
 **A limitation of this body: its arms can reach the cables round its own waist** (Plone, 2026-12-27). Within the travel each joint has by itself, an elbow, a forearm, a wrist or a hand can press into the [waist's cables](../hardware/mechanical/frame/README.md#the-waists-cables), though no other part of the body stops it, and the limits of single joints do not show it:
 

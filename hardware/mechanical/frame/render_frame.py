@@ -91,12 +91,16 @@ cd = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cd); sc.coll
 r = sc.render; r.engine = "BLENDER_EEVEE"; sc.eevee.taa_render_samples = 32; r.film_transparent = False; sc.view_settings.view_transform = "Khronos PBR Neutral"; r.image_settings.file_format = "PNG"
 V = dict(front=(0, 0, 1.86, (0, 0, .885), 1), side=(90, 0, 1.86, (0, 0, .885), 1), back=(180, 0, 1.86, (0, 0, .885), 1), whole=(32, 8, 1.86, (0, 0, .885), 1),
          chest=(32, 16, .62, (0, 0, 1.33), 0), chestback=(208, 16, .62, (0, 0, 1.33), 0), waist=(38, 14, .36, (0, 0, 1.225), 0), waistback=(-128, 12, .36, (0, 0, 1.18), 0), hips=(212, 14, .66, (0, 0, .87), 0), leg=(118, 6, .86, (.09, 0, .42), 0), ankle=(130, 14, .34, (.09, -.04, .12), 0), wrist=(196, 6, .36, (.225, 0, .965), 0), wristout=(120, 8, .36, (.225, 0, .965), 0),
+         cores=(38, 34, .150, (-.010, -.066, 1.318), 0),
          neck=(-38, 10, .36, (0, 0, 1.545), 0), neckback=(148, 10, .36, (0, 0, 1.545), 0),
          shoulder=(24, 34, .42, (.09, 0, 1.385), 0), shoulderback=(142, 24, .42, (.15, 0, 1.33), 0))
 for n, (az, el, h, t, full) in V.items():
     if ONLY and n not in ONLY: continue
     for o in arms: o.hide_render = n.startswith(("waist", "neck"))          # they hang before it, and there the cables are told apart: red power, yellow 24 and 5 V, blue EtherCAT, green CAN
-    for o, m in cables: o.data.materials[0] = m if n.startswith(("waist", "neck", "shoulder")) else M["loop"]
+    for o in (*C["pack"].objects, *C["outline"].objects): o.hide_render = n == "cores"          # the pack stands over the cores' loops, the boxes below before them
+    for o in C["boxes"].objects:
+        if o.name.startswith(("BMS", "fuse, chest", "network switch", "OBC", "CAN bridges, chest", "current sensor", "harness, right arm", "harness, left arm")): o.hide_render = n == "cores"
+    for o, m in cables: o.data.materials[0] = m if n.startswith(("waist", "neck", "shoulder", "cores")) else M["loop"]
     cd.type = "ORTHO"; r.resolution_x, r.resolution_y = (760, 1500) if full else (1300, 1100); cd.ortho_scale = h if full else h * 1300 / 1100
     a, e = math.radians(az), math.radians(el); t = Vector(t); cam.location = t + Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))) * 4; cam.rotation_euler = (t - cam.location).to_track_quat("-Z", "Y").to_euler()
     r.filepath = str(OUT / ("frame_%s.png" % n)); bpy.ops.render.render(write_still=True)

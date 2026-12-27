@@ -17,6 +17,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import numpy as np
+import cores
 import frame as f
 import wires as w
 from wires import C, P15, S5, T
@@ -125,6 +126,14 @@ def curve(way, n=7, bend=False):
     return np.concatenate(out)
 
 
+def to_board(c, n=10):
+    """The way from the U to the board, as far as the jacket goes: from there the cores part (cores.py)."""
+    x = curve(c[7], n)
+    i = int(np.argmax(x[:, 2] > cores.START))
+    a, b = x[i - 1], x[i]
+    return np.concatenate([x[:i], [a + (b - a) * (cores.START - a[2]) / (b[2] - a[2])]])
+
+
 def apex(layer, yaw):
     """Where the U's bend begins, deg."""
     return HIGH[layer] + 1 + REACH / 2 + yaw / 2
@@ -168,7 +177,7 @@ def whole(q):
     for n, j, link, sign in (("trunk roll's loop", "trunk roll", "pelvis", 4), ("trunk pitch's loop", "trunk pitch", "waist_roll", 0)):
         out[n] = [to(loop(j, c[3], abs(sign - c[4]), q.get(j.replace(" ", "_"), 0.0)), link) for c in CABLES]
     for n, (link, k) in zip(("behind the waist", "round the belly", "up to the board"), WAYS):
-        out[n] = [to(curve(c[k], 10), link) for c in CABLES]
+        out[n] = [to(to_board(c) if k == 7 else curve(c[k], 10), link) for c in CABLES]
     out["the U"] = [to(rolling(c, q.get("trunk_yaw", 0.0)), "waist_pitch") for c in CABLES]
     r = [w.CABLES[c[0]][1] / 2 for c in CABLES]
     return {n: (np.concatenate(v), np.concatenate([np.full(len(x), a) for x, a in zip(v, r)])) for n, v in out.items()}
@@ -270,7 +279,7 @@ def postures():
 def length(c):
     """Of one cable, mm: the loops, the clamped ways, the U."""
     run = lambda x: float(np.linalg.norm(np.diff(x, axis=0), axis=1).sum())
-    return [w.LOOPS["trunk roll, inner"]["L"], run(curve(c[5])), w.LOOPS["trunk pitch, inner"]["L"], run(curve(c[6])), run(rolling(c, 0.0, 1.0)), run(curve(c[7]))]
+    return [w.LOOPS["trunk roll, inner"]["L"], run(curve(c[5])), w.LOOPS["trunk pitch, inner"]["L"], run(curve(c[6])), run(rolling(c, 0.0, 1.0)), run(to_board(c))]
 
 
 # -- for the frame -----------------------------------------------------------------------
@@ -294,7 +303,7 @@ def pieces():
     """The clamped ways and the U at rest as short round pieces: name, link, ends, radius, whether it moves, type."""
     for i, c in enumerate(CABLES):
         r = w.CABLES[c[0]][1] / 2
-        ways = [("harness, waist, " + n, link, curve(c[k]), False) for n, (link, k) in zip(("behind", "belly", "to the board"), WAYS)]
+        ways = [("harness, waist, " + n, link, to_board(c, 7) if k == 7 else curve(c[k]), False) for n, (link, k) in zip(("behind", "belly", "to the board"), WAYS)]
         for n, link, x, moves in ways + [("loop, trunk yaw", "waist_pitch", rolling(c, 0.0), True)]:
             x = thinned(x)
             for j, (a, b) in enumerate(zip(x, x[1:])):

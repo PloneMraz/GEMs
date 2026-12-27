@@ -4,7 +4,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-27T03:04:16Z",
+    "timestamp": "2026-12-27T05:32:25Z",
     "authors": [
       {
         "name": "Plone Mraz"
@@ -241,7 +241,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/frame.py",
       "name": "hardware/mechanical/frame/frame.py",
-      "version": "sha256:a5502bfac250",
+      "version": "sha256:fb96e7f7cb0e",
       "description": "GEMs-v0's frame: parts, joints, clearances and loads",
       "supplier": {
         "name": "Plone Mraz"
@@ -256,7 +256,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "a5502bfac250fa479174c68af439df9f7d058eafd08235fb6be1ecf073a9a99d"
+          "content": "fb96e7f7cb0e2b89412af5796313207c1a6ff71921d43e81fbca60ed29154cf6"
         }
       ],
       "scope": "excluded",
@@ -271,7 +271,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/wires.py",
       "name": "hardware/mechanical/frame/wires.py",
-      "version": "sha256:80d1632c21d6",
+      "version": "sha256:5aa40fe7b211",
       "description": "GEMs-v0's harness: cables, loops at the joints, what they clear",
       "supplier": {
         "name": "Plone Mraz"
@@ -286,7 +286,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "80d1632c21d6378a0a9c5217c8e52b8110ba856b9a3497a2c5d3f4ab19e79960"
+          "content": "5aa40fe7b211eddd872fddaf2da918441897eef9786db1411140b480e7d8e2c8"
         }
       ],
       "scope": "excluded",
@@ -301,7 +301,7 @@
       "type": "application",
       "bom-ref": "hardware/mechanical/frame/waist.py",
       "name": "hardware/mechanical/frame/waist.py",
-      "version": "sha256:7176368858b6",
+      "version": "sha256:0c97d0062d5f",
       "description": "GEMs-v0's waist cables: their way, lengths, radii, what they clear",
       "supplier": {
         "name": "Plone Mraz"
@@ -316,7 +316,37 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "7176368858b67b3ac709ed45c96aa91e801e8145c4a457f250928403fb2f40b3"
+          "content": "0c97d0062d5f3d1aeb3765ce0fd0ff4f282b7f4ffdc301312f2730a0c68f564e"
+        }
+      ],
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "gems:role",
+          "value": "design-tool"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "hardware/mechanical/frame/cores.py",
+      "name": "hardware/mechanical/frame/cores.py",
+      "version": "sha256:8a9ec9d02ec6",
+      "description": "GEMs-v0's waist cables: their cores in the chest, bends, what they clear",
+      "supplier": {
+        "name": "Plone Mraz"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8a9ec9d02ec6ac46ae346c6ac557fcc93cb312f33c117c93e07cf3c11e61a4d5"
         }
       ],
       "scope": "excluded",
@@ -571,7 +601,7 @@
       "type": "application",
       "bom-ref": "hardware/sim-model/generate_looks.py",
       "name": "hardware/sim-model/generate_looks.py",
-      "version": "sha256:b662702c33bb",
+      "version": "sha256:4ec25b61e66c",
       "description": "URDF of GEMs-v0 with the frame's parts and the hands as meshes",
       "supplier": {
         "name": "Plone Mraz"
@@ -586,7 +616,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "b662702c33bb2def52925db29ac2a9bf5ad91d9aeb604a86b1fd11df81ddae37"
+          "content": "4ec25b61e66c3886603fc62cb59e8c8447a5393e51fc48bf6f45cc0a07bb7194"
         }
       ],
       "scope": "excluded",
@@ -631,7 +661,7 @@
       "type": "application",
       "bom-ref": "hardware/bom/build_bom.py",
       "name": "hardware/bom/build_bom.py",
-      "version": "sha256:48b0221e3eb7",
+      "version": "sha256:ff3775138460",
       "description": "EBOM, MBOM and SBOM generator and check",
       "supplier": {
         "name": "Plone Mraz"
@@ -646,7 +676,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "48b0221e3eb76192eb585892f98f5a3bf7bc61c02852f2692f17cbd4d329b30d"
+          "content": "ff37751384602b62b63bf7d4b21c87895fb57f84b1bd62e3e8651c415ce09b27"
         }
       ],
       "scope": "excluded",
@@ -716,6 +746,7 @@
         "hardware/mechanical/frame/frame.py",
         "hardware/mechanical/frame/wires.py",
         "hardware/mechanical/frame/waist.py",
+        "hardware/mechanical/frame/cores.py",
         "hardware/mechanical/frame/neck.py",
         "hardware/mechanical/frame/shoulder.py",
         "hardware/mechanical/frame/generate_frame.py",
@@ -803,6 +834,15 @@
       "ref": "hardware/mechanical/frame/waist.py",
       "dependsOn": [
         "hardware/mechanical/frame/frame.py",
+        "hardware/mechanical/frame/wires.py",
+        "cpython"
+      ]
+    },
+    {
+      "ref": "hardware/mechanical/frame/cores.py",
+      "dependsOn": [
+        "hardware/mechanical/frame/frame.py",
+        "hardware/mechanical/frame/waist.py",
         "hardware/mechanical/frame/wires.py",
         "cpython"
       ]

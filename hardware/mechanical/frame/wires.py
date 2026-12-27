@@ -567,7 +567,7 @@ def main():
     print("the chest string's lead: %.0f mm from lug to board, least radius %.0f of %.0f mm" % (np.linalg.norm(np.diff(x, axis=0), axis=1).sum(), r, 3 * LEAD["across"]))
     bad += r < 3 * LEAD["across"]
     print("the loops' cables alone: %.2f kg" % kg)
-    print("the waist's ten cables, through trunk yaw among the rest: waist.py; the neck's ten, through both its joints: neck.py; the arm's three, whole: shoulder.py")
+    print("the waist's ten cables, through trunk yaw among the rest: waist.py, their cores in the chest: cores.py; the neck's ten, through both its joints: neck.py; the arm's three, whole: shoulder.py")
     return bad
 
 

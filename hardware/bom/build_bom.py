@@ -214,7 +214,7 @@ UPG_PARENTS = {"GEM-18080", "GEM-18090"}
 # Parts only one version has, among those listed in tables below.
 ONLY_V1 = {"GEM-13221", "GEM-13020", "GEM-13021", "GEM-13022", "GEM-13023", "GEM-11021", "GEM-11030", "GEM-11040", "GEM-11050", "GEM-11060", "GEM-11070", "GEM-11081", "GEM-11090", "GEM-13140", "GEM-13150", "GEM-13160", "GEM-13170", "GEM-13250", "GEM-13310", "GEM-13320", "GEM-13340", "GEM-13350", "GEM-40050", "GEM-50040"}
 ONLY_V0 = {"GEM-19050", "GEM-13262", "GEM-13122", "GEM-13157", "GEM-13158", "GEM-13159", "GEM-11020", "GEM-11041", "GEM-11051", "GEM-11080", "GEM-13151", "GEM-13152", "GEM-13153", "GEM-13154", "GEM-13155", "GEM-13156",
-           "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13164", "GEM-13171", "GEM-13180", "GEM-13190", "GEM-13311",
+           "GEM-13161", "GEM-13162", "GEM-13163", "GEM-13164", "GEM-13171", "GEM-13180", "GEM-13181", "GEM-13182", "GEM-13190", "GEM-13311",
            "GEM-13312", "GEM-13313", "GEM-13314"}
 
 
@@ -455,8 +455,8 @@ def build(version="v0"):
          "one in each thigh, before the string's battery management (Plone, 2026-12-25), bolted to a plate that insulates between the thigh's rails (Plone, 2026-12-26)"),
         ("GEM-13158", "Current and voltage monitor", "OTS", "plan D-14, E-2; plan F-9", "30.0-50.4 V on the wire; 17 A in a core at a peak, 52 A with two cables lost; CAN",
          "three on the plus cores and three on the minus cores that carry the chest string's current down the waist, to show a broken one; the seventh reads the voltage behind the contactor; in the chest, on one printed holder (Plone, 2026-12-26)"),
-        ("GEM-13159", "Monitor connection board", "PCBA", "plan D-14, E-2", "72 x 40 x 1.6 mm; four copper layers, 70 and 105 um; 26 A in a core's track, 52 A in a joining plane",
-         "carries the seven monitors of GEM-13158 against the chest's right wall and joins them to the power connection board (Plone, 2026-12-26); does nothing but connect (CLAUDE.md 2); its joints to that board not drawn"),
+        ("GEM-13159", "Monitor connection board", "PCBA", "plan D-14, E-2", "about 123 x 61 x 1.6 mm, stepped; four copper layers, 70 and 105 um; 26 A in a core's track, 52 A in a joining plane",
+         "carries the seven monitors of GEM-13158 against the chest's right wall and joins them to the power connection board (Plone, 2026-12-26); does nothing but connect (CLAUDE.md 2); takes the chest string's six cores in three connectors, GEM-13181, and is bolted to that board's two halves by GEM-13182 and copper bars (Plone, 2026-12-27; hardware/mechanical/frame)"),
         ("GEM-13155", "Coil driver", "OTS", "plan D-19, E-2; plan F-9", "24 V, 0.25 A to the contactor; the pre-charge relay",
          "switched by the real-time computer, fed through GEM-13156, so that both it and the BMS must allow; on the power connection board"),
         ("GEM-13156", "Relay, held by the BMS", "OTS", "plan D-19, E-2; plan F-9", "24 V coil, under the 0.175 A of the BMS's outputs; 0.25 A at 24 V",
@@ -476,7 +476,11 @@ def build(version="v0"):
         ("GEM-13171", "Always-on rail regulator, 3.3 V", "OTS", "spec 03.4; spec 06.5", "30.0-50.4 V in; about 0.1 mW with no load",
          "the beacon, which also takes the order to wake (plan D-19); on the power connection board"),
         ("GEM-13180", "Power connection board", "PCBA", "plan D-14, E-4", "carries the converters, the regulator, the capacitors their makers ask for and a fuse to each branch",
-         "in two boards, one standing before the upper back's fans and one lying over the waist's cables (Plone, 2026-12-26; hardware/mechanical/frame); does nothing but connect (CLAUDE.md 2); its places drawn, its circuit not; takes the waist's twelve power cores on M3 screw terminals and its 28 thin cores in three plugs with contacts 3 mm apart (Plone, 2026-12-27), OPEN: both parts"),
+         "in two boards, one standing before the upper back's fans and one lying over the waist's cables (Plone, 2026-12-26; hardware/mechanical/frame); does nothing but connect (CLAUDE.md 2); its places drawn, its circuit not; takes the waist's six motor cores on M3 screw terminals and its 28 thin cores in three plugs with contacts 3 mm apart, no two alike (Plone, 2026-12-27), OPEN: both parts"),
+        ("GEM-13181", "Connector pair, chest string's cores", "OTS", "plan D-14, E-2, E-12", "two poles that go in one way only, with a latch; 5.7 A steady, 26 A for 30 s with one cable lost; core of 1.5 mm2",
+         "one to each of the waist's three power cables, on the monitors' board (Plone, 2026-12-27); OPEN: what it bears with 1.5 mm2, which its sheet does not list"),
+        ("GEM-13182", "Screw terminal, M4", "OTS", "plan D-14, E-2", "52 A for 30 s, 17 A steady",
+         "on the monitor connection board, one to each half of the power connection board (Plone, 2026-12-27); OPEN: its maker's drawing not opened, its current read on dealers' pages only"),
         ("GEM-13190", "Charging inlet", "OTS", "spec 03.5", "about %.0f A at 0.3C" % (0.3 * CELL_AH * at["parallel"]),
          "magnetic, two power and four signal contacts; its contacts are dead until the charging relay closes; on the chest's left side, low (hardware/mechanical/frame)"),
     ]:
@@ -485,7 +489,7 @@ def build(version="v0"):
         m, mb_ = SOURCED_MASS.get(pn, ("", ""))
         b.use(power, b.part(pn, d, cat, "MAKE" if cat != "OTS" else "BUY",
                             uom="SET" if pn in ("GEM-13150", "GEM-13160") else "EA", level="L1",
-                            mass=m, basis=mb_, ref=ref, req=req, notes=n), "2" if pn in ("GEM-13122", "GEM-13152", "GEM-13156", "GEM-13157", "GEM-13163") else "7" if pn == "GEM-13158" else "1")
+                            mass=m, basis=mb_, ref=ref, req=req, notes=n), "2" if pn in ("GEM-13122", "GEM-13152", "GEM-13156", "GEM-13157", "GEM-13163") else "3" if pn == "GEM-13181" else "2" if pn == "GEM-13182" else "7" if pn == "GEM-13158" else "1")
 
     compute = b.part("GEM-13200", "Compute assembly", "ASSY", "MAKE", level="L1", ref="plan E-5")
     b.use(torso, compute)
@@ -726,7 +730,7 @@ def build(version="v0"):
         b.use(harness, b.part(pn, d, "CABLE", "MAKE", uom="SET", level="L0",
                               ref="hardware/electrical 5",
                               notes="" if v1 or pn not in ("GEM-19010", "GEM-19030") else
-                              "gauges and rows: hardware/electrical 6q, hardware/mechanical/frame/wires.py; the waist's way: waist.py, the neck's: neck.py, the arm's: shoulder.py; lengths and connectors IMPL"))
+                              "gauges and rows: hardware/electrical 6q, hardware/mechanical/frame/wires.py; the waist's way: waist.py, its cores in the chest: cores.py, the neck's: neck.py, the arm's: shoulder.py; lengths and connectors IMPL"))
     if not v1:
         b.use(harness, b.part("GEM-19060", "Cable tray and guide set, waist and shoulders", "MFG", "MAKE", uom="SET", level="L0", ref="plan D-23, E-12",
                               notes="shelves, ceilings and walls between the layers of cables that roll at trunk yaw (hardware/mechanical/frame/waist.py), "
@@ -940,6 +944,7 @@ SBOM_SOURCES = [
     ("hardware/mechanical/frame/frame.py", "application", TOOL, "GEMs-v0's frame: parts, joints, clearances and loads", ["hardware/mechanical/frame/wires.py", "hardware/mechanical/frame/waist.py", "hardware/mechanical/modules/bearings.py", "scripts/gems_budget.py", "hardware/electrical/actuator_sizing.py"]),
     ("hardware/mechanical/frame/wires.py", "application", TOOL, "GEMs-v0's harness: cables, loops at the joints, what they clear", ["hardware/mechanical/frame/frame.py"]),
     ("hardware/mechanical/frame/waist.py", "application", TOOL, "GEMs-v0's waist cables: their way, lengths, radii, what they clear", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/frame/wires.py"]),
+    ("hardware/mechanical/frame/cores.py", "application", TOOL, "GEMs-v0's waist cables: their cores in the chest, bends, what they clear", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/frame/waist.py", "hardware/mechanical/frame/wires.py"]),
     ("hardware/mechanical/frame/neck.py", "application", TOOL, "GEMs-v0's neck cables: their way, lengths, radii, what they clear", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/frame/wires.py"]),
     ("hardware/mechanical/frame/shoulder.py", "application", TOOL, "GEMs-v0's arm cables: their way, guides, lengths, radii, what they clear", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/frame/wires.py", "hardware/mechanical/frame/neck.py"]),
     ("hardware/mechanical/frame/generate_frame.py", "application", TOOL, "GEMs-v0's frame in CAD (FreeCAD)", ["hardware/mechanical/frame/frame.py", "hardware/mechanical/modules/generate_modules.py"]),

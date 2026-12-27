@@ -470,7 +470,7 @@ def harness():
             add("harness, chest string's link, across %d%s" % (i + 1, n), "torso", "harness", "rod", a, b, 2.1, 0.0, typ="4 mm2", note="assumed size")
     for n, link, a, b, w, t, thin, loop in wires.drawn():
         add(n, link, "loop" if loop else "harness", BAR, a, b, w, t, thin=thin)
-    for n, link, a, b, r, moves, typ in waist.pieces():
+    for n, link, a, b, r, moves, typ in (*waist.pieces(), *waist.cores.pieces()):
         add(n, link, "loop" if moves else "harness", "rod", a, b, r, 0.0, typ=typ)
     for n, link, a, b, r, moves, typ in (*neck.pieces(), *shoulder.pieces()):
         add(n, link, "loop" if moves else "harness", "rod", a, b, r, 0.0, typ=typ)
@@ -509,7 +509,9 @@ def antennas():
     strip("Wi-Fi", "head", 80.0, 20.0, 1598.0, 78.0, 70.0, 31.0, False, "FXP523")
 
 
-LUGS = (66.5, 78.5), (0.0, 47.0)        # the cut in the front power board for the lugs of the waist's power cores, x and y
+LUGS = (66.5, 78.5), (23.5, 47.0)       # the cut in the front power board for the lugs of the waist's cores for the motors, x and y
+NOTCH = (61.5, 86.0), (1.0, 20.5)       # the notch in its front edge, for the waist's thin cores
+CONNECTORS = ("A", 79.8), ("B", 66.1), ("C", 52.4)       # the chest string's three on the monitors' board, their middles along x
 
 
 def power_board():
@@ -533,21 +535,27 @@ def power_board():
     b("rear, output capacitor, 12 V", (-30.5, 41.5, 1327), (-18, 61.5, 1339.5), note=A)
     b("rear, output capacitor, 24 V", (-30.5, 24, 1316), (-20.5, 36.5, 1326), typ="220 uF, 35 V")
     b("bar between the two", (-33.5, 57.5, 1340.5), (36, 61.5, 1343.5), note=A)
-    # cut out where the lugs of the waist's power cores come up from below (Plone, 2026-12-27)
+    # cut out where the lugs of the motors' cores and the 28 thin cores come up from below (Plone, 2026-12-27)
     (x0, x1), (y0, y1) = LUGS
-    for n, lo, hi in (("", (36, -59.4), (86, y0)), (", left end", (36, y1), (86, 60)), (", before the lugs", (x1, y0), (86, y1)), (", behind the lugs", (36, y0), (x0, y1))):
+    (u0, _), (v0, v1) = NOTCH
+    for n, lo, hi in (("", (36, -59.4), (86, v0)), (", behind the notch", (36, v0), (u0, v1)), (", between the cuts", (36, v1), (86, y0)), (", left end", (36, y1), (86, 60)),
+                      (", before the lugs", (x1, y0), (86, y1)), (", behind the lugs", (36, y0), (x0, y1))):
         b("front" + n, (*lo, 1318.4), (*hi, 1320), note=A)
     for s, x, k in (("plus", 62.5, 1), ("minus", 82.5, -1)):
         side = lambda u, v: sorted((x + k * u, x + k * v))
-        for i in range(6):
+        for i in range(3):
             y = y0 + 3.5 + 8 * i
             b("front, waist's %s terminal %d" % (s, i + 1), (x - 3.5, y - 3.5, 1320), (x + 3.5, y + 3.5, 1330.4), note=A)       # its screw's head counted
             for n, (u, v), w, z in (("", side(-3, 7.5), 3, 1327), (", barrel", side(4.5, 8.5), 2, 1316)):
                 b("front, waist's %s lug %d%s" % (s, i + 1, n), (u, y - w, z), (v, y + w, 1328), note=A)
-    for n, y, l in (("24 and 5 V", -8, 22.2), ("CAN", -21, 22.2), ("EtherCAT", -34, 13.2)):
-        b("front, waist's plug, " + n, (58, y - 4.4, 1298.4), (58 + l, y + 4.4, 1318.4), note=A)
-    b("front, plus lead's terminal", (36, -59.4, 1320), (46, -51, 1343.5), note=A)
+    # on top, the cores coming down into them: rows of two contacts 3 mm apart, no two plugs alike
+    for n, x, y, rows in (("24 and 5 V", 72.7, -3, 6), ("CAN", 81.6, -3, 7), ("EtherCAT", 72.7, -27, 2)):
+        b("front, waist's plug, " + n, (x - 4.4, y - 3 * (rows - 1) - 7.2, 1320), (x + 4.4, y, 1340), note=A)
+    # a copper bar, bolted to the monitors' board's terminal behind it, which takes the lead's lug on its arm
+    b("front, plus lead's terminal", (36, -57.4, 1320), (46, -51, 1334), note=A)
+    b("front, plus lead's terminal, head", (36, -57.4, 1334), (46, -54, 1344), note=A)
     b("front, plus lead's terminal, arm", (27, -59.4, 1336.5), (36, -51, 1343.5), note=A)
+    b("front, plus lead's terminal, screw", (37.5, -54, 1336), (44.5, -50.6, 1343), note=A)
     b("front, branch fuses", (38, -49.5, 1320), (52, 36.3, 1337), note=A)
     for n, y in (("discharge", 38.3), ("charge", 46.8)):
         b("front, relay, " + n, (38, y, 1320), (58.5, y + 7.2, 1335.3), typ="G5NB-1A-E")
@@ -605,9 +613,19 @@ def boxes():
     box("fuse, chest, carrier", T, "plate", (86.5, -96, 1268), (104.5, -91, 1328), note=A)
     box("fuse, chest, carrier's foot", T, "plate", (104.5, -96, 1272), (118, -91, 1294), note=A)
     # seven bought monitors of current and voltage, on end beside trunk yaw's module, soldered by copper strips to one connecting board against
-    # the chest's right wall, which also carries the cores' currents between the two power boards (Plone, 2026-12-26)
+    # the chest's right wall, which also carries the cores' currents on to the two power boards (Plone, 2026-12-26)
     S = dict(typ="CAN-L4-BM")
-    box("monitor board", T, "box", (-36.5, -62.5, 1296), (35.5, -60.9, 1336), note=A)
+    y0, y1 = -62.5, -60.9
+    for n, lo, hi in (("", (-36.5, 1296), (35.5, 1336)), (", rear corner", (-36.5, 1336), (-20, 1344.5)), (", front end", (35.5, 1284), (86.9, 1332)), (", front corner", (35.7, 1332), (48, 1344.5))):
+        box("monitor board" + n, T, "box", (lo[0], y0, lo[1]), (hi[0], y1, hi[1]), note=A)
+    # the chest string's six cores plug into it, and two M4 joints take the 52 A of the joined ones on to the power boards (Plone, 2026-12-27)
+    for n, x in CONNECTORS:
+        box("monitor board, connector " + n, T, "box", (x - 6.65, y1, 1284.05), (x + 6.65, y1 + 27.2, 1301.15), typ="LCB30")
+    for n, x in (("front", 36), ("rear", -33)):
+        box("monitor board, terminal, " + n, T, "box", (x, y1, 1334.5), (x + 10, y1 + 3.5, 1344.5), typ="74650094R")
+    for n, lo, hi in (("foot", (-33.5, -57.4, 1334.5), (-23, -55.4, 1344)), ("leg", (-33.5, -55.4, 1334.5), (-31.5, -34, 1344)),
+                      ("screw", (-31.5, -55.4, 1336), (-24.5, -52, 1343)), ("bolt", (-31.5, -43.5, 1335.5), (-28, -36.5, 1342.5))):
+        box("monitor board, rear bar, " + n, T, "box", lo, hi, note=A)       # bent copper, 10 x 2, to the bolt of the minus strap's terminal
     for i, n in enumerate(["waist minus %d" % k for k in (3, 2, 1)] + ["waist plus %d" % k for k in (3, 2, 1)] + ["behind the contactor"]):
         x = -32.5 + 10 * i
         box("monitor, " + n, T, "box", (x, -59.5, 1296), (x + 3, -37.5, 1326), **S)

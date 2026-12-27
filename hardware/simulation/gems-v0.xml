@@ -17,7 +17,7 @@
     <geom name="floor" type="plane" size="20 20 0.1" material="floor" friction="0.8 0.005 0.0001" contype="1" conaffinity="2"/>
     <body name="pelvis" pos="0 0 1.077">
       <freejoint name="root"/>
-      <inertial pos="-0.00619117 -7.46689e-05 -0.0399846" mass="10.6068" fullinertia="0.103434 0.0515082 0.100222 4.59704e-05 -0.000146505 7.2949e-05"/>
+      <inertial pos="-0.00624133 -9.61645e-05 -0.0400366" mass="10.6068" fullinertia="0.103409 0.0514166 0.100108 6.20252e-05 -0.000111295 6.88603e-05"/>
       <geom name="pelvis" pos="0 0 -0.0795" rgba="0.25 0.25 0.28 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="1" type="box" size="0.09 0.1485 0.0795"/>
       <geom name="module_trunk_roll" type="cylinder" size="0.039" fromto="0.024 0 0.015 0.089 0 0.015" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>
       <geom name="module_l_hip_roll" type="cylinder" size="0.062" fromto="-0.0615 0.087 -0.013 0.0045 0.087 -0.013" rgba="0.18 0.19 0.21 1" friction="0.8 0.005 0.0001" contype="2" conaffinity="3" group="2"/>

@@ -65,7 +65,7 @@ LIMITS = {  # deg; signs of the left side in the URDF
     "trunk_roll": (-20, 20), "trunk_pitch": (-30, 60), "trunk_yaw": (-80, 80), "neck_yaw": (-75, 75), "neck_pitch": (-40, 40),
 }
 LEAN = 45, -15              # deg: bent forward beyond the first, the trunk leans left no further than the second, or its cables meet hip roll's lock (Plone, 2026-12-26)
-ROLL = -6, 170              # deg: how far shoulder roll goes, in and out, before the arm's cables meet something; the parts alone allow 13 in on the left, 10 on the right, and 180 out (Plone, 2026-12-26)
+ROLL = -6, 170              # deg: how far shoulder roll goes, in and out, before the arm's cables meet something; the parts alone allow 8 in on the left, 10 on the right, and 180 out (Plone, 2026-12-26)
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 # link: parent, joint, a point of its axis, axis
 TREE = {
@@ -443,6 +443,7 @@ RUNS = {
 
 
 def harness():
+    import leads
     import neck
     import shoulder
     import waist
@@ -476,6 +477,8 @@ def harness():
         add(n, link, "loop" if loop else "harness", BAR, a, b, w, t, thin=thin)
     for n, link, a, b, r, moves, typ in (*waist.pieces(), *waist.cores.pieces()):
         add(n, link, "loop" if moves else "harness", "rod", a, b, r, 0.0, typ=typ)
+    for n, link, a, b, r in leads.pieces():
+        add(n, link, "harness", "rod", a, b, r, 0.0, typ="FLRY-B 2.5" if r < 2 else "", note="" if r < 2 else "assumed size")
     for n, link, a, b, r, moves, typ in (*neck.pieces(), *shoulder.pieces()):
         add(n, link, "loop" if moves else "harness", "rod", a, b, r, 0.0, typ=typ)
     for n, link, a, b, w, t, thin in (*waist.trays(), *shoulder.guides()):
@@ -578,6 +581,12 @@ def power_board():
     b("front, coil driver", (40, -14, 1316.9), (46, -8, 1318.4), typ="TPS274160B", note=A)
     b("front, always-on 3.3 V", (48, -14, 1316.4), (54, -8, 1318.4), typ="TPSM365R3", note=A)
     b("front, plugs", (56, -57, 1320), (68, -1.5, 1332), note=A)
+    # where the charging branch comes onto the board, on its underside: on top the cores of the arms' cables are in the way. Its plus goes on to the fuse
+    b("front, tongue", (38, 60, 1318.4), (62, 62.5, 1320), note=A)
+    for n, x in (("plus", 44), ("minus", 57.5)):
+        b("front, charging %s terminal" % n, (x - 3.5, 55.1, 1308), (x + 3.5, 62.1, 1318.4), note=A)
+        b("front, charging %s lug" % n, (x - 3, 55.6, 1310.4), (x + 7.5, 61.6, 1311.4), note=A)
+        b("front, charging %s lug, barrel" % n, (x + 4.5, 56.6, 1302.9), (x + 8.5, 60.6, 1310.4), note=A)
     b("front, arms' plugs", (62.5, 52, 1320), (83.6, 60, 1332), note=A)
 
 
@@ -641,16 +650,31 @@ def rack():
 
 
 def relay(name, link, at, way):
-    """Omron's G9EJ-1-E as its maker draws it: 44 along its flange, 27 across, 31 high and 11 more for the four tabs. `way` says along which axes these three lie."""
+    """Omron's G9EJ-1-E as its maker draws it: 44 along its flange, 27 across, 31 high and 11 more for the four tabs. `way` says along which axes these three lie, a capital the
+    other way along it: the three have to be right-handed, or it is drawn as its own mirror image. + is the contact's tab at 5.8, - the one at 21.2."""
     def b(n, lo, hi):
-        q = {a: (at["xyz".index(a)] + lo[i], at["xyz".index(a)] + hi[i]) for i, a in enumerate(way)}
-        box(name + n, link, "box", tuple(q[a][0] for a in "xyz"), tuple(q[a][1] for a in "xyz"), typ="G9EJ-1-E, candidate")
+        lo, hi = zip(*((s - v, s - u) if a.isupper() else (u, v) for u, v, a, s in zip(lo, hi, way, (44, 27, 42))))
+        q = {a: (at["xyz".index(a)] + lo[i], at["xyz".index(a)] + hi[i]) for i, a in enumerate(way.lower())}
+        box(name + n, link, "box", tuple(q[a][0] for a in "xyz"), tuple(q[a][1] for a in "xyz"), typ="G9EJ-1-E")
     b("", (6.5, 0, 0), (37.5, 27, 31))
     b(", flange -", (0, 9.5, 1), (6.5, 17.5, 3))
     b(", flange +", (37.5, 9.5, 1), (44, 17.5, 3))
     for v in (5.8, 21.2):
         b(", tab, contact %d" % v, (9.2, v - 3.15, 31), (10, v + 3.15, 42))
         b(", tab, coil %d" % v, (27.35, v - 0.4, 31), (33.65, v + 0.4, 42))
+
+
+def contactor():
+    """Altran's ALEV100-CN as its maker draws it: a cylinder 39.9 across and 52.5 high on a flange 53.85 wide, two M5 terminals 17.8 apart on top.
+    It lies on its side, the terminals to the front, its flange screwed to a plate that stands on the shelf."""
+    y, z, S = -3.0, 1023.2, dict(typ="ALEV100-CN")
+    cyl("contactor", "pelvis", "box", 0, 42, 94.5, 19.95, (y, z), **S)
+    for n, k in (("left", 1), ("right", -1)):
+        box("contactor, flange, " + n, "pelvis", "box", (42, min(y + 19.95 * k, y + 26.93 * k), z - 7), (49.6, max(y + 19.95 * k, y + 26.93 * k), z + 7), **S)
+    box("contactor, coil's leads", "pelvis", "box", (94.5, y - 4, z + 11), (100, y + 4, z + 19), **S)
+    for n, k in (("pack", 1), ("motors", -1)):
+        cyl("contactor, screw, " + n, "pelvis", "box", 0, 94.5, 102, 5, (y + 8.9 * k, z), note="M5 with its washers and a lug's ring under it, assumed 7.5 high")
+    box("rack, contactor's plate", "pelvis", "plate", (39, y - 25, 1003), (42, y + 25, 1041))
 
 
 def boxes():
@@ -675,15 +699,17 @@ def boxes():
         # apart, to leave the hips' cables the room between them
         box("fan, pelvis %+d" % s, V, "fan", (-116.5, min(s * 44, s * 124), 975), (-91.5, max(s * 44, s * 124), 1055), typ="fan 80 x 80 x 25")
     box("fan, computers", T, "fan", (-95, -40, 1360), (-70, 40, 1440), typ="fan 80 x 80 x 25")
-    box("contactor", V, "box", (42, -28, 1003), (100, 24.5, 1049.2), typ="ALEV100-CN")
-    relay("relay, pre-charge", V, (51, 27.5, 1017.5), "xyz")
+    contactor()
+    relay("relay, pre-charge", V, (51, 27.5, 1017.5), "XYz")
     # beside the inlet, on its way to the front power board: in the pelvis the waist would have had to carry the charging current twice
-    relay("relay, charging", T, (80, 64, 1388), "xzy")
+    relay("relay, charging", T, (80, 64, 1388), "Xzy")
     box("relay, charging, bracket", T, "plate", (86, 62, 1385), (118, 64, 1415))
     for n, x in (("-", (80, 86)), ("+", (118, 124))):
         box("relay, charging, bracket's ear " + n, T, "plate", (x[0], 62, 1395), (x[1], 64, 1407))
     box("relay, charging, bracket's foot", T, "plate", (88, 64, 1385), (118, 90, 1387))      # on the BMS; how it is held there is assumed
-    box("resistor, pre-charge", V, "box", (40, -46.5, 1003), (89, -31.5, 1031), typ="HS50 3R3")
+    box("resistor, pre-charge", V, "box", (40, -46.5, 1008), (89.1, -31.7, 1036), typ="HS50 3R3")
+    for n, x in (("rear", (28.3, 40)), ("front", (89.1, 100.8))):          # 72.5 over both ends; how high and how wide these are is assumed
+        box("resistor, pre-charge, %s end" % n, V, "box", (x[0], -41, 1019), (x[1], -37, 1025), typ="HS50 3R3")
     for i in range(2):
         box("CAN bridges, pelvis, %d" % (i + 1), V, "box", (46, -108.5, 1056.5 + 12.2 * i), (86, -44.5, 1065.69 + 12.2 * i), typ="EtherCAT to CAN")
     box("real-time PC", H, "box", (-45.8, -50.8, 1632), (55.8, 50.8, 1677.15), typ="UPN-ADLNI3-A10-1664")
@@ -697,7 +723,7 @@ def boxes():
     cyl("loudspeaker", H, "sensor", 2, 1580, 1603, 20, (80, 0), typ="CE40-4")
     box("IMU", T, "sensor", (32, -15.75, 1477), (60, 15.75, 1490), typ="MTi-630")
     cyl("stop request button", T, "sensor", 0, 52, 85.5, 11, (0, 1425), typ="82-5153.1124")
-    box("charging inlet", T, "box", (90, 94, 1296), (118.5, 112.8, 1324.5), typ="C003-B1")
+    box("charging inlet", T, "box", (90, 101.5, 1296), (118.5, 120.3, 1324.5), typ="C003-B1")       # 11 mm behind it for its wires to turn
     # on the chest string's own lead: the ring round it, the block with the electronics inward, the plug up; its width along the lead 24
     S = dict(typ="CS134200", note="LEM DHAB S/134's drawing, taken for the same part")
     tube("current sensor, ring", T, "box", 0, 62, 86, 21.75, 10.77, (-102, 1361), **S)

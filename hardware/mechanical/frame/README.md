@@ -12,10 +12,11 @@ Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plon
 | [`wires.py`](wires.py) | The harness: what its cables carry, each loop's bending radius and what stands nearest to it. Needs numpy |
 | [`waist.py`](waist.py) | The waist's ten cables in one drawn way, from the pelvis to the chest's power board: lengths, radii, and what they come nearest to in 480 postures. Needs numpy |
 | [`cores.py`](cores.py), [`waist-cores.csv`](waist-cores.csv) | Those cables' forty cores past the last clamp, to the chest's boards: where each runs, how tightly it bends, what it comes nearest to. The check needs scipy too |
+| [`leads.py`](leads.py), [`leads.csv`](leads.csv) | The charging branch's three leads in the chest and the pre-charge branch's three in the pelvis: the same. The check needs scipy too |
 | [`neck.py`](neck.py) | The neck's ten cables, from the chest to the head: the same, in 81 postures of the neck. The check needs scipy too |
 | [`shoulder.py`](shoulder.py) | The arm's three cables, from the chest to the splice in the forearm, and the two guides at the shoulder: the same, in 1,320 postures of the arm. Needs numpy |
 | [`generate_frame.py`](generate_frame.py) | Builds the list in FreeCAD, checks the solids against each other again, writes the two files below |
-| [`gems-frame.step`](gems-frame.step) | The frame in CAD, 2,743 solids, most of them cables in short straight pieces, modules as their envelopes |
+| [`gems-frame.step`](gems-frame.step) | The frame in CAD, 2,968 solids, most of them cables in short straight pieces, modules as their envelopes |
 | [`frame.csv`](frame.csv) | Where each part stands, millimetres above the floor, and its size |
 | [`render_frame.py`](render_frame.py) | The pictures, in Blender |
 
@@ -70,7 +71,7 @@ Sizes marked *assumed* in `frame.csv` have no source: the height of the OBC's ca
 
 ## The boxes at their makers' sizes
 
-![Left, the edge module in the chest from behind on the right, its lid left out: blue the air guide, yellow its foam, white the heat sink, light green the module, dark green the carrier, under them the pack; right, the rack in the pelvis from the front left: blue the rack, red the contactor, orange the pre-charge relay, grey the resistor, green the two CAN bridges](media/gems-frame-guide.webp)
+![Left, the edge module in the chest from behind on the right, its lid left out: blue the air guide, yellow its foam, white the heat sink, light green the module, dark green the carrier, under them the pack; right, the rack in the pelvis from the front left: blue the rack, red the contactor, orange the pre-charge relay, grey the resistor, bright red the three leads between them, green the two CAN bridges](media/gems-frame-guide.webp)
 
 Until 2026-12-27 several boxes stood in the frame at sizes of our own guess. Their makers' figures were looked up that day, and the parts drawn again (Plone):
 
@@ -80,12 +81,12 @@ Until 2026-12-27 several boxes stood in the frame at sizes of our own guess. The
 | Jetson T5000 | 100 × 87 × 15.3, from 6.2 over the carrier's underside | NVIDIA's data sheet and design guide, the standoff of 4.2 mm by a search excerpt |
 | Its heat sink, [ATS-NVP-3739-C1-R0](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8458/ATS-NVA-3752-C2-R0-Datasheet.pdf) | 100.8 × 87 × 20 | Its maker's table |
 | CAN bridge | 64 × 40 × 9.2 | ENCOS's manual, p. 123 |
-| Contactor | 58 × 46.2 × 52.5 | Altran's data sheet |
+| Contactor | 39.9 across and 52.5 long, 58 with its coil's leads; its flange 53.9 wide; two M5 screws 17.8 apart on its end | Altran's data sheet, rev. K, p. 5; the screws' height is assumed |
 | Relays, Omron's G9EJ-1-E | 44 × 27 × 31, and 42 with its tabs | [Its maker's data sheet](../../electrical/README.md#gems-v0s-power-2026-12-24-plan-d-14) |
 | Fuses of the branches: Littelfuse's MINI 58V in Keystone's 3568 holder, *candidates* | holder 16 × 6.7 × 7.4, fuse 10.9 × 3.8 and 8.8 above its blades | [Both makers'](../../electrical/README.md#gems-v0s-power-2026-12-24-plan-d-14) sheets; that the fuse sits down on the holder is assumed |
 | Small fuses in their holders, Littelfuse's OMNI-BLOK, a *candidate* | 10.6 × 5 × 4.2 | The same |
 | 12 V converter's output capacitor, X-CON's ULR477M1CF1A, a *candidate* | 8 across, 11.5 long | The same |
-| Pre-charge resistor | 49 × 28 × 15 | A search excerpt |
+| Pre-charge resistor | 49.1 × 28 × 14.8, and 72.5 long with its two ends | [RS](https://uk.rs-online.com/web/p/chassis-mount-resistors/0160893) and [a data sheet at Mouser](https://www.mouser.com/datasheet/2/303/HS_Datasheet3-779273.pdf), as a search excerpted them; how thick its ends are is assumed |
 | Real-time PC with its own heat sink | 101.6 × 101.6 × 45.2 | AAEON's data sheet |
 | Microphones | board 72.5 across, 3 thick; core board 70.5 × 54.2 × 12.2, which was not in the frame before | Seeed's CAD models |
 | Loudspeaker | 40 across, 23 deep, faces down | Dayton Audio's sheet |
@@ -95,17 +96,39 @@ Until 2026-12-27 several boxes stood in the frame at sizes of our own guess. The
 
 **A guide leads the air across it.** Its fins run from left to right as it lies here, which is inferred from its maker's press picture and stated nowhere: if they run the other way, the guide has to be drawn again. The air comes from the front along the left side plate, passes the fins, goes down on the right and back under the carrier to the fan, which stands lower than the fins. Round the fins about 4 cm² stay open by our own count on a grid of 1.5 mm. **The slot in the top plate through which the neck's cables pass on the right would add 6**: a brush has to close it, for which none is chosen or drawn. What this cools, and the filter it asks for, is in [electrical §6p](../../electrical/README.md#the-edge-modules-heat-sink-2026-12-27). The guide weighs about 33 g in plastic of 1.5 mm. *Assumed*: its thickness and its foam.
 
-**A rack in the pelvis** holds the contactor, the pre-charge relay, the resistor and two bridges: a shelf on the keel between the hips, with an upright on the right that carries a smaller shelf and, on the left, a tray for the relay, 12 mm above the shelf, so that two of the left leg's cables pass under it with 2.5 mm and more to spare; the shelf's rear end is cut back on both sides for the legs' cables. All of it is aluminium of 2.2 to 3 mm, about 0.11 kg by our own reckoning. A band round trunk roll's module was tried first and touched the waist's cables. The relays chosen before, Littelfuse's DCNHF20, are about 78 × 50 mm and 37 to 48 high, and a search over all the room the joints leave free found no place for two. *Assumed*: the plates' thickness; the screws are not drawn.
+**A rack in the pelvis** holds the contactor, the pre-charge relay, the resistor and two bridges: a shelf on the keel between the hips, with a plate on end to which the contactor is bolted, lying, its two screws to the front, since on end it finds no room under trunk roll's module; with an upright on the right that carries a smaller shelf and, on the left, a tray for the relay, 12 mm above the shelf, so that two of the left leg's cables pass under it with 2.5 mm and more to spare; the shelf's rear end is cut back on both sides for the legs' cables. All of it is aluminium of 2.2 to 3 mm, about 0.13 kg by our own reckoning. A band round trunk roll's module was tried first and touched the waist's cables. The relays chosen before, Littelfuse's DCNHF20, are about 78 × 50 mm and 37 to 48 high, and a search over all the room the joints leave free found no place for two. *Assumed*: the plates' thickness; the screws are not drawn.
 
-![Left, the chest's left side from the front, the pack left out: green the BMS, orange the charging relay on it, blue its bracket, red the charging inlet, black the left arm's cables; right, the front power board from above: orange the eight blade fuses, violet the small ones](media/gems-frame-charge.webp)
+![Left, the chest's left side from the front, the pack left out: green the BMS, orange the charging relay on it, blue its bracket, red the charging inlet and the leads to plus, black the one to minus and, thicker, the left arm's cables; right, the front power board from above: orange the eight blade fuses, violet the small ones](media/gems-frame-charge.webp)
 
-**The charging relay stands in the chest** since the same day (Plone), lying on the BMS on the left, 7 cm above the charging inlet. This page had it in the pelvis, which could not have been wired: the inlet is in the chest, and none of [the waist's ten cables](#the-waists-cables) has a core for the charging current. Both relays had also been drawn without their four tabs, 11 mm, so the charging relay's would have run into the shelf above it. Its bracket, about 10 g of aluminium, stands up to 14 mm before what stood there, 1.41 m up and on the left only; how it is held on the BMS is *assumed*. A way of 4 mm for each of its three leads was found by a search on a grid of 2 mm, 8 to 15 cm long: they are not drawn.
+**The charging relay stands in the chest** since the same day (Plone), lying on the BMS on the left, 6 cm above the charging inlet. This page had it in the pelvis, which could not have been wired: the inlet is in the chest, and none of [the waist's ten cables](#the-waists-cables) has a core for the charging current. Both relays had also been drawn without their four tabs, 11 mm, so the charging relay's would have run into the shelf above it. Its bracket, about 10 g of aluminium, stands up to 14 mm before what stood there, 1.41 m up and on the left only; how it is held on the BMS is *assumed*.
+
+![The charging branch from the front and below, the BMS left out: orange the charging relay, blue its bracket, red the charging inlet, red and black its three leads, green the front power board with the two terminals on its underside, thick and black the arms' cables](media/gems-frame-leads.webp)
+
+**Six leads join them** (Plone, 2026-12-27; [`leads.py`](leads.py)), one core of 2.5 mm² each, 3.0 mm across, the kind Rosenberger puts on the inlet, 0.61 m and 16 g in all:
+
+| Lead | Length, mm | Tightest bend, diameters | Nearest |
+|---|---|---|---|
+| Charging, inlet to the relay | 75 | 2.2 | 0.8 mm, the BMS |
+| Charging, relay to the front power board, plus | 223 | 2.2 | 0.5 mm, the arms' plugs |
+| Charging, inlet to the front power board, minus | 135 | 2.1 | 0.2 mm, the BMS |
+| Pre-charge, contactor to the relay | 72 | 2.3 | 4.8 mm |
+| Pre-charge, relay to the resistor | 92 | 3.0 | 0.9 mm, the rack |
+| Pre-charge, resistor to the contactor | 11 | straight | 2.0 mm |
+
+- [Rosenberger's sheet](https://products.rosenberger.com/_ocassets/db/C003-B1-XXX-Y_DB.pdf) lets a single wire bend to twice its diameter, measured here to the inner side. What stands near is fixed as they are, and no joint sweeps through them.
+- **The charging branch's two terminals are under the front power board**, at its left end. On top the cores of the arms' four power cables come down to their plugs. A first way crossed just there; since these cores are not drawn, only [the arms' own check](#the-arms-cables) showed it. `leads.py` now keeps the way of those cores free. The plus goes on in copper to its fuse of 20 A in the row; that copper is not drawn.
+- **What it asked of the body**: the inlet stands 7.5 mm further out, to 120 mm from the middle, for behind it only 3.5 mm were left, and a wire needs 11 to turn. The left arm's parts alone now reach 8° inward, 13 before; the arm's cables stop it at 6 all the same.
+- **When it is put together** the two leads are screwed to the board before the board goes in.
+
+**What this page had wrong until then** (found 2026-12-27): the contactor was a box of 58 × 46.2 × 52.5 mm, its drawing misread, where 46.2 is the distance between its two mounting holes and the other two are both heights; the charging relay was drawn as its own mirror image; and the cables of the waist and the legs are said to start at the contactor, while **nothing in the pelvis joins them to it yet**. That takes bars for the pack's plus, the motors' plus and the common minus, and a way from each cable to them. Before the contactor there is room for bars 10 mm thick that no joint sweeps, 104 to 126 mm ahead of the hips' axis, but that is outside the drawn outline there.
+
+*Assumed*: the sizes of the receptacles' and lugs' barrels, the receptacles after [a seller's page](https://www.steckerladen.de/Terminals-and-Splices/Terminals-uninsulated/AMP-FASTON/Disconnects-6-3mm/Female-Flag-Receptacles-Type-A-6-3x0-8mm-1-5-2-5mm-tinned::7468.html), as a search excerpted it; the terminals' outline; where the wires leave the inlet's back, and that they may bend right at it. Left out: the leads' stiffness.
 
 **The branches' fuses** stand in a row on the front power board, eight blade fuses for what hangs on the pack and for the edge module and ten small ones for the other branches of 12 and 24 V, three of these under the board, where they can be changed only with the board out. The box that stood there before held twelve holders of the size at the most. The 12 V converter's output capacitor stands 29 mm from its pins, 46 before; its maker wants it close.
 
 **The microphones' flat cable** goes from the core board under the head's floor up through a slot in it, 2.5 × 16 mm, between the real-time PC and the depth camera, round the front of the router and onto the disc: about 164 mm of its 200. The router stands 5.5 mm higher for the real-time PC.
 
-**What is left**: of the plugs at the carrier's front only the outermost has room past the stop request button, 7 mm from it; the bridges' plugs, the power cables between the parts on the rack and the charging relay's leads are not drawn; the real-time PC and the router, in the head, have no way for their air drawn.
+**What is left**: of the plugs at the carrier's front only the outermost has room past the stop request button, 7 mm from it; the bridges' plugs, the wires of the relays' and the contactor's coils and the inlet's four signal wires are not drawn; nothing joins the cables in the pelvis to the contactor; the real-time PC and the router, in the head, have no way for their air drawn.
 
 ## The parts placed last
 
@@ -128,7 +151,7 @@ Placed on 2026-12-25 at Plone's word, so that the shell is drawn round everythin
 | Part | Where | Its size |
 |---|---|---|
 | Stop request button | On the breastbone, 1.425 m up, flush | EAO's drawing |
-| Charging inlet | On the chest's left side, low, 1.31 m up, before the arm: free whether the body sits or lies on its back | Rosenberger's drawing, 28.5 mm square, 18.8 deep |
+| Charging inlet | On the chest's left side, low, 1.31 m up, before the arm: free whether the body sits or lies on its back | Rosenberger's drawing, 28.5 mm square, 18.8 deep; 11 mm behind it for its wires to turn |
 | Inertial unit | On the chest's top plate, before the neck | Xsens' |
 | Force sensor of the foot, and its board | The sensor between two plates, 30 mm before the ankle, so that all the foot carries goes through it; the board in the heel. Before, a layer 4.5 mm thick stood for both | Sunrise Instruments' |
 | Current sensor of the BMS | In the chest, on the right, behind the BMS and over the pack at that side, 1.361 m up: round the lead of the chest's own string, which passes it from front to back (Plone, 2026-12-26); in the pelvis before, where it would have [counted wrong](../../electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25). 1.8 to 2 mm are left round it | LEM's drawing of the [DHAB S/134](https://www.lem.com/sites/default/files/products_datasheets/dhab_s_134.pdf), 62 × 53.5 × 24 mm without its plug: that it is the part the BMS's maker sells as CS134200 is inferred from the number and the two ranges, not stated. |
@@ -173,7 +196,7 @@ The cables are chosen by what they carry ([electrical §6q](../../electrical/REA
 | Wrist pitch, on the module's rear face | 79 | 26 of 25 | 25 of 25 | 0.8 |
 | Wrist roll, behind the hand | 130 | 32 of 21 | 22 of 21 | 2.1 |
 
-- **The leg's cables pass behind the hip** (Plone, 2026-12-26), from the contactor to the thigh in one drawn way. In the pelvis the four run two over two, tied, about 15 mm square, to the rear, and spread and bend down there between the two fans, which stand 42 mm further out for it. Behind the hip they lie flat in hip roll's loop, go round the rear corner of the hip roll link under its rod, and on into hip pitch's loop on the outer side and, almost straight, hip yaw's below it. In front there was no way: the raised thigh sweeps all that lies more than 99 mm before the joint. On the right the first 14 mm, past the pre-charge resistor to the contactor, are not drawn.
+- **The leg's cables pass behind the hip** (Plone, 2026-12-26), from the contactor to the thigh in one drawn way. In the pelvis the four run two over two, tied, about 15 mm square, to the rear, and spread and bend down there between the two fans, which stand 42 mm further out for it. Behind the hip they lie flat in hip roll's loop, go round the rear corner of the hip roll link under its rod, and on into hip pitch's loop on the outer side and, almost straight, hip yaw's below it. In front there was no way: the raised thigh sweeps all that lies more than 99 mm before the joint. On the right the first 14 mm, past the pre-charge resistor to the contactor, are not drawn, and on either side [what joins them to it](#the-boxes-at-their-makers-sizes) is not.
 - **They are tried with the hip's three joints turned at once**, 324 postures, of which 306 are clear of the body itself: nothing meets the cables, and the least room is 1.7 mm, to hip roll's rod. **Hip pitch keeps its radius over all its travel**, a deep squat among it; the loop before kept it only to 85° of flexion.
 - **Hip yaw's loop keeps to the thigh's outer side** (Plone, 2026-12-26). As first drawn the same day it hung behind the thigh, 90 mm from the hip's axis, and a seated body would have rested on it. Now it is 57 mm from the axis with the thigh level and the foot straight ahead, and [the seat's pads](#the-seat) touch first. The thigh's top is slimmer for it.
 - **Several loops pass a part at less than a millimetre.** That is clear on paper and too little for a real one, whose cables sag and are not all alike.
@@ -220,7 +243,7 @@ Tried over 15 million postures, 12,600 of each arm with 595 of the trunk, in ste
 
 **At the board the cables part** (Plone, 2026-12-27; [`cores.py`](cores.py)). Past the last clamp all forty cores are drawn:
 
-![The forty cores in the chest from the front left, the pack, the battery management and the boxes before it left out: they fan out over the violet clamp, red the power cores, six of them to the three connectors on the left and six to the terminals on the right; yellow 24 and 5 V, green CAN and blue EtherCAT rise through the notch and turn over into their plugs](media/gems-frame-cores.webp)
+![The forty cores in the chest from the front left, the pack, the battery management and the boxes before it left out: they fan out over the violet clamp, red the power cores, six of them to the three connectors on the left and six to the terminals on the right; yellow 24 and 5 V, green CAN and blue EtherCAT rise through the notch and turn over into their plugs; black on the right the charging branch's leads](media/gems-frame-cores.webp)
 
 - **The chest string's six**, one plus and one minus from each power cable, plug straight into the monitors' board, by three of Amass's LCB30, one to a cable: two poles, shaped so that they go in one way only, held by a latch. They no longer cross the front power board. Until then they were to end on it, and beside the cut for their lugs its copper was 7.5 mm wide: by our own estimate, at 26 A a core for 30 s with one cable lost and air of 50 °C, it would have warmed by 24 to 35 K with terminals soldered on its face and by 47 to 69 with pins through the board. What is left there, the motors' cores, warms it by 4 to 6.
 - **The motors' six** go to M3 screw terminals on top of the front power board, through angled lugs that come up through a cut of 12 × 23.5 mm.
@@ -281,7 +304,7 @@ Tried over 15 million postures, 12,600 of each arm with 595 of the trunk, in ste
 
 **What it asked of the body** (Plone, the same day):
 
-- **Shoulder roll goes from 6° inward to 170° outward.** Further in, the forearm's cables meet the router with the arm overhead, or the right elbow's loop the waist's cables with the arm drawn back; further out, shoulder yaw's loop meets the guide. The parts alone allow 13° in on the left, 10 on the right, and 180 out. It is a [limitation of the body](../../../spec/02-structure-and-motion.md#26-actuation-and-manipulation), narrower than the travel the joint is declared with.
+- **Shoulder roll goes from 6° inward to 170° outward.** Further in, the forearm's cables meet the router with the arm overhead, or the right elbow's loop the waist's cables with the arm drawn back; further out, shoulder yaw's loop meets the guide. The parts alone allow 8° in on the left, 10 on the right, and 180 out. It is a [limitation of the body](../../../spec/02-structure-and-motion.md#26-actuation-and-manipulation), narrower than the travel the joint is declared with.
 - **The upper arm is thicker below the shoulder and thinner above the elbow.** With a cover of 5 mm it measures 31.3 cm round at 1.325 m up, where it was 26.1, and 22.2 at 1.25, where it was 25.6. **Plone accepted that.** The shoulders stay 412 mm across.
 - **The chest's upper front stands further out**, up to 1.28 times the drawn depth at 1.42 m, 1.14 before, where the CAN cables go over the BMS; it stays inside the straight line from the chest's front to the antennas.
 
@@ -337,7 +360,7 @@ One joint at a time, the others out of its way, in steps of 5°, everything in t
 
 | Joint | Declared | Clear | What stops it |
 |---|---|---|---|
-| Shoulder roll, inward, with the arm raised 60° forward | −40° | left −13°, right −10° by steps of 1° | on the left the charging inlet; on the right the BMS's current sensor, −13° before it stood there. [The arm's cables](#the-arms-cables) allow −6° at every posture, and 170° outward of the 180 declared (Plone, 2026-12-26) |
+| Shoulder roll, inward, with the arm raised 60° forward | −40° | left −8°, right −10° by steps of 1° | on the left the charging inlet, −13° before it moved out for its wires on 2026-12-27; on the right the BMS's current sensor, −13° before it stood there. [The arm's cables](#the-arms-cables) allow −6° at every posture, and 170° outward of the 180 declared (Plone, 2026-12-26) |
 
 **Trunk roll is declared ±20°** since 2026-12-25 (Plone), 30 and at most 45 before. The frame is clear to 25° one way and 20 the other, where the trunk pitch module and its lock meet the hip roll modules; 30 would take 5 mm more room one way and 10 the other. In [simulation](../../simulation/README.md) catching a push from the side takes 12° of it and a bag in one hand 10°.
 
@@ -423,7 +446,7 @@ H1's sole touches the floor from 53 mm behind the ankle, 23%, its heel being rou
 - [The arm's cables](#the-arms-cables): two lines of CAN in one unscreened cable, the hand sharing the wrist's, the clamps and plugs, twist and wear, the guides' material and strength; and the rows between two loops that are not drawn.
 - [The neck's cables](#the-necks-cables): what lies beyond their clamps, twist and wear, the top plate with its slots, the thin cables' impedance.
 - Whether the current sensor is the part whose drawing was taken; the sizes assumed for [the links between the pack's boxes and the fuses' carriers](#the-parts-placed-last); what the cells' terminals and their bars really take of the room kept for them; what a fall does to the two bolted joints between the monitors' board and the power board's halves; that board's plugs, copper and filter chokes, and its eighteen branches, a count of our own, fourteen until 2026-12-27; the film behind the monitors' board and the one between them and the 12 V converter's pins, 0.5 mm away, and the wire that brings CAN and 5 V to the monitors' plugs.
-- [The waist's cables](#the-waists-cables): the grade of the trays' steel walls, the cables' wear on the trays, the screws; the terminals' and plugs' makers' drawings; whether forty real cores lie in the room drawn for them; the thin EtherCAT cable's impedance; [the arms' reach to them](#the-waists-cables), a limitation of the body as it stands; the way from the contactor up to trunk roll's loop; the chest's floor in a fall, now that it has a slot.
+- [The waist's cables](#the-waists-cables): the grade of the trays' steel walls, the cables' wear on the trays, the screws; the terminals' and plugs' makers' drawings; whether forty real cores lie in the room drawn for them; the thin EtherCAT cable's impedance; [the arms' reach to them](#the-waists-cables), a limitation of the body as it stands; the bars in the pelvis that join them and the legs' cables to the contactor, and the way from these up to trunk roll's loop; the chest's floor in a fall, now that it has a slot.
 - **The chest's fuse in a fall, and the hole beside it, by hand formulas** (2026-12-26). The side plate at the lead's hole sees 135 MPa of the 276 of 6061-T6, 2.05 times where 2.0 is wanted, with the shoulder pitch module pushing it with 6.76 kN and 300 Nm at once; ENCOS prints these for like modules and none for this one (`--loads`). In a limp fall the trunk strikes at 4.9 m/s; stopped in 8 mm, which is assumed, that is 150 g, and the 60 g of fuse, lug and lead's end pull with 89 N: 40 MPa in the carrier, where a laminate of glass and epoxy, G10/FR4, [bears 310 across its length](https://indico.cern.ch/event/568427/contributions/2336556/attachments/1366767/2070787/8667K43_Properties_4.pdf). Whether the fuse itself bears 150 g its maker does not say in what was read.
 - The seat: how hard the body may sit down, the air of the pelvis' fans while it leans back or lies, what glues the foam, and the cover over the pads, which is the shell's.
 - Not placed: the slots and their filters, which are the shell's.

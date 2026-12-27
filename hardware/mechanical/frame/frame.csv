@@ -337,32 +337,47 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "power board, front, coil driver",middle,torso,box,"TPS274160B",43.0,-11.0,1317.7,6.0 x 6.0 x 1.5
 "power board, front, always-on 3.3 V",middle,torso,box,"TPSM365R3",51.0,-11.0,1317.4,6.0 x 6.0 x 2.0
 "power board, front, plugs",middle,torso,box,"assumed size",62.0,-29.2,1326.0,12.0 x 55.5 x 12.0
+"power board, front, tongue",middle,torso,box,"assumed size",50.0,61.2,1319.2,24.0 x 2.5 x 1.6
+"power board, front, charging plus terminal",middle,torso,box,"assumed size",44.0,58.6,1313.2,7.0 x 7.0 x 10.4
+"power board, front, charging plus lug",middle,torso,box,"assumed size",46.2,58.6,1310.9,10.5 x 6.0 x 1.0
+"power board, front, charging plus lug, barrel",middle,torso,box,"assumed size",50.5,58.6,1306.7,4.0 x 4.0 x 7.5
+"power board, front, charging minus terminal",middle,torso,box,"assumed size",57.5,58.6,1313.2,7.0 x 7.0 x 10.4
+"power board, front, charging minus lug",middle,torso,box,"assumed size",59.8,58.6,1310.9,10.5 x 6.0 x 1.0
+"power board, front, charging minus lug, barrel",middle,torso,box,"assumed size",64.0,58.6,1306.7,4.0 x 4.0 x 7.5
 "power board, front, arms' plugs",middle,torso,box,"assumed size",73.0,56.0,1326.0,21.1 x 8.0 x 12.0
 "fan, upper back +1",middle,torso,fan,"fan 80 x 80 x 25",-87.5,42.0,1316.0,25.0 x 80.0 x 80.0
 "fan, pelvis +1",middle,pelvis,fan,"fan 80 x 80 x 25",-104.0,84.0,1015.0,25.0 x 80.0 x 80.0
 "fan, upper back -1",middle,torso,fan,"fan 80 x 80 x 25",-87.5,-42.0,1316.0,25.0 x 80.0 x 80.0
 "fan, pelvis -1",middle,pelvis,fan,"fan 80 x 80 x 25",-104.0,-84.0,1015.0,25.0 x 80.0 x 80.0
 "fan, computers",middle,torso,fan,"fan 80 x 80 x 25",-82.5,0.0,1400.0,25.0 x 80.0 x 80.0
-"contactor",middle,pelvis,box,"ALEV100-CN",71.0,-1.8,1026.1,58.0 x 52.5 x 46.2
-"relay, pre-charge",middle,pelvis,box,"G9EJ-1-E, candidate",73.0,41.0,1033.0,31.0 x 27.0 x 31.0
-"relay, pre-charge, flange -",middle,pelvis,box,"G9EJ-1-E, candidate",54.2,41.0,1019.5,6.5 x 8.0 x 2.0
-"relay, pre-charge, flange +",middle,pelvis,box,"G9EJ-1-E, candidate",91.8,41.0,1019.5,6.5 x 8.0 x 2.0
-"relay, pre-charge, tab, contact 5",middle,pelvis,box,"G9EJ-1-E, candidate",60.6,33.3,1054.0,0.8 x 6.3 x 11.0
-"relay, pre-charge, tab, coil 5",middle,pelvis,box,"G9EJ-1-E, candidate",81.5,33.3,1054.0,6.3 x 0.8 x 11.0
-"relay, pre-charge, tab, contact 21",middle,pelvis,box,"G9EJ-1-E, candidate",60.6,48.7,1054.0,0.8 x 6.3 x 11.0
-"relay, pre-charge, tab, coil 21",middle,pelvis,box,"G9EJ-1-E, candidate",81.5,48.7,1054.0,6.3 x 0.8 x 11.0
-"relay, charging",middle,torso,box,"G9EJ-1-E, candidate",102.0,79.5,1401.5,31.0 x 31.0 x 27.0
-"relay, charging, flange -",middle,torso,box,"G9EJ-1-E, candidate",83.2,66.0,1401.5,6.5 x 2.0 x 8.0
-"relay, charging, flange +",middle,torso,box,"G9EJ-1-E, candidate",120.8,66.0,1401.5,6.5 x 2.0 x 8.0
-"relay, charging, tab, contact 5",middle,torso,box,"G9EJ-1-E, candidate",89.6,100.5,1393.8,0.8 x 11.0 x 6.3
-"relay, charging, tab, coil 5",middle,torso,box,"G9EJ-1-E, candidate",110.5,100.5,1393.8,6.3 x 11.0 x 0.8
-"relay, charging, tab, contact 21",middle,torso,box,"G9EJ-1-E, candidate",89.6,100.5,1409.2,0.8 x 11.0 x 6.3
-"relay, charging, tab, coil 21",middle,torso,box,"G9EJ-1-E, candidate",110.5,100.5,1409.2,6.3 x 11.0 x 0.8
+"contactor",middle,pelvis,box,"ALEV100-CN",68.2,-3.0,1023.2,39.9 dia x 52.5
+"contactor, flange, left",middle,pelvis,box,"ALEV100-CN",45.8,20.4,1023.2,7.6 x 7.0 x 14.0
+"contactor, flange, right",middle,pelvis,box,"ALEV100-CN",45.8,-26.4,1023.2,7.6 x 7.0 x 14.0
+"contactor, coil's leads",middle,pelvis,box,"ALEV100-CN",97.2,-3.0,1038.2,5.5 x 8.0 x 8.0
+"contactor, screw, pack",middle,pelvis,box,"M5 with its washers and a lug's ring under it, assumed 7.5 high",98.2,5.9,1023.2,10.0 dia x 7.5
+"contactor, screw, motors",middle,pelvis,box,"M5 with its washers and a lug's ring under it, assumed 7.5 high",98.2,-11.9,1023.2,10.0 dia x 7.5
+"rack, contactor's plate",middle,pelvis,plate,"",40.5,-3.0,1022.0,3.0 x 50.0 x 38.0
+"relay, pre-charge",middle,pelvis,box,"G9EJ-1-E",73.0,41.0,1033.0,31.0 x 27.0 x 31.0
+"relay, pre-charge, flange -",middle,pelvis,box,"G9EJ-1-E",91.8,41.0,1019.5,6.5 x 8.0 x 2.0
+"relay, pre-charge, flange +",middle,pelvis,box,"G9EJ-1-E",54.2,41.0,1019.5,6.5 x 8.0 x 2.0
+"relay, pre-charge, tab, contact 5",middle,pelvis,box,"G9EJ-1-E",85.4,48.7,1054.0,0.8 x 6.3 x 11.0
+"relay, pre-charge, tab, coil 5",middle,pelvis,box,"G9EJ-1-E",64.5,48.7,1054.0,6.3 x 0.8 x 11.0
+"relay, pre-charge, tab, contact 21",middle,pelvis,box,"G9EJ-1-E",85.4,33.3,1054.0,0.8 x 6.3 x 11.0
+"relay, pre-charge, tab, coil 21",middle,pelvis,box,"G9EJ-1-E",64.5,33.3,1054.0,6.3 x 0.8 x 11.0
+"relay, charging",middle,torso,box,"G9EJ-1-E",102.0,79.5,1401.5,31.0 x 31.0 x 27.0
+"relay, charging, flange -",middle,torso,box,"G9EJ-1-E",120.8,66.0,1401.5,6.5 x 2.0 x 8.0
+"relay, charging, flange +",middle,torso,box,"G9EJ-1-E",83.2,66.0,1401.5,6.5 x 2.0 x 8.0
+"relay, charging, tab, contact 5",middle,torso,box,"G9EJ-1-E",114.4,100.5,1393.8,0.8 x 11.0 x 6.3
+"relay, charging, tab, coil 5",middle,torso,box,"G9EJ-1-E",93.5,100.5,1393.8,6.3 x 11.0 x 0.8
+"relay, charging, tab, contact 21",middle,torso,box,"G9EJ-1-E",114.4,100.5,1409.2,0.8 x 11.0 x 6.3
+"relay, charging, tab, coil 21",middle,torso,box,"G9EJ-1-E",93.5,100.5,1409.2,6.3 x 11.0 x 0.8
 "relay, charging, bracket",middle,torso,plate,"",102.0,63.0,1400.0,32.0 x 2.0 x 30.0
 "relay, charging, bracket's ear -",middle,torso,plate,"",83.0,63.0,1401.0,6.0 x 2.0 x 12.0
 "relay, charging, bracket's ear +",middle,torso,plate,"",121.0,63.0,1401.0,6.0 x 2.0 x 12.0
 "relay, charging, bracket's foot",middle,torso,plate,"",103.0,77.0,1386.0,30.0 x 26.0 x 2.0
-"resistor, pre-charge",middle,pelvis,box,"HS50 3R3",64.5,-39.0,1017.0,49.0 x 15.0 x 28.0
+"resistor, pre-charge",middle,pelvis,box,"HS50 3R3",64.5,-39.1,1022.0,49.1 x 14.8 x 28.0
+"resistor, pre-charge, rear end",middle,pelvis,box,"HS50 3R3",34.1,-39.0,1022.0,11.7 x 4.0 x 6.0
+"resistor, pre-charge, front end",middle,pelvis,box,"HS50 3R3",94.9,-39.0,1022.0,11.7 x 4.0 x 6.0
 "CAN bridges, pelvis, 1",middle,pelvis,box,"EtherCAT to CAN",66.0,-76.5,1061.1,40.0 x 64.0 x 9.2
 "CAN bridges, pelvis, 2",middle,pelvis,box,"EtherCAT to CAN",66.0,-76.5,1073.3,40.0 x 64.0 x 9.2
 "real-time PC",middle,head,box,"UPN-ADLNI3-A10-1664",5.0,0.0,1654.6,101.6 x 101.6 x 45.2
@@ -375,7 +390,7 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "loudspeaker",middle,head,sensor,"CE40-4",80.0,0.0,1591.5,40.0 dia x 23.0
 "IMU",middle,torso,sensor,"MTi-630",46.0,0.0,1483.5,28.0 x 31.5 x 13.0
 "stop request button",middle,torso,sensor,"82-5153.1124",68.8,0.0,1425.0,22.0 dia x 33.5
-"charging inlet",middle,torso,box,"C003-B1",104.2,103.4,1310.2,28.5 x 18.8 x 28.5
+"charging inlet",middle,torso,box,"C003-B1",104.2,110.9,1310.2,28.5 x 18.8 x 28.5
 "current sensor, ring",middle,torso,box,"CS134200",74.0,-102.0,1361.0,43.5 dia x 24.0
 "current sensor, block",middle,torso,box,"CS134200",74.0,-72.4,1365.9,24.0 x 21.2 x 43.8
 "current sensor, plug",middle,torso,box,"CS134200",74.0,-79.2,1397.8,16.0 x 16.5 x 20.0
@@ -1535,6 +1550,216 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "harness, waist, cable 6's core to plug EtherCAT 2b, 11",middle,torso,harness,"RM205-SBX-AWG28-2P",76.1,-29.3,1349.6,1.1 dia x 4.5
 "harness, waist, cable 6's core to plug EtherCAT 2b, 12",middle,torso,harness,"RM205-SBX-AWG28-2P",74.7,-32.1,1346.6,1.1 dia x 4.5
 "harness, waist, cable 6's core to plug EtherCAT 2b, 13",middle,torso,harness,"RM205-SBX-AWG28-2P",74.2,-33.4,1342.4,1.1 dia x 4.7
+"harness, lead, charging, inlet to the relay, 1",middle,torso,harness,"FLRY-B 2.5",104.3,100.0,1316.2,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 2",middle,torso,harness,"FLRY-B 2.5",104.5,97.3,1317.2,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 3",middle,torso,harness,"FLRY-B 2.5",104.8,95.1,1319.1,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 4",middle,torso,harness,"FLRY-B 2.5",105.2,93.6,1321.6,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 5",middle,torso,harness,"FLRY-B 2.5",105.7,92.9,1324.4,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 6",middle,torso,harness,"FLRY-B 2.5",106.1,93.2,1327.3,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 7",middle,torso,harness,"FLRY-B 2.5",106.6,94.2,1330.1,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 8",middle,torso,harness,"FLRY-B 2.5",107.0,95.5,1332.7,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 9",middle,torso,harness,"FLRY-B 2.5",107.5,96.8,1335.3,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 10",middle,torso,harness,"FLRY-B 2.5",107.9,98.0,1338.0,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 11",middle,torso,harness,"FLRY-B 2.5",108.4,98.8,1340.9,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 12",middle,torso,harness,"FLRY-B 2.5",108.9,99.1,1343.8,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 13",middle,torso,harness,"FLRY-B 2.5",109.3,99.0,1346.7,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 14",middle,torso,harness,"FLRY-B 2.5",109.8,98.8,1349.6,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 15",middle,torso,harness,"FLRY-B 2.5",110.3,98.6,1352.6,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 16",middle,torso,harness,"FLRY-B 2.5",110.8,98.5,1355.5,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 17",middle,torso,harness,"FLRY-B 2.5",111.3,98.7,1358.5,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 18",middle,torso,harness,"FLRY-B 2.5",111.7,99.0,1361.4,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 19",middle,torso,harness,"FLRY-B 2.5",112.2,99.4,1364.3,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 20",middle,torso,harness,"FLRY-B 2.5",112.7,99.8,1367.2,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 21",middle,torso,harness,"FLRY-B 2.5",113.1,100.1,1370.2,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 22",middle,torso,harness,"FLRY-B 2.5",113.5,100.4,1373.1,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 23",middle,torso,harness,"FLRY-B 2.5",113.9,100.5,1376.1,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 24",middle,torso,harness,"FLRY-B 2.5",114.2,100.6,1379.0,3.0 dia x 3.0
+"harness, lead, charging, inlet to the relay, 25",middle,torso,harness,"FLRY-B 2.5",114.4,100.7,1382.0,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 1",middle,torso,harness,"FLRY-B 2.5",114.2,100.7,1420.8,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 2",middle,torso,harness,"FLRY-B 2.5",113.2,100.5,1423.5,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 3",middle,torso,harness,"FLRY-B 2.5",111.4,100.3,1425.8,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 4",middle,torso,harness,"FLRY-B 2.5",108.9,99.9,1427.3,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 5",middle,torso,harness,"FLRY-B 2.5",106.1,99.5,1428.0,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 6",middle,torso,harness,"FLRY-B 2.5",103.2,99.0,1427.6,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 7",middle,torso,harness,"FLRY-B 2.5",100.6,98.6,1426.3,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 8",middle,torso,harness,"FLRY-B 2.5",98.5,98.3,1424.3,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 9",middle,torso,harness,"FLRY-B 2.5",97.3,98.1,1421.6,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 10",middle,torso,harness,"FLRY-B 2.5",96.9,98.0,1418.7,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 11",middle,torso,harness,"FLRY-B 2.5",97.2,98.1,1415.7,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 12",middle,torso,harness,"FLRY-B 2.5",97.9,98.2,1412.8,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 13",middle,torso,harness,"FLRY-B 2.5",98.9,98.3,1410.0,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 14",middle,torso,harness,"FLRY-B 2.5",100.2,98.5,1407.3,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 15",middle,torso,harness,"FLRY-B 2.5",101.5,98.8,1404.7,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 16",middle,torso,harness,"FLRY-B 2.5",102.8,99.0,1402.0,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 17",middle,torso,harness,"FLRY-B 2.5",103.7,99.2,1399.2,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 18",middle,torso,harness,"FLRY-B 2.5",104.0,99.3,1396.2,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 19",middle,torso,harness,"FLRY-B 2.5",103.5,99.4,1393.3,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 20",middle,torso,harness,"FLRY-B 2.5",102.5,99.5,1390.5,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 21",middle,torso,harness,"FLRY-B 2.5",100.9,99.7,1388.1,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 22",middle,torso,harness,"FLRY-B 2.5",98.6,100.0,1386.2,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 23",middle,torso,harness,"FLRY-B 2.5",96.0,100.3,1384.9,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 24",middle,torso,harness,"FLRY-B 2.5",93.1,100.6,1384.1,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 25",middle,torso,harness,"FLRY-B 2.5",90.2,100.8,1383.3,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 26",middle,torso,harness,"FLRY-B 2.5",87.5,100.7,1382.1,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 27",middle,torso,harness,"FLRY-B 2.5",85.2,100.3,1380.3,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 28",middle,torso,harness,"FLRY-B 2.5",83.2,99.6,1378.2,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 29",middle,torso,harness,"FLRY-B 2.5",81.8,98.5,1375.8,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 30",middle,torso,harness,"FLRY-B 2.5",81.1,97.0,1373.4,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 31",middle,torso,harness,"FLRY-B 2.5",81.1,95.1,1371.1,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 32",middle,torso,harness,"FLRY-B 2.5",81.7,93.0,1369.1,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 33",middle,torso,harness,"FLRY-B 2.5",82.6,90.8,1367.3,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 34",middle,torso,harness,"FLRY-B 2.5",83.6,88.6,1365.6,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 35",middle,torso,harness,"FLRY-B 2.5",84.4,86.4,1363.8,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 36",middle,torso,harness,"FLRY-B 2.5",85.0,84.2,1361.8,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 37",middle,torso,harness,"FLRY-B 2.5",85.0,82.3,1359.6,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 38",middle,torso,harness,"FLRY-B 2.5",84.4,80.7,1357.1,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 39",middle,torso,harness,"FLRY-B 2.5",83.2,79.7,1354.7,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 40",middle,torso,harness,"FLRY-B 2.5",81.7,78.9,1352.2,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 41",middle,torso,harness,"FLRY-B 2.5",80.0,78.2,1349.8,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 42",middle,torso,harness,"FLRY-B 2.5",78.7,77.1,1347.4,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 43",middle,torso,harness,"FLRY-B 2.5",77.8,75.5,1345.1,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 44",middle,torso,harness,"FLRY-B 2.5",77.5,73.4,1343.0,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 45",middle,torso,harness,"FLRY-B 2.5",77.6,71.3,1340.9,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 46",middle,torso,harness,"FLRY-B 2.5",77.8,69.2,1338.8,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 47",middle,torso,harness,"FLRY-B 2.5",78.0,67.2,1336.5,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 48",middle,torso,harness,"FLRY-B 2.5",78.2,65.4,1334.1,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 49",middle,torso,harness,"FLRY-B 2.5",78.2,63.9,1331.6,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 50",middle,torso,harness,"FLRY-B 2.5",78.0,62.7,1328.9,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 51",middle,torso,harness,"FLRY-B 2.5",77.4,62.1,1326.0,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 52",middle,torso,harness,"FLRY-B 2.5",76.4,62.3,1323.3,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 53",middle,torso,harness,"FLRY-B 2.5",75.1,63.1,1320.7,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 54",middle,torso,harness,"FLRY-B 2.5",73.8,64.0,1318.2,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 55",middle,torso,harness,"FLRY-B 2.5",72.6,64.9,1315.6,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 56",middle,torso,harness,"FLRY-B 2.5",71.6,65.5,1312.8,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 57",middle,torso,harness,"FLRY-B 2.5",71.0,66.0,1309.9,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 58",middle,torso,harness,"FLRY-B 2.5",70.8,66.2,1307.0,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 59",middle,torso,harness,"FLRY-B 2.5",71.0,66.3,1304.0,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 60",middle,torso,harness,"FLRY-B 2.5",71.5,66.3,1301.1,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 61",middle,torso,harness,"FLRY-B 2.5",72.1,66.2,1298.1,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 62",middle,torso,harness,"FLRY-B 2.5",72.3,65.8,1295.2,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 63",middle,torso,harness,"FLRY-B 2.5",71.8,65.3,1292.3,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 64",middle,torso,harness,"FLRY-B 2.5",70.4,64.6,1289.8,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 65",middle,torso,harness,"FLRY-B 2.5",68.4,63.8,1287.8,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 66",middle,torso,harness,"FLRY-B 2.5",66.0,62.9,1286.4,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 67",middle,torso,harness,"FLRY-B 2.5",63.2,62.0,1286.0,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 68",middle,torso,harness,"FLRY-B 2.5",60.4,61.2,1286.4,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 69",middle,torso,harness,"FLRY-B 2.5",57.8,60.5,1287.6,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 70",middle,torso,harness,"FLRY-B 2.5",55.5,59.9,1289.4,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 71",middle,torso,harness,"FLRY-B 2.5",53.6,59.4,1291.6,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 72",middle,torso,harness,"FLRY-B 2.5",52.2,59.0,1294.2,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 73",middle,torso,harness,"FLRY-B 2.5",51.2,58.8,1297.0,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 74",middle,torso,harness,"FLRY-B 2.5",50.7,58.6,1299.9,3.0 dia x 3.0
+"harness, lead, charging, relay to the board, 75",middle,torso,harness,"FLRY-B 2.5",50.5,58.6,1302.2,3.0 dia x 1.5
+"harness, lead, charging, inlet to the board, 1",middle,torso,harness,"FLRY-B 2.5",104.1,100.0,1304.2,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 2",middle,torso,harness,"FLRY-B 2.5",103.7,97.2,1305.1,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 3",middle,torso,harness,"FLRY-B 2.5",102.9,95.0,1306.8,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 4",middle,torso,harness,"FLRY-B 2.5",101.8,93.4,1309.1,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 5",middle,torso,harness,"FLRY-B 2.5",100.6,92.7,1311.7,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 6",middle,torso,harness,"FLRY-B 2.5",99.2,92.9,1314.4,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 7",middle,torso,harness,"FLRY-B 2.5",98.0,93.5,1317.0,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 8",middle,torso,harness,"FLRY-B 2.5",96.7,94.4,1319.6,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 9",middle,torso,harness,"FLRY-B 2.5",95.5,95.2,1322.2,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 10",middle,torso,harness,"FLRY-B 2.5",94.2,95.9,1324.8,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 11",middle,torso,harness,"FLRY-B 2.5",92.9,96.2,1327.5,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 12",middle,torso,harness,"FLRY-B 2.5",91.5,96.1,1330.2,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 13",middle,torso,harness,"FLRY-B 2.5",90.1,95.5,1332.7,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 14",middle,torso,harness,"FLRY-B 2.5",88.7,94.3,1335.1,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 15",middle,torso,harness,"FLRY-B 2.5",87.4,92.7,1337.2,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 16",middle,torso,harness,"FLRY-B 2.5",86.2,90.7,1339.1,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 17",middle,torso,harness,"FLRY-B 2.5",85.2,88.2,1340.5,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 18",middle,torso,harness,"FLRY-B 2.5",84.5,85.5,1341.5,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 19",middle,torso,harness,"FLRY-B 2.5",84.0,82.6,1341.9,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 20",middle,torso,harness,"FLRY-B 2.5",83.7,79.6,1342.0,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 21",middle,torso,harness,"FLRY-B 2.5",83.6,76.6,1341.5,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 22",middle,torso,harness,"FLRY-B 2.5",83.7,73.8,1340.7,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 23",middle,torso,harness,"FLRY-B 2.5",83.8,71.0,1339.4,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 24",middle,torso,harness,"FLRY-B 2.5",84.0,68.6,1337.7,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 25",middle,torso,harness,"FLRY-B 2.5",84.1,66.6,1335.5,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 26",middle,torso,harness,"FLRY-B 2.5",84.2,65.1,1332.9,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 27",middle,torso,harness,"FLRY-B 2.5",84.2,64.2,1330.1,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 28",middle,torso,harness,"FLRY-B 2.5",84.1,63.6,1327.1,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 29",middle,torso,harness,"FLRY-B 2.5",83.9,63.3,1324.1,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 30",middle,torso,harness,"FLRY-B 2.5",83.5,63.3,1321.1,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 31",middle,torso,harness,"FLRY-B 2.5",83.2,63.5,1318.2,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 32",middle,torso,harness,"FLRY-B 2.5",82.9,63.7,1315.2,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 33",middle,torso,harness,"FLRY-B 2.5",82.7,63.9,1312.2,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 34",middle,torso,harness,"FLRY-B 2.5",82.7,64.1,1309.2,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 35",middle,torso,harness,"FLRY-B 2.5",82.7,64.0,1306.2,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 36",middle,torso,harness,"FLRY-B 2.5",82.4,63.9,1303.2,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 37",middle,torso,harness,"FLRY-B 2.5",81.6,63.5,1300.3,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 38",middle,torso,harness,"FLRY-B 2.5",80.0,63.0,1297.9,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 39",middle,torso,harness,"FLRY-B 2.5",77.8,62.4,1296.0,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 40",middle,torso,harness,"FLRY-B 2.5",75.2,61.7,1294.8,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 41",middle,torso,harness,"FLRY-B 2.5",72.3,60.9,1294.4,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 42",middle,torso,harness,"FLRY-B 2.5",69.5,60.1,1294.9,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 43",middle,torso,harness,"FLRY-B 2.5",67.1,59.4,1296.4,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 44",middle,torso,harness,"FLRY-B 2.5",65.2,58.9,1298.7,3.0 dia x 3.0
+"harness, lead, charging, inlet to the board, 45",middle,torso,harness,"FLRY-B 2.5",64.2,58.7,1301.4,3.0 dia x 3.0
+"harness, lead, pre-charge, resistor's front end to the contactor, 1",middle,pelvis,harness,"FLRY-B 2.5",96.5,-28.0,1022.5,3.0 dia x 3.0
+"harness, lead, pre-charge, resistor's front end to the contactor, 2",middle,pelvis,harness,"FLRY-B 2.5",96.5,-31.0,1022.3,3.0 dia x 3.0
+"harness, lead, pre-charge, resistor's front end to the contactor, 3",middle,pelvis,harness,"FLRY-B 2.5",96.5,-34.0,1022.1,3.0 dia x 3.0
+"harness, lead, pre-charge, resistor's front end to the contactor, 4",middle,pelvis,harness,"FLRY-B 2.5",96.5,-36.2,1022.0,3.0 dia x 1.5
+"harness, lead, pre-charge, relay to the resistor's rear end, 1",middle,pelvis,harness,"FLRY-B 2.5",85.2,21.5,1053.9,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 2",middle,pelvis,harness,"FLRY-B 2.5",84.6,18.6,1053.6,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 3",middle,pelvis,harness,"FLRY-B 2.5",83.5,15.9,1053.1,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 4",middle,pelvis,harness,"FLRY-B 2.5",82.0,13.3,1052.4,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 5",middle,pelvis,harness,"FLRY-B 2.5",80.4,10.9,1051.8,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 6",middle,pelvis,harness,"FLRY-B 2.5",78.6,8.6,1051.1,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 7",middle,pelvis,harness,"FLRY-B 2.5",76.7,6.3,1050.6,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 8",middle,pelvis,harness,"FLRY-B 2.5",74.8,4.1,1050.0,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 9",middle,pelvis,harness,"FLRY-B 2.5",72.9,1.9,1049.5,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 10",middle,pelvis,harness,"FLRY-B 2.5",70.9,-0.4,1049.0,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 11",middle,pelvis,harness,"FLRY-B 2.5",69.0,-2.6,1048.5,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 12",middle,pelvis,harness,"FLRY-B 2.5",67.0,-4.8,1048.0,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 13",middle,pelvis,harness,"FLRY-B 2.5",65.0,-7.0,1047.5,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 14",middle,pelvis,harness,"FLRY-B 2.5",63.0,-9.2,1047.0,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 15",middle,pelvis,harness,"FLRY-B 2.5",61.1,-11.4,1046.5,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 16",middle,pelvis,harness,"FLRY-B 2.5",59.1,-13.6,1046.0,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 17",middle,pelvis,harness,"FLRY-B 2.5",57.1,-15.8,1045.5,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 18",middle,pelvis,harness,"FLRY-B 2.5",55.1,-18.0,1044.9,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 19",middle,pelvis,harness,"FLRY-B 2.5",53.1,-20.2,1044.4,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 20",middle,pelvis,harness,"FLRY-B 2.5",51.1,-22.4,1043.9,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 21",middle,pelvis,harness,"FLRY-B 2.5",49.1,-24.5,1043.3,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 22",middle,pelvis,harness,"FLRY-B 2.5",47.0,-26.6,1042.6,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 23",middle,pelvis,harness,"FLRY-B 2.5",44.9,-28.6,1041.8,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 24",middle,pelvis,harness,"FLRY-B 2.5",42.8,-30.5,1040.9,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 25",middle,pelvis,harness,"FLRY-B 2.5",40.7,-32.3,1039.7,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 26",middle,pelvis,harness,"FLRY-B 2.5",38.7,-33.9,1038.2,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 27",middle,pelvis,harness,"FLRY-B 2.5",36.8,-35.4,1036.4,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 28",middle,pelvis,harness,"FLRY-B 2.5",35.3,-36.8,1034.2,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 29",middle,pelvis,harness,"FLRY-B 2.5",34.1,-37.9,1031.7,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 30",middle,pelvis,harness,"FLRY-B 2.5",33.3,-38.7,1029.0,3.0 dia x 3.0
+"harness, lead, pre-charge, relay to the resistor's rear end, 31",middle,pelvis,harness,"FLRY-B 2.5",33.0,-39.0,1026.8,3.0 dia x 1.5
+"harness, lead, pre-charge, contactor to the relay, 1",middle,pelvis,harness,"FLRY-B 2.5",96.5,18.4,1035.4,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 2",middle,pelvis,harness,"FLRY-B 2.5",96.6,21.0,1036.9,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 3",middle,pelvis,harness,"FLRY-B 2.5",96.7,23.8,1037.9,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 4",middle,pelvis,harness,"FLRY-B 2.5",96.9,26.8,1038.4,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 5",middle,pelvis,harness,"FLRY-B 2.5",97.0,29.8,1038.6,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 6",middle,pelvis,harness,"FLRY-B 2.5",97.1,32.8,1038.7,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 7",middle,pelvis,harness,"FLRY-B 2.5",97.2,35.8,1038.7,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 8",middle,pelvis,harness,"FLRY-B 2.5",97.3,38.8,1038.7,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 9",middle,pelvis,harness,"FLRY-B 2.5",97.4,41.8,1038.5,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 10",middle,pelvis,harness,"FLRY-B 2.5",97.6,44.8,1038.2,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 11",middle,pelvis,harness,"FLRY-B 2.5",97.9,47.8,1037.9,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 12",middle,pelvis,harness,"FLRY-B 2.5",98.1,50.7,1037.6,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 13",middle,pelvis,harness,"FLRY-B 2.5",98.2,53.7,1037.4,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 14",middle,pelvis,harness,"FLRY-B 2.5",98.1,56.7,1037.6,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 15",middle,pelvis,harness,"FLRY-B 2.5",97.6,59.6,1038.2,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 16",middle,pelvis,harness,"FLRY-B 2.5",96.8,62.3,1039.3,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 17",middle,pelvis,harness,"FLRY-B 2.5",95.6,64.5,1040.8,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 18",middle,pelvis,harness,"FLRY-B 2.5",94.1,66.3,1042.7,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 19",middle,pelvis,harness,"FLRY-B 2.5",92.4,67.5,1044.9,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 20",middle,pelvis,harness,"FLRY-B 2.5",90.6,67.8,1047.2,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 21",middle,pelvis,harness,"FLRY-B 2.5",88.9,67.1,1049.5,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 22",middle,pelvis,harness,"FLRY-B 2.5",87.3,65.5,1051.5,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 23",middle,pelvis,harness,"FLRY-B 2.5",86.2,63.2,1053.0,3.0 dia x 3.0
+"harness, lead, pre-charge, contactor to the relay, 24",middle,pelvis,harness,"FLRY-B 2.5",85.6,60.5,1053.8,3.0 dia x 3.0
+"harness, lead, charging, relay plus, receptacle",middle,torso,harness,"assumed size",114.4,100.7,1386.8,4.4 dia x 6.7
+"harness, lead, charging, relay minus, receptacle",middle,torso,harness,"assumed size",114.4,100.7,1416.0,4.4 dia x 6.5
+"harness, lead, pre-charge, relay plus, receptacle",middle,pelvis,harness,"assumed size",85.4,55.6,1054.0,4.4 dia x 6.7
+"harness, lead, pre-charge, relay minus, receptacle",middle,pelvis,harness,"assumed size",85.4,26.4,1054.0,4.4 dia x 6.7
+"harness, lead, pre-charge, contactor, pack side, lug",middle,pelvis,harness,"assumed size",96.5,13.5,1030.8,4.4 dia x 10.5
+"harness, lead, pre-charge, contactor, motors' side, lug",middle,pelvis,harness,"assumed size",96.5,-21.9,1022.7,4.4 dia x 9.1
 "loop, neck, 12 and 24 V, 1",middle,torso,loop,"CF9-07-04",-19.3,56.2,1448.5,6.0 dia x 18.5
 "loop, neck, 12 and 24 V, 2",middle,torso,loop,"CF9-07-04",-9.0,52.7,1469.8,6.0 dia x 29.7
 "loop, neck, 12 and 24 V, 3",middle,torso,loop,"CF9-07-04",5.7,45.4,1496.8,6.0 dia x 33.4

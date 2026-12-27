@@ -203,7 +203,7 @@ def parts():
         for what, kg in {"router": 0.45, "real-time PC": 0.20, "contactor": 0.19, "relay, charging": 0.045, "relay, pre-charge": 0.045,
                          "CAN bridges, pelvis, ": 0.015, "CAN bridges, chest, ": 0.015}.items():
             if name == what or (what.endswith(", ") and name.startswith(what)):
-                out.append((link, name, kg, c, "box", size))
+                out.append((link, name, kg, c, "box", size) if len(size) == 3 else (link, name, kg, c, "cyl", (size[0] / 2, size[1], 0)))      # the contactor, lying along x
 
         if name.endswith("foot force sensor"):
             out.append((link, "force sensor", by_rule["feet"] / 2, c, "cyl", (size[0] / 2, size[1], 2)))

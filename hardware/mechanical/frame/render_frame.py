@@ -62,7 +62,7 @@ for e in L["parts"]:
         c = "hand" if e["name"] == "hand" else "guide" if e["name"].startswith("cable guide") else "clamp" if e["name"].startswith("cable clamp") else e["cat"]
         o = put(n, stl(MD / (e["mesh"] + ".stl"), n, M[c]), "pack" if c == "pack" else "structure" if c in ("plate", "crank", "rod", "bearing") else "boxes", turn)
         if e["link"] in ARM: arms.append(o)
-        if "waist, " in n and "bars, " not in n or "trunk yaw, cable" in n or e["name"].startswith(("loop, neck", "loop, shoulder", "loop, elbow", "harness, arm", "harness, left arm", "harness, right arm")): cables.append((o, KIND[e["typ"]]))
+        if "waist, " in n and "bars, " not in n and "junction, " not in n or "trunk yaw, cable" in n or e["name"].startswith(("loop, neck", "loop, shoulder", "loop, elbow", "harness, arm", "harness, left arm", "harness, right arm")): cables.append((o, KIND[e["typ"]]))
 # the concept's outline as rings: trunk's backs and fronts as read from the drawing
 BACK = {1436: (-74, 70), 1397: (-82, 112), 1340: (-88, 151), 1275: (-82, 123), 1225: (-76, 114), 1157: (-72, 73), 1110: (-85, 75), 1072: (-96, 80), 1033: (-105, 87), 995: (-108, 95), 938: (-108, 97)}
 def ring(z, cx, cy, a, b, p=2.6):
@@ -95,13 +95,17 @@ V = dict(front=(0, 0, 1.86, (0, 0, .885), 1), side=(90, 0, 1.86, (0, 0, .885), 1
          neck=(-38, 10, .36, (0, 0, 1.545), 0), neckback=(148, 10, .36, (0, 0, 1.545), 0),
          shoulder=(24, 34, .42, (.09, 0, 1.385), 0), shoulderback=(142, 24, .42, (.15, 0, 1.33), 0),
          guide=(215, 38, .19, (-.01, 0, 1.435), 0), rack=(38, 22, .20, (-.012, -.06, 1.045), 0), charge=(48, 24, .20, (.055, -.09, 1.35), 0), fuses=(35, 48, .14, (0, -.055, 1.325), 0), under=(62, -24, .17, (.075, -.075, 1.345), 0),
-         bars=(192, 14, .125, (0, .1, 1.018), 0), barsway=(222, 48, .20, (0, .005, 1.022), 0))
+         bars=(192, 14, .125, (0, .1, 1.018), 0), barsway=(222, 48, .20, (0, .005, 1.022), 0),
+         junction=(122, 20, .125, (0, .045, 1.030), 0), junctionway=(236, 30, .165, (0, .01, 1.035), 0), guards=(222, 34, .075, (-.012, .068, 1.040), 0))
 # These two come last and show only what is named, in colours of their own.
 SHOW = dict(charge=("relay, charging", "charging inlet", "BMS", "power board, front", "harness, left arm", "harness, lead, charging"), fuses=("power board, front",), under=("relay, charging", "charging inlet", "power board, front", "harness, left arm", "harness, right arm", "harness, lead, charging"),
             guide=("air guide", "compute module", "pack, chest middle", "partition"),
             rack=("rack", "contactor", "relay, ", "resistor", "CAN bridges, pelvis", "harness, lead, pre-charge", "trunk roll", "hip roll", "hip keel", "waist roll", "hip pitch"),
             bars=("bars, ", "harness, bars", "harness, pelvis", "cable clamp 1", "loop, trunk roll", "hip keel", "seat bar", "pelvis web"),
-            barsway=("bars, ", "harness, bars", "harness, pelvis", "contactor", "rack", "relay, pre", "resistor", "hip keel", "pelvis web", "harness, lead, pre-charge"))
+            barsway=("bars, ", "harness, bars", "harness, pelvis", "contactor", "rack", "relay, pre", "resistor", "hip keel", "pelvis web", "harness, lead, pre-charge"),
+            junction=("connecting board", "plug, hip", "plug, trunk", "harness, junction", "bars, ", "harness, bars", "hip keel", "cable clamp 1", "edge guard", "pelvis web"),
+            junctionway=("connecting board", "plug, hip", "plug, trunk", "harness, junction", "bars, ", "harness, bars, waist", "hip keel", "cable clamp 1", "trunk roll", "edge guard", "pelvis web"),
+            guards=("connecting board", "harness, junction", "bars, ", "harness, bars, waist", "edge guard", "pelvis web"))
 RED, ORANGE, BLACK = (.70, .03, .03), (.95, .42, .02), (.02, .02, .03)          # the pack's plus, the motors' plus, the common minus
 TINT = {"charging inlet": (.75, .12, .06), "power board, front, fuse": (.95, .55, .05), "power board, front, small fuse": (.55, .20, .75), "air guide": (.12, .45, .90), "air guide, foam": (.95, .70, .05), "rack": (.12, .45, .90), "contactor": (.75, .12, .06), "relay, ": (.95, .55, .05), "resistor": (.55, .55, .60),
         "CAN bridges, pelvis": (.08, .45, .18), "compute module, carrier": (.05, .32, .24), "compute module, Jetson": (.35, .75, .05), "compute module, heat": (.70, .74, .80), "relay, charging, bracket": (.12, .45, .90), "harness, lead": (.75, .05, .05), "harness, lead, charging, inlet to the board": (.03, .03, .04)}
@@ -111,6 +115,11 @@ for w in ("waist, cable 1", "waist, cable 4", "waist, cable 8", "left leg", "rig
     TINT.update({"harness, bars, %s, %s" % (w, k): c for k, c in (("string +", RED), ("motors +", ORANGE), ("string -", BLACK), ("motors -", BLACK))})
 TINT.update({"bars, insulation": (.80, .78, .62), "bars, spacer": (.80, .78, .62), "bars, bracket": (.12, .45, .90), "bars, pack's plus": RED, "bars, motors' plus": ORANGE, "bars, common minus": (.10, .10, .13), "bars, nut": (.75, .76, .80),
              "bars, lug, pack's": RED, "bars, lug, motors'": ORANGE, "harness, bars, lead, pack's": RED, "harness, bars, lead, motors'": ORANGE, "harness, pelvis": (.40, .42, .46)})
+TINT.update({"edge guard": (.05, .55, .65), "bars, insulation, cap": (.05, .55, .65), "pelvis web": (.62, .65, .69), "connecting board": (.08, .45, .18), "connecting board, pelvis, plug": (.80, .78, .62), "connecting board, pelvis, socket": (.95, .70, .05), "connecting board, pelvis, lug, minus": (.10, .10, .13), "connecting board, pelvis, lug, plus": ORANGE, "plug, ": (.95, .70, .05),
+             "harness, junction, feed, motors +": ORANGE, "harness, junction, feed, common -": BLACK, "bars, lug, feed, motors +": ORANGE, "bars, lug, feed, common -": BLACK})
+TINT.update({"harness, junction, waist, cable %d" % c: k for c, k in ((2, (.90, .75, .05)), (5, (.90, .75, .05)), (9, (.90, .75, .05)), (3, (.05, .50, .15)), (7, (.05, .50, .15)), (10, (.05, .50, .15)), (6, (.05, .25, .80)))})          # 24 and 5 V and coils, CAN, EtherCAT
+for m in ("hip roll, left", "hip roll, right", "trunk roll"):
+    TINT.update({"harness, junction, %s, %s" % (m, k): c for k, c in (("plus", ORANGE), ("minus", BLACK), ("CAN", (.05, .50, .15)))})
 for n, (az, el, h, t, full) in V.items():
     if ONLY and n not in ONLY: continue
     for o in arms: o.hide_render = n.startswith(("waist", "neck"))          # they hang before it, and there the cables are told apart: red power, yellow 24 and 5 V, blue EtherCAT, green CAN

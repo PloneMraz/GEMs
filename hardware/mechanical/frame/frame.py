@@ -444,6 +444,7 @@ RUNS = {
 
 def harness():
     import bars
+    import junction
     import leads
     import neck
     import shoulder
@@ -481,6 +482,8 @@ def harness():
     for n, link, a, b, r in leads.pieces():
         add(n, link, "harness", "rod", a, b, r, 0.0, typ="FLRY-B 2.5" if r < 2 else "", note="" if r < 2 else "assumed size")
     for n, a, b, r, typ in bars.pieces():
+        add(n, "pelvis", "harness", "rod", a, b, r, 0.0, typ=typ)
+    for n, a, b, r, typ in junction.pieces():
         add(n, "pelvis", "harness", "rod", a, b, r, 0.0, typ=typ)
     for n, link, a, b, r, moves, typ in (*neck.pieces(), *shoulder.pieces()):
         add(n, link, "loop" if moves else "harness", "rod", a, b, r, 0.0, typ=typ)
@@ -800,6 +803,8 @@ def everything():
         boxes()
         import bars
         bars.place(sys.modules[__name__])
+        import junction
+        junction.place(sys.modules[__name__])
         seat()
     out = []
     for p in PARTS:
@@ -1076,6 +1081,9 @@ ARM_LINKS = ("shoulder", "arm_roll", "upper_arm", "forearm", "wrist_yaw", "wrist
 FIT = ("shaft", "journal", "coupling", "pin", "hub", "disc")       # parts that sit in a bearing, an eye or a bolted joint and are meant to touch
 
 
+JUNCTION = "connecting board, pelvis", "plug, hip roll", "plug, trunk roll", "harness, junction"
+
+
 def touching(a, b):
     """Pairs that are one joint: a shaft in its bearing, a pin in its eye, parts of one bracket."""
     na, nb = a["name"], b["name"]
@@ -1094,6 +1102,10 @@ def touching(a, b):
         if y.startswith("fuse, chest") or y == "chest side plate -1" or y.startswith("power board, front, plus lead") or ("strap" in x or "link" in x) and y.startswith(("pack, chest", "power board, rear")):
             return True
     if a["cat"] == b["cat"] == "antenna" or na.startswith("current sensor") and nb.startswith("current sensor") or {na, nb} == {"hip yaw lock", "hip bridge"}:       # the bridge is bored through for the module, and so for its lock
+        return True
+    if na.startswith(JUNCTION) and nb.startswith(JUNCTION):                # plugged and screwed together; junction.py checks the cores against each other and the rest
+        return True
+    if na.startswith(("harness, junction, feed", "bars, lug, feed")) and nb.startswith(("harness, junction, feed", "bars, lug, feed")):
         return True
     if na.startswith("bars, ") and nb.startswith("bars, "):       # bolted together; bars.py checks what has to stand apart
         return True

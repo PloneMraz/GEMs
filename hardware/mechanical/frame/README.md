@@ -14,10 +14,11 @@ Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plon
 | [`cores.py`](cores.py), [`waist-cores.csv`](waist-cores.csv) | Those cables' forty cores past the last clamp, to the chest's boards: where each runs, how tightly it bends, what it comes nearest to. The check needs scipy too |
 | [`leads.py`](leads.py), [`leads.csv`](leads.csv) | The charging branch's three leads in the chest and the pre-charge branch's three in the pelvis: the same. The check needs scipy too |
 | [`bars.py`](bars.py), [`bars.csv`](bars.csv) | The three copper bars behind the pelvis, and the ways of the waist's and the legs' power cores to them and of two leads to the contactor: the same. The check needs scipy too |
+| [`junction.py`](junction.py), [`junction.csv`](junction.csv) | The connecting board in the pelvis, where the waist's thin cores end and the modules of hip roll and trunk roll take their current: its places and its cores' ways, the same. The check needs scipy too |
 | [`neck.py`](neck.py) | The neck's ten cables, from the chest to the head: the same, in 81 postures of the neck. The check needs scipy too |
 | [`shoulder.py`](shoulder.py) | The arm's three cables, from the chest to the splice in the forearm, and the two guides at the shoulder: the same, in 1,320 postures of the arm. Needs numpy |
 | [`generate_frame.py`](generate_frame.py) | Builds the list in FreeCAD, checks the solids against each other again, writes the two files below |
-| [`gems-frame.step`](gems-frame.step) | The frame in CAD, 3,186 solids, most of them cables in short straight pieces, modules as their envelopes |
+| [`gems-frame.step`](gems-frame.step) | The frame in CAD, 3,616 solids, most of them cables in short straight pieces, modules as their envelopes |
 | [`frame.csv`](frame.csv) | Where each part stands, millimetres above the floor, and its size |
 | [`render_frame.py`](render_frame.py) | The pictures, in Blender |
 
@@ -129,13 +130,13 @@ Until 2026-12-27 several boxes stood in the frame at sizes of our own guess. The
 
 **The microphones' flat cable** goes from the core board under the head's floor up through a slot in it, 2.5 × 16 mm, between the real-time PC and the depth camera, round the front of the router and onto the disc: about 164 mm of its 200. The router stands 5.5 mm higher for the real-time PC.
 
-**What is left**: of the plugs at the carrier's front only the outermost has room past the stop request button, 7 mm from it; the bridges' plugs, the wires of the relays' and the contactor's coils and the inlet's four signal wires are not drawn; [what the three bars leave open](#the-pelvis-three-bars); the real-time PC and the router, in the head, have no way for their air drawn.
+**What is left**: of the plugs at the carrier's front only the outermost has room past the stop request button, 7 mm from it; the bridges' plugs, the wires of the relays' and the contactor's coils and the inlet's four signal wires are not drawn; [what the connecting board leaves open](#the-connecting-board); the real-time PC and the router, in the head, have no way for their air drawn.
 
 ## The pelvis' three bars
 
 ![Left, the bars from behind: red the pack's plus, orange the motors' plus, black the common minus, violet the clamp of the waist's cables over them, grey the legs' cables under them, blue the bracket on the keel; right, from above and behind: the two leads to the contactor, past the pre-charge relay and its resistor](media/gems-frame-bars.webp)
 
-**The waist's and the legs' power cables meet at three copper bars** behind the pelvis (Plone, 2026-12-27; [`bars.py`](bars.py)), between its two fans, under the clamp where the waist's cables come down and over the place where the legs' come up. Each is 10 × 3 mm, bare; the pack's plus and the motors' plus stand side by side, the common minus 13.5 mm lower and 9.5 further back. Together they weigh 35 g.
+**The waist's and the legs' power cables meet at three copper bars** behind the pelvis (Plone, 2026-12-27; [`bars.py`](bars.py)), between its two fans, under the clamp where the waist's cables come down and over the place where the legs' come up. Each is 10 × 3 mm, bare; the pack's plus and the motors' plus stand side by side, the common minus 13.5 mm lower and 10 further back. Together they weigh 35 g.
 
 | Bar | From the waist | From each leg | To the contactor |
 |---|---|---|---|
@@ -146,14 +147,40 @@ Until 2026-12-27 several boxes stood in the frame at sizes of our own guess. The
 - **The jackets end** 1 mm under the waist's clamp and at 0.98 m on the legs' cables. The 20 cores go on alone, 20 to 56 mm each, bent to at least 2.0 diameters, measured to the inner side as [the waist's cores in the chest](#the-waists-cables) are. The two leads are the chest string's kind of wire, Lapp's ÖLFLEX HEAT 180 SiF, and bend to 3.2 diameters, measured to their middle, where its maker asks 3 for one bend at an end and 6 elsewhere; they have more than one tight bend.
 - **The lugs** are Klauke's, *candidates*, drawn at [its catalogue's](https://astat.pl/katalogi/KLAUKE-Katalog_ogolny.pdf) sizes: 93R4, 93R5, 95R4 and 95R5 on the cores, 42R5, angled by 90°, and 2R5 on the leads. What they carry is in [electrical §6q](../../electrical/README.md#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25).
 - **It adds nothing to the body's depth.** The nuts reach 114 mm behind the hips' axis, 6 to 9 behind the drawn outline there, where the fans beside them already reach 116.5 and the seat's pads below 122. No joint sweeps through any of it. The room before the contactor, 104 to 126 mm ahead of the axis, was not needed.
-- **It is crowded.** Some cores stand less than 0.1 mm apart as drawn, so real ones will lie against each other. Bare copper of two bars comes no nearer than 2.3 mm, between a lug's barrel and the bar behind it; sleeves over the barrels are to be fitted and are not drawn.
+- **It is crowded.** Some cores stand less than 0.1 mm apart as drawn, so real ones will lie against each other. Bare copper of two bars comes no nearer than 2.0 mm, between a nut and a lug's barrel; sleeves over the barrels are to be fitted and are not drawn.
+- **A cap of insulation, 0.5 mm, lies over the upper edge of the motors' bar** and of its lead's lug, for three cores of the waist pass right above it. No core comes nearer than 0.8 mm to bare copper of another side, and there the cap is between. `bars.py` asks for that 0.8, a figure of our own.
 - **The rack's shelf is narrower at its front**, 42 mm for 59, to let the two leads down past it.
 
-**The waist's other seven cables cannot turn forward under their clamp with their jackets on**, for 24 and 5 V, CAN and EtherCAT, with the bars there or without: there they would bend to 11 to 19 mm, where their makers ask 16 to 22. With the jackets cut at the clamp, as in the chest, a bundle of four cores each finds a way over the bars' plate and past the pelvis' rear web, bent to 8 mm. That was tried and is not drawn; beyond the web nothing was tried.
+**The waist's other seven cables cannot turn forward under their clamp with their jackets on**, for 24 and 5 V, CAN and EtherCAT, with the bars there or without: there they would bend to 11 to 19 mm, where their makers ask 16 to 22. With the jackets cut at the clamp, as in the chest, a bundle of four cores each finds a way over the bars' plate and past the pelvis' rear web, bent to 8 mm. So they are cut there, and their 28 cores go on to [the connecting board](#the-connecting-board).
 
 **What `waist.py` had wrong until then**: in trunk roll's loop it counted each row's cables from the other end without turning their widths round, so that two cables of 7.5 mm lay 5.5 mm apart, 2 mm into each other, and each cable's end stood up to 4 mm off the stretch it goes on into. Now they join exactly. The rows as wholes were right, and what they come nearest to is unchanged.
 
-*Assumed*: the cores' diameters, 2.6 mm at 1.5 mm² and 3.2 at 2.5; the tongues of the lugs, twice their barrel's wall; the bracket on the keel's end, 3 mm of aluminium, the plate of insulation, 3 mm, its spacers, and the studs pressed into the bars. *Not drawn*: the feeds of trunk roll's and the two hip rolls' modules, which take their current here; a cover over the live copper toward the back.
+**And `bars.py`, for some hours of the same day**: a core of the pack's plus lay 0.13 mm above the bare motors' bar. Worn through there, it would have passed the contactor by. The check asked only whether anything touched, not which side the copper belongs to; now it asks both.
+
+*Assumed*: the cores' diameters, 2.6 mm at 1.5 mm² and 3.2 at 2.5; the tongues of the lugs, twice their barrel's wall; the bracket on the keel's end, 3 mm of aluminium, the plate of insulation, 3 mm, its spacers, and the studs pressed into the bars. *Not drawn*: a cover over the live copper toward the back.
+
+**The leads' 10 mm² is by our own reckoning.** The contactor's maker gives 100 A steady and 200 A for 3 minutes and names [no size of wire](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7158/ALEV100_DataSheet_05-Feb-2025.pdf); [Gigavac's GL100](https://dc-components.com/wp-content/uploads/GIGAVAC-GL100-DC-Contactor.pdf), also of 100 A, is rated with AWG 3, 27 mm². At our 40.6 A a lead of 10 mm² gives off 3.1 W a metre, where 27 mm² at 100 A gives 7.1, and the contact at most 1.3 W by its maker's 80 mV at 100 A, a sixth of what it gives at its rating.
+
+### The connecting board
+
+![The connecting board, green, from behind on the left and from behind on the right: the waist's cores, green CAN, yellow 24 and 5 V and the coils', blue EtherCAT; orange and black the feeds from the bars and the cores to the three modules; turquoise the edge guards on the pelvis' two webs and the cap over the motors' bar; violet the waist's clamp](media/gems-frame-junction.webp)
+
+**The waist's 28 thin cores end on a board that joins wires and does nothing else** (Plone, 2026-12-27; [`junction.py`](junction.py)), 50 × 64.5 × 1.6 mm, on end over the keel between the pelvis' two webs. It feeds the modules of trunk roll and both hip rolls too, whose current comes from the bars.
+
+| At the board | Cores | From, to |
+|---|---|---|
+| Plug, left, 16 contacts | cables 3, 7 and 10, CAN, 0.25 mm²; cable 9, 24 and 5 V and the coils', 0.5 mm² | the waist's clamp, 66 to 78 mm |
+| Plug, right, 12 contacts | cables 2 and 5, 24 and 5 V and the coils', 0.5 mm²; cable 6, EtherCAT, 0.1 mm² | the same, 70 to 89 mm |
+| Two screw terminals, M3 | plus and minus, 2.5 mm² | the bars, 98 and 91 mm |
+| Three sockets XT30PW(2+2) on its upper edge | two of 1.0 mm² and CAN for each module | the hip rolls, 35 to 41 mm; trunk roll, 86 to 96 |
+
+- **The two plugs differ in size**, so neither goes into the other's place. The XT30's outlines are Amass's; a *candidate*, for ENCOS names that kind for its modules.
+- **The cores bend** to at least 2.0 diameters, measured to the inner side, as at the bars.
+- **Edge guards of plastic, 1 mm, stand on the upright edges of both webs**, where the cores go round. Before them, and before the ways were sought again, 23 cores passed within 0.5 mm of a bare edge. Now every core keeps 1.2 mm or more from the webs, 0.6 from the hip roll modules and 1.1 from trunk roll's. The contactor's two leads as good as rest on the rear web's guards.
+- **What the modules draw, in simulation at an empty pack's 30 V**: a hip roll 1.4 A steady, 9.0 over a second, 56 at a peak, in the step that catches the body after a push backward; trunk roll 0.8, 5.6 and 36; all three together 2.4, 16 and 80. The cores bear that. **The plug's sheet does not**: 15 A steady and [30 A for a minute](https://www.lcsc.com/datasheet/C19268030.pdf), and ENCOS gives 30 A as the peak. A hip roll passes 30 A for 28 ms in all in the worst of the runs. Nothing read says what so short a pulse does.
+- **A hip roll's module has two sockets**, one on each flat of its rear cap by ENCOS's drawing, either in or out by its debugging manual. The board feeds the inner one.
+
+*Assumed*: the board, its two plugs and its terminals; how far a plug stands out of its socket, 2.5 mm; the guards' and the cap's profile, for which no part is chosen; **the way trunk roll's lead leaves its module**, 58 mm ahead of the hips' axis on the right, for SEmotor's sheet names neither plug nor bus. *Not drawn*: the legs' 24 V, coils' and CAN cores, the CAN bridges, the coils of the relay and the contactor and the pelvis' fans, for which the board's lower half and front are left free.
 
 ## The parts placed last
 
@@ -471,7 +498,7 @@ H1's sole touches the floor from 53 mm behind the ankle, 23%, its heel being rou
 - [The arm's cables](#the-arms-cables): two lines of CAN in one unscreened cable, the hand sharing the wrist's, the clamps and plugs, twist and wear, the guides' material and strength; and the rows between two loops that are not drawn.
 - [The neck's cables](#the-necks-cables): what lies beyond their clamps, twist and wear, the top plate with its slots, the thin cables' impedance.
 - Whether the current sensor is the part whose drawing was taken; the sizes assumed for [the links between the pack's boxes and the fuses' carriers](#the-parts-placed-last); what the cells' terminals and their bars really take of the room kept for them; what a fall does to the two bolted joints between the monitors' board and the power board's halves; that board's plugs, copper and filter chokes, and its eighteen branches, a count of our own, fourteen until 2026-12-27; the film behind the monitors' board and the one between them and the 12 V converter's pins, 0.5 mm away, and the wire that brings CAN and 5 V to the monitors' plugs.
-- [The waist's cables](#the-waists-cables): the grade of the trays' steel walls, the cables' wear on the trays, the screws; the terminals' and plugs' makers' drawings; whether forty real cores lie in the room drawn for them; the thin EtherCAT cable's impedance; [the arms' reach to them](#the-waists-cables), a limitation of the body as it stands; the way of the seven that carry no motor current [on from their clamp in the pelvis](#the-pelvis-three-bars); the chest's floor in a fall, now that it has a slot.
+- [The waist's cables](#the-waists-cables): the grade of the trays' steel walls, the cables' wear on the trays, the screws; the terminals' and plugs' makers' drawings; whether forty real cores lie in the room drawn for them; the thin EtherCAT cable's impedance; [the arms' reach to them](#the-waists-cables), a limitation of the body as it stands; what [the connecting board](#the-connecting-board) in the pelvis leaves open; the chest's floor in a fall, now that it has a slot.
 - **The chest's fuse in a fall, and the hole beside it, by hand formulas** (2026-12-26). The side plate at the lead's hole sees 135 MPa of the 276 of 6061-T6, 2.05 times where 2.0 is wanted, with the shoulder pitch module pushing it with 6.76 kN and 300 Nm at once; ENCOS prints these for like modules and none for this one (`--loads`). In a limp fall the trunk strikes at 4.9 m/s; stopped in 8 mm, which is assumed, that is 150 g, and the 60 g of fuse, lug and lead's end pull with 89 N: 40 MPa in the carrier, where a laminate of glass and epoxy, G10/FR4, [bears 310 across its length](https://indico.cern.ch/event/568427/contributions/2336556/attachments/1366767/2070787/8667K43_Properties_4.pdf). Whether the fuse itself bears 150 g its maker does not say in what was read.
 - The seat: how hard the body may sit down, the air of the pelvis' fans while it leans back or lies, what glues the foam, and the cover over the pads, which is the shell's.
 - Not placed: the slots and their filters, which are the shell's.

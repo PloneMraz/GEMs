@@ -1725,89 +1725,93 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "harness, lead, pre-charge, relay minus, receptacle",middle,pelvis,harness,"assumed size",85.4,26.4,1054.0,4.4 dia x 6.7
 "harness, lead, pre-charge, contactor, pack side, lug",middle,pelvis,harness,"assumed size",96.5,13.5,1030.8,4.4 dia x 10.5
 "harness, lead, pre-charge, contactor, motors' side, lug",middle,pelvis,harness,"assumed size",96.5,-21.9,1022.7,4.4 dia x 9.1
-"harness, bars, waist, cable 1, string +, 1",middle,pelvis,harness,"CF9-15-04",-84.2,-11.2,1048.6,2.6 dia x 9.1
-"harness, bars, waist, cable 1, string +, 2",middle,pelvis,harness,"CF9-15-04",-84.5,-9.8,1042.3,2.6 dia x 4.0
-"harness, bars, waist, cable 1, string +, 3",middle,pelvis,harness,"CF9-15-04",-86.8,-9.0,1039.4,2.6 dia x 4.0
-"harness, bars, waist, cable 1, string +, 4",middle,pelvis,harness,"CF9-15-04",-90.8,-8.0,1038.1,2.6 dia x 5.0
-"harness, bars, waist, cable 1, string +, 5",middle,pelvis,harness,"CF9-15-04",-96.2,-7.1,1038.8,2.6 dia x 6.0
-"harness, bars, waist, cable 1, string +, 6",middle,pelvis,harness,"CF9-15-04",-100.5,-5.4,1040.1,2.6 dia x 4.0
-"harness, bars, waist, cable 1, string +, 7",middle,pelvis,harness,"CF9-15-04",-102.8,-2.3,1040.2,2.6 dia x 4.0
-"harness, bars, waist, cable 1, string +, 8",middle,pelvis,harness,"CF9-15-04",-103.7,0.4,1039.4,2.6 dia x 2.0
-"harness, bars, waist, cable 1, motors +, 1",middle,pelvis,harness,"CF9-15-04",-85.1,-15.1,1051.1,2.6 dia x 4.1
-"harness, bars, waist, cable 1, motors +, 2",middle,pelvis,harness,"CF9-15-04",-86.9,-16.1,1047.8,2.6 dia x 4.1
-"harness, bars, waist, cable 1, motors +, 3",middle,pelvis,harness,"CF9-15-04",-90.3,-16.8,1045.9,2.6 dia x 4.1
-"harness, bars, waist, cable 1, motors +, 4",middle,pelvis,harness,"CF9-15-04",-95.3,-16.4,1045.5,2.6 dia x 6.1
-"harness, bars, waist, cable 1, motors +, 5",middle,pelvis,harness,"CF9-15-04",-100.1,-16.6,1044.8,2.6 dia x 4.1
-"harness, bars, waist, cable 1, motors +, 6",middle,pelvis,harness,"CF9-15-04",-102.8,-18.6,1042.9,2.6 dia x 4.1
-"harness, bars, waist, cable 1, motors +, 7",middle,pelvis,harness,"CF9-15-04",-103.7,-20.4,1041.4,2.6 dia x 1.0
-"harness, bars, waist, cable 1, string -, 1",middle,pelvis,harness,"CF9-15-04",-87.9,-12.0,1051.1,2.6 dia x 4.0
-"harness, bars, waist, cable 1, string -, 2",middle,pelvis,harness,"CF9-15-04",-91.2,-12.4,1046.2,2.6 dia x 8.1
-"harness, bars, waist, cable 1, string -, 3",middle,pelvis,harness,"CF9-15-04",-95.7,-12.5,1041.5,2.6 dia x 5.1
-"harness, bars, waist, cable 1, string -, 4",middle,pelvis,harness,"CF9-15-04",-99.8,-11.0,1039.4,2.6 dia x 5.1
-"harness, bars, waist, cable 1, string -, 5",middle,pelvis,harness,"CF9-15-04",-104.6,-8.3,1039.3,2.6 dia x 6.1
-"harness, bars, waist, cable 1, string -, 6",middle,pelvis,harness,"CF9-15-04",-108.5,-5.4,1038.7,2.6 dia x 4.0
-"harness, bars, waist, cable 1, string -, 7",middle,pelvis,harness,"CF9-15-04",-110.5,-3.2,1036.2,2.6 dia x 4.0
-"harness, bars, waist, cable 1, string -, 8",middle,pelvis,harness,"CF9-15-04",-111.2,-2.2,1033.5,2.6 dia x 2.0
-"harness, bars, waist, cable 1, motors -, 1",middle,pelvis,harness,"CF9-15-04",-88.0,-14.4,1049.6,2.6 dia x 7.0
-"harness, bars, waist, cable 1, motors -, 2",middle,pelvis,harness,"CF9-15-04",-90.2,-14.7,1044.3,2.6 dia x 5.0
-"harness, bars, waist, cable 1, motors -, 3",middle,pelvis,harness,"CF9-15-04",-94.1,-15.3,1041.4,2.6 dia x 5.0
-"harness, bars, waist, cable 1, motors -, 4",middle,pelvis,harness,"CF9-15-04",-98.7,-14.8,1039.9,2.6 dia x 5.0
-"harness, bars, waist, cable 1, motors -, 5",middle,pelvis,harness,"CF9-15-04",-104.1,-14.6,1039.2,2.6 dia x 6.0
-"harness, bars, waist, cable 1, motors -, 6",middle,pelvis,harness,"CF9-15-04",-108.6,-15.1,1037.6,2.6 dia x 4.0
-"harness, bars, waist, cable 1, motors -, 7",middle,pelvis,harness,"CF9-15-04",-110.7,-15.3,1034.4,2.6 dia x 4.0
-"harness, bars, waist, cable 4, string +, 1",middle,pelvis,harness,"CF9-15-04",-85.1,-4.1,1050.6,2.6 dia x 4.9
-"harness, bars, waist, cable 4, string +, 2",middle,pelvis,harness,"CF9-15-04",-87.3,-3.4,1046.5,2.6 dia x 4.9
-"harness, bars, waist, cable 4, string +, 3",middle,pelvis,harness,"CF9-15-04",-91.8,-3.7,1044.0,2.6 dia x 5.9
-"harness, bars, waist, cable 4, string +, 4",middle,pelvis,harness,"CF9-15-04",-96.4,-3.8,1042.9,2.6 dia x 3.9
-"harness, bars, waist, cable 4, string +, 5",middle,pelvis,harness,"CF9-15-04",-99.6,-1.9,1042.1,2.6 dia x 3.9
-"harness, bars, waist, cable 4, string +, 6",middle,pelvis,harness,"CF9-15-04",-101.2,0.8,1040.8,2.6 dia x 3.0
-"harness, bars, waist, cable 4, motors +, 1",middle,pelvis,harness,"CF9-15-04",-84.5,-7.0,1049.5,2.6 dia x 7.0
-"harness, bars, waist, cable 4, motors +, 2",middle,pelvis,harness,"CF9-15-04",-85.3,-7.0,1044.3,2.6 dia x 4.0
-"harness, bars, waist, cable 4, motors +, 3",middle,pelvis,harness,"CF9-15-04",-87.9,-7.7,1041.7,2.6 dia x 4.0
-"harness, bars, waist, cable 4, motors +, 4",middle,pelvis,harness,"CF9-15-04",-92.0,-8.7,1040.9,2.6 dia x 5.0
-"harness, bars, waist, cable 4, motors +, 5",middle,pelvis,harness,"CF9-15-04",-96.6,-10.2,1041.9,2.6 dia x 5.0
-"harness, bars, waist, cable 4, motors +, 6",middle,pelvis,harness,"CF9-15-04",-100.5,-12.9,1042.5,2.6 dia x 4.9
-"harness, bars, waist, cable 4, motors +, 7",middle,pelvis,harness,"CF9-15-04",-102.9,-16.6,1040.9,2.6 dia x 4.9
-"harness, bars, waist, cable 4, motors +, 8",middle,pelvis,harness,"CF9-15-04",-103.7,-18.9,1039.2,2.6 dia x 1.0
-"harness, bars, waist, cable 4, string -, 1",middle,pelvis,harness,"CF9-15-04",-87.9,-4.4,1051.1,2.6 dia x 4.0
-"harness, bars, waist, cable 4, string -, 2",middle,pelvis,harness,"CF9-15-04",-89.9,-3.8,1047.9,2.6 dia x 4.0
-"harness, bars, waist, cable 4, string -, 3",middle,pelvis,harness,"CF9-15-04",-94.4,-3.5,1046.2,2.6 dia x 6.0
-"harness, bars, waist, cable 4, string -, 4",middle,pelvis,harness,"CF9-15-04",-100.1,-4.2,1044.4,2.6 dia x 6.1
-"harness, bars, waist, cable 4, string -, 5",middle,pelvis,harness,"CF9-15-04",-104.6,-4.0,1041.6,2.6 dia x 5.0
-"harness, bars, waist, cable 4, string -, 6",middle,pelvis,harness,"CF9-15-04",-107.5,-3.2,1037.8,2.6 dia x 5.0
-"harness, bars, waist, cable 4, string -, 7",middle,pelvis,harness,"CF9-15-04",-108.7,-3.2,1034.0,2.6 dia x 3.0
-"harness, bars, waist, cable 4, motors -, 1",middle,pelvis,harness,"CF9-15-04",-87.3,-6.6,1049.6,2.6 dia x 7.0
-"harness, bars, waist, cable 4, motors -, 2",middle,pelvis,harness,"CF9-15-04",-88.4,-5.9,1044.5,2.6 dia x 4.0
-"harness, bars, waist, cable 4, motors -, 3",middle,pelvis,harness,"CF9-15-04",-91.3,-6.0,1042.0,2.6 dia x 4.0
-"harness, bars, waist, cable 4, motors -, 4",middle,pelvis,harness,"CF9-15-04",-95.4,-6.6,1041.6,2.6 dia x 5.0
-"harness, bars, waist, cable 4, motors -, 5",middle,pelvis,harness,"CF9-15-04",-100.2,-7.7,1042.6,2.6 dia x 5.0
-"harness, bars, waist, cable 4, motors -, 6",middle,pelvis,harness,"CF9-15-04",-104.9,-8.8,1042.3,2.6 dia x 5.0
-"harness, bars, waist, cable 4, motors -, 7",middle,pelvis,harness,"CF9-15-04",-108.7,-10.2,1039.8,2.6 dia x 5.0
-"harness, bars, waist, cable 4, motors -, 8",middle,pelvis,harness,"CF9-15-04",-110.8,-11.8,1035.8,2.6 dia x 5.0
-"harness, bars, waist, cable 4, motors -, 9",middle,pelvis,harness,"CF9-15-04",-111.3,-12.6,1033.0,2.6 dia x 1.0
-"harness, bars, waist, cable 8, string +, 1",middle,pelvis,harness,"CF9-15-04",-92.9,-10.8,1051.1,2.6 dia x 4.0
-"harness, bars, waist, cable 8, string +, 2",middle,pelvis,harness,"CF9-15-04",-94.8,-9.8,1047.9,2.6 dia x 4.0
-"harness, bars, waist, cable 8, string +, 3",middle,pelvis,harness,"CF9-15-04",-98.4,-7.8,1046.5,2.6 dia x 5.0
-"harness, bars, waist, cable 8, string +, 4",middle,pelvis,harness,"CF9-15-04",-101.9,-5.1,1046.1,2.6 dia x 4.0
-"harness, bars, waist, cable 8, string +, 5",middle,pelvis,harness,"CF9-15-04",-103.7,-1.9,1044.8,2.6 dia x 4.0
-"harness, bars, waist, cable 8, string +, 6",middle,pelvis,harness,"CF9-15-04",-104.0,1.3,1042.5,2.6 dia x 4.1
-"harness, bars, waist, cable 8, motors +, 1",middle,pelvis,harness,"CF9-15-04",-92.9,-13.4,1051.0,2.6 dia x 4.1
-"harness, bars, waist, cable 8, motors +, 2",middle,pelvis,harness,"CF9-15-04",-94.5,-12.9,1047.4,2.6 dia x 4.1
-"harness, bars, waist, cable 8, motors +, 3",middle,pelvis,harness,"CF9-15-04",-97.3,-13.9,1044.2,2.6 dia x 5.1
-"harness, bars, waist, cable 8, motors +, 4",middle,pelvis,harness,"CF9-15-04",-100.1,-16.7,1041.9,2.6 dia x 4.1
-"harness, bars, waist, cable 8, motors +, 5",middle,pelvis,harness,"CF9-15-04",-101.3,-19.2,1040.6,2.6 dia x 2.1
-"harness, bars, waist, cable 8, string -, 1",middle,pelvis,harness,"CF9-15-04",-95.6,-11.1,1051.1,2.6 dia x 4.0
-"harness, bars, waist, cable 8, string -, 2",middle,pelvis,harness,"CF9-15-04",-97.6,-10.9,1047.9,2.6 dia x 4.0
-"harness, bars, waist, cable 8, string -, 3",middle,pelvis,harness,"CF9-15-04",-103.3,-9.6,1045.6,2.6 dia x 9.0
-"harness, bars, waist, cable 8, string -, 4",middle,pelvis,harness,"CF9-15-04",-109.1,-8.0,1042.8,2.6 dia x 5.0
-"harness, bars, waist, cable 8, string -, 5",middle,pelvis,harness,"CF9-15-04",-111.1,-6.5,1038.2,2.6 dia x 6.0
-"harness, bars, waist, cable 8, string -, 6",middle,pelvis,harness,"CF9-15-04",-111.4,-5.0,1034.0,2.6 dia x 3.0
-"harness, bars, waist, cable 8, motors -, 1",middle,pelvis,harness,"CF9-15-04",-95.6,-13.7,1051.1,2.6 dia x 4.1
-"harness, bars, waist, cable 8, motors -, 2",middle,pelvis,harness,"CF9-15-04",-97.8,-13.6,1047.8,2.6 dia x 4.1
-"harness, bars, waist, cable 8, motors -, 3",middle,pelvis,harness,"CF9-15-04",-101.6,-13.0,1045.4,2.6 dia x 5.1
-"harness, bars, waist, cable 8, motors -, 4",middle,pelvis,harness,"CF9-15-04",-105.4,-12.3,1041.6,2.6 dia x 6.1
-"harness, bars, waist, cable 8, motors -, 5",middle,pelvis,harness,"CF9-15-04",-107.9,-12.9,1036.8,2.6 dia x 5.1
-"harness, bars, waist, cable 8, motors -, 6",middle,pelvis,harness,"CF9-15-04",-108.9,-13.9,1033.5,2.6 dia x 2.1
+"harness, bars, waist, cable 1, string +, 1",middle,pelvis,harness,"CF9-15-04",-83.9,-12.3,1049.6,2.6 dia x 7.0
+"harness, bars, waist, cable 1, string +, 2",middle,pelvis,harness,"CF9-15-04",-83.7,-12.2,1044.3,2.6 dia x 4.0
+"harness, bars, waist, cable 1, string +, 3",middle,pelvis,harness,"CF9-15-04",-85.6,-11.3,1041.0,2.6 dia x 4.0
+"harness, bars, waist, cable 1, string +, 4",middle,pelvis,harness,"CF9-15-04",-89.4,-10.2,1039.4,2.6 dia x 5.0
+"harness, bars, waist, cable 1, string +, 5",middle,pelvis,harness,"CF9-15-04",-94.8,-9.8,1039.3,2.6 dia x 6.0
+"harness, bars, waist, cable 1, string +, 6",middle,pelvis,harness,"CF9-15-04",-99.5,-8.9,1039.5,2.6 dia x 4.0
+"harness, bars, waist, cable 1, string +, 7",middle,pelvis,harness,"CF9-15-04",-102.4,-5.7,1039.9,2.6 dia x 5.0
+"harness, bars, waist, cable 1, string +, 8",middle,pelvis,harness,"CF9-15-04",-103.6,-1.5,1039.9,2.6 dia x 4.0
+"harness, bars, waist, cable 1, string +, 9",middle,pelvis,harness,"CF9-15-04",-103.8,0.8,1039.2,2.6 dia x 1.0
+"harness, bars, waist, cable 1, motors +, 1",middle,pelvis,harness,"CF9-15-04",-85.2,-15.0,1051.1,2.6 dia x 4.1
+"harness, bars, waist, cable 1, motors +, 2",middle,pelvis,harness,"CF9-15-04",-87.1,-15.8,1047.7,2.6 dia x 4.1
+"harness, bars, waist, cable 1, motors +, 3",middle,pelvis,harness,"CF9-15-04",-90.5,-16.2,1045.9,2.6 dia x 4.1
+"harness, bars, waist, cable 1, motors +, 4",middle,pelvis,harness,"CF9-15-04",-95.0,-15.9,1045.7,2.6 dia x 5.1
+"harness, bars, waist, cable 1, motors +, 5",middle,pelvis,harness,"CF9-15-04",-99.4,-16.1,1045.3,2.6 dia x 4.1
+"harness, bars, waist, cable 1, motors +, 6",middle,pelvis,harness,"CF9-15-04",-102.4,-17.9,1043.5,2.6 dia x 4.1
+"harness, bars, waist, cable 1, motors +, 7",middle,pelvis,harness,"CF9-15-04",-103.6,-20.0,1041.7,2.6 dia x 2.1
+"harness, bars, waist, cable 1, string -, 1",middle,pelvis,harness,"CF9-15-04",-87.8,-12.0,1051.1,2.6 dia x 4.0
+"harness, bars, waist, cable 1, string -, 2",middle,pelvis,harness,"CF9-15-04",-90.2,-12.4,1046.9,2.6 dia x 5.9
+"harness, bars, waist, cable 1, string -, 3",middle,pelvis,harness,"CF9-15-04",-93.9,-13.1,1043.0,2.6 dia x 4.9
+"harness, bars, waist, cable 1, string -, 4",middle,pelvis,harness,"CF9-15-04",-97.9,-12.8,1040.5,2.6 dia x 4.9
+"harness, bars, waist, cable 1, string -, 5",middle,pelvis,harness,"CF9-15-04",-104.2,-9.4,1039.7,2.6 dia x 9.9
+"harness, bars, waist, cable 1, string -, 6",middle,pelvis,harness,"CF9-15-04",-109.6,-5.4,1038.8,2.6 dia x 4.0
+"harness, bars, waist, cable 1, string -, 7",middle,pelvis,harness,"CF9-15-04",-111.2,-3.3,1036.2,2.6 dia x 4.0
+"harness, bars, waist, cable 1, string -, 8",middle,pelvis,harness,"CF9-15-04",-111.7,-2.2,1033.5,2.6 dia x 2.0
+"harness, bars, waist, cable 1, motors -, 1",middle,pelvis,harness,"CF9-15-04",-87.5,-14.0,1049.5,2.6 dia x 7.1
+"harness, bars, waist, cable 1, motors -, 2",middle,pelvis,harness,"CF9-15-04",-88.7,-13.7,1044.2,2.6 dia x 4.0
+"harness, bars, waist, cable 1, motors -, 3",middle,pelvis,harness,"CF9-15-04",-91.2,-14.7,1041.4,2.6 dia x 4.0
+"harness, bars, waist, cable 1, motors -, 4",middle,pelvis,harness,"CF9-15-04",-95.3,-15.7,1040.2,2.6 dia x 5.0
+"harness, bars, waist, cable 1, motors -, 5",middle,pelvis,harness,"CF9-15-04",-100.7,-15.1,1039.7,2.6 dia x 6.1
+"harness, bars, waist, cable 1, motors -, 6",middle,pelvis,harness,"CF9-15-04",-105.6,-14.4,1039.3,2.6 dia x 4.0
+"harness, bars, waist, cable 1, motors -, 7",middle,pelvis,harness,"CF9-15-04",-109.1,-14.9,1037.7,2.6 dia x 4.0
+"harness, bars, waist, cable 1, motors -, 8",middle,pelvis,harness,"CF9-15-04",-111.2,-15.2,1034.4,2.6 dia x 4.0
+"harness, bars, waist, cable 4, string +, 1",middle,pelvis,harness,"CF9-15-04",-85.2,-4.2,1050.6,2.6 dia x 4.9
+"harness, bars, waist, cable 4, string +, 2",middle,pelvis,harness,"CF9-15-04",-87.2,-3.4,1046.9,2.6 dia x 4.0
+"harness, bars, waist, cable 4, string +, 3",middle,pelvis,harness,"CF9-15-04",-91.1,-3.1,1045.2,2.6 dia x 4.9
+"harness, bars, waist, cable 4, string +, 4",middle,pelvis,harness,"CF9-15-04",-95.4,-3.1,1044.4,2.6 dia x 4.0
+"harness, bars, waist, cable 4, string +, 5",middle,pelvis,harness,"CF9-15-04",-98.9,-2.0,1043.2,2.6 dia x 4.0
+"harness, bars, waist, cable 4, string +, 6",middle,pelvis,harness,"CF9-15-04",-100.9,0.5,1041.2,2.6 dia x 4.0
+"harness, bars, waist, cable 4, motors +, 1",middle,pelvis,harness,"CF9-15-04",-84.4,-7.8,1050.6,2.6 dia x 5.1
+"harness, bars, waist, cable 4, motors +, 2",middle,pelvis,harness,"CF9-15-04",-84.8,-9.2,1046.4,2.6 dia x 4.0
+"harness, bars, waist, cable 4, motors +, 3",middle,pelvis,harness,"CF9-15-04",-87.0,-10.6,1043.5,2.6 dia x 4.0
+"harness, bars, waist, cable 4, motors +, 4",middle,pelvis,harness,"CF9-15-04",-90.6,-11.0,1042.1,2.6 dia x 4.0
+"harness, bars, waist, cable 4, motors +, 5",middle,pelvis,harness,"CF9-15-04",-95.1,-10.9,1042.3,2.6 dia x 5.1
+"harness, bars, waist, cable 4, motors +, 6",middle,pelvis,harness,"CF9-15-04",-99.3,-12.0,1042.8,2.6 dia x 4.0
+"harness, bars, waist, cable 4, motors +, 7",middle,pelvis,harness,"CF9-15-04",-102.0,-14.7,1042.2,2.6 dia x 4.0
+"harness, bars, waist, cable 4, motors +, 8",middle,pelvis,harness,"CF9-15-04",-103.4,-17.8,1040.3,2.6 dia x 4.1
+"harness, bars, waist, cable 4, string -, 1",middle,pelvis,harness,"CF9-15-04",-87.9,-4.6,1051.1,2.6 dia x 4.0
+"harness, bars, waist, cable 4, string -, 2",middle,pelvis,harness,"CF9-15-04",-90.2,-5.1,1047.5,2.6 dia x 5.0
+"harness, bars, waist, cable 4, string -, 3",middle,pelvis,harness,"CF9-15-04",-94.2,-5.8,1044.7,2.6 dia x 5.0
+"harness, bars, waist, cable 4, string -, 4",middle,pelvis,harness,"CF9-15-04",-100.6,-4.8,1043.1,2.6 dia x 9.0
+"harness, bars, waist, cable 4, string -, 5",middle,pelvis,harness,"CF9-15-04",-106.3,-3.1,1041.4,2.6 dia x 4.0
+"harness, bars, waist, cable 4, string -, 6",middle,pelvis,harness,"CF9-15-04",-108.5,-2.6,1038.3,2.6 dia x 4.0
+"harness, bars, waist, cable 4, string -, 7",middle,pelvis,harness,"CF9-15-04",-109.3,-3.0,1034.5,2.6 dia x 4.0
+"harness, bars, waist, cable 4, motors -, 1",middle,pelvis,harness,"CF9-15-04",-87.4,-8.0,1050.1,2.6 dia x 6.0
+"harness, bars, waist, cable 4, motors -, 2",middle,pelvis,harness,"CF9-15-04",-88.6,-8.8,1045.5,2.6 dia x 4.0
+"harness, bars, waist, cable 4, motors -, 3",middle,pelvis,harness,"CF9-15-04",-91.1,-8.4,1042.7,2.6 dia x 4.0
+"harness, bars, waist, cable 4, motors -, 4",middle,pelvis,harness,"CF9-15-04",-94.7,-7.9,1041.5,2.6 dia x 4.0
+"harness, bars, waist, cable 4, motors -, 5",middle,pelvis,harness,"CF9-15-04",-100.6,-8.0,1042.2,2.6 dia x 8.0
+"harness, bars, waist, cable 4, motors -, 6",middle,pelvis,harness,"CF9-15-04",-106.4,-8.6,1042.7,2.6 dia x 4.0
+"harness, bars, waist, cable 4, motors -, 7",middle,pelvis,harness,"CF9-15-04",-109.7,-9.9,1041.2,2.6 dia x 4.0
+"harness, bars, waist, cable 4, motors -, 8",middle,pelvis,harness,"CF9-15-04",-111.6,-11.5,1037.7,2.6 dia x 4.9
+"harness, bars, waist, cable 4, motors -, 9",middle,pelvis,harness,"CF9-15-04",-111.9,-12.5,1034.0,2.6 dia x 3.0
+"harness, bars, waist, cable 8, string +, 1",middle,pelvis,harness,"CF9-15-04",-92.8,-10.8,1051.1,2.6 dia x 4.0
+"harness, bars, waist, cable 8, string +, 2",middle,pelvis,harness,"CF9-15-04",-94.4,-9.4,1047.8,2.6 dia x 4.0
+"harness, bars, waist, cable 8, string +, 3",middle,pelvis,harness,"CF9-15-04",-97.6,-7.0,1046.2,2.6 dia x 5.0
+"harness, bars, waist, cable 8, string +, 4",middle,pelvis,harness,"CF9-15-04",-100.9,-3.9,1045.8,2.6 dia x 4.0
+"harness, bars, waist, cable 8, string +, 5",middle,pelvis,harness,"CF9-15-04",-102.9,-0.5,1044.0,2.6 dia x 5.0
+"harness, bars, waist, cable 8, string +, 6",middle,pelvis,harness,"CF9-15-04",-103.8,2.0,1041.8,2.6 dia x 2.0
+"harness, bars, waist, cable 8, motors +, 1",middle,pelvis,harness,"CF9-15-04",-92.9,-13.2,1050.6,2.6 dia x 4.9
+"harness, bars, waist, cable 8, motors +, 2",middle,pelvis,harness,"CF9-15-04",-94.6,-12.7,1046.7,2.6 dia x 4.0
+"harness, bars, waist, cable 8, motors +, 3",middle,pelvis,harness,"CF9-15-04",-97.5,-14.1,1043.9,2.6 dia x 4.9
+"harness, bars, waist, cable 8, motors +, 4",middle,pelvis,harness,"CF9-15-04",-100.2,-16.9,1041.9,2.6 dia x 4.0
+"harness, bars, waist, cable 8, motors +, 5",middle,pelvis,harness,"CF9-15-04",-101.3,-19.2,1040.6,2.6 dia x 2.0
+"harness, bars, waist, cable 8, string -, 1",middle,pelvis,harness,"CF9-15-04",-95.5,-11.0,1051.1,2.6 dia x 4.0
+"harness, bars, waist, cable 8, string -, 2",middle,pelvis,harness,"CF9-15-04",-97.4,-10.3,1047.9,2.6 dia x 4.0
+"harness, bars, waist, cable 8, string -, 3",middle,pelvis,harness,"CF9-15-04",-101.2,-9.3,1046.2,2.6 dia x 4.9
+"harness, bars, waist, cable 8, string -, 4",middle,pelvis,harness,"CF9-15-04",-106.0,-8.2,1045.6,2.6 dia x 4.9
+"harness, bars, waist, cable 8, string -, 5",middle,pelvis,harness,"CF9-15-04",-109.9,-7.7,1044.0,2.6 dia x 4.0
+"harness, bars, waist, cable 8, string -, 6",middle,pelvis,harness,"CF9-15-04",-112.1,-7.0,1040.9,2.6 dia x 4.0
+"harness, bars, waist, cable 8, string -, 7",middle,pelvis,harness,"CF9-15-04",-112.3,-5.7,1036.3,2.6 dia x 6.0
+"harness, bars, waist, cable 8, string -, 8",middle,pelvis,harness,"CF9-15-04",-111.8,-4.7,1033.0,2.6 dia x 1.0
+"harness, bars, waist, cable 8, motors -, 1",middle,pelvis,harness,"CF9-15-04",-95.6,-13.6,1051.1,2.6 dia x 4.1
+"harness, bars, waist, cable 8, motors -, 2",middle,pelvis,harness,"CF9-15-04",-97.6,-13.1,1047.8,2.6 dia x 4.1
+"harness, bars, waist, cable 8, motors -, 3",middle,pelvis,harness,"CF9-15-04",-101.8,-12.1,1045.2,2.6 dia x 6.1
+"harness, bars, waist, cable 8, motors -, 4",middle,pelvis,harness,"CF9-15-04",-106.3,-11.5,1041.4,2.6 dia x 6.1
+"harness, bars, waist, cable 8, motors -, 5",middle,pelvis,harness,"CF9-15-04",-108.8,-12.6,1036.7,2.6 dia x 5.1
+"harness, bars, waist, cable 8, motors -, 6",middle,pelvis,harness,"CF9-15-04",-109.4,-13.9,1033.5,2.6 dia x 2.1
 "harness, bars, left leg, string +, 1",middle,pelvis,harness,"CF9-25-04",-99.4,26.7,985.4,3.2 dia x 5.0
 "harness, bars, left leg, string +, 2",middle,pelvis,harness,"CF9-25-04",-101.9,26.7,990.7,3.2 dia x 7.0
 "harness, bars, left leg, string +, 3",middle,pelvis,harness,"CF9-25-04",-104.1,27.5,996.6,3.2 dia x 6.0
@@ -1821,17 +1825,17 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "harness, bars, left leg, motors +, 6",middle,pelvis,harness,"CF9-25-04",-100.0,-12.6,1018.7,3.2 dia x 4.9
 "harness, bars, left leg, motors +, 7",middle,pelvis,harness,"CF9-25-04",-100.1,-13.5,1021.5,3.2 dia x 1.0
 "harness, bars, left leg, string -, 1",middle,pelvis,harness,"CF9-25-04",-96.2,26.9,985.9,3.2 dia x 6.0
-"harness, bars, left leg, string -, 2",middle,pelvis,harness,"CF9-25-04",-98.2,27.4,990.8,3.2 dia x 5.0
-"harness, bars, left leg, string -, 3",middle,pelvis,harness,"CF9-25-04",-102.2,29.7,994.3,3.2 dia x 7.0
-"harness, bars, left leg, string -, 4",middle,pelvis,harness,"CF9-25-04",-106.7,32.0,997.4,3.2 dia x 5.0
-"harness, bars, left leg, string -, 5",middle,pelvis,harness,"CF9-25-04",-109.5,32.5,1001.2,3.2 dia x 5.0
-"harness, bars, left leg, string -, 6",middle,pelvis,harness,"CF9-25-04",-110.5,32.6,1004.0,3.2 dia x 1.0
-"harness, bars, left leg, motors -, 1",middle,pelvis,harness,"CF9-25-04",-96.0,23.6,986.0,3.2 dia x 6.0
-"harness, bars, left leg, motors -, 2",middle,pelvis,harness,"CF9-25-04",-98.0,23.2,990.9,3.2 dia x 5.0
-"harness, bars, left leg, motors -, 3",middle,pelvis,harness,"CF9-25-04",-101.9,23.2,993.9,3.2 dia x 5.0
-"harness, bars, left leg, motors -, 4",middle,pelvis,harness,"CF9-25-04",-106.1,24.7,995.8,3.2 dia x 5.0
-"harness, bars, left leg, motors -, 5",middle,pelvis,harness,"CF9-25-04",-109.1,27.2,998.7,3.2 dia x 5.0
-"harness, bars, left leg, motors -, 6",middle,pelvis,harness,"CF9-25-04",-110.3,29.0,1002.5,3.2 dia x 4.0
+"harness, bars, left leg, string -, 2",middle,pelvis,harness,"CF9-25-04",-98.3,27.4,990.8,3.2 dia x 5.0
+"harness, bars, left leg, string -, 3",middle,pelvis,harness,"CF9-25-04",-102.4,29.7,994.3,3.2 dia x 7.1
+"harness, bars, left leg, string -, 4",middle,pelvis,harness,"CF9-25-04",-107.1,32.0,997.4,3.2 dia x 5.1
+"harness, bars, left leg, string -, 5",middle,pelvis,harness,"CF9-25-04",-110.0,32.5,1001.2,3.2 dia x 5.0
+"harness, bars, left leg, string -, 6",middle,pelvis,harness,"CF9-25-04",-111.0,32.6,1004.0,3.2 dia x 1.0
+"harness, bars, left leg, motors -, 1",middle,pelvis,harness,"CF9-25-04",-96.0,23.6,986.0,3.2 dia x 6.1
+"harness, bars, left leg, motors -, 2",middle,pelvis,harness,"CF9-25-04",-98.1,23.2,990.9,3.2 dia x 5.1
+"harness, bars, left leg, motors -, 3",middle,pelvis,harness,"CF9-25-04",-102.1,23.2,993.9,3.2 dia x 5.2
+"harness, bars, left leg, motors -, 4",middle,pelvis,harness,"CF9-25-04",-106.5,24.7,995.8,3.2 dia x 5.1
+"harness, bars, left leg, motors -, 5",middle,pelvis,harness,"CF9-25-04",-109.5,27.2,998.7,3.2 dia x 5.0
+"harness, bars, left leg, motors -, 6",middle,pelvis,harness,"CF9-25-04",-110.8,29.0,1002.5,3.2 dia x 4.0
 "harness, bars, right leg, string +, 1",middle,pelvis,harness,"CF9-25-04",-99.1,-23.0,985.4,3.2 dia x 5.0
 "harness, bars, right leg, string +, 2",middle,pelvis,harness,"CF9-25-04",-100.0,-19.9,990.3,3.2 dia x 7.1
 "harness, bars, right leg, string +, 3",middle,pelvis,harness,"CF9-25-04",-101.0,-11.5,997.5,3.2 dia x 15.2
@@ -1845,16 +1849,16 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "harness, bars, right leg, motors +, 4",middle,pelvis,harness,"CF9-25-04",-100.8,-31.3,1011.8,3.2 dia x 20.1
 "harness, bars, right leg, string -, 1",middle,pelvis,harness,"CF9-25-04",-96.3,-23.9,985.4,3.2 dia x 5.0
 "harness, bars, right leg, string -, 2",middle,pelvis,harness,"CF9-25-04",-98.7,-24.7,989.4,3.2 dia x 5.0
-"harness, bars, right leg, string -, 3",middle,pelvis,harness,"CF9-25-04",-103.0,-26.5,991.8,3.2 dia x 6.0
-"harness, bars, right leg, string -, 4",middle,pelvis,harness,"CF9-25-04",-107.1,-29.3,993.9,3.2 dia x 5.0
-"harness, bars, right leg, string -, 5",middle,pelvis,harness,"CF9-25-04",-109.4,-31.6,997.3,3.2 dia x 5.0
-"harness, bars, right leg, string -, 6",middle,pelvis,harness,"CF9-25-04",-110.4,-32.6,1002.0,3.2 dia x 5.0
+"harness, bars, right leg, string -, 3",middle,pelvis,harness,"CF9-25-04",-103.2,-26.5,991.8,3.2 dia x 6.1
+"harness, bars, right leg, string -, 4",middle,pelvis,harness,"CF9-25-04",-107.4,-29.3,993.9,3.2 dia x 5.0
+"harness, bars, right leg, string -, 5",middle,pelvis,harness,"CF9-25-04",-109.9,-31.6,997.3,3.2 dia x 5.0
+"harness, bars, right leg, string -, 6",middle,pelvis,harness,"CF9-25-04",-110.9,-32.6,1002.0,3.2 dia x 5.0
 "harness, bars, right leg, motors -, 1",middle,pelvis,harness,"CF9-25-04",-95.8,-27.1,986.0,3.2 dia x 6.0
-"harness, bars, right leg, motors -, 2",middle,pelvis,harness,"CF9-25-04",-97.2,-27.4,991.0,3.2 dia x 4.9
-"harness, bars, right leg, motors -, 3",middle,pelvis,harness,"CF9-25-04",-100.7,-27.3,994.3,3.2 dia x 4.9
-"harness, bars, right leg, motors -, 4",middle,pelvis,harness,"CF9-25-04",-105.1,-27.8,996.5,3.2 dia x 5.0
-"harness, bars, right leg, motors -, 5",middle,pelvis,harness,"CF9-25-04",-108.6,-28.8,999.5,3.2 dia x 4.9
-"harness, bars, right leg, motors -, 6",middle,pelvis,harness,"CF9-25-04",-110.3,-29.3,1003.0,3.2 dia x 3.0
+"harness, bars, right leg, motors -, 2",middle,pelvis,harness,"CF9-25-04",-97.3,-27.4,991.0,3.2 dia x 5.0
+"harness, bars, right leg, motors -, 3",middle,pelvis,harness,"CF9-25-04",-100.9,-27.3,994.3,3.2 dia x 5.1
+"harness, bars, right leg, motors -, 4",middle,pelvis,harness,"CF9-25-04",-105.4,-27.8,996.5,3.2 dia x 5.1
+"harness, bars, right leg, motors -, 5",middle,pelvis,harness,"CF9-25-04",-109.1,-28.8,999.5,3.2 dia x 5.0
+"harness, bars, right leg, motors -, 6",middle,pelvis,harness,"CF9-25-04",-110.8,-29.3,1003.0,3.2 dia x 3.0
 "harness, bars, lead, pack's plus to the contactor, 1",middle,pelvis,harness,"HEAT 180 SiF 1 x 10",-77.0,18.0,1031.8,6.6 dia x 9.0
 "harness, bars, lead, pack's plus to the contactor, 2",middle,pelvis,harness,"HEAT 180 SiF 1 x 10",-51.6,18.8,1029.2,6.6 dia x 42.2
 "harness, bars, lead, pack's plus to the contactor, 3",middle,pelvis,harness,"HEAT 180 SiF 1 x 10",-26.2,20.0,1026.1,6.6 dia x 9.0
@@ -1927,6 +1931,393 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "harness, bars, lead, motors' plus to the contactor, 47",middle,pelvis,harness,"HEAT 180 SiF 1 x 10",96.2,-28.9,1006.3,6.6 dia x 3.0
 "harness, bars, lead, motors' plus to the contactor, 48",middle,pelvis,harness,"HEAT 180 SiF 1 x 10",96.4,-26.3,1007.9,6.6 dia x 3.0
 "harness, bars, lead, motors' plus to the contactor, 49",middle,pelvis,harness,"HEAT 180 SiF 1 x 10",96.5,-24.0,1009.9,6.6 dia x 3.0
+"harness, junction, waist, cable 3, 1, 1",middle,pelvis,harness,"0.25 mm2",-93.9,9.4,1050.6,1.7 dia x 5.0
+"harness, junction, waist, cable 3, 1, 2",middle,pelvis,harness,"0.25 mm2",-91.2,10.1,1046.8,1.7 dia x 4.9
+"harness, junction, waist, cable 3, 1, 3",middle,pelvis,harness,"0.25 mm2",-85.8,12.5,1044.6,1.7 dia x 8.0
+"harness, junction, waist, cable 3, 1, 4",middle,pelvis,harness,"0.25 mm2",-80.0,15.1,1044.2,1.7 dia x 5.0
+"harness, junction, waist, cable 3, 1, 5",middle,pelvis,harness,"0.25 mm2",-74.4,16.6,1045.5,1.7 dia x 7.0
+"harness, junction, waist, cable 3, 1, 6",middle,pelvis,harness,"0.25 mm2",-68.3,18.4,1046.7,1.7 dia x 6.0
+"harness, junction, waist, cable 3, 1, 7",middle,pelvis,harness,"0.25 mm2",-59.0,19.0,1046.5,1.7 dia x 13.0
+"harness, junction, waist, cable 3, 1, 8",middle,pelvis,harness,"0.25 mm2",-49.9,17.3,1045.4,1.7 dia x 6.0
+"harness, junction, waist, cable 3, 1, 9",middle,pelvis,harness,"0.25 mm2",-41.5,9.9,1041.4,1.7 dia x 18.0
+"harness, junction, waist, cable 3, 1, 10",middle,pelvis,harness,"0.25 mm2",-34.4,3.4,1037.7,1.7 dia x 3.0
+"harness, junction, waist, cable 3, 2, 1",middle,pelvis,harness,"0.25 mm2",-94.1,11.5,1051.2,1.7 dia x 3.9
+"harness, junction, waist, cable 3, 2, 2",middle,pelvis,harness,"0.25 mm2",-91.9,13.2,1048.0,1.7 dia x 4.9
+"harness, junction, waist, cable 3, 2, 3",middle,pelvis,harness,"0.25 mm2",-87.0,15.6,1046.0,1.7 dia x 7.0
+"harness, junction, waist, cable 3, 2, 4",middle,pelvis,harness,"0.25 mm2",-79.5,18.0,1044.9,1.7 dia x 9.0
+"harness, junction, waist, cable 3, 2, 5",middle,pelvis,harness,"0.25 mm2",-71.4,20.4,1044.3,1.7 dia x 8.0
+"harness, junction, waist, cable 3, 2, 6",middle,pelvis,harness,"0.25 mm2",-61.6,21.1,1044.7,1.7 dia x 12.0
+"harness, junction, waist, cable 3, 2, 7",middle,pelvis,harness,"0.25 mm2",-51.8,19.6,1044.6,1.7 dia x 8.0
+"harness, junction, waist, cable 3, 2, 8",middle,pelvis,harness,"0.25 mm2",-45.2,16.0,1042.8,1.7 dia x 8.0
+"harness, junction, waist, cable 3, 2, 9",middle,pelvis,harness,"0.25 mm2",-39.1,10.2,1039.7,1.7 dia x 10.0
+"harness, junction, waist, cable 3, 2, 10",middle,pelvis,harness,"0.25 mm2",-34.4,6.4,1037.7,1.7 dia x 3.0
+"harness, junction, waist, cable 3, 3, 1",middle,pelvis,harness,"0.25 mm2",-92.2,9.6,1051.2,1.7 dia x 3.9
+"harness, junction, waist, cable 3, 3, 2",middle,pelvis,harness,"0.25 mm2",-89.4,11.4,1047.9,1.7 dia x 6.0
+"harness, junction, waist, cable 3, 3, 3",middle,pelvis,harness,"0.25 mm2",-85.0,13.8,1046.1,1.7 dia x 5.0
+"harness, junction, waist, cable 3, 3, 4",middle,pelvis,harness,"0.25 mm2",-79.8,15.0,1046.2,1.7 dia x 6.0
+"harness, junction, waist, cable 3, 3, 5",middle,pelvis,harness,"0.25 mm2",-73.3,14.7,1046.9,1.7 dia x 7.0
+"harness, junction, waist, cable 3, 3, 6",middle,pelvis,harness,"0.25 mm2",-63.5,15.9,1047.6,1.7 dia x 13.0
+"harness, junction, waist, cable 3, 3, 7",middle,pelvis,harness,"0.25 mm2",-53.7,17.4,1047.7,1.7 dia x 7.0
+"harness, junction, waist, cable 3, 3, 8",middle,pelvis,harness,"0.25 mm2",-48.5,16.3,1047.1,1.7 dia x 4.0
+"harness, junction, waist, cable 3, 3, 9",middle,pelvis,harness,"0.25 mm2",-43.6,11.3,1044.7,1.7 dia x 11.0
+"harness, junction, waist, cable 3, 3, 10",middle,pelvis,harness,"0.25 mm2",-37.7,5.3,1041.7,1.7 dia x 7.0
+"harness, junction, waist, cable 3, 3, 11",middle,pelvis,harness,"0.25 mm2",-34.0,3.2,1040.6,1.7 dia x 2.0
+"harness, junction, waist, cable 3, 4, 1",middle,pelvis,harness,"0.25 mm2",-92.4,11.3,1051.6,1.7 dia x 3.0
+"harness, junction, waist, cable 3, 4, 2",middle,pelvis,harness,"0.25 mm2",-91.0,12.2,1049.3,1.7 dia x 3.0
+"harness, junction, waist, cable 3, 4, 3",middle,pelvis,harness,"0.25 mm2",-88.0,14.3,1048.6,1.7 dia x 5.0
+"harness, junction, waist, cable 3, 4, 4",middle,pelvis,harness,"0.25 mm2",-83.6,16.2,1049.4,1.7 dia x 5.0
+"harness, junction, waist, cable 3, 4, 5",middle,pelvis,harness,"0.25 mm2",-69.1,17.0,1050.0,1.7 dia x 24.1
+"harness, junction, waist, cable 3, 4, 6",middle,pelvis,harness,"0.25 mm2",-53.6,17.2,1049.8,1.7 dia x 7.0
+"harness, junction, waist, cable 3, 4, 7",middle,pelvis,harness,"0.25 mm2",-47.5,15.9,1048.7,1.7 dia x 6.0
+"harness, junction, waist, cable 3, 4, 8",middle,pelvis,harness,"0.25 mm2",-40.4,10.5,1044.4,1.7 dia x 14.0
+"harness, junction, waist, cable 3, 4, 9",middle,pelvis,harness,"0.25 mm2",-34.5,6.2,1040.7,1.7 dia x 3.0
+"harness, junction, waist, cable 7, 1, 1",middle,pelvis,harness,"0.25 mm2",-94.0,4.1,1051.2,1.7 dia x 3.9
+"harness, junction, waist, cable 7, 1, 2",middle,pelvis,harness,"0.25 mm2",-91.0,5.2,1047.6,1.7 dia x 6.0
+"harness, junction, waist, cable 7, 1, 3",middle,pelvis,harness,"0.25 mm2",-84.5,6.6,1044.4,1.7 dia x 9.0
+"harness, junction, waist, cable 7, 1, 4",middle,pelvis,harness,"0.25 mm2",-75.8,8.4,1042.8,1.7 dia x 9.0
+"harness, junction, waist, cable 7, 1, 5",middle,pelvis,harness,"0.25 mm2",-66.6,13.1,1042.9,1.7 dia x 12.0
+"harness, junction, waist, cable 7, 1, 6",middle,pelvis,harness,"0.25 mm2",-58.9,17.2,1043.0,1.7 dia x 6.0
+"harness, junction, waist, cable 7, 1, 7",middle,pelvis,harness,"0.25 mm2",-52.5,17.3,1042.1,1.7 dia x 7.0
+"harness, junction, waist, cable 7, 1, 8",middle,pelvis,harness,"0.25 mm2",-47.2,15.6,1040.5,1.7 dia x 5.0
+"harness, junction, waist, cable 7, 1, 9",middle,pelvis,harness,"0.25 mm2",-42.3,10.4,1037.0,1.7 dia x 11.0
+"harness, junction, waist, cable 7, 1, 10",middle,pelvis,harness,"0.25 mm2",-37.1,5.0,1033.0,1.7 dia x 6.0
+"harness, junction, waist, cable 7, 1, 11",middle,pelvis,harness,"0.25 mm2",-34.0,3.2,1031.6,1.7 dia x 2.0
+"harness, junction, waist, cable 7, 2, 1",middle,pelvis,harness,"0.25 mm2",-94.0,6.1,1051.2,1.7 dia x 3.9
+"harness, junction, waist, cable 7, 2, 2",middle,pelvis,harness,"0.25 mm2",-91.6,7.7,1048.2,1.7 dia x 4.9
+"harness, junction, waist, cable 7, 2, 3",middle,pelvis,harness,"0.25 mm2",-86.0,9.9,1046.2,1.7 dia x 8.0
+"harness, junction, waist, cable 7, 2, 4",middle,pelvis,harness,"0.25 mm2",-77.9,11.9,1044.6,1.7 dia x 9.0
+"harness, junction, waist, cable 7, 2, 5",middle,pelvis,harness,"0.25 mm2",-68.7,15.4,1043.4,1.7 dia x 11.0
+"harness, junction, waist, cable 7, 2, 6",middle,pelvis,harness,"0.25 mm2",-60.0,18.7,1042.1,1.7 dia x 8.0
+"harness, junction, waist, cable 7, 2, 7",middle,pelvis,harness,"0.25 mm2",-52.3,19.0,1040.6,1.7 dia x 8.0
+"harness, junction, waist, cable 7, 2, 8",middle,pelvis,harness,"0.25 mm2",-46.5,17.1,1039.2,1.7 dia x 5.0
+"harness, junction, waist, cable 7, 2, 9",middle,pelvis,harness,"0.25 mm2",-41.0,11.7,1035.6,1.7 dia x 12.0
+"harness, junction, waist, cable 7, 2, 10",middle,pelvis,harness,"0.25 mm2",-35.7,7.0,1032.2,1.7 dia x 4.0
+"harness, junction, waist, cable 7, 2, 11",middle,pelvis,harness,"0.25 mm2",-33.5,6.0,1031.5,1.7 dia x 1.0
+"harness, junction, waist, cable 7, 3, 1",middle,pelvis,harness,"0.25 mm2",-92.0,3.9,1051.2,1.7 dia x 3.9
+"harness, junction, waist, cable 7, 3, 2",middle,pelvis,harness,"0.25 mm2",-88.7,4.3,1047.9,1.7 dia x 6.0
+"harness, junction, waist, cable 7, 3, 3",middle,pelvis,harness,"0.25 mm2",-83.9,5.4,1045.9,1.7 dia x 4.9
+"harness, junction, waist, cable 7, 3, 4",middle,pelvis,harness,"0.25 mm2",-78.0,8.9,1045.6,1.7 dia x 9.0
+"harness, junction, waist, cable 7, 3, 5",middle,pelvis,harness,"0.25 mm2",-66.9,14.4,1045.5,1.7 dia x 16.0
+"harness, junction, waist, cable 7, 3, 6",middle,pelvis,harness,"0.25 mm2",-55.5,17.3,1044.6,1.7 dia x 8.0
+"harness, junction, waist, cable 7, 3, 7",middle,pelvis,harness,"0.25 mm2",-49.4,16.4,1043.3,1.7 dia x 5.0
+"harness, junction, waist, cable 7, 3, 8",middle,pelvis,harness,"0.25 mm2",-42.9,10.7,1039.6,1.7 dia x 14.0
+"harness, junction, waist, cable 7, 3, 9",middle,pelvis,harness,"0.25 mm2",-36.8,4.7,1035.7,1.7 dia x 5.0
+"harness, junction, waist, cable 7, 3, 10",middle,pelvis,harness,"0.25 mm2",-34.0,3.2,1034.6,1.7 dia x 2.0
+"harness, junction, waist, cable 7, 4, 1",middle,pelvis,harness,"0.25 mm2",-92.4,5.8,1051.6,1.7 dia x 3.0
+"harness, junction, waist, cable 7, 4, 2",middle,pelvis,harness,"0.25 mm2",-90.9,6.6,1049.4,1.7 dia x 3.0
+"harness, junction, waist, cable 7, 4, 3",middle,pelvis,harness,"0.25 mm2",-84.6,8.8,1048.7,1.7 dia x 11.0
+"harness, junction, waist, cable 7, 4, 4",middle,pelvis,harness,"0.25 mm2",-75.1,13.1,1048.8,1.7 dia x 10.0
+"harness, junction, waist, cable 7, 4, 5",middle,pelvis,harness,"0.25 mm2",-65.6,17.5,1046.5,1.7 dia x 12.0
+"harness, junction, waist, cable 7, 4, 6",middle,pelvis,harness,"0.25 mm2",-55.9,19.3,1043.4,1.7 dia x 9.0
+"harness, junction, waist, cable 7, 4, 7",middle,pelvis,harness,"0.25 mm2",-48.7,18.4,1042.0,1.7 dia x 6.0
+"harness, junction, waist, cable 7, 4, 8",middle,pelvis,harness,"0.25 mm2",-41.3,12.4,1038.3,1.7 dia x 15.0
+"harness, junction, waist, cable 7, 4, 9",middle,pelvis,harness,"0.25 mm2",-34.8,6.7,1034.9,1.7 dia x 3.9
+"harness, junction, waist, cable 10, 1, 1",middle,pelvis,harness,"0.25 mm2",-86.2,10.3,1051.2,1.7 dia x 3.9
+"harness, junction, waist, cable 10, 1, 2",middle,pelvis,harness,"0.25 mm2",-83.8,10.7,1048.3,1.7 dia x 4.0
+"harness, junction, waist, cable 10, 1, 3",middle,pelvis,harness,"0.25 mm2",-79.3,11.9,1046.6,1.7 dia x 6.0
+"harness, junction, waist, cable 10, 1, 4",middle,pelvis,harness,"0.25 mm2",-73.0,15.0,1044.2,1.7 dia x 9.0
+"harness, junction, waist, cable 10, 1, 5",middle,pelvis,harness,"0.25 mm2",-65.6,17.7,1041.1,1.7 dia x 8.0
+"harness, junction, waist, cable 10, 1, 6",middle,pelvis,harness,"0.25 mm2",-55.5,17.7,1038.6,1.7 dia x 13.0
+"harness, junction, waist, cable 10, 1, 7",middle,pelvis,harness,"0.25 mm2",-47.1,15.3,1036.2,1.7 dia x 6.0
+"harness, junction, waist, cable 10, 1, 8",middle,pelvis,harness,"0.25 mm2",-40.9,8.8,1030.8,1.7 dia x 15.1
+"harness, junction, waist, cable 10, 1, 9",middle,pelvis,harness,"0.25 mm2",-34.8,3.6,1026.0,1.7 dia x 3.9
+"harness, junction, waist, cable 10, 2, 1",middle,pelvis,harness,"0.25 mm2",-86.3,12.5,1051.2,1.7 dia x 3.9
+"harness, junction, waist, cable 10, 2, 2",middle,pelvis,harness,"0.25 mm2",-84.5,14.3,1048.6,1.7 dia x 3.9
+"harness, junction, waist, cable 10, 2, 3",middle,pelvis,harness,"0.25 mm2",-81.2,17.6,1046.9,1.7 dia x 6.0
+"harness, junction, waist, cable 10, 2, 4",middle,pelvis,harness,"0.25 mm2",-76.7,20.4,1044.6,1.7 dia x 6.0
+"harness, junction, waist, cable 10, 2, 5",middle,pelvis,harness,"0.25 mm2",-64.7,21.5,1040.5,1.7 dia x 20.0
+"harness, junction, waist, cable 10, 2, 6",middle,pelvis,harness,"0.25 mm2",-51.6,21.1,1037.3,1.7 dia x 7.0
+"harness, junction, waist, cable 10, 2, 7",middle,pelvis,harness,"0.25 mm2",-45.9,19.1,1035.6,1.7 dia x 5.9
+"harness, junction, waist, cable 10, 2, 8",middle,pelvis,harness,"0.25 mm2",-41.6,14.3,1032.2,1.7 dia x 9.0
+"harness, junction, waist, cable 10, 2, 9",middle,pelvis,harness,"0.25 mm2",-38.1,9.1,1028.2,1.7 dia x 6.0
+"harness, junction, waist, cable 10, 2, 10",middle,pelvis,harness,"0.25 mm2",-34.8,6.6,1026.0,1.7 dia x 3.9
+"harness, junction, waist, cable 10, 3, 1",middle,pelvis,harness,"0.25 mm2",-84.8,10.9,1051.2,1.7 dia x 3.9
+"harness, junction, waist, cable 10, 3, 2",middle,pelvis,harness,"0.25 mm2",-83.4,12.4,1048.0,1.7 dia x 3.9
+"harness, junction, waist, cable 10, 3, 3",middle,pelvis,harness,"0.25 mm2",-78.8,13.5,1044.6,1.7 dia x 8.0
+"harness, junction, waist, cable 10, 3, 4",middle,pelvis,harness,"0.25 mm2",-70.5,15.0,1042.1,1.7 dia x 10.0
+"harness, junction, waist, cable 10, 3, 5",middle,pelvis,harness,"0.25 mm2",-60.7,16.6,1041.0,1.7 dia x 10.0
+"harness, junction, waist, cable 10, 3, 6",middle,pelvis,harness,"0.25 mm2",-52.8,17.1,1040.0,1.7 dia x 6.0
+"harness, junction, waist, cable 10, 3, 7",middle,pelvis,harness,"0.25 mm2",-48.1,15.4,1038.6,1.7 dia x 4.9
+"harness, junction, waist, cable 10, 3, 8",middle,pelvis,harness,"0.25 mm2",-41.4,9.0,1033.6,1.7 dia x 16.0
+"harness, junction, waist, cable 10, 3, 9",middle,pelvis,harness,"0.25 mm2",-34.8,3.6,1029.0,1.7 dia x 3.9
+"harness, junction, waist, cable 10, 4, 1",middle,pelvis,harness,"0.25 mm2",-84.7,12.3,1051.6,1.7 dia x 3.0
+"harness, junction, waist, cable 10, 4, 2",middle,pelvis,harness,"0.25 mm2",-83.3,13.3,1049.4,1.7 dia x 3.0
+"harness, junction, waist, cable 10, 4, 3",middle,pelvis,harness,"0.25 mm2",-79.4,15.8,1048.2,1.7 dia x 7.0
+"harness, junction, waist, cable 10, 4, 4",middle,pelvis,harness,"0.25 mm2",-72.9,18.4,1046.1,1.7 dia x 8.0
+"harness, junction, waist, cable 10, 4, 5",middle,pelvis,harness,"0.25 mm2",-64.3,19.6,1042.2,1.7 dia x 11.0
+"harness, junction, waist, cable 10, 4, 6",middle,pelvis,harness,"0.25 mm2",-53.9,19.5,1039.0,1.7 dia x 11.0
+"harness, junction, waist, cable 10, 4, 7",middle,pelvis,harness,"0.25 mm2",-46.3,17.3,1037.0,1.7 dia x 6.0
+"harness, junction, waist, cable 10, 4, 8",middle,pelvis,harness,"0.25 mm2",-40.3,11.4,1032.7,1.7 dia x 13.0
+"harness, junction, waist, cable 10, 4, 9",middle,pelvis,harness,"0.25 mm2",-34.8,6.6,1029.0,1.7 dia x 3.9
+"harness, junction, waist, cable 9, 1, 1",middle,pelvis,harness,"0.5 mm2",-86.3,4.4,1051.1,1.8 dia x 3.9
+"harness, junction, waist, cable 9, 1, 2",middle,pelvis,harness,"0.5 mm2",-83.0,4.1,1047.1,1.8 dia x 7.0
+"harness, junction, waist, cable 9, 1, 3",middle,pelvis,harness,"0.5 mm2",-77.6,5.4,1043.0,1.8 dia x 7.0
+"harness, junction, waist, cable 9, 1, 4",middle,pelvis,harness,"0.5 mm2",-70.5,10.3,1039.2,1.8 dia x 12.1
+"harness, junction, waist, cable 9, 1, 5",middle,pelvis,harness,"0.5 mm2",-63.8,15.6,1036.3,1.8 dia x 6.0
+"harness, junction, waist, cable 9, 1, 6",middle,pelvis,harness,"0.5 mm2",-57.5,17.7,1034.7,1.8 dia x 8.0
+"harness, junction, waist, cable 9, 1, 7",middle,pelvis,harness,"0.5 mm2",-51.2,17.8,1033.6,1.8 dia x 5.0
+"harness, junction, waist, cable 9, 1, 8",middle,pelvis,harness,"0.5 mm2",-47.1,15.4,1031.7,1.8 dia x 6.0
+"harness, junction, waist, cable 9, 1, 9",middle,pelvis,harness,"0.5 mm2",-41.7,9.3,1025.9,1.8 dia x 14.1
+"harness, junction, waist, cable 9, 1, 10",middle,pelvis,harness,"0.5 mm2",-36.5,4.2,1020.7,1.8 dia x 4.0
+"harness, junction, waist, cable 9, 1, 11",middle,pelvis,harness,"0.5 mm2",-34.0,3.1,1019.7,1.8 dia x 2.0
+"harness, junction, waist, cable 9, 2, 1",middle,pelvis,harness,"0.5 mm2",-86.3,6.4,1051.2,1.8 dia x 3.9
+"harness, junction, waist, cable 9, 2, 2",middle,pelvis,harness,"0.5 mm2",-84.2,7.1,1047.5,1.8 dia x 4.9
+"harness, junction, waist, cable 9, 2, 3",middle,pelvis,harness,"0.5 mm2",-80.8,9.5,1043.9,1.8 dia x 6.0
+"harness, junction, waist, cable 9, 2, 4",middle,pelvis,harness,"0.5 mm2",-74.6,12.9,1040.4,1.8 dia x 10.0
+"harness, junction, waist, cable 9, 2, 5",middle,pelvis,harness,"0.5 mm2",-66.7,16.9,1037.1,1.8 dia x 9.0
+"harness, junction, waist, cable 9, 2, 6",middle,pelvis,harness,"0.5 mm2",-58.1,19.7,1035.0,1.8 dia x 10.0
+"harness, junction, waist, cable 9, 2, 7",middle,pelvis,harness,"0.5 mm2",-50.7,19.9,1034.1,1.8 dia x 5.0
+"harness, junction, waist, cable 9, 2, 8",middle,pelvis,harness,"0.5 mm2",-46.6,18.0,1032.9,1.8 dia x 5.0
+"harness, junction, waist, cable 9, 2, 9",middle,pelvis,harness,"0.5 mm2",-41.7,12.4,1027.2,1.8 dia x 14.0
+"harness, junction, waist, cable 9, 2, 10",middle,pelvis,harness,"0.5 mm2",-36.8,7.4,1021.1,1.8 dia x 5.0
+"harness, junction, waist, cable 9, 2, 11",middle,pelvis,harness,"0.5 mm2",-34.0,6.1,1019.7,1.8 dia x 2.0
+"harness, junction, waist, cable 9, 3, 1",middle,pelvis,harness,"0.5 mm2",-84.3,4.8,1051.2,1.8 dia x 3.9
+"harness, junction, waist, cable 9, 3, 2",middle,pelvis,harness,"0.5 mm2",-80.6,5.3,1047.6,1.8 dia x 7.0
+"harness, junction, waist, cable 9, 3, 3",middle,pelvis,harness,"0.5 mm2",-74.2,6.6,1044.0,1.8 dia x 8.0
+"harness, junction, waist, cable 9, 3, 4",middle,pelvis,harness,"0.5 mm2",-68.7,9.5,1041.2,1.8 dia x 6.0
+"harness, junction, waist, cable 9, 3, 5",middle,pelvis,harness,"0.5 mm2",-64.5,14.0,1039.2,1.8 dia x 7.0
+"harness, junction, waist, cable 9, 3, 6",middle,pelvis,harness,"0.5 mm2",-60.0,17.0,1037.4,1.8 dia x 5.0
+"harness, junction, waist, cable 9, 3, 7",middle,pelvis,harness,"0.5 mm2",-53.7,17.2,1036.1,1.8 dia x 8.0
+"harness, junction, waist, cable 9, 3, 8",middle,pelvis,harness,"0.5 mm2",-48.0,15.4,1034.4,1.8 dia x 5.0
+"harness, junction, waist, cable 9, 3, 9",middle,pelvis,harness,"0.5 mm2",-42.2,9.5,1029.0,1.8 dia x 15.0
+"harness, junction, waist, cable 9, 3, 10",middle,pelvis,harness,"0.5 mm2",-36.0,4.1,1023.6,1.8 dia x 4.9
+"harness, junction, waist, cable 9, 3, 11",middle,pelvis,harness,"0.5 mm2",-33.5,3.0,1022.5,1.8 dia x 1.0
+"harness, junction, waist, cable 9, 4, 1",middle,pelvis,harness,"0.5 mm2",-84.6,6.6,1051.6,1.8 dia x 3.0
+"harness, junction, waist, cable 9, 4, 2",middle,pelvis,harness,"0.5 mm2",-82.5,6.9,1049.1,1.8 dia x 4.0
+"harness, junction, waist, cable 9, 4, 3",middle,pelvis,harness,"0.5 mm2",-78.1,7.9,1047.1,1.8 dia x 6.0
+"harness, junction, waist, cable 9, 4, 4",middle,pelvis,harness,"0.5 mm2",-72.2,11.1,1043.3,1.8 dia x 10.0
+"harness, junction, waist, cable 9, 4, 5",middle,pelvis,harness,"0.5 mm2",-65.7,16.3,1039.1,1.8 dia x 9.0
+"harness, junction, waist, cable 9, 4, 6",middle,pelvis,harness,"0.5 mm2",-57.9,19.3,1037.2,1.8 dia x 9.0
+"harness, junction, waist, cable 9, 4, 7",middle,pelvis,harness,"0.5 mm2",-51.0,19.1,1036.2,1.8 dia x 5.0
+"harness, junction, waist, cable 9, 4, 8",middle,pelvis,harness,"0.5 mm2",-46.5,16.9,1034.7,1.8 dia x 6.0
+"harness, junction, waist, cable 9, 4, 9",middle,pelvis,harness,"0.5 mm2",-41.2,11.5,1029.2,1.8 dia x 13.0
+"harness, junction, waist, cable 9, 4, 10",middle,pelvis,harness,"0.5 mm2",-36.5,7.1,1023.8,1.8 dia x 4.0
+"harness, junction, waist, cable 9, 4, 11",middle,pelvis,harness,"0.5 mm2",-34.0,6.1,1022.7,1.8 dia x 2.0
+"harness, junction, waist, cable 5, 1, 1",middle,pelvis,harness,"0.5 mm2",-94.2,-1.3,1051.2,1.8 dia x 3.9
+"harness, junction, waist, cable 5, 1, 2",middle,pelvis,harness,"0.5 mm2",-92.5,0.2,1048.1,1.8 dia x 4.0
+"harness, junction, waist, cable 5, 1, 3",middle,pelvis,harness,"0.5 mm2",-89.3,1.3,1046.4,1.8 dia x 3.9
+"harness, junction, waist, cable 5, 1, 4",middle,pelvis,harness,"0.5 mm2",-85.8,0.4,1045.8,1.8 dia x 3.9
+"harness, junction, waist, cable 5, 1, 5",middle,pelvis,harness,"0.5 mm2",-81.9,-4.1,1045.8,1.8 dia x 8.0
+"harness, junction, waist, cable 5, 1, 6",middle,pelvis,harness,"0.5 mm2",-74.7,-10.7,1045.6,1.8 dia x 12.0
+"harness, junction, waist, cable 5, 1, 7",middle,pelvis,harness,"0.5 mm2",-66.0,-16.4,1044.6,1.8 dia x 9.0
+"harness, junction, waist, cable 5, 1, 8",middle,pelvis,harness,"0.5 mm2",-57.9,-19.2,1043.2,1.8 dia x 9.0
+"harness, junction, waist, cable 5, 1, 9",middle,pelvis,harness,"0.5 mm2",-50.6,-18.9,1042.0,1.8 dia x 6.0
+"harness, junction, waist, cable 5, 1, 10",middle,pelvis,harness,"0.5 mm2",-44.5,-15.1,1040.7,1.8 dia x 9.0
+"harness, junction, waist, cable 5, 1, 11",middle,pelvis,harness,"0.5 mm2",-38.6,-9.4,1038.9,1.8 dia x 8.0
+"harness, junction, waist, cable 5, 1, 12",middle,pelvis,harness,"0.5 mm2",-34.4,-6.3,1037.7,1.8 dia x 3.0
+"harness, junction, waist, cable 5, 2, 1",middle,pelvis,harness,"0.5 mm2",-94.3,0.7,1051.2,1.8 dia x 3.9
+"harness, junction, waist, cable 5, 2, 2",middle,pelvis,harness,"0.5 mm2",-92.9,2.3,1047.9,1.8 dia x 4.0
+"harness, junction, waist, cable 5, 2, 3",middle,pelvis,harness,"0.5 mm2",-90.0,3.3,1045.9,1.8 dia x 3.9
+"harness, junction, waist, cable 5, 2, 4",middle,pelvis,harness,"0.5 mm2",-84.8,2.3,1045.1,1.8 dia x 7.0
+"harness, junction, waist, cable 5, 2, 5",middle,pelvis,harness,"0.5 mm2",-78.4,-1.3,1045.2,1.8 dia x 8.0
+"harness, junction, waist, cable 5, 2, 6",middle,pelvis,harness,"0.5 mm2",-68.9,-10.1,1045.1,1.8 dia x 18.0
+"harness, junction, waist, cable 5, 2, 7",middle,pelvis,harness,"0.5 mm2",-59.6,-17.0,1044.5,1.8 dia x 6.0
+"harness, junction, waist, cable 5, 2, 8",middle,pelvis,harness,"0.5 mm2",-53.2,-17.3,1043.5,1.8 dia x 7.0
+"harness, junction, waist, cable 5, 2, 9",middle,pelvis,harness,"0.5 mm2",-47.9,-15.6,1042.4,1.8 dia x 5.0
+"harness, junction, waist, cable 5, 2, 10",middle,pelvis,harness,"0.5 mm2",-41.7,-9.5,1040.1,1.8 dia x 13.0
+"harness, junction, waist, cable 5, 2, 11",middle,pelvis,harness,"0.5 mm2",-35.7,-4.1,1037.9,1.8 dia x 4.0
+"harness, junction, waist, cable 5, 2, 12",middle,pelvis,harness,"0.5 mm2",-33.5,-3.1,1037.5,1.8 dia x 1.0
+"harness, junction, waist, cable 5, 3, 1",middle,pelvis,harness,"0.5 mm2",-92.4,-1.6,1051.6,1.8 dia x 3.0
+"harness, junction, waist, cable 5, 3, 2",middle,pelvis,harness,"0.5 mm2",-90.4,-1.0,1049.0,1.8 dia x 4.0
+"harness, junction, waist, cable 5, 3, 3",middle,pelvis,harness,"0.5 mm2",-86.9,-1.0,1047.8,1.8 dia x 4.0
+"harness, junction, waist, cable 5, 3, 4",middle,pelvis,harness,"0.5 mm2",-80.8,-5.0,1047.8,1.8 dia x 11.0
+"harness, junction, waist, cable 5, 3, 5",middle,pelvis,harness,"0.5 mm2",-69.7,-12.7,1047.5,1.8 dia x 16.1
+"harness, junction, waist, cable 5, 3, 6",middle,pelvis,harness,"0.5 mm2",-58.8,-17.2,1046.5,1.8 dia x 8.0
+"harness, junction, waist, cable 5, 3, 7",middle,pelvis,harness,"0.5 mm2",-51.9,-17.3,1045.6,1.8 dia x 6.0
+"harness, junction, waist, cable 5, 3, 8",middle,pelvis,harness,"0.5 mm2",-45.9,-14.6,1044.0,1.8 dia x 8.0
+"harness, junction, waist, cable 5, 3, 9",middle,pelvis,harness,"0.5 mm2",-38.9,-9.3,1041.8,1.8 dia x 10.1
+"harness, junction, waist, cable 5, 3, 10",middle,pelvis,harness,"0.5 mm2",-34.0,-6.2,1040.6,1.8 dia x 2.0
+"harness, junction, waist, cable 5, 4, 1",middle,pelvis,harness,"0.5 mm2",-92.3,0.3,1051.6,1.8 dia x 3.0
+"harness, junction, waist, cable 5, 4, 2",middle,pelvis,harness,"0.5 mm2",-90.8,0.9,1049.3,1.8 dia x 3.0
+"harness, junction, waist, cable 5, 4, 3",middle,pelvis,harness,"0.5 mm2",-87.2,1.6,1048.4,1.8 dia x 5.0
+"harness, junction, waist, cable 5, 4, 4",middle,pelvis,harness,"0.5 mm2",-82.8,1.4,1048.7,1.8 dia x 4.0
+"harness, junction, waist, cable 5, 4, 5",middle,pelvis,harness,"0.5 mm2",-72.9,-6.9,1048.9,1.8 dia x 22.1
+"harness, junction, waist, cable 5, 4, 6",middle,pelvis,harness,"0.5 mm2",-63.0,-16.0,1048.9,1.8 dia x 5.0
+"harness, junction, waist, cable 5, 4, 7",middle,pelvis,harness,"0.5 mm2",-57.5,-17.7,1048.6,1.8 dia x 7.0
+"harness, junction, waist, cable 5, 4, 8",middle,pelvis,harness,"0.5 mm2",-51.2,-17.3,1047.6,1.8 dia x 6.0
+"harness, junction, waist, cable 5, 4, 9",middle,pelvis,harness,"0.5 mm2",-46.3,-14.7,1046.2,1.8 dia x 6.0
+"harness, junction, waist, cable 5, 4, 10",middle,pelvis,harness,"0.5 mm2",-40.8,-8.8,1043.4,1.8 dia x 11.0
+"harness, junction, waist, cable 5, 4, 11",middle,pelvis,harness,"0.5 mm2",-35.7,-4.0,1041.0,1.8 dia x 4.0
+"harness, junction, waist, cable 5, 4, 12",middle,pelvis,harness,"0.5 mm2",-33.5,-3.0,1040.5,1.8 dia x 1.0
+"harness, junction, waist, cable 2, 1, 1",middle,pelvis,harness,"0.5 mm2",-94.6,-6.9,1051.6,1.8 dia x 3.0
+"harness, junction, waist, cable 2, 1, 2",middle,pelvis,harness,"0.5 mm2",-94.2,-4.6,1048.6,1.8 dia x 5.0
+"harness, junction, waist, cable 2, 1, 3",middle,pelvis,harness,"0.5 mm2",-92.9,-1.2,1046.2,1.8 dia x 4.0
+"harness, junction, waist, cable 2, 1, 4",middle,pelvis,harness,"0.5 mm2",-90.7,0.7,1044.5,1.8 dia x 3.0
+"harness, junction, waist, cable 2, 1, 5",middle,pelvis,harness,"0.5 mm2",-86.7,0.2,1043.1,1.8 dia x 6.0
+"harness, junction, waist, cable 2, 1, 6",middle,pelvis,harness,"0.5 mm2",-80.2,-3.1,1042.4,1.8 dia x 9.0
+"harness, junction, waist, cable 2, 1, 7",middle,pelvis,harness,"0.5 mm2",-72.8,-7.2,1042.7,1.8 dia x 8.0
+"harness, junction, waist, cable 2, 1, 8",middle,pelvis,harness,"0.5 mm2",-65.9,-12.5,1041.8,1.8 dia x 10.0
+"harness, junction, waist, cable 2, 1, 9",middle,pelvis,harness,"0.5 mm2",-59.9,-17.0,1040.2,1.8 dia x 6.0
+"harness, junction, waist, cable 2, 1, 10",middle,pelvis,harness,"0.5 mm2",-53.6,-17.6,1039.2,1.8 dia x 7.0
+"harness, junction, waist, cable 2, 1, 11",middle,pelvis,harness,"0.5 mm2",-47.3,-15.6,1037.6,1.8 dia x 7.0
+"harness, junction, waist, cable 2, 1, 12",middle,pelvis,harness,"0.5 mm2",-40.1,-10.2,1034.3,1.8 dia x 12.1
+"harness, junction, waist, cable 2, 1, 13",middle,pelvis,harness,"0.5 mm2",-34.4,-6.3,1031.8,1.8 dia x 3.0
+"harness, junction, waist, cable 2, 2, 1",middle,pelvis,harness,"0.5 mm2",-94.9,-4.7,1051.2,1.8 dia x 3.9
+"harness, junction, waist, cable 2, 2, 2",middle,pelvis,harness,"0.5 mm2",-95.5,-2.2,1047.6,1.8 dia x 5.0
+"harness, junction, waist, cable 2, 2, 3",middle,pelvis,harness,"0.5 mm2",-95.2,0.2,1044.7,1.8 dia x 3.0
+"harness, junction, waist, cable 2, 2, 4",middle,pelvis,harness,"0.5 mm2",-93.0,0.9,1042.3,1.8 dia x 3.9
+"harness, junction, waist, cable 2, 2, 5",middle,pelvis,harness,"0.5 mm2",-88.7,-0.3,1040.8,1.8 dia x 6.0
+"harness, junction, waist, cable 2, 2, 6",middle,pelvis,harness,"0.5 mm2",-78.7,-5.9,1040.1,1.8 dia x 17.0
+"harness, junction, waist, cable 2, 2, 7",middle,pelvis,harness,"0.5 mm2",-67.4,-13.9,1039.5,1.8 dia x 11.0
+"harness, junction, waist, cable 2, 2, 8",middle,pelvis,harness,"0.5 mm2",-60.1,-18.6,1038.6,1.8 dia x 7.0
+"harness, junction, waist, cable 2, 2, 9",middle,pelvis,harness,"0.5 mm2",-53.3,-19.3,1037.6,1.8 dia x 7.0
+"harness, junction, waist, cable 2, 2, 10",middle,pelvis,harness,"0.5 mm2",-47.8,-17.9,1036.5,1.8 dia x 4.9
+"harness, junction, waist, cable 2, 2, 11",middle,pelvis,harness,"0.5 mm2",-43.4,-13.2,1034.2,1.8 dia x 9.0
+"harness, junction, waist, cable 2, 2, 12",middle,pelvis,harness,"0.5 mm2",-38.9,-7.0,1032.2,1.8 dia x 7.0
+"harness, junction, waist, cable 2, 2, 13",middle,pelvis,harness,"0.5 mm2",-34.8,-3.7,1031.6,1.8 dia x 3.9
+"harness, junction, waist, cable 2, 3, 1",middle,pelvis,harness,"0.5 mm2",-92.2,-7.6,1051.1,1.8 dia x 3.9
+"harness, junction, waist, cable 2, 3, 2",middle,pelvis,harness,"0.5 mm2",-88.6,-6.6,1046.2,1.8 dia x 8.9
+"harness, junction, waist, cable 2, 3, 3",middle,pelvis,harness,"0.5 mm2",-84.0,-5.6,1042.2,1.8 dia x 3.9
+"harness, junction, waist, cable 2, 3, 4",middle,pelvis,harness,"0.5 mm2",-80.0,-7.8,1041.0,1.8 dia x 6.0
+"harness, junction, waist, cable 2, 3, 5",middle,pelvis,harness,"0.5 mm2",-75.0,-11.8,1041.3,1.8 dia x 7.0
+"harness, junction, waist, cable 2, 3, 6",middle,pelvis,harness,"0.5 mm2",-66.5,-16.8,1041.6,1.8 dia x 13.0
+"harness, junction, waist, cable 2, 3, 7",middle,pelvis,harness,"0.5 mm2",-56.7,-19.9,1040.7,1.8 dia x 8.0
+"harness, junction, waist, cable 2, 3, 8",middle,pelvis,harness,"0.5 mm2",-49.9,-19.3,1039.6,1.8 dia x 6.0
+"harness, junction, waist, cable 2, 3, 9",middle,pelvis,harness,"0.5 mm2",-44.6,-16.1,1038.6,1.8 dia x 7.0
+"harness, junction, waist, cable 2, 3, 10",middle,pelvis,harness,"0.5 mm2",-39.4,-10.5,1036.7,1.8 dia x 9.0
+"harness, junction, waist, cable 2, 3, 11",middle,pelvis,harness,"0.5 mm2",-34.8,-6.6,1034.9,1.8 dia x 3.9
+"harness, junction, waist, cable 2, 4, 1",middle,pelvis,harness,"0.5 mm2",-92.6,-4.7,1051.2,1.8 dia x 3.9
+"harness, junction, waist, cable 2, 4, 2",middle,pelvis,harness,"0.5 mm2",-91.8,-2.7,1048.1,1.8 dia x 4.0
+"harness, junction, waist, cable 2, 4, 3",middle,pelvis,harness,"0.5 mm2",-89.9,-0.8,1046.1,1.8 dia x 3.0
+"harness, junction, waist, cable 2, 4, 4",middle,pelvis,harness,"0.5 mm2",-87.0,-1.0,1044.7,1.8 dia x 3.9
+"harness, junction, waist, cable 2, 4, 5",middle,pelvis,harness,"0.5 mm2",-81.8,-5.1,1043.9,1.8 dia x 10.0
+"harness, junction, waist, cable 2, 4, 6",middle,pelvis,harness,"0.5 mm2",-70.3,-12.8,1043.2,1.8 dia x 18.0
+"harness, junction, waist, cable 2, 4, 7",middle,pelvis,harness,"0.5 mm2",-57.3,-17.2,1041.9,1.8 dia x 10.0
+"harness, junction, waist, cable 2, 4, 8",middle,pelvis,harness,"0.5 mm2",-50.1,-16.8,1040.7,1.8 dia x 4.9
+"harness, junction, waist, cable 2, 4, 9",middle,pelvis,harness,"0.5 mm2",-43.3,-11.1,1038.1,1.8 dia x 14.0
+"harness, junction, waist, cable 2, 4, 10",middle,pelvis,harness,"0.5 mm2",-36.9,-4.8,1035.4,1.8 dia x 5.0
+"harness, junction, waist, cable 2, 4, 11",middle,pelvis,harness,"0.5 mm2",-34.0,-3.2,1034.6,1.8 dia x 2.0
+"harness, junction, waist, cable 6, 1, 1",middle,pelvis,harness,"0.1 mm2",-85.9,-0.5,1051.7,1.1 dia x 2.9
+"harness, junction, waist, cable 6, 1, 2",middle,pelvis,harness,"0.1 mm2",-83.3,-1.2,1049.0,1.1 dia x 5.0
+"harness, junction, waist, cable 6, 1, 3",middle,pelvis,harness,"0.1 mm2",-76.6,-7.0,1043.7,1.1 dia x 16.1
+"harness, junction, waist, cable 6, 1, 4",middle,pelvis,harness,"0.1 mm2",-69.0,-13.9,1038.7,1.1 dia x 7.0
+"harness, junction, waist, cable 6, 1, 5",middle,pelvis,harness,"0.1 mm2",-60.6,-16.3,1037.0,1.1 dia x 11.1
+"harness, junction, waist, cable 6, 1, 6",middle,pelvis,harness,"0.1 mm2",-51.8,-16.5,1035.6,1.1 dia x 7.0
+"harness, junction, waist, cable 6, 1, 7",middle,pelvis,harness,"0.1 mm2",-46.7,-14.3,1034.1,1.1 dia x 5.0
+"harness, junction, waist, cable 6, 1, 8",middle,pelvis,harness,"0.1 mm2",-43.5,-11.2,1031.9,1.1 dia x 5.0
+"harness, junction, waist, cable 6, 1, 9",middle,pelvis,harness,"0.1 mm2",-38.0,-7.9,1028.1,1.1 dia x 10.0
+"harness, junction, waist, cable 6, 1, 10",middle,pelvis,harness,"0.1 mm2",-33.5,-6.0,1025.6,1.1 dia x 1.0
+"harness, junction, waist, cable 6, 2, 1",middle,pelvis,harness,"0.1 mm2",-85.9,0.6,1051.2,1.1 dia x 3.9
+"harness, junction, waist, cable 6, 2, 2",middle,pelvis,harness,"0.1 mm2",-83.1,-0.4,1047.4,1.1 dia x 5.9
+"harness, junction, waist, cable 6, 2, 3",middle,pelvis,harness,"0.1 mm2",-76.8,-3.7,1043.0,1.1 dia x 11.0
+"harness, junction, waist, cable 6, 2, 4",middle,pelvis,harness,"0.1 mm2",-67.9,-11.0,1038.4,1.1 dia x 14.0
+"harness, junction, waist, cable 6, 2, 5",middle,pelvis,harness,"0.1 mm2",-60.5,-16.8,1035.9,1.1 dia x 5.9
+"harness, junction, waist, cable 6, 2, 6",middle,pelvis,harness,"0.1 mm2",-54.8,-18.1,1035.9,1.1 dia x 6.0
+"harness, junction, waist, cable 6, 2, 7",middle,pelvis,harness,"0.1 mm2",-49.6,-17.7,1035.4,1.1 dia x 4.9
+"harness, junction, waist, cable 6, 2, 8",middle,pelvis,harness,"0.1 mm2",-45.5,-15.6,1032.8,1.1 dia x 6.0
+"harness, junction, waist, cable 6, 2, 9",middle,pelvis,harness,"0.1 mm2",-41.9,-11.6,1029.4,1.1 dia x 7.0
+"harness, junction, waist, cable 6, 2, 10",middle,pelvis,harness,"0.1 mm2",-37.5,-6.3,1026.7,1.1 dia x 7.9
+"harness, junction, waist, cable 6, 2, 11",middle,pelvis,harness,"0.1 mm2",-34.0,-3.2,1025.6,1.1 dia x 2.0
+"harness, junction, waist, cable 6, 3, 1",middle,pelvis,harness,"0.1 mm2",-84.8,-0.3,1051.1,1.1 dia x 4.0
+"harness, junction, waist, cable 6, 3, 2",middle,pelvis,harness,"0.1 mm2",-82.5,-0.3,1048.3,1.1 dia x 4.0
+"harness, junction, waist, cable 6, 3, 3",middle,pelvis,harness,"0.1 mm2",-79.4,-1.7,1046.9,1.1 dia x 3.9
+"harness, junction, waist, cable 6, 3, 4",middle,pelvis,harness,"0.1 mm2",-76.0,-6.1,1044.7,1.1 dia x 8.0
+"harness, junction, waist, cable 6, 3, 5",middle,pelvis,harness,"0.1 mm2",-70.6,-12.9,1040.8,1.1 dia x 11.1
+"harness, junction, waist, cable 6, 3, 6",middle,pelvis,harness,"0.1 mm2",-63.9,-17.7,1037.6,1.1 dia x 7.0
+"harness, junction, waist, cable 6, 3, 7",middle,pelvis,harness,"0.1 mm2",-57.3,-19.3,1036.0,1.1 dia x 7.0
+"harness, junction, waist, cable 6, 3, 8",middle,pelvis,harness,"0.1 mm2",-51.3,-18.4,1034.8,1.1 dia x 6.0
+"harness, junction, waist, cable 6, 3, 9",middle,pelvis,harness,"0.1 mm2",-41.9,-11.7,1031.4,1.1 dia x 18.2
+"harness, junction, waist, cable 6, 3, 10",middle,pelvis,harness,"0.1 mm2",-34.0,-6.3,1028.6,1.1 dia x 2.0
+"harness, junction, waist, cable 6, 4, 1",middle,pelvis,harness,"0.1 mm2",-84.9,0.4,1051.7,1.1 dia x 2.9
+"harness, junction, waist, cable 6, 4, 2",middle,pelvis,harness,"0.1 mm2",-80.6,-2.8,1048.9,1.1 dia x 10.0
+"harness, junction, waist, cable 6, 4, 3",middle,pelvis,harness,"0.1 mm2",-74.1,-7.6,1045.2,1.1 dia x 8.0
+"harness, junction, waist, cable 6, 4, 4",middle,pelvis,harness,"0.1 mm2",-69.3,-10.8,1041.4,1.1 dia x 6.0
+"harness, junction, waist, cable 6, 4, 5",middle,pelvis,harness,"0.1 mm2",-64.3,-14.3,1039.3,1.1 dia x 7.0
+"harness, junction, waist, cable 6, 4, 6",middle,pelvis,harness,"0.1 mm2",-57.9,-17.0,1038.1,1.1 dia x 8.0
+"harness, junction, waist, cable 6, 4, 7",middle,pelvis,harness,"0.1 mm2",-51.5,-16.9,1037.1,1.1 dia x 5.0
+"harness, junction, waist, cable 6, 4, 8",middle,pelvis,harness,"0.1 mm2",-47.5,-14.6,1035.9,1.1 dia x 5.0
+"harness, junction, waist, cable 6, 4, 9",middle,pelvis,harness,"0.1 mm2",-44.0,-10.6,1033.2,1.1 dia x 7.0
+"harness, junction, waist, cable 6, 4, 10",middle,pelvis,harness,"0.1 mm2",-38.1,-5.7,1030.0,1.1 dia x 10.0
+"harness, junction, waist, cable 6, 4, 11",middle,pelvis,harness,"0.1 mm2",-33.5,-3.1,1028.5,1.1 dia x 1.0
+"harness, junction, feed, motors +, 1",middle,pelvis,harness,"2.5 mm2",-101.4,-2.5,1029.4,3.0 dia x 4.9
+"harness, junction, feed, motors +, 2",middle,pelvis,harness,"2.5 mm2",-99.0,1.7,1029.5,3.0 dia x 5.0
+"harness, junction, feed, motors +, 3",middle,pelvis,harness,"2.5 mm2",-95.0,3.9,1030.6,3.0 dia x 4.9
+"harness, junction, feed, motors +, 4",middle,pelvis,harness,"2.5 mm2",-90.5,3.6,1032.0,3.0 dia x 4.9
+"harness, junction, feed, motors +, 5",middle,pelvis,harness,"2.5 mm2",-86.0,0.8,1032.2,3.0 dia x 6.0
+"harness, junction, feed, motors +, 6",middle,pelvis,harness,"2.5 mm2",-81.4,-2.9,1030.0,3.0 dia x 7.0
+"harness, junction, feed, motors +, 7",middle,pelvis,harness,"2.5 mm2",-71.9,-10.5,1021.3,3.0 dia x 23.0
+"harness, junction, feed, motors +, 8",middle,pelvis,harness,"2.5 mm2",-61.6,-17.5,1013.3,3.0 dia x 7.0
+"harness, junction, feed, motors +, 9",middle,pelvis,harness,"2.5 mm2",-54.6,-18.6,1011.2,3.0 dia x 8.0
+"harness, junction, feed, motors +, 10",middle,pelvis,harness,"2.5 mm2",-47.7,-17.0,1009.4,3.0 dia x 7.0
+"harness, junction, feed, motors +, 11",middle,pelvis,harness,"2.5 mm2",-39.4,-11.3,1006.6,3.0 dia x 14.0
+"harness, junction, feed, motors +, 12",middle,pelvis,harness,"2.5 mm2",-31.8,-6.3,1004.4,3.0 dia x 5.0
+"harness, junction, feed, motors +, 13",middle,pelvis,harness,"2.5 mm2",-29.0,-5.4,1004.0,3.0 dia x 1.0
+"harness, junction, feed, common -, 1",middle,pelvis,harness,"2.5 mm2",-109.3,13.5,1007.1,3.0 dia x 5.0
+"harness, junction, feed, common -, 2",middle,pelvis,harness,"2.5 mm2",-106.6,13.6,1003.2,3.0 dia x 5.0
+"harness, junction, feed, common -, 3",middle,pelvis,harness,"2.5 mm2",-101.2,13.7,1001.2,3.0 dia x 7.0
+"harness, junction, feed, common -, 4",middle,pelvis,harness,"2.5 mm2",-90.7,14.2,1001.3,3.0 dia x 14.1
+"harness, junction, feed, common -, 5",middle,pelvis,harness,"2.5 mm2",-68.7,16.6,1002.5,3.0 dia x 30.2
+"harness, junction, feed, common -, 6",middle,pelvis,harness,"2.5 mm2",-50.8,18.0,1003.2,3.0 dia x 6.0
+"harness, junction, feed, common -, 7",middle,pelvis,harness,"2.5 mm2",-41.1,12.3,1003.6,3.0 dia x 17.1
+"harness, junction, feed, common -, 8",middle,pelvis,harness,"2.5 mm2",-31.4,6.3,1004.0,3.0 dia x 6.0
+"harness, junction, hip roll, left, plus, 1",middle,pelvis,harness,"1 mm2",-9.6,4.0,1067.0,2.1 dia x 4.0
+"harness, junction, hip roll, left, plus, 2",middle,pelvis,harness,"1 mm2",-8.1,6.0,1069.7,2.1 dia x 4.0
+"harness, junction, hip roll, left, plus, 3",middle,pelvis,harness,"1 mm2",-5.2,9.8,1069.8,2.1 dia x 6.1
+"harness, junction, hip roll, left, plus, 4",middle,pelvis,harness,"1 mm2",3.3,20.8,1064.8,2.1 dia x 23.5
+"harness, junction, hip roll, left, plus, 5",middle,pelvis,harness,"1 mm2",10.4,30.9,1060.4,2.1 dia x 3.0
+"harness, junction, hip roll, left, minus, 1",middle,pelvis,harness,"1 mm2",-4.8,4.0,1066.9,2.1 dia x 3.9
+"harness, junction, hip roll, left, minus, 2",middle,pelvis,harness,"1 mm2",-3.8,6.3,1069.7,2.1 dia x 3.9
+"harness, junction, hip roll, left, minus, 3",middle,pelvis,harness,"1 mm2",-0.6,13.3,1069.7,2.1 dia x 12.0
+"harness, junction, hip roll, left, minus, 4",middle,pelvis,harness,"1 mm2",6.1,24.6,1067.1,2.1 dia x 15.0
+"harness, junction, hip roll, left, minus, 5",middle,pelvis,harness,"1 mm2",10.6,31.4,1065.2,2.1 dia x 2.0
+"harness, junction, hip roll, left, CAN H, 1",middle,pelvis,harness,"0.25 mm2",-1.1,4.9,1064.4,1.7 dia x 3.0
+"harness, junction, hip roll, left, CAN H, 2",middle,pelvis,harness,"0.25 mm2",-0.7,7.2,1066.8,1.7 dia x 4.0
+"harness, junction, hip roll, left, CAN H, 3",middle,pelvis,harness,"0.25 mm2",1.2,12.6,1068.1,1.7 dia x 8.2
+"harness, junction, hip roll, left, CAN H, 4",middle,pelvis,harness,"0.25 mm2",5.4,20.2,1068.4,1.7 dia x 9.2
+"harness, junction, hip roll, left, CAN H, 5",middle,pelvis,harness,"0.25 mm2",9.8,28.7,1068.6,1.7 dia x 10.2
+"harness, junction, hip roll, left, CAN H, 6",middle,pelvis,harness,"0.25 mm2",11.8,34.0,1069.0,1.7 dia x 1.0
+"harness, junction, hip roll, left, CAN L, 1",middle,pelvis,harness,"0.25 mm2",-1.0,2.8,1064.4,1.7 dia x 2.9
+"harness, junction, hip roll, left, CAN L, 2",middle,pelvis,harness,"0.25 mm2",0.2,5.2,1067.0,1.7 dia x 4.9
+"harness, junction, hip roll, left, CAN L, 3",middle,pelvis,harness,"0.25 mm2",2.6,11.8,1069.2,1.7 dia x 10.0
+"harness, junction, hip roll, left, CAN L, 4",middle,pelvis,harness,"0.25 mm2",6.9,25.5,1069.6,1.7 dia x 19.0
+"harness, junction, hip roll, right, plus, 1",middle,pelvis,harness,"1 mm2",-9.6,-4.0,1066.9,2.1 dia x 3.9
+"harness, junction, hip roll, right, plus, 2",middle,pelvis,harness,"1 mm2",-8.2,-6.0,1069.6,2.1 dia x 3.9
+"harness, junction, hip roll, right, plus, 3",middle,pelvis,harness,"1 mm2",-5.5,-9.7,1069.9,2.1 dia x 5.9
+"harness, junction, hip roll, right, plus, 4",middle,pelvis,harness,"1 mm2",3.2,-20.8,1064.9,2.1 dia x 24.0
+"harness, junction, hip roll, right, plus, 5",middle,pelvis,harness,"1 mm2",10.5,-31.0,1060.4,2.1 dia x 3.0
+"harness, junction, hip roll, right, minus, 1",middle,pelvis,harness,"1 mm2",-4.8,-4.0,1066.9,2.1 dia x 3.9
+"harness, junction, hip roll, right, minus, 2",middle,pelvis,harness,"1 mm2",-3.8,-6.3,1069.6,2.1 dia x 3.9
+"harness, junction, hip roll, right, minus, 3",middle,pelvis,harness,"1 mm2",-0.6,-13.3,1069.6,2.1 dia x 12.0
+"harness, junction, hip roll, right, minus, 4",middle,pelvis,harness,"1 mm2",6.2,-24.5,1067.0,2.1 dia x 15.0
+"harness, junction, hip roll, right, minus, 5",middle,pelvis,harness,"1 mm2",10.6,-31.4,1065.2,2.1 dia x 2.0
+"harness, junction, hip roll, right, CAN H, 1",middle,pelvis,harness,"0.25 mm2",-1.0,-2.8,1064.4,1.7 dia x 3.0
+"harness, junction, hip roll, right, CAN H, 2",middle,pelvis,harness,"0.25 mm2",0.4,-5.7,1067.2,1.7 dia x 6.1
+"harness, junction, hip roll, right, CAN H, 3",middle,pelvis,harness,"0.25 mm2",2.9,-11.4,1069.4,1.7 dia x 7.1
+"harness, junction, hip roll, right, CAN H, 4",middle,pelvis,harness,"0.25 mm2",7.2,-21.6,1069.7,1.7 dia x 15.3
+"harness, junction, hip roll, right, CAN H, 5",middle,pelvis,harness,"0.25 mm2",11.0,-31.6,1069.1,1.7 dia x 6.1
+"harness, junction, hip roll, right, CAN L, 1",middle,pelvis,harness,"0.25 mm2",-1.1,-4.9,1064.4,1.7 dia x 3.0
+"harness, junction, hip roll, right, CAN L, 2",middle,pelvis,harness,"0.25 mm2",-0.6,-7.1,1066.8,1.7 dia x 4.0
+"harness, junction, hip roll, right, CAN L, 3",middle,pelvis,harness,"0.25 mm2",1.9,-13.5,1068.4,1.7 dia x 10.2
+"harness, junction, hip roll, right, CAN L, 4",middle,pelvis,harness,"0.25 mm2",6.9,-25.8,1069.0,1.7 dia x 16.4
+"harness, junction, hip roll, right, CAN L, 5",middle,pelvis,harness,"0.25 mm2",9.8,-34.0,1069.0,1.7 dia x 1.0
+"harness, junction, trunk roll, plus, 1",middle,pelvis,harness,"1 mm2",-25.9,-3.8,1066.9,2.1 dia x 3.9
+"harness, junction, trunk roll, plus, 2",middle,pelvis,harness,"1 mm2",-23.8,-5.0,1069.7,2.1 dia x 3.9
+"harness, junction, trunk roll, plus, 3",middle,pelvis,harness,"1 mm2",-19.7,-7.3,1069.8,2.1 dia x 6.0
+"harness, junction, trunk roll, plus, 4",middle,pelvis,harness,"1 mm2",-10.9,-11.5,1066.0,2.1 dia x 15.1
+"harness, junction, trunk roll, plus, 5",middle,pelvis,harness,"1 mm2",3.6,-17.3,1060.3,2.1 dia x 18.1
+"harness, junction, trunk roll, plus, 6",middle,pelvis,harness,"1 mm2",32.8,-27.5,1051.3,2.1 dia x 46.4
+"harness, junction, trunk roll, plus, 7",middle,pelvis,harness,"1 mm2",54.9,-34.9,1044.7,2.1 dia x 2.0
+"harness, junction, trunk roll, minus, 1",middle,pelvis,harness,"1 mm2",-20.9,-3.8,1066.9,2.1 dia x 3.9
+"harness, junction, trunk roll, minus, 2",middle,pelvis,harness,"1 mm2",-18.9,-5.1,1069.7,2.1 dia x 3.9
+"harness, junction, trunk roll, minus, 3",middle,pelvis,harness,"1 mm2",-15.0,-7.7,1069.9,2.1 dia x 6.0
+"harness, junction, trunk roll, minus, 4",middle,pelvis,harness,"1 mm2",-6.2,-13.6,1066.8,2.1 dia x 16.1
+"harness, junction, trunk roll, minus, 5",middle,pelvis,harness,"1 mm2",6.0,-19.9,1062.4,2.1 dia x 13.0
+"harness, junction, trunk roll, minus, 6",middle,pelvis,harness,"1 mm2",33.4,-28.5,1055.1,2.1 dia x 46.2
+"harness, junction, trunk roll, minus, 7",middle,pelvis,harness,"1 mm2",55.4,-35.0,1049.7,2.1 dia x 1.0
+"harness, junction, trunk roll, CAN H, 1",middle,pelvis,harness,"0.25 mm2",-17.3,-2.6,1064.4,1.7 dia x 3.0
+"harness, junction, trunk roll, CAN H, 2",middle,pelvis,harness,"0.25 mm2",-15.7,-3.5,1066.6,1.7 dia x 3.0
+"harness, junction, trunk roll, CAN H, 3",middle,pelvis,harness,"0.25 mm2",-12.1,-5.8,1066.8,1.7 dia x 6.0
+"harness, junction, trunk roll, CAN H, 4",middle,pelvis,harness,"0.25 mm2",-6.3,-10.1,1065.1,1.7 dia x 9.1
+"harness, junction, trunk roll, CAN H, 5",middle,pelvis,harness,"0.25 mm2",-0.1,-14.8,1063.2,1.7 dia x 7.0
+"harness, junction, trunk roll, CAN H, 6",middle,pelvis,harness,"0.25 mm2",16.1,-20.9,1060.0,1.7 dia x 28.3
+"harness, junction, trunk roll, CAN H, 7",middle,pelvis,harness,"0.25 mm2",43.2,-29.5,1055.5,1.7 dia x 29.3
+"harness, junction, trunk roll, CAN H, 8",middle,pelvis,harness,"0.25 mm2",57.5,-34.0,1053.5,1.7 dia x 1.0
+"harness, junction, trunk roll, CAN L, 1",middle,pelvis,harness,"0.25 mm2",-17.3,-4.7,1064.4,1.7 dia x 3.0
+"harness, junction, trunk roll, CAN L, 2",middle,pelvis,harness,"0.25 mm2",-15.5,-5.9,1066.7,1.7 dia x 3.9
+"harness, junction, trunk roll, CAN L, 3",middle,pelvis,harness,"0.25 mm2",-5.0,-12.1,1066.1,1.7 dia x 21.0
+"harness, junction, trunk roll, CAN L, 4",middle,pelvis,harness,"0.25 mm2",16.8,-22.3,1061.4,1.7 dia x 28.1
+"harness, junction, trunk roll, CAN L, 5",middle,pelvis,harness,"0.25 mm2",43.3,-31.5,1055.9,1.7 dia x 29.1
+"harness, junction, trunk roll, CAN L, 6",middle,pelvis,harness,"0.25 mm2",57.5,-36.0,1053.5,1.7 dia x 1.0
 "loop, neck, 12 and 24 V, 1",middle,torso,loop,"CF9-07-04",-19.3,56.2,1448.5,6.0 dia x 18.5
 "loop, neck, 12 and 24 V, 2",middle,torso,loop,"CF9-07-04",-9.0,52.7,1469.8,6.0 dia x 29.7
 "loop, neck, 12 and 24 V, 3",middle,torso,loop,"CF9-07-04",5.7,45.4,1496.8,6.0 dia x 33.4
@@ -2693,12 +3084,14 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "bars, insulation, right, over",middle,pelvis,plate,"assumed size",-89.5,-16.5,1038.2,3.0 x 9.0 x 2.5
 "bars, insulation, left, under",middle,pelvis,plate,"assumed size",-89.5,16.5,1024.0,3.0 x 9.0 x 6.0
 "bars, insulation, right, under",middle,pelvis,plate,"assumed size",-89.5,-16.5,1024.0,3.0 x 9.0 x 6.0
+"bars, insulation, cap, over the bar",middle,pelvis,plate,"assumed size",-94.5,-10.5,1037.2,7.0 x 5.0 x 0.5
+"bars, insulation, cap, over the lug",middle,pelvis,plate,"assumed size",-94.5,-16.5,1038.2,7.0 x 7.0 x 0.5
 "bars, spacer, pack's plus",middle,pelvis,plate,"assumed size",-93.0,10.0,1029.0,4.0 x 4.0 x 14.0
 "bars, spacer, motors' plus",middle,pelvis,plate,"assumed size",-93.0,-10.0,1029.0,4.0 x 4.0 x 14.0
-"bars, spacer, common minus",middle,pelvis,plate,"assumed size",-97.8,0.0,1018.5,13.5 x 10.0 x 9.0
+"bars, spacer, common minus",middle,pelvis,plate,"assumed size",-98.0,0.0,1018.5,14.0 x 10.0 x 9.0
 "bars, pack's plus",middle,pelvis,box,"Cu-ETP 10 x 3",-96.5,22.8,1032.0,3.0 x 29.5 x 10.0
 "bars, motors' plus",middle,pelvis,box,"Cu-ETP 10 x 3",-96.5,-22.8,1032.0,3.0 x 29.5 x 10.0
-"bars, common minus",middle,pelvis,box,"Cu-ETP 10 x 3",-106.0,0.0,1018.5,3.0 x 73.0 x 10.0
+"bars, common minus",middle,pelvis,box,"Cu-ETP 10 x 3",-106.5,0.0,1018.5,3.0 x 73.0 x 10.0
 "bars, lug, right leg, string +, tongue",middle,pelvis,harness,"93R4",-99.0,13.5,1031.5,1.9 x 7.5 x 9.0
 "bars, lug, right leg, string +, barrel",middle,pelvis,harness,"93R4",-100.1,13.5,1025.0,4.2 dia x 4.0
 "bars, lug, waist, string +, tongue",middle,pelvis,harness,"95R4",-101.0,13.3,1032.1,2.0 x 9.5 x 10.5
@@ -2711,22 +3104,27 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "bars, lug, right leg, motors +, barrel",middle,pelvis,harness,"93R5",-100.1,-31.5,1024.6,4.2 dia x 3.8
 "bars, lug, waist, motors +, tongue",middle,pelvis,harness,"95R5",-101.0,-31.5,1032.0,2.0 x 9.5 x 12.0
 "bars, lug, waist, motors +, barrel",middle,pelvis,harness,"95R5",-103.0,-23.7,1037.4,6.0 dia x 7.0
-"bars, lug, waist, motors -, tongue",middle,pelvis,harness,"95R4",-108.5,-14.0,1018.8,2.0 x 9.5 x 10.5
-"bars, lug, waist, motors -, barrel",middle,pelvis,harness,"95R4",-110.5,-14.0,1027.8,6.0 dia x 7.5
-"bars, lug, waist, string -, tongue",middle,pelvis,harness,"95R4",-108.5,-3.4,1018.8,2.0 x 9.5 x 10.5
-"bars, lug, waist, string -, barrel",middle,pelvis,harness,"95R4",-110.5,-3.4,1027.8,6.0 dia x 7.5
-"bars, lug, left leg, both -, tongue",middle,pelvis,harness,"95R4",-108.5,31.0,1018.2,2.0 x 9.5 x 10.5
-"bars, lug, left leg, both -, barrel",middle,pelvis,harness,"95R4",-110.5,31.0,1009.2,6.0 dia x 7.5
-"bars, lug, right leg, both -, tongue",middle,pelvis,harness,"95R4",-108.5,-31.0,1018.2,2.0 x 9.5 x 10.5
-"bars, lug, right leg, both -, barrel",middle,pelvis,harness,"95R4",-110.5,-31.0,1009.2,6.0 dia x 7.5
+"bars, lug, waist, motors -, tongue",middle,pelvis,harness,"95R4",-109.0,-14.0,1018.8,2.0 x 9.5 x 10.5
+"bars, lug, waist, motors -, barrel",middle,pelvis,harness,"95R4",-111.0,-14.0,1027.8,6.0 dia x 7.5
+"bars, lug, waist, string -, tongue",middle,pelvis,harness,"95R4",-109.0,-3.4,1018.8,2.0 x 9.5 x 10.5
+"bars, lug, waist, string -, barrel",middle,pelvis,harness,"95R4",-111.0,-3.4,1027.8,6.0 dia x 7.5
+"bars, lug, left leg, both -, tongue",middle,pelvis,harness,"95R4",-109.0,31.0,1018.2,2.0 x 9.5 x 10.5
+"bars, lug, left leg, both -, barrel",middle,pelvis,harness,"95R4",-111.0,31.0,1009.2,6.0 dia x 7.5
+"bars, lug, right leg, both -, tongue",middle,pelvis,harness,"95R4",-109.0,-31.0,1018.2,2.0 x 9.5 x 10.5
+"bars, lug, right leg, both -, barrel",middle,pelvis,harness,"95R4",-111.0,-31.0,1009.2,6.0 dia x 7.5
+"bars, lug, feed, motors +, tongue",middle,pelvis,harness,"93R4",-101.0,-13.0,1031.9,1.9 x 7.5 x 9.0
+"bars, lug, feed, motors +, barrel",middle,pelvis,harness,"93R4",-102.1,-6.7,1030.2,4.2 dia x 4.0
+"bars, lug, feed, common -, tongue",middle,pelvis,harness,"93R4",-109.0,13.5,1018.0,1.9 x 7.5 x 9.0
+"bars, lug, feed, common -, barrel",middle,pelvis,harness,"93R4",-110.1,13.5,1011.5,4.2 dia x 4.0
 "bars, nut, pack's plus, +13.5",middle,pelvis,box,"M4",-104.0,13.5,1032.0,7.6 dia x 4.2
 "bars, nut, pack's plus, +31.5",middle,pelvis,box,"M5",-102.4,31.5,1032.0,8.8 dia x 5.0
-"bars, nut, motors' plus, -13.5",middle,pelvis,box,"M4",-102.0,-13.5,1032.0,7.6 dia x 4.2
+"bars, nut, motors' plus, -13.5",middle,pelvis,box,"M4",-103.9,-13.5,1032.0,7.6 dia x 4.2
 "bars, nut, motors' plus, -31.5",middle,pelvis,box,"M5",-104.4,-31.5,1032.0,8.8 dia x 5.0
-"bars, nut, common minus, -14.0",middle,pelvis,box,"M4",-111.6,-14.0,1018.5,7.6 dia x 4.2
-"bars, nut, common minus, -3.4",middle,pelvis,box,"M4",-111.6,-3.4,1018.5,7.6 dia x 4.2
-"bars, nut, common minus, +31.0",middle,pelvis,box,"M4",-111.6,31.0,1018.5,7.6 dia x 4.2
-"bars, nut, common minus, -31.0",middle,pelvis,box,"M4",-111.6,-31.0,1018.5,7.6 dia x 4.2
+"bars, nut, common minus, -14.0",middle,pelvis,box,"M4",-112.1,-14.0,1018.5,7.6 dia x 4.2
+"bars, nut, common minus, -3.4",middle,pelvis,box,"M4",-112.1,-3.4,1018.5,7.6 dia x 4.2
+"bars, nut, common minus, +31.0",middle,pelvis,box,"M4",-112.1,31.0,1018.5,7.6 dia x 4.2
+"bars, nut, common minus, -31.0",middle,pelvis,box,"M4",-112.1,-31.0,1018.5,7.6 dia x 4.2
+"bars, nut, common minus, +13.5",middle,pelvis,box,"M4",-112.0,13.5,1018.5,7.6 dia x 4.2
 "bars, lug, pack's plus, lead, tongue",middle,pelvis,harness,"42R5",-93.8,26.2,1032.0,2.5 x 23.5 x 12.0
 "bars, lug, pack's plus, lead, barrel",middle,pelvis,harness,"42R5",-87.5,18.0,1032.0,7.0 dia x 10.0
 "bars, nut, pack's plus, lead",middle,pelvis,box,"M5",-92.0,31.5,1032.0,8.8 dia x 1.0
@@ -2735,6 +3133,38 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "bars, nut, motors' plus, lead",middle,pelvis,box,"M5",-92.0,-31.5,1032.0,8.8 dia x 1.0
 "bars, lug, pack's side, contactor",middle,pelvis,harness,"2R5",96.5,14.4,1015.5,7.0 dia x 8.0
 "bars, lug, motors' side, contactor",middle,pelvis,harness,"2R5",96.5,-19.6,1014.7,7.0 dia x 8.0
+"connecting board, pelvis",middle,pelvis,box,"assumed size",-23.5,0.0,1028.2,50.0 x 1.6 x 64.5
+"connecting board, pelvis, foot, rear",middle,pelvis,plate,"assumed size",-44.0,0.0,994.5,8.0 x 13.6 x 3.0
+"connecting board, pelvis, foot, front",middle,pelvis,plate,"assumed size",-3.0,0.0,994.5,8.0 x 13.6 x 3.0
+"connecting board, pelvis, plug, left",middle,pelvis,box,"assumed size",-25.0,4.6,1030.0,16.0 x 7.5 x 28.0
+"connecting board, pelvis, terminal, minus",middle,pelvis,box,"M3",-18.0,2.0,1004.0,7.0 x 2.5 x 7.0
+"connecting board, pelvis, lug, minus",middle,pelvis,harness,"assumed size",-19.2,4.0,1004.0,8.5 x 1.5 x 6.0
+"connecting board, pelvis, lug, minus, barrel",middle,pelvis,harness,"assumed size",-26.0,5.4,1004.0,4.2 dia x 5.0
+"connecting board, pelvis, plug, right",middle,pelvis,box,"assumed size",-25.0,-4.6,1033.0,16.0 x 7.5 x 22.0
+"connecting board, pelvis, terminal, plus",middle,pelvis,box,"M3",-18.0,-2.0,1004.0,7.0 x 2.5 x 7.0
+"connecting board, pelvis, lug, plus",middle,pelvis,harness,"assumed size",-19.2,-4.0,1004.0,8.5 x 1.5 x 6.0
+"connecting board, pelvis, lug, plus, barrel",middle,pelvis,harness,"assumed size",-26.0,-5.4,1004.0,4.2 dia x 5.0
+"edge guard, web, front, left, edge",middle,pelvis,plate,"assumed size",8.5,14.5,1031.5,11.0 x 1.0 x 71.0
+"edge guard, web, front, left, face, rear",middle,pelvis,plate,"assumed size",3.5,12.0,1031.5,1.0 x 4.0 x 71.0
+"edge guard, web, front, left, face, front",middle,pelvis,plate,"assumed size",13.5,12.0,1031.5,1.0 x 4.0 x 71.0
+"edge guard, web, front, right, edge",middle,pelvis,plate,"assumed size",8.5,-14.5,1031.5,11.0 x 1.0 x 71.0
+"edge guard, web, front, right, face, rear",middle,pelvis,plate,"assumed size",3.5,-12.0,1031.5,1.0 x 4.0 x 71.0
+"edge guard, web, front, right, face, front",middle,pelvis,plate,"assumed size",13.5,-12.0,1031.5,1.0 x 4.0 x 71.0
+"edge guard, web, rear, left, edge",middle,pelvis,plate,"assumed size",-55.5,14.5,1031.5,11.0 x 1.0 x 71.0
+"edge guard, web, rear, left, face, rear",middle,pelvis,plate,"assumed size",-60.5,12.0,1021.2,1.0 x 4.0 x 50.5
+"edge guard, web, rear, left, face, front",middle,pelvis,plate,"assumed size",-50.5,12.0,1031.5,1.0 x 4.0 x 71.0
+"edge guard, web, rear, right, edge",middle,pelvis,plate,"assumed size",-55.5,-14.5,1031.5,11.0 x 1.0 x 71.0
+"edge guard, web, rear, right, face, rear",middle,pelvis,plate,"assumed size",-60.5,-12.0,1021.2,1.0 x 4.0 x 50.5
+"edge guard, web, rear, right, face, front",middle,pelvis,plate,"assumed size",-50.5,-12.0,1031.5,1.0 x 4.0 x 71.0
+"connecting board, pelvis, socket, hip roll, left",middle,pelvis,box,"XT30PW(2+2)-M",-6.2,3.4,1054.2,15.5 x 5.2 x 12.5
+"plug, hip roll, left, at the board",middle,pelvis,harness,"XT30(2+2)-F",-6.2,3.4,1061.8,12.3 x 4.2 x 2.5
+"plug, hip roll, left, at the module",middle,pelvis,harness,"XT30(2+2)-F",10.8,35.8,1064.0,4.2 x 2.5 x 12.3
+"connecting board, pelvis, socket, hip roll, right",middle,pelvis,box,"XT30PW(2+2)-M",-6.2,-3.4,1054.2,15.5 x 5.2 x 12.5
+"plug, hip roll, right, at the board",middle,pelvis,harness,"XT30(2+2)-F",-6.2,-3.4,1061.8,12.3 x 4.2 x 2.5
+"plug, hip roll, right, at the module",middle,pelvis,harness,"XT30(2+2)-F",10.8,-35.8,1064.0,4.2 x 2.5 x 12.3
+"connecting board, pelvis, socket, trunk roll",middle,pelvis,box,"XT30PW(2+2)-M",-22.7,-3.4,1054.2,15.5 x 5.2 x 12.5
+"plug, trunk roll, at the board",middle,pelvis,harness,"XT30(2+2)-F",-22.7,-3.4,1061.8,12.3 x 4.2 x 2.5
+"plug, trunk roll, in its lead",middle,pelvis,harness,"XT30(2+2)-F and -M",68.0,-35.0,1048.5,20.0 x 5.2 x 15.5
 "seat saddle",each,hip_roll,plate,"",0.0,90.0,850.2,114.0 x 88.0 x 3.0
 "seat saddle, step front",each,hip_roll,plate,"",55.5,90.0,856.4,3.0 x 88.0 x 9.3
 "seat saddle, shelf front",each,hip_roll,plate,"",64.5,90.0,859.5,15.0 x 88.0 x 3.0

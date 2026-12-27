@@ -78,11 +78,14 @@ def build(mode, mesh):
         o = Part.makeCylinder(s[1], 2 * s[2], V(0, 0, -s[2]))
         return o.cut(Part.makeCylinder(s[3], 2 * s[2] + 2, V(0, 0, -s[2] - 1))) if s[3] else o
 
-    shapes, rows = [], []
+    shapes, rows, slim = [], [], []
     for p, (c, r), d in zip(body.parts, at, body.data):
+        s = d[2]
+        if p["cat"] == "module":                       # as it is, slimmer at its ends: a plug stands there within the envelope
+            slim.append(solid(p, s))
+            slim[-1].Placement = place(c, r)
         if p.get("end"):
             continue
-        s = d[2]
         if p["cat"] == "module":                       # the envelope, from end to end
             od, l = fr.SIZE[p["typ"]]
             s = ("cyl", od / 2, l / 2, 0.0)
@@ -119,7 +122,11 @@ def build(mode, mesh):
             if (all(one) or any(big[k][0]["name"].startswith("harness, chest string's") for k in (i, j))) and fr.touching(big[i][0], big[j][0]):       # one row in pieces, whose ends overlap where it bends; one sensor drawn as four
                 continue
             if big[i][2].intersect(big[j][2]) and big[i][0]["link"] != big[j][0]["link"] or big[i][2].intersect(big[j][2]) and "rod" not in (big[i][0]["cat"], big[j][0]["cat"]):
-                v = big[i][1].common(big[j][1]).Volume
+                a, b = sorted((big[i], big[j]), key=lambda e: e[0]["cat"] == "module")
+                if a[0]["name"].startswith("plug, ") and b[0]["cat"] == "module":
+                    v = sum(a[1].common(m).Volume for m in slim if a[2].intersect(m.BoundBox))
+                else:
+                    v = a[1].common(b[1]).Volume
                 if v > 50:
                     bad.append((round(v), big[i][0]["name"], big[j][0]["name"]))
     ok("solids that cut each other", len(bad), 0, not bad)

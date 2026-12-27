@@ -19,10 +19,11 @@ import numpy as np
 
 END = 983.0                              # mm above the floor: where the legs' power cables lose their jackets
 START = 1053.0                           # and the waist's, under their clamp
+APART = 0.8                              # mm at least from a core's insulation to bare copper of another side; our own figure
 LEAST, AWAY = 2.0, 5.0                   # diameters to a bend's inner side, as cores.py's; mm at each end left out against the parts
 # bar: contact face (its rear), its middle height, from and to across, mm; all 3 thick and 10 high, bare copper
 T, M, B = "pack's plus", "motors' plus", "common minus"
-BARS = {T: (-98.0, 1032.0, 8.0, 37.5), M: (-98.0, 1032.0, -37.5, -8.0), B: (-107.5, 1018.5, -36.5, 36.5)}
+BARS = {T: (-98.0, 1032.0, 8.0, 37.5), M: (-98.0, 1032.0, -37.5, -8.0), B: (-108.0, 1018.5, -36.5, 36.5)}
 THICK, HIGH = 3.0, 10.0
 # Klauke's lugs: b, d4, hole to the barrel's near end, hole to its far end (l - c1), c1; a tongue is taken as twice the barrel's wall
 LUG = {"93R4": (7.5, 4.2, 5.0, 9.0, 4.0), "93R5": (8.5, 4.2, 5.5, 9.25, 4.75), "95R4": (9.5, 6.0, 5.5, 13.0, 5.0), "95R5": (9.5, 6.0, 6.0, 13.0, 6.0), "2R5": (12.0, 7.0, 7.5, 15.5, 6.5)}
@@ -30,7 +31,8 @@ TONGUE = {"93": 1.9, "95": 2.0, "2R": 2.5}
 # every lug on a bar: bar, how far across its bolt, type, which way its barrel points in the bar's plane, deg from left (+y) towards up, how many tongues lie under it, whose
 ON = ((T, 13.5, "93R4", -90.0, 0, "right leg, string +"), (T, 13.5, "95R4", 145.0, 1, "waist, string +"), (T, 31.5, "93R5", -90.0, 0, "left leg, string +"),
       (M, -13.5, "93R4", -90.0, 0, "left leg, motors +"), (M, -31.5, "93R5", -90.0, 0, "right leg, motors +"), (M, -31.5, "95R5", 35.0, 1, "waist, motors +"),
-      (B, -14.0, "95R4", 90.0, 0, "waist, motors -"), (B, -3.4, "95R4", 90.0, 0, "waist, string -"), (B, 31.0, "95R4", -90.0, 0, "left leg, both -"), (B, -31.0, "95R4", -90.0, 0, "right leg, both -"))
+      (B, -14.0, "95R4", 90.0, 0, "waist, motors -"), (B, -3.4, "95R4", 90.0, 0, "waist, string -"), (B, 31.0, "95R4", -90.0, 0, "left leg, both -"), (B, -31.0, "95R4", -90.0, 0, "right leg, both -"),
+      (M, -13.5, "93R4", -15.0, 1, "feed, motors +"), (B, 13.5, "93R4", -90.0, 0, "feed, common -"))          # to the pelvis' connecting board (junction.py)
 MAIN = {T: (31.5, -1), M: (-31.5, 1)}    # the angled lug 42R5 on the bar's front: its bolt, and which way across its barrel stands
 ANGLED = dict(b=12.0, d4=7.0, c1=6.5, l3=10.0, a=10.0, t=2.5)
 LEAD = 6.6                               # mm across, Lapp's OELFLEX HEAT 180 SiF, one core of 10 mm2, as the chest string's
@@ -69,9 +71,12 @@ def place(f):
     for n, y, z in (("middle", (-lo, lo), (1010.5, 1030.0)), ("left", (hi, 37.5), (low, top)), ("right", (-37.5, -hi), (low, top)), ("left, over", (lo, hi), (1037.0, top)), ("right, over", (-hi, -lo), (1037.0, top)),
                     ("left, under", (lo, hi), (low, 1027.0)), ("right, under", (-hi, -lo), (low, 1027.0))):
         f.box("bars, insulation, " + n, "pelvis", "plate", (-91, y[0], z[0]), (-88, y[1], z[1]), **S)
+    # a cap over the upper edge of the motors' bar and of its lead's lug, 0.5 mm thick: three of the waist's cores, of the pack's plus and of the minus, pass right above
+    for n, y, z in (("over the bar", (-13.0, -8.0), 1037.0), ("over the lug", (-20.0, -13.0), 1038.0)):
+        f.box("bars, insulation, cap, " + n, "pelvis", "plate", (-98.0, y[0], z), (-91.0, y[1], z + 0.5), **S)
     for n, y in (("pack's plus", 10.0), ("motors' plus", -10.0)):
         f.box("bars, spacer, " + n, "pelvis", "plate", (-95, y - 2, 1022), (-91, y + 2, 1036), **S)
-    f.box("bars, spacer, common minus", "pelvis", "plate", (-104.5, -5, 1014.0), (-91, 5, 1023.0), **S)
+    f.box("bars, spacer, common minus", "pelvis", "plate", (-105.0, -5, 1014.0), (-91, 5, 1023.0), **S)
     for n, (x, z, a, b) in BARS.items():
         f.box("bars, " + n, "pelvis", "box", (x, a, z - HIGH / 2), (x + THICK, b, z + HIGH / 2), typ="Cu-ETP 10 x 3", **S)
     done = set()
@@ -125,6 +130,34 @@ def pieces():
             yield "harness, bars, %s, %d" % (n, j + 1), tuple(map(float, p)), tuple(map(float, q)), d / 2, "HEAT 180 SiF 1 x 10" if a == 10 else "CF9-25-04" if a == 2.5 else "CF9-15-04"
 
 
+def side(name):
+    """Which bar a core or a piece of bare copper is joined to; "" for what is no copper of a bar."""
+    if name.startswith(("bars, insulation", "bars, spacer", "bars, bracket")):
+        return ""
+    for w, _, bar, *_ in lugs():
+        if name.startswith("bars, lug, " + w):
+            return bar
+    if "string +" in name or T in name or "pack's side" in name:
+        return T
+    if "motors +" in name or M in name or "motors' side" in name:
+        return M
+    return B if name.endswith((" -", ", minus")) or B in name else ""
+
+
+def strangers(body, at, lines_):
+    """How near each core's insulation comes to bare copper of another side: mm, core, copper. Worn through there it would short the pack or pass the contactor by."""
+    import cores
+    import frame as f
+    out = []
+    for n, d, _, x in lines_:
+        y, _ = cores.smooth(x)
+        for p, (c, t), s in zip(body.parts, at, body.data):
+            if not p["name"].startswith("bars, ") or not side(p["name"]) or side(p["name"]) == side(n) or np.linalg.norm(y - c, axis=1).min() > s[4] + 6:
+                continue
+            out.append((float(f.distance(s[2], (y - c) @ t).min()) - d / 2, n, p["name"]))
+    return sorted(out)
+
+
 def main():
     argparse.ArgumentParser(description=__doc__.split("\n")[0]).parse_args()
     from scipy.spatial import cKDTree
@@ -144,7 +177,7 @@ def main():
         own = "leg, both -" if n.endswith(" -") and "leg" in n else ""
         part, z = [], y[keep]
         for p, (c, t), s in zip(body.parts, at, body.data):
-            if p["name"].startswith("harness, bars") or np.linalg.norm(z - c, axis=1).min() > s[4] + 6:
+            if p["name"].startswith(("harness, bars", "harness, junction")) or np.linalg.norm(z - c, axis=1).min() > s[4] + 6:
                 continue
             g = f.distance(s[2], (z - c) @ t) - d / 2
             part.append((float(g.min()), p["name"]))
@@ -163,6 +196,10 @@ def main():
         g = min((float(f.distance(s, (x - c) @ t).min()), n, m) for x, _, _, _, n in bare[a] for _, s, c, t, m in bare[b])
         print("bare copper, %s to %s: %.1f mm, %s / %s" % (a, b, *g))
         bad += g[0] < 2.0               # 50 V; the lugs are sleeved besides
+    import junction
+    for g, n, m in strangers(body, at, all_ + junction.lines())[:4]:
+        print("a core to bare copper of another side: %.2f mm, %s / %s" % (g, n, m))
+        bad += g < APART
     RHO, HEAT = 0.0190, 3.45             # as wires.py's
     for n, area, amps in (("a lead of 10 mm2", 10.0, (40.6, 122.0)), ("a bar of 10 x 3 mm", 30.0, (40.6, 122.0)), ("a waist core of 1.5", 1.5, (5.7, 17.4)), ("a leg core of 2.5", 2.5, (12.7, 35.0))):
         print("%-20s %5.1f A steady %.1f W/m; %5.0f A for 30 s warms it by %4.1f K if no heat leaves" % (n, amps[0], amps[0] ** 2 * RHO / area, amps[1], (amps[1] / area) ** 2 * RHO / HEAT * 30))

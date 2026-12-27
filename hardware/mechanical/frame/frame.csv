@@ -222,7 +222,49 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "power board, rear, output capacitor, 12 V",middle,torso,box,"assumed size",-24.2,51.5,1333.2,12.5 x 20.0 x 12.5
 "power board, rear, output capacitor, 24 V",middle,torso,box,"220 uF, 35 V",-25.5,30.2,1321.0,10.0 x 12.5 x 10.0
 "power board, bar between the two",middle,torso,box,"assumed size",1.2,59.5,1342.0,69.5 x 4.0 x 3.0
-"power board, front",middle,torso,box,"assumed size",61.0,0.3,1319.2,50.0 x 119.4 x 1.6
+"power board, front",middle,torso,box,"assumed size",61.0,-29.7,1319.2,50.0 x 59.4 x 1.6
+"power board, front, left end",middle,torso,box,"assumed size",61.0,53.5,1319.2,50.0 x 13.0 x 1.6
+"power board, front, before the lugs",middle,torso,box,"assumed size",82.2,23.5,1319.2,7.5 x 47.0 x 1.6
+"power board, front, behind the lugs",middle,torso,box,"assumed size",51.2,23.5,1319.2,30.5 x 47.0 x 1.6
+"power board, front, waist's plus terminal 1",middle,torso,box,"assumed size",62.5,3.5,1325.2,7.0 x 7.0 x 10.4
+"power board, front, waist's plus lug 1",middle,torso,box,"assumed size",64.8,3.5,1327.5,10.5 x 6.0 x 1.0
+"power board, front, waist's plus lug 1, barrel",middle,torso,box,"assumed size",69.0,3.5,1322.0,4.0 x 4.0 x 12.0
+"power board, front, waist's plus terminal 2",middle,torso,box,"assumed size",62.5,11.5,1325.2,7.0 x 7.0 x 10.4
+"power board, front, waist's plus lug 2",middle,torso,box,"assumed size",64.8,11.5,1327.5,10.5 x 6.0 x 1.0
+"power board, front, waist's plus lug 2, barrel",middle,torso,box,"assumed size",69.0,11.5,1322.0,4.0 x 4.0 x 12.0
+"power board, front, waist's plus terminal 3",middle,torso,box,"assumed size",62.5,19.5,1325.2,7.0 x 7.0 x 10.4
+"power board, front, waist's plus lug 3",middle,torso,box,"assumed size",64.8,19.5,1327.5,10.5 x 6.0 x 1.0
+"power board, front, waist's plus lug 3, barrel",middle,torso,box,"assumed size",69.0,19.5,1322.0,4.0 x 4.0 x 12.0
+"power board, front, waist's plus terminal 4",middle,torso,box,"assumed size",62.5,27.5,1325.2,7.0 x 7.0 x 10.4
+"power board, front, waist's plus lug 4",middle,torso,box,"assumed size",64.8,27.5,1327.5,10.5 x 6.0 x 1.0
+"power board, front, waist's plus lug 4, barrel",middle,torso,box,"assumed size",69.0,27.5,1322.0,4.0 x 4.0 x 12.0
+"power board, front, waist's plus terminal 5",middle,torso,box,"assumed size",62.5,35.5,1325.2,7.0 x 7.0 x 10.4
+"power board, front, waist's plus lug 5",middle,torso,box,"assumed size",64.8,35.5,1327.5,10.5 x 6.0 x 1.0
+"power board, front, waist's plus lug 5, barrel",middle,torso,box,"assumed size",69.0,35.5,1322.0,4.0 x 4.0 x 12.0
+"power board, front, waist's plus terminal 6",middle,torso,box,"assumed size",62.5,43.5,1325.2,7.0 x 7.0 x 10.4
+"power board, front, waist's plus lug 6",middle,torso,box,"assumed size",64.8,43.5,1327.5,10.5 x 6.0 x 1.0
+"power board, front, waist's plus lug 6, barrel",middle,torso,box,"assumed size",69.0,43.5,1322.0,4.0 x 4.0 x 12.0
+"power board, front, waist's minus terminal 1",middle,torso,box,"assumed size",82.5,3.5,1325.2,7.0 x 7.0 x 10.4
+"power board, front, waist's minus lug 1",middle,torso,box,"assumed size",80.2,3.5,1327.5,10.5 x 6.0 x 1.0
+"power board, front, waist's minus lug 1, barrel",middle,torso,box,"assumed size",76.0,3.5,1322.0,4.0 x 4.0 x 12.0
+"power board, front, waist's minus terminal 2",middle,torso,box,"assumed size",82.5,11.5,1325.2,7.0 x 7.0 x 10.4
+"power board, front, waist's minus lug 2",middle,torso,box,"assumed size",80.2,11.5,1327.5,10.5 x 6.0 x 1.0
+"power board, front, waist's minus lug 2, barrel",middle,torso,box,"assumed size",76.0,11.5,1322.0,4.0 x 4.0 x 12.0
+"power board, front, waist's minus terminal 3",middle,torso,box,"assumed size",82.5,19.5,1325.2,7.0 x 7.0 x 10.4
+"power board, front, waist's minus lug 3",middle,torso,box,"assumed size",80.2,19.5,1327.5,10.5 x 6.0 x 1.0
+"power board, front, waist's minus lug 3, barrel",middle,torso,box,"assumed size",76.0,19.5,1322.0,4.0 x 4.0 x 12.0
+"power board, front, waist's minus terminal 4",middle,torso,box,"assumed size",82.5,27.5,1325.2,7.0 x 7.0 x 10.4
+"power board, front, waist's minus lug 4",middle,torso,box,"assumed size",80.2,27.5,1327.5,10.5 x 6.0 x 1.0
+"power board, front, waist's minus lug 4, barrel",middle,torso,box,"assumed size",76.0,27.5,1322.0,4.0 x 4.0 x 12.0
+"power board, front, waist's minus terminal 5",middle,torso,box,"assumed size",82.5,35.5,1325.2,7.0 x 7.0 x 10.4
+"power board, front, waist's minus lug 5",middle,torso,box,"assumed size",80.2,35.5,1327.5,10.5 x 6.0 x 1.0
+"power board, front, waist's minus lug 5, barrel",middle,torso,box,"assumed size",76.0,35.5,1322.0,4.0 x 4.0 x 12.0
+"power board, front, waist's minus terminal 6",middle,torso,box,"assumed size",82.5,43.5,1325.2,7.0 x 7.0 x 10.4
+"power board, front, waist's minus lug 6",middle,torso,box,"assumed size",80.2,43.5,1327.5,10.5 x 6.0 x 1.0
+"power board, front, waist's minus lug 6, barrel",middle,torso,box,"assumed size",76.0,43.5,1322.0,4.0 x 4.0 x 12.0
+"power board, front, waist's plug, 24 and 5 V",middle,torso,box,"assumed size",69.1,-8.0,1308.4,22.2 x 8.8 x 20.0
+"power board, front, waist's plug, CAN",middle,torso,box,"assumed size",69.1,-21.0,1308.4,22.2 x 8.8 x 20.0
+"power board, front, waist's plug, EtherCAT",middle,torso,box,"assumed size",64.6,-34.0,1308.4,13.2 x 8.8 x 20.0
 "power board, front, plus lead's terminal",middle,torso,box,"assumed size",41.0,-55.2,1331.8,10.0 x 8.4 x 23.5
 "power board, front, plus lead's terminal, arm",middle,torso,box,"assumed size",31.5,-55.2,1340.0,9.0 x 8.4 x 7.0
 "power board, front, branch fuses",middle,torso,box,"assumed size",45.0,-6.6,1328.5,14.0 x 85.8 x 17.0
@@ -1502,105 +1544,206 @@ part,side,link,kind,type,x_mm,y_mm,z_mm,size_mm
 "harness, arm, to the splice, CAN, 3",each,forearm,harness,"RM205-AWG28-4C",-27.7,202.2,1080.1,3.8 dia x 12.8
 "harness, arm, to the splice, CAN, 4",each,forearm,harness,"RM205-AWG28-4C",-25.6,194.5,1072.6,3.8 dia x 9.6
 "harness, arm, to the splice, CAN, 5",each,forearm,harness,"RM205-AWG28-4C",-25.3,186.9,1069.6,3.8 dia x 7.0
-"cable tray, shelf 1, 1",middle,waist_pitch,tray,"assumed size",64.7,43.9,1183.5,7.6 x 1.4 x 11.5
-"cable tray, shelf 1, 2",middle,waist_pitch,tray,"assumed size",57.6,52.9,1183.5,7.6 x 1.4 x 11.5
-"cable tray, shelf 1, 3",middle,waist_pitch,tray,"assumed size",49.2,60.8,1183.5,7.6 x 1.4 x 11.5
-"cable tray, shelf 1, 4",middle,waist_pitch,tray,"assumed size",39.8,67.3,1183.5,7.6 x 1.4 x 11.5
-"cable tray, shelf 1, 5",middle,waist_pitch,tray,"assumed size",29.5,72.4,1183.5,7.6 x 1.4 x 11.5
-"cable tray, shelf 1, 6",middle,waist_pitch,tray,"assumed size",18.7,75.9,1183.5,7.6 x 1.4 x 11.5
-"cable tray, shelf 1, 7",middle,waist_pitch,tray,"assumed size",7.4,77.8,1183.5,7.6 x 1.4 x 11.5
-"cable tray, shelf 1, 8",middle,waist_pitch,tray,"assumed size",-4.1,78.1,1183.5,7.6 x 1.4 x 11.5
-"cable tray, shelf 1, 9",middle,waist_pitch,tray,"assumed size",-15.5,76.6,1183.5,7.6 x 1.4 x 11.5
-"cable tray, shelf 1, 10",middle,waist_pitch,tray,"assumed size",-26.5,73.6,1183.5,7.6 x 1.4 x 11.5
-"cable tray, ceiling 1, 1",middle,torso,tray,"assumed size",62.0,47.6,1267.8,7.6 x 1.4 x 12.3
-"cable tray, ceiling 1, 2",middle,torso,tray,"assumed size",53.8,56.7,1267.8,7.6 x 1.4 x 12.3
-"cable tray, ceiling 1, 3",middle,torso,tray,"assumed size",44.3,64.4,1267.8,7.6 x 1.4 x 12.3
-"cable tray, ceiling 1, 4",middle,torso,tray,"assumed size",33.6,70.5,1267.8,7.6 x 1.4 x 12.3
-"cable tray, ceiling 1, 5",middle,torso,tray,"assumed size",22.2,74.9,1267.8,7.6 x 1.4 x 12.3
-"cable tray, ceiling 1, 6",middle,torso,tray,"assumed size",10.2,77.5,1267.8,7.6 x 1.4 x 12.3
-"cable tray, ceiling 1, 7",middle,torso,tray,"assumed size",-2.0,78.1,1267.8,7.6 x 1.4 x 12.3
-"cable tray, ceiling 1, 8",middle,torso,tray,"assumed size",-14.2,76.8,1267.8,7.6 x 1.4 x 12.3
-"cable tray, ceiling 1, 9",middle,torso,tray,"assumed size",-26.1,73.7,1267.8,7.6 x 1.4 x 12.3
-"cable tray, shelf 2, 1",middle,waist_pitch,tray,"assumed size",68.9,52.1,1179.7,7.6 x 1.4 x 12.3
-"cable tray, shelf 2, 2",middle,waist_pitch,tray,"assumed size",60.8,61.3,1179.7,7.6 x 1.4 x 12.3
-"cable tray, shelf 2, 3",middle,waist_pitch,tray,"assumed size",51.5,69.3,1179.7,7.6 x 1.4 x 12.3
-"cable tray, shelf 2, 4",middle,waist_pitch,tray,"assumed size",41.2,75.9,1179.7,7.6 x 1.4 x 12.3
-"cable tray, shelf 2, 5",middle,waist_pitch,tray,"assumed size",30.0,81.0,1179.7,7.6 x 1.4 x 12.3
-"cable tray, shelf 2, 6",middle,waist_pitch,tray,"assumed size",18.2,84.4,1179.7,7.6 x 1.4 x 12.3
-"cable tray, shelf 2, 7",middle,waist_pitch,tray,"assumed size",6.1,86.2,1179.7,7.6 x 1.4 x 12.3
-"cable tray, shelf 2, 8",middle,waist_pitch,tray,"assumed size",-6.2,86.2,1179.7,7.6 x 1.4 x 12.3
-"cable tray, shelf 2, 9",middle,waist_pitch,tray,"assumed size",-18.4,84.4,1179.7,7.6 x 1.4 x 12.3
-"cable tray, shelf 2, 10",middle,waist_pitch,tray,"assumed size",-30.1,81.0,1179.7,7.6 x 1.4 x 12.3
-"cable tray, ceiling 2, 1",middle,torso,tray,"assumed size",68.0,53.2,1267.8,7.6 x 1.4 x 13.6
-"cable tray, ceiling 2, 2",middle,torso,tray,"assumed size",58.9,63.1,1267.8,7.6 x 1.4 x 13.6
-"cable tray, ceiling 2, 3",middle,torso,tray,"assumed size",48.3,71.6,1267.8,7.6 x 1.4 x 13.6
-"cable tray, ceiling 2, 4",middle,torso,tray,"assumed size",36.5,78.2,1267.8,7.6 x 1.4 x 13.6
-"cable tray, ceiling 2, 5",middle,torso,tray,"assumed size",23.8,83.0,1267.8,7.6 x 1.4 x 13.6
-"cable tray, ceiling 2, 6",middle,torso,tray,"assumed size",10.5,85.7,1267.8,7.6 x 1.4 x 13.6
-"cable tray, ceiling 2, 7",middle,torso,tray,"assumed size",-3.0,86.3,1267.8,7.6 x 1.4 x 13.6
-"cable tray, ceiling 2, 8",middle,torso,tray,"assumed size",-16.5,84.7,1267.8,7.6 x 1.4 x 13.6
-"cable tray, ceiling 2, 9",middle,torso,tray,"assumed size",-29.5,81.1,1267.8,7.6 x 1.4 x 13.6
-"cable tray, shelf 3, 1",middle,waist_pitch,tray,"assumed size",55.2,76.7,1183.5,7.6 x 1.4 x 14.1
-"cable tray, shelf 3, 2",middle,waist_pitch,tray,"assumed size",43.3,84.0,1183.5,7.6 x 1.4 x 14.1
-"cable tray, shelf 3, 3",middle,waist_pitch,tray,"assumed size",30.4,89.5,1183.5,7.6 x 1.4 x 14.1
-"cable tray, shelf 3, 4",middle,waist_pitch,tray,"assumed size",16.8,93.0,1183.5,7.6 x 1.4 x 14.1
-"cable tray, shelf 3, 5",middle,waist_pitch,tray,"assumed size",2.9,94.5,1183.5,7.6 x 1.4 x 14.1
-"cable tray, shelf 3, 6",middle,waist_pitch,tray,"assumed size",-11.1,93.9,1183.5,7.6 x 1.4 x 14.1
-"cable tray, shelf 3, 7",middle,waist_pitch,tray,"assumed size",-24.9,91.2,1183.5,7.6 x 1.4 x 14.1
-"cable tray, shelf 3, 8",middle,waist_pitch,tray,"assumed size",-38.1,86.5,1183.5,7.6 x 1.4 x 14.1
-"cable tray, ceiling 3, 1",middle,torso,tray,"assumed size",70.8,62.6,1267.8,7.6 x 1.4 x 14.9
-"cable tray, ceiling 3, 2",middle,torso,tray,"assumed size",60.1,72.9,1267.8,7.6 x 1.4 x 14.9
-"cable tray, ceiling 3, 3",middle,torso,tray,"assumed size",48.0,81.4,1267.8,7.6 x 1.4 x 14.9
-"cable tray, ceiling 3, 4",middle,torso,tray,"assumed size",34.6,87.9,1267.8,7.6 x 1.4 x 14.9
-"cable tray, ceiling 3, 5",middle,torso,tray,"assumed size",20.5,92.3,1267.8,7.6 x 1.4 x 14.9
-"cable tray, ceiling 3, 6",middle,torso,tray,"assumed size",5.8,94.3,1267.8,7.6 x 1.4 x 14.9
-"cable tray, ceiling 3, 7",middle,torso,tray,"assumed size",-9.1,94.1,1267.8,7.6 x 1.4 x 14.9
-"cable tray, ceiling 3, 8",middle,torso,tray,"assumed size",-23.7,91.5,1267.8,7.6 x 1.4 x 14.9
-"cable tray, ceiling 3, 9",middle,torso,tray,"assumed size",-37.7,86.7,1267.8,7.6 x 1.4 x 14.9
-"cable tray, lower wall 1, 1",middle,waist_pitch,tray,"assumed size",65.4,49.9,1212.0,56.0 x 0.5 x 12.4
-"cable tray, lower wall 1, 2",middle,waist_pitch,tray,"assumed size",57.2,59.1,1212.0,56.0 x 0.5 x 12.4
-"cable tray, lower wall 1, 3",middle,waist_pitch,tray,"assumed size",47.7,67.0,1212.0,56.0 x 0.5 x 12.4
-"cable tray, lower wall 1, 4",middle,waist_pitch,tray,"assumed size",37.1,73.4,1212.0,56.0 x 0.5 x 12.4
-"cable tray, lower wall 1, 5",middle,waist_pitch,tray,"assumed size",25.6,78.2,1212.0,56.0 x 0.5 x 12.4
-"cable tray, lower wall 1, 6",middle,waist_pitch,tray,"assumed size",13.6,81.1,1212.0,56.0 x 0.5 x 12.4
-"cable tray, lower wall 1, 7",middle,waist_pitch,tray,"assumed size",1.2,82.3,1212.0,56.0 x 0.5 x 12.4
-"cable tray, lower wall 1, 8",middle,waist_pitch,tray,"assumed size",-11.1,81.5,1212.0,56.0 x 0.5 x 12.4
-"cable tray, lower wall 1, 9",middle,waist_pitch,tray,"assumed size",-23.2,78.9,1212.0,56.0 x 0.5 x 12.4
-"cable tray, lower wall 1, 10",middle,waist_pitch,tray,"assumed size",-34.8,74.5,1212.0,56.0 x 0.5 x 12.4
-"cable tray, lower wall 1, 11",middle,waist_pitch,tray,"assumed size",-45.6,68.5,1212.0,56.0 x 0.5 x 12.4
-"cable tray, upper wall 1, 1",middle,torso,tray,"assumed size",65.0,50.4,1255.2,23.5 x 0.5 x 12.4
-"cable tray, upper wall 1, 2",middle,torso,tray,"assumed size",56.7,59.6,1255.2,23.5 x 0.5 x 12.4
-"cable tray, upper wall 1, 3",middle,torso,tray,"assumed size",47.2,67.4,1255.2,23.5 x 0.5 x 12.4
-"cable tray, upper wall 1, 4",middle,torso,tray,"assumed size",36.6,73.7,1255.2,23.5 x 0.5 x 12.4
-"cable tray, upper wall 1, 5",middle,torso,tray,"assumed size",25.2,78.3,1255.2,23.5 x 0.5 x 12.4
-"cable tray, upper wall 1, 6",middle,torso,tray,"assumed size",13.2,81.2,1255.2,23.5 x 0.5 x 12.4
-"cable tray, upper wall 1, 7",middle,torso,tray,"assumed size",0.9,82.3,1255.2,23.5 x 0.5 x 12.4
-"cable tray, upper wall 1, 8",middle,torso,tray,"assumed size",-11.4,81.5,1255.2,23.5 x 0.5 x 12.4
-"cable tray, upper wall 1, 9",middle,torso,tray,"assumed size",-23.4,78.9,1255.2,23.5 x 0.5 x 12.4
-"cable tray, upper wall 1, 10",middle,torso,tray,"assumed size",-34.9,74.5,1255.2,23.5 x 0.5 x 12.4
-"cable tray, upper wall 1, 11",middle,torso,tray,"assumed size",-45.7,68.4,1255.2,23.5 x 0.5 x 12.4
-"cable tray, lower wall 2, 1",middle,waist_pitch,tray,"assumed size",71.9,54.8,1212.0,56.0 x 0.5 x 13.7
-"cable tray, lower wall 2, 2",middle,waist_pitch,tray,"assumed size",62.9,65.0,1212.0,56.0 x 0.5 x 13.7
-"cable tray, lower wall 2, 3",middle,waist_pitch,tray,"assumed size",52.4,73.7,1212.0,56.0 x 0.5 x 13.7
-"cable tray, lower wall 2, 4",middle,waist_pitch,tray,"assumed size",40.7,80.7,1212.0,56.0 x 0.5 x 13.7
-"cable tray, lower wall 2, 5",middle,waist_pitch,tray,"assumed size",28.2,85.9,1212.0,56.0 x 0.5 x 13.7
-"cable tray, lower wall 2, 6",middle,waist_pitch,tray,"assumed size",14.9,89.2,1212.0,56.0 x 0.5 x 13.7
-"cable tray, lower wall 2, 7",middle,waist_pitch,tray,"assumed size",1.4,90.4,1212.0,56.0 x 0.5 x 13.7
-"cable tray, lower wall 2, 8",middle,waist_pitch,tray,"assumed size",-12.2,89.6,1212.0,56.0 x 0.5 x 13.7
-"cable tray, lower wall 2, 9",middle,waist_pitch,tray,"assumed size",-25.5,86.8,1212.0,56.0 x 0.5 x 13.7
-"cable tray, lower wall 2, 10",middle,waist_pitch,tray,"assumed size",-38.3,81.9,1212.0,56.0 x 0.5 x 13.7
-"cable tray, lower wall 2, 11",middle,waist_pitch,tray,"assumed size",-50.2,75.3,1212.0,56.0 x 0.5 x 13.7
-"cable tray, upper wall 2, 1",middle,torso,tray,"assumed size",71.5,55.4,1255.2,23.5 x 0.5 x 13.6
-"cable tray, upper wall 2, 2",middle,torso,tray,"assumed size",62.4,65.5,1255.2,23.5 x 0.5 x 13.6
-"cable tray, upper wall 2, 3",middle,torso,tray,"assumed size",51.9,74.1,1255.2,23.5 x 0.5 x 13.6
-"cable tray, upper wall 2, 4",middle,torso,tray,"assumed size",40.3,81.0,1255.2,23.5 x 0.5 x 13.6
-"cable tray, upper wall 2, 5",middle,torso,tray,"assumed size",27.7,86.1,1255.2,23.5 x 0.5 x 13.6
-"cable tray, upper wall 2, 6",middle,torso,tray,"assumed size",14.5,89.3,1255.2,23.5 x 0.5 x 13.6
-"cable tray, upper wall 2, 7",middle,torso,tray,"assumed size",1.0,90.4,1255.2,23.5 x 0.5 x 13.6
-"cable tray, upper wall 2, 8",middle,torso,tray,"assumed size",-12.5,89.6,1255.2,23.5 x 0.5 x 13.6
-"cable tray, upper wall 2, 9",middle,torso,tray,"assumed size",-25.7,86.7,1255.2,23.5 x 0.5 x 13.6
-"cable tray, upper wall 2, 10",middle,torso,tray,"assumed size",-38.4,81.9,1255.2,23.5 x 0.5 x 13.6
-"cable tray, upper wall 2, 11",middle,torso,tray,"assumed size",-50.2,75.2,1255.2,23.5 x 0.5 x 13.6
+"cable tray, lower, base, 1",middle,waist_pitch,tray,"assumed size",24.4,81.9,1178.2,26.0 x 1.8 x 10.2
+"cable tray, lower, base, 2",middle,waist_pitch,tray,"assumed size",14.4,84.2,1178.2,26.0 x 1.8 x 10.2
+"cable tray, lower, base, 3",middle,waist_pitch,tray,"assumed size",4.3,85.3,1178.2,26.0 x 1.8 x 10.2
+"cable tray, lower, base, 4",middle,waist_pitch,tray,"assumed size",-6.0,85.2,1178.2,26.0 x 1.8 x 10.2
+"cable tray, lower, base, 5",middle,waist_pitch,tray,"assumed size",-16.1,83.9,1178.2,26.0 x 1.8 x 10.2
+"cable tray, lower, base, 6",middle,waist_pitch,tray,"assumed size",-26.0,81.4,1178.2,26.0 x 1.8 x 10.2
+"cable tray, lower, base, 7",middle,waist_pitch,tray,"assumed size",-35.5,77.7,1178.2,26.0 x 1.8 x 10.2
+"cable tray, lower, base at the front, 1",middle,waist_pitch,tray,"assumed size",65.8,49.6,1178.2,15.8 x 1.8 x 8.6
+"cable tray, lower, base at the front, 2",middle,waist_pitch,tray,"assumed size",60.3,56.2,1178.2,15.8 x 1.8 x 8.6
+"cable tray, lower, inner wall, 1",middle,waist_pitch,tray,"assumed size",41.7,60.2,1209.6,1.5 x 60.8 x 8.4
+"cable tray, lower, inner wall, 2",middle,waist_pitch,tray,"assumed size",34.5,64.6,1209.6,1.5 x 60.8 x 8.4
+"cable tray, lower, inner wall, 3",middle,waist_pitch,tray,"assumed size",26.8,68.1,1209.6,1.5 x 60.8 x 8.4
+"cable tray, lower, inner wall, 4",middle,waist_pitch,tray,"assumed size",18.8,70.8,1209.6,1.5 x 60.8 x 8.4
+"cable tray, lower, inner wall, 5",middle,waist_pitch,tray,"assumed size",10.6,72.5,1209.6,1.5 x 60.8 x 8.4
+"cable tray, lower, inner wall, 6",middle,waist_pitch,tray,"assumed size",2.2,73.2,1209.6,1.5 x 60.8 x 8.4
+"cable tray, lower, inner wall, 7",middle,waist_pitch,tray,"assumed size",-6.3,73.0,1209.6,1.5 x 60.8 x 8.4
+"cable tray, lower, inner wall, 8",middle,waist_pitch,tray,"assumed size",-14.6,71.8,1209.6,1.5 x 60.8 x 8.4
+"cable tray, lower, inner wall, 9",middle,waist_pitch,tray,"assumed size",-22.8,69.6,1209.6,1.5 x 60.8 x 8.4
+"cable tray, lower, inner wall, 10",middle,waist_pitch,tray,"assumed size",-30.6,66.5,1209.6,1.5 x 60.8 x 8.4
+"cable tray, lower, lip, 1",middle,waist_pitch,tray,"assumed size",11.8,98.5,1186.4,1.1 x 7.2 x 11.0
+"cable tray, lower, lip, 2",middle,waist_pitch,tray,"assumed size",0.9,99.2,1186.4,1.1 x 7.2 x 11.0
+"cable tray, lower, lip, 3",middle,waist_pitch,tray,"assumed size",-10.1,98.7,1186.4,1.1 x 7.2 x 11.0
+"cable tray, lower, lip, 4",middle,waist_pitch,tray,"assumed size",-20.9,97.0,1186.4,1.1 x 7.2 x 11.0
+"cable tray, lower, lip, 5",middle,waist_pitch,tray,"assumed size",-31.5,94.1,1186.4,1.1 x 7.2 x 11.0
+"cable tray, lower, lip, 6",middle,waist_pitch,tray,"assumed size",-41.7,90.0,1186.4,1.1 x 7.2 x 11.0
+"cable tray, lower, rib 1",middle,waist_pitch,tray,"assumed size",-20.0,63.0,1208.0,16.0 x 48.0 x 3.0
+"cable tray, lower, rib 2",middle,waist_pitch,tray,"assumed size",0.0,64.0,1208.0,18.0 x 48.0 x 3.0
+"cable tray, lower, rib 3",middle,waist_pitch,tray,"assumed size",20.0,63.0,1208.0,16.0 x 48.0 x 3.0
+"cable tray, lower, pad",middle,waist_pitch,tray,"assumed size",0.0,53.5,1208.0,3.0 x 48.0 x 52.0
+"cable tray, upper, lip, 1",middle,torso,tray,"assumed size",75.6,64.3,1263.7,1.2 x 9.3 x 11.7
+"cable tray, upper, lip, 2",middle,torso,tray,"assumed size",67.5,72.7,1263.7,1.2 x 9.3 x 11.7
+"cable tray, upper, lip, 3",middle,torso,tray,"assumed size",58.5,80.1,1263.7,1.2 x 9.3 x 11.7
+"cable tray, upper, lip, 4",middle,torso,tray,"assumed size",48.7,86.5,1263.7,1.2 x 9.3 x 11.7
+"cable tray, upper, lip, 5",middle,torso,tray,"assumed size",38.2,91.6,1263.7,1.2 x 9.3 x 11.7
+"cable tray, upper, lip, 6",middle,torso,tray,"assumed size",27.1,95.4,1263.7,1.2 x 9.3 x 11.7
+"cable tray, upper, lip, 7",middle,torso,tray,"assumed size",15.7,98.0,1263.7,1.2 x 9.3 x 11.7
+"cable tray, upper, lip, 8",middle,torso,tray,"assumed size",4.1,99.1,1263.7,1.2 x 9.3 x 11.7
+"cable tray, upper, lip, 9",middle,torso,tray,"assumed size",-7.6,98.9,1263.7,1.2 x 9.3 x 11.7
+"cable tray, upper, lip, 10",middle,torso,tray,"assumed size",-19.1,97.4,1263.7,1.2 x 9.3 x 11.7
+"cable tray, upper, lip, 11",middle,torso,tray,"assumed size",-30.5,94.4,1263.7,1.2 x 9.3 x 11.7
+"cable tray, upper, lip, 12",middle,torso,tray,"assumed size",-41.3,90.2,1263.7,1.2 x 9.3 x 11.7
+"cable tray, upper, pad at the front, 1",middle,torso,tray,"assumed size",62.9,53.3,1272.7,15.8 x 8.7 x 6.5
+"cable tray, upper, pad at the front, 2",middle,torso,tray,"assumed size",58.5,58.0,1272.7,15.8 x 8.7 x 6.5
+"cable tray, upper, flange, 1",middle,torso,tray,"assumed size",34.8,61.5,1270.9,7.6 x 8.1 x 8.6
+"cable tray, upper, flange, 2",middle,torso,tray,"assumed size",27.0,65.3,1270.9,7.6 x 8.1 x 8.6
+"cable tray, upper, flange, 3",middle,torso,tray,"assumed size",18.9,68.1,1270.9,7.6 x 8.1 x 8.6
+"cable tray, upper, flange, 4",middle,torso,tray,"assumed size",10.4,69.9,1270.9,7.6 x 8.1 x 8.6
+"cable tray, upper, flange, 5",middle,torso,tray,"assumed size",1.8,70.6,1270.9,7.6 x 8.1 x 8.6
+"cable tray, upper, flange, 6",middle,torso,tray,"assumed size",-6.8,70.3,1270.9,7.6 x 8.1 x 8.6
+"cable tray, upper, flange, 7",middle,torso,tray,"assumed size",-15.3,69.0,1270.9,7.6 x 8.1 x 8.6
+"cable tray, upper, flange, 8",middle,torso,tray,"assumed size",-23.6,66.6,1270.9,7.6 x 8.1 x 8.6
+"cable tray, upper, flange, 9",middle,torso,tray,"assumed size",-31.5,63.2,1270.9,7.6 x 8.1 x 8.6
+"cable tray, upper, flange, boss 1, 1",middle,torso,tray,"assumed size",36.4,60.7,1276.0,7.6 x 2.0 x 4.9
+"cable tray, upper, flange, boss 1, 2",middle,torso,tray,"assumed size",32.1,63.0,1276.0,7.6 x 2.0 x 4.9
+"cable tray, upper, flange, boss 2, 1",middle,torso,tray,"assumed size",-28.8,64.6,1276.0,7.6 x 2.0 x 4.9
+"cable tray, upper, flange, boss 2, 2",middle,torso,tray,"assumed size",-33.2,62.5,1276.0,7.6 x 2.0 x 4.9
+"cable clamp 1",middle,pelvis,tray,"assumed size",-89.8,-2.8,1059.0,37.5 x 10.0 x 21.5
+"cable clamp 1, foot",middle,pelvis,tray,"assumed size",-69.5,0.0,1057.0,28.0 x 14.0 x 19.0
+"cable clamp 2",middle,waist_roll,tray,"assumed size",-89.8,-39.4,1193.9,8.0 x 39.4 x 21.5
+"cable clamp 2, foot",middle,waist_roll,tray,"assumed size",-76.5,-39.0,1190.5,14.0 x 25.0 x 5.0
+"cable clamp 3",middle,waist_roll,tray,"assumed size",-62.3,-94.9,1191.2,18.2 x 34.5 x 8.0
+"cable clamp 3, strap",middle,waist_roll,tray,"assumed size",-62.3,-104.3,1191.2,0.6 x 34.5 x 8.0
+"cable clamp 3, foot",middle,waist_roll,tray,"assumed size",-58.1,-76.9,1191.5,17.8 x 27.0 x 16.3
+"cable clamp 4",middle,waist_pitch,tray,"assumed size",42.2,-94.9,1225.3,35.5 x 18.2 x 8.0
+"cable clamp 4, strap",middle,waist_pitch,tray,"assumed size",42.2,-104.3,1225.3,35.5 x 0.6 x 8.0
+"cable clamp 4, foot",middle,waist_pitch,tray,"assumed size",35.0,-82.8,1219.0,5.7 x 22.0 x 18.0
+"cable clamp 5, inner layer",middle,waist_pitch,tray,"assumed size",72.7,27.0,1194.0,9.3 x 26.0 x 9.2
+"cable clamp 5, middle layer",middle,waist_pitch,tray,"assumed size",75.3,42.4,1193.0,8.1 x 28.0 x 10.3
+"cable clamp 5, outer layer",middle,waist_pitch,tray,"assumed size",82.6,46.6,1194.8,8.8 x 24.4 x 11.3
+"cable clamp 5, foot, 1",middle,waist_pitch,tray,"assumed size",78.0,33.9,1178.8,10.4 x 2.4 x 10.4
+"cable clamp 5, foot, 2",middle,waist_pitch,tray,"assumed size",73.3,43.2,1178.8,10.4 x 2.4 x 10.4
+"cable clamp 6, inner layer",middle,torso,tray,"assumed size",67.2,38.7,1261.8,9.3 x 30.4 x 7.9
+"cable clamp 6, middle layer",middle,torso,tray,"assumed size",74.8,43.0,1259.3,8.3 x 35.3 x 8.7
+"cable clamp 6, outer layer",middle,torso,tray,"assumed size",82.5,47.4,1261.8,9.4 x 30.4 x 9.6
+"cable clamp 7",middle,torso,tray,"assumed size",72.9,17.5,1287.0,41.0 x 8.0 x 29.8
+"cable tray, shelf 1, 1",middle,waist_pitch,tray,"assumed size",64.7,43.9,1183.6,7.6 x 1.2 x 11.5
+"cable tray, shelf 1, 2",middle,waist_pitch,tray,"assumed size",57.6,52.9,1183.6,7.6 x 1.2 x 11.5
+"cable tray, shelf 1, 3",middle,waist_pitch,tray,"assumed size",49.2,60.8,1183.6,7.6 x 1.2 x 11.5
+"cable tray, shelf 1, 4",middle,waist_pitch,tray,"assumed size",39.8,67.3,1183.6,7.6 x 1.2 x 11.5
+"cable tray, shelf 1, 5",middle,waist_pitch,tray,"assumed size",29.5,72.4,1183.6,7.6 x 1.2 x 11.5
+"cable tray, shelf 1, 6",middle,waist_pitch,tray,"assumed size",18.7,75.9,1183.6,7.6 x 1.2 x 11.5
+"cable tray, shelf 1, 7",middle,waist_pitch,tray,"assumed size",7.4,77.8,1183.6,7.6 x 1.2 x 11.5
+"cable tray, shelf 1, 8",middle,waist_pitch,tray,"assumed size",-4.1,78.1,1183.6,7.6 x 1.2 x 11.5
+"cable tray, shelf 1, 9",middle,waist_pitch,tray,"assumed size",-15.5,76.6,1183.6,7.6 x 1.2 x 11.5
+"cable tray, shelf 1, 10",middle,waist_pitch,tray,"assumed size",-26.5,73.6,1183.6,7.6 x 1.2 x 11.5
+"cable tray, ceiling 1, 1",middle,torso,tray,"assumed size",62.0,47.6,1267.7,7.6 x 1.2 x 12.3
+"cable tray, ceiling 1, 2",middle,torso,tray,"assumed size",53.8,56.7,1267.7,7.6 x 1.2 x 12.3
+"cable tray, ceiling 1, 3",middle,torso,tray,"assumed size",44.3,64.4,1267.7,7.6 x 1.2 x 12.3
+"cable tray, ceiling 1, 4",middle,torso,tray,"assumed size",33.6,70.5,1267.7,7.6 x 1.2 x 12.3
+"cable tray, ceiling 1, 5",middle,torso,tray,"assumed size",22.2,74.9,1267.7,7.6 x 1.2 x 12.3
+"cable tray, ceiling 1, 6",middle,torso,tray,"assumed size",10.2,77.5,1267.7,7.6 x 1.2 x 12.3
+"cable tray, ceiling 1, 7",middle,torso,tray,"assumed size",-2.0,78.1,1267.7,7.6 x 1.2 x 12.3
+"cable tray, ceiling 1, 8",middle,torso,tray,"assumed size",-14.2,76.8,1267.7,7.6 x 1.2 x 12.3
+"cable tray, ceiling 1, 9",middle,torso,tray,"assumed size",-26.1,73.7,1267.7,7.6 x 1.2 x 12.3
+"cable tray, shelf 2, 1",middle,waist_pitch,tray,"assumed size",68.9,52.1,1179.8,7.6 x 1.2 x 12.3
+"cable tray, shelf 2, 2",middle,waist_pitch,tray,"assumed size",60.8,61.3,1179.8,7.6 x 1.2 x 12.3
+"cable tray, shelf 2, 3",middle,waist_pitch,tray,"assumed size",51.5,69.3,1179.8,7.6 x 1.2 x 12.3
+"cable tray, shelf 2, 4",middle,waist_pitch,tray,"assumed size",41.2,75.9,1179.8,7.6 x 1.2 x 12.3
+"cable tray, shelf 2, 5",middle,waist_pitch,tray,"assumed size",30.0,81.0,1179.8,7.6 x 1.2 x 12.3
+"cable tray, shelf 2, 6",middle,waist_pitch,tray,"assumed size",18.2,84.4,1179.8,7.6 x 1.2 x 12.3
+"cable tray, shelf 2, 7",middle,waist_pitch,tray,"assumed size",6.1,86.2,1179.8,7.6 x 1.2 x 12.3
+"cable tray, shelf 2, 8",middle,waist_pitch,tray,"assumed size",-6.2,86.2,1179.8,7.6 x 1.2 x 12.3
+"cable tray, shelf 2, 9",middle,waist_pitch,tray,"assumed size",-18.4,84.4,1179.8,7.6 x 1.2 x 12.3
+"cable tray, shelf 2, 10",middle,waist_pitch,tray,"assumed size",-30.1,81.0,1179.8,7.6 x 1.2 x 12.3
+"cable tray, ceiling 2, 1",middle,torso,tray,"assumed size",68.0,53.2,1267.7,7.6 x 1.2 x 13.6
+"cable tray, ceiling 2, 2",middle,torso,tray,"assumed size",58.9,63.1,1267.7,7.6 x 1.2 x 13.6
+"cable tray, ceiling 2, 3",middle,torso,tray,"assumed size",48.3,71.6,1267.7,7.6 x 1.2 x 13.6
+"cable tray, ceiling 2, 4",middle,torso,tray,"assumed size",36.5,78.2,1267.7,7.6 x 1.2 x 13.6
+"cable tray, ceiling 2, 5",middle,torso,tray,"assumed size",23.8,83.0,1267.7,7.6 x 1.2 x 13.6
+"cable tray, ceiling 2, 6",middle,torso,tray,"assumed size",10.5,85.7,1267.7,7.6 x 1.2 x 13.6
+"cable tray, ceiling 2, 7",middle,torso,tray,"assumed size",-3.0,86.3,1267.7,7.6 x 1.2 x 13.6
+"cable tray, ceiling 2, 8",middle,torso,tray,"assumed size",-16.5,84.7,1267.7,7.6 x 1.2 x 13.6
+"cable tray, ceiling 2, 9",middle,torso,tray,"assumed size",-29.5,81.1,1267.7,7.6 x 1.2 x 13.6
+"cable tray, shelf 3, 1",middle,waist_pitch,tray,"assumed size",55.2,76.7,1183.6,7.6 x 1.2 x 14.1
+"cable tray, shelf 3, 2",middle,waist_pitch,tray,"assumed size",43.3,84.0,1183.6,7.6 x 1.2 x 14.1
+"cable tray, shelf 3, 3",middle,waist_pitch,tray,"assumed size",30.4,89.5,1183.6,7.6 x 1.2 x 14.1
+"cable tray, shelf 3, 4",middle,waist_pitch,tray,"assumed size",16.8,93.0,1183.6,7.6 x 1.2 x 14.1
+"cable tray, shelf 3, 5",middle,waist_pitch,tray,"assumed size",2.9,94.5,1183.6,7.6 x 1.2 x 14.1
+"cable tray, shelf 3, 6",middle,waist_pitch,tray,"assumed size",-11.1,93.9,1183.6,7.6 x 1.2 x 14.1
+"cable tray, shelf 3, 7",middle,waist_pitch,tray,"assumed size",-24.9,91.2,1183.6,7.6 x 1.2 x 14.1
+"cable tray, shelf 3, 8",middle,waist_pitch,tray,"assumed size",-38.1,86.5,1183.6,7.6 x 1.2 x 14.1
+"cable tray, ceiling 3, 1",middle,torso,tray,"assumed size",70.8,62.6,1267.7,7.6 x 1.2 x 14.9
+"cable tray, ceiling 3, 2",middle,torso,tray,"assumed size",60.1,72.9,1267.7,7.6 x 1.2 x 14.9
+"cable tray, ceiling 3, 3",middle,torso,tray,"assumed size",48.0,81.4,1267.7,7.6 x 1.2 x 14.9
+"cable tray, ceiling 3, 4",middle,torso,tray,"assumed size",34.6,87.9,1267.7,7.6 x 1.2 x 14.9
+"cable tray, ceiling 3, 5",middle,torso,tray,"assumed size",20.5,92.3,1267.7,7.6 x 1.2 x 14.9
+"cable tray, ceiling 3, 6",middle,torso,tray,"assumed size",5.8,94.3,1267.7,7.6 x 1.2 x 14.9
+"cable tray, ceiling 3, 7",middle,torso,tray,"assumed size",-9.1,94.1,1267.7,7.6 x 1.2 x 14.9
+"cable tray, ceiling 3, 8",middle,torso,tray,"assumed size",-23.7,91.5,1267.7,7.6 x 1.2 x 14.9
+"cable tray, ceiling 3, 9",middle,torso,tray,"assumed size",-37.7,86.7,1267.7,7.6 x 1.2 x 14.9
+"cable tray, lower wall 1, 1",middle,waist_pitch,tray,"assumed size",67.1,47.9,1212.0,56.0 x 0.4 x 7.2
+"cable tray, lower wall 1, 2",middle,waist_pitch,tray,"assumed size",62.7,53.5,1212.0,56.0 x 0.4 x 7.2
+"cable tray, lower wall 1, 3",middle,waist_pitch,tray,"assumed size",57.8,58.8,1212.0,56.0 x 0.4 x 7.2
+"cable tray, lower wall 1, 4",middle,waist_pitch,tray,"assumed size",52.4,63.6,1212.0,56.0 x 0.4 x 7.2
+"cable tray, lower wall 1, 5",middle,waist_pitch,tray,"assumed size",46.7,67.9,1212.0,56.0 x 0.4 x 7.2
+"cable tray, lower wall 1, 6",middle,waist_pitch,tray,"assumed size",40.6,71.7,1212.0,56.0 x 0.4 x 7.2
+"cable tray, lower wall 1, 7",middle,waist_pitch,tray,"assumed size",34.2,75.0,1212.0,56.0 x 0.4 x 7.2
+"cable tray, lower wall 1, 8",middle,waist_pitch,tray,"assumed size",27.5,77.7,1212.0,56.0 x 0.4 x 7.2
+"cable tray, lower wall 1, 9",middle,waist_pitch,tray,"assumed size",20.6,79.8,1212.0,56.0 x 0.4 x 7.2
+"cable tray, lower wall 1, 10",middle,waist_pitch,tray,"assumed size",13.6,81.3,1212.0,56.0 x 0.4 x 7.2
+"cable tray, lower wall 1, 11",middle,waist_pitch,tray,"assumed size",6.5,82.2,1212.0,56.0 x 0.4 x 7.2
+"cable tray, lower wall 1, 12",middle,waist_pitch,tray,"assumed size",-0.7,82.4,1212.0,56.0 x 0.4 x 7.2
+"cable tray, lower wall 1, 13",middle,waist_pitch,tray,"assumed size",-7.9,82.0,1212.0,56.0 x 0.4 x 7.2
+"cable tray, lower wall 1, 14",middle,waist_pitch,tray,"assumed size",-15.0,81.0,1212.0,56.0 x 0.4 x 7.2
+"cable tray, lower wall 1, 15",middle,waist_pitch,tray,"assumed size",-22.0,79.4,1212.0,56.0 x 0.4 x 7.2
+"cable tray, lower wall 1, 16",middle,waist_pitch,tray,"assumed size",-28.9,77.2,1212.0,56.0 x 0.4 x 7.2
+"cable tray, lower wall 1, 17",middle,waist_pitch,tray,"assumed size",-35.5,74.4,1212.0,56.0 x 0.4 x 7.2
+"cable tray, lower wall 1, 18",middle,waist_pitch,tray,"assumed size",-41.8,71.0,1212.0,56.0 x 0.4 x 7.2
+"cable tray, lower wall 1, 19",middle,waist_pitch,tray,"assumed size",-47.9,67.1,1212.0,56.0 x 0.4 x 7.2
+"cable tray, upper wall 1, 1",middle,torso,tray,"assumed size",65.5,50.0,1255.2,23.5 x 0.4 x 6.8
+"cable tray, upper wall 1, 2",middle,torso,tray,"assumed size",61.1,55.3,1255.2,23.5 x 0.4 x 6.8
+"cable tray, upper wall 1, 3",middle,torso,tray,"assumed size",56.3,60.2,1255.2,23.5 x 0.4 x 6.8
+"cable tray, upper wall 1, 4",middle,torso,tray,"assumed size",51.2,64.6,1255.2,23.5 x 0.4 x 6.8
+"cable tray, upper wall 1, 5",middle,torso,tray,"assumed size",45.6,68.6,1255.2,23.5 x 0.4 x 6.8
+"cable tray, upper wall 1, 6",middle,torso,tray,"assumed size",39.8,72.2,1255.2,23.5 x 0.4 x 6.8
+"cable tray, upper wall 1, 7",middle,torso,tray,"assumed size",33.7,75.2,1255.2,23.5 x 0.4 x 6.8
+"cable tray, upper wall 1, 8",middle,torso,tray,"assumed size",27.3,77.8,1255.2,23.5 x 0.4 x 6.8
+"cable tray, upper wall 1, 9",middle,torso,tray,"assumed size",20.8,79.8,1255.2,23.5 x 0.4 x 6.8
+"cable tray, upper wall 1, 10",middle,torso,tray,"assumed size",14.1,81.2,1255.2,23.5 x 0.4 x 6.8
+"cable tray, upper wall 1, 11",middle,torso,tray,"assumed size",7.4,82.1,1255.2,23.5 x 0.4 x 6.8
+"cable tray, upper wall 1, 12",middle,torso,tray,"assumed size",0.5,82.4,1255.2,23.5 x 0.4 x 6.8
+"cable tray, upper wall 1, 13",middle,torso,tray,"assumed size",-6.3,82.2,1255.2,23.5 x 0.4 x 6.8
+"cable tray, upper wall 1, 14",middle,torso,tray,"assumed size",-13.1,81.4,1255.2,23.5 x 0.4 x 6.8
+"cable tray, upper wall 1, 15",middle,torso,tray,"assumed size",-19.8,80.0,1255.2,23.5 x 0.4 x 6.8
+"cable tray, upper wall 1, 16",middle,torso,tray,"assumed size",-26.3,78.1,1255.2,23.5 x 0.4 x 6.8
+"cable tray, lower wall 2, 1",middle,waist_pitch,tray,"assumed size",73.8,52.6,1212.0,56.0 x 0.4 x 7.9
+"cable tray, lower wall 2, 2",middle,waist_pitch,tray,"assumed size",68.9,58.8,1212.0,56.0 x 0.4 x 7.9
+"cable tray, lower wall 2, 3",middle,waist_pitch,tray,"assumed size",63.5,64.6,1212.0,56.0 x 0.4 x 7.9
+"cable tray, lower wall 2, 4",middle,waist_pitch,tray,"assumed size",57.6,69.9,1212.0,56.0 x 0.4 x 7.9
+"cable tray, lower wall 2, 5",middle,waist_pitch,tray,"assumed size",51.3,74.7,1212.0,56.0 x 0.4 x 7.9
+"cable tray, lower wall 2, 6",middle,waist_pitch,tray,"assumed size",44.6,78.9,1212.0,56.0 x 0.4 x 7.9
+"cable tray, lower wall 2, 7",middle,waist_pitch,tray,"assumed size",37.6,82.5,1212.0,56.0 x 0.4 x 7.9
+"cable tray, lower wall 2, 8",middle,waist_pitch,tray,"assumed size",30.2,85.4,1212.0,56.0 x 0.4 x 7.9
+"cable tray, lower wall 2, 9",middle,waist_pitch,tray,"assumed size",22.7,87.7,1212.0,56.0 x 0.4 x 7.9
+"cable tray, lower wall 2, 10",middle,waist_pitch,tray,"assumed size",15.0,89.4,1212.0,56.0 x 0.4 x 7.9
+"cable tray, lower wall 2, 11",middle,waist_pitch,tray,"assumed size",7.1,90.3,1212.0,56.0 x 0.4 x 7.9
+"cable tray, lower wall 2, 12",middle,waist_pitch,tray,"assumed size",-0.8,90.6,1212.0,56.0 x 0.4 x 7.9
+"cable tray, lower wall 2, 13",middle,waist_pitch,tray,"assumed size",-8.7,90.2,1212.0,56.0 x 0.4 x 7.9
+"cable tray, lower wall 2, 14",middle,waist_pitch,tray,"assumed size",-16.5,89.1,1212.0,56.0 x 0.4 x 7.9
+"cable tray, lower wall 2, 15",middle,waist_pitch,tray,"assumed size",-24.2,87.3,1212.0,56.0 x 0.4 x 7.9
+"cable tray, lower wall 2, 16",middle,waist_pitch,tray,"assumed size",-31.7,84.9,1212.0,56.0 x 0.4 x 7.9
+"cable tray, lower wall 2, 17",middle,waist_pitch,tray,"assumed size",-39.0,81.8,1212.0,56.0 x 0.4 x 7.9
+"cable tray, lower wall 2, 18",middle,waist_pitch,tray,"assumed size",-46.0,78.1,1212.0,56.0 x 0.4 x 7.9
+"cable tray, lower wall 2, 19",middle,waist_pitch,tray,"assumed size",-52.6,73.8,1212.0,56.0 x 0.4 x 7.9
+"cable tray, upper wall 2, 1",middle,torso,tray,"assumed size",72.0,55.0,1255.2,23.5 x 0.4 x 7.5
+"cable tray, upper wall 2, 2",middle,torso,tray,"assumed size",67.2,60.8,1255.2,23.5 x 0.4 x 7.5
+"cable tray, upper wall 2, 3",middle,torso,tray,"assumed size",61.9,66.1,1255.2,23.5 x 0.4 x 7.5
+"cable tray, upper wall 2, 4",middle,torso,tray,"assumed size",56.3,71.0,1255.2,23.5 x 0.4 x 7.5
+"cable tray, upper wall 2, 5",middle,torso,tray,"assumed size",50.2,75.5,1255.2,23.5 x 0.4 x 7.5
+"cable tray, upper wall 2, 6",middle,torso,tray,"assumed size",43.8,79.4,1255.2,23.5 x 0.4 x 7.5
+"cable tray, upper wall 2, 7",middle,torso,tray,"assumed size",37.0,82.7,1255.2,23.5 x 0.4 x 7.5
+"cable tray, upper wall 2, 8",middle,torso,tray,"assumed size",30.1,85.5,1255.2,23.5 x 0.4 x 7.5
+"cable tray, upper wall 2, 9",middle,torso,tray,"assumed size",22.9,87.7,1255.2,23.5 x 0.4 x 7.5
+"cable tray, upper wall 2, 10",middle,torso,tray,"assumed size",15.5,89.3,1255.2,23.5 x 0.4 x 7.5
+"cable tray, upper wall 2, 11",middle,torso,tray,"assumed size",8.1,90.3,1255.2,23.5 x 0.4 x 7.5
+"cable tray, upper wall 2, 12",middle,torso,tray,"assumed size",0.6,90.6,1255.2,23.5 x 0.4 x 7.5
+"cable tray, upper wall 2, 13",middle,torso,tray,"assumed size",-6.9,90.4,1255.2,23.5 x 0.4 x 7.5
+"cable tray, upper wall 2, 14",middle,torso,tray,"assumed size",-14.4,89.5,1255.2,23.5 x 0.4 x 7.5
+"cable tray, upper wall 2, 15",middle,torso,tray,"assumed size",-21.7,88.0,1255.2,23.5 x 0.4 x 7.5
+"cable tray, upper wall 2, 16",middle,torso,tray,"assumed size",-28.9,85.9,1255.2,23.5 x 0.4 x 7.5
 "cable guide, chest, left, 1",middle,torso,tray,"assumed size",29.5,86.3,1466.9,33.4 x 1.5 x 10.7
 "cable guide, chest, left, 2",middle,torso,tray,"assumed size",19.5,86.3,1470.7,33.4 x 1.5 x 10.7
 "cable guide, chest, left, 3",middle,torso,tray,"assumed size",9.1,86.3,1472.9,33.4 x 1.5 x 10.7

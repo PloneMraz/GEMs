@@ -476,7 +476,7 @@ def build(version="v0"):
         ("GEM-13171", "Always-on rail regulator, 3.3 V", "OTS", "spec 03.4; spec 06.5", "30.0-50.4 V in; about 0.1 mW with no load",
          "the beacon, which also takes the order to wake (plan D-19); on the power connection board"),
         ("GEM-13180", "Power connection board", "PCBA", "plan D-14, E-4", "carries the converters, the regulator, the capacitors their makers ask for and a fuse to each branch",
-         "in two boards, one standing before the upper back's fans and one lying over the waist's cables (Plone, 2026-12-26; hardware/mechanical/frame); does nothing but connect (CLAUDE.md 2); its places drawn, its circuit not"),
+         "in two boards, one standing before the upper back's fans and one lying over the waist's cables (Plone, 2026-12-26; hardware/mechanical/frame); does nothing but connect (CLAUDE.md 2); its places drawn, its circuit not; takes the waist's twelve power cores on M3 screw terminals and its 28 thin cores in three plugs with contacts 3 mm apart (Plone, 2026-12-27), OPEN: both parts"),
         ("GEM-13190", "Charging inlet", "OTS", "spec 03.5", "about %.0f A at 0.3C" % (0.3 * CELL_AH * at["parallel"]),
          "magnetic, two power and four signal contacts; its contacts are dead until the charging relay closes; on the chest's left side, low (hardware/mechanical/frame)"),
     ]:
@@ -730,8 +730,9 @@ def build(version="v0"):
     if not v1:
         b.use(harness, b.part("GEM-19060", "Cable tray and guide set, waist and shoulders", "MFG", "MAKE", uom="SET", level="L0", ref="plan D-23, E-12",
                               notes="shelves, ceilings and walls between the layers of cables that roll at trunk yaw (hardware/mechanical/frame/waist.py), "
-                                    "two guides round each shoulder pitch module (shoulder.py); "
-                                    "OPEN: material, fixing, wear"))
+                                    "their two trays and seven clamps, about 0.18 kg with the walls, "
+                                    "two guides round each shoulder pitch module (shoulder.py); trays and clamps printed by a bought service, walls of stainless spring steel 0.4 mm; "
+                                    "OPEN: the steel's grade, screws, wear, the guides' material"))
         b.use(harness, b.part("GEM-19050", "Slip ring, shoulder pitch", "OTS", "BUY", level="L0", ref="plan D-23, E-12",
                               req="flat, about 5 mm thick, bore 92 mm or more; the arm's motors, 2.5 A steady, 26 A over 1 s, 68 A in pulses; 24 V 3 A; CAN at 1 Mbps; 250 deg either way",
                               notes="a candidate, not drawn, and not needed since 2026-12-26, when a way was found for the arm's cables round the module (hardware/mechanical/frame/shoulder.py)"), "2")

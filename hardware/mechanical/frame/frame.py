@@ -509,6 +509,9 @@ def antennas():
     strip("Wi-Fi", "head", 80.0, 20.0, 1598.0, 78.0, 70.0, 31.0, False, "FXP523")
 
 
+LUGS = (66.5, 78.5), (0.0, 47.0)        # the cut in the front power board for the lugs of the waist's power cores, x and y
+
+
 def power_board():
     """In two parts (Plone, 2026-12-26). The rear one stands, with the two converters behind it and their fins in the air just before the
     fans; the front one lies over the ends of the waist's cables. The two converters, their heat sinks, the relays, the regulators and the capacitors at their
@@ -530,7 +533,19 @@ def power_board():
     b("rear, output capacitor, 12 V", (-30.5, 41.5, 1327), (-18, 61.5, 1339.5), note=A)
     b("rear, output capacitor, 24 V", (-30.5, 24, 1316), (-20.5, 36.5, 1326), typ="220 uF, 35 V")
     b("bar between the two", (-33.5, 57.5, 1340.5), (36, 61.5, 1343.5), note=A)
-    b("front", (36, -59.4, 1318.4), (86, 60, 1320), note=A)
+    # cut out where the lugs of the waist's power cores come up from below (Plone, 2026-12-27)
+    (x0, x1), (y0, y1) = LUGS
+    for n, lo, hi in (("", (36, -59.4), (86, y0)), (", left end", (36, y1), (86, 60)), (", before the lugs", (x1, y0), (86, y1)), (", behind the lugs", (36, y0), (x0, y1))):
+        b("front" + n, (*lo, 1318.4), (*hi, 1320), note=A)
+    for s, x, k in (("plus", 62.5, 1), ("minus", 82.5, -1)):
+        side = lambda u, v: sorted((x + k * u, x + k * v))
+        for i in range(6):
+            y = y0 + 3.5 + 8 * i
+            b("front, waist's %s terminal %d" % (s, i + 1), (x - 3.5, y - 3.5, 1320), (x + 3.5, y + 3.5, 1330.4), note=A)       # its screw's head counted
+            for n, (u, v), w, z in (("", side(-3, 7.5), 3, 1327), (", barrel", side(4.5, 8.5), 2, 1316)):
+                b("front, waist's %s lug %d%s" % (s, i + 1, n), (u, y - w, z), (v, y + w, 1328), note=A)
+    for n, y, l in (("24 and 5 V", -8, 22.2), ("CAN", -21, 22.2), ("EtherCAT", -34, 13.2)):
+        b("front, waist's plug, " + n, (58, y - 4.4, 1298.4), (58 + l, y + 4.4, 1318.4), note=A)
     b("front, plus lead's terminal", (36, -59.4, 1320), (46, -51, 1343.5), note=A)
     b("front, plus lead's terminal, arm", (27, -59.4, 1336.5), (36, -51, 1343.5), note=A)
     b("front, branch fuses", (38, -49.5, 1320), (52, 36.3, 1337), note=A)
@@ -921,6 +936,8 @@ def touching(a, b):
     if {a["cat"], b["cat"]} == {"lock", "module"} and (na + " lock" == nb.split(",")[0] or nb + " lock" == na or na.split(",")[0] + " lock" == nb or nb.split(",")[0] + " lock" == na):
         return True
     if a["cat"] == b["cat"] == "harness" and a["link"] == b["link"]:       # one row, in pieces
+        return True
+    if a["cat"] == b["cat"] == "tray" and a["link"] == b["link"] or any(p.startswith("harness, waist") and q.startswith(("cable tray", "cable clamp")) for p, q in ((na, nb), (nb, na))):       # trays and clamps are in pieces too; what they are to the cables they hold, waist.py checks
         return True
     if any(na.startswith(k) and nb.startswith(k) for k in ("fuse, chest", "fuse, thigh", "monitor", "power board")):       # a fuse bolted to its carrier, the monitors on their board, what the power board carries
         return True

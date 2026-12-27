@@ -25,7 +25,7 @@ M = {"body": mat("module", (.10, .115, .135), .65, .40), "cap": mat("module cove
      "bearing": mat("bearing", (.85, .87, .90), 1.0, .18), "pack": mat("pack box", (.90, .55, .10), 0, .45, .30), "cell": mat("cell", (.80, .60, .18), .35, .38),
      "box": mat("computer, power part", (.05, .32, .24), .1, .5), "fan": mat("fan", (.16, .30, .60), .1, .5), "sensor": mat("sensor", (.45, .12, .40), .1, .45), "hand": mat("hand's envelope", (.55, .57, .60), .1, .6, .55),
      "lock": mat("joint lock, assumed", (.72, .10, .08), .2, .45), "antenna": mat("antenna", (.90, .75, .10), .1, .5), "duct": mat("air partition", (.35, .60, .75), 0, .6), "harness": mat("harness", (.03, .03, .03), 0, .7), "loop": mat("harness", (.03, .03, .03), 0, .7),
-     "tray": mat("cable tray", (.55, .72, .82), 0, .5, .45), "guide": mat("cable guide", (.35, .62, .85), 0, .4, .5),
+     "tray": mat("cable tray", (.55, .72, .82), 0, .5, .45), "guide": mat("cable guide", (.35, .62, .85), 0, .4, .5), "clamp": mat("cable clamp", (.30, .20, .55), 0, .5),
      "pad": mat("seat pad, foam", (.10, .50, .28), 0, .8), "ring": mat("concept's outline", (.05, .30, .75), 0, .6)}
 def stl(p, name, m):
     # read here: Blender's own import grows slow with this many objects
@@ -59,7 +59,7 @@ for e in L["parts"]:
             me = bpy.data.meshes.new("SA03"); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); bmesh.ops.scale(bm, vec=[v * MM for v in k], verts=bm.verts); bm.to_mesh(me); bm.free(); me.materials.append(M["cell"]); cellm[k] = me
         put("cell", cellm[k], "pack", turn @ Matrix.Translation(Vector(e["centre"]) * MM))
     else:
-        c = "hand" if e["name"] == "hand" else "guide" if e["name"].startswith("cable guide") else e["cat"]
+        c = "hand" if e["name"] == "hand" else "guide" if e["name"].startswith("cable guide") else "clamp" if e["name"].startswith("cable clamp") else e["cat"]
         o = put(n, stl(MD / (e["mesh"] + ".stl"), n, M[c]), "pack" if c == "pack" else "structure" if c in ("plate", "crank", "rod", "bearing") else "boxes", turn)
         if e["link"] in ARM: arms.append(o)
         if "waist, " in n or "trunk yaw, cable" in n or e["name"].startswith(("loop, neck", "loop, shoulder", "loop, elbow", "harness, arm", "harness, left arm", "harness, right arm")): cables.append((o, KIND[e["typ"]]))

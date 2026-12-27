@@ -189,6 +189,11 @@ def place(o, line, w=0.0):
     return np.stack([np.full_like(u, o["plane"]), (c[1] + u) * (-1 if o.get("mirror") else 1), c[2] + s * v], 1)
 
 
+def _cable(p):
+    """Cables, and the clamps a loop of the waist's begins and ends in, which waist.py checks."""
+    return p["cat"] in ("harness", "loop") or p["name"].startswith("cable clamp")
+
+
 def near(o, sh, body, n=4):
     """The least distance from the row to any part over the joint's travel, the part, the angle."""
     w, d = need(o["bundle"])[:2]
@@ -203,7 +208,7 @@ def near(o, sh, body, n=4):
         c = x.mean(0)
         r = np.linalg.norm(x - c, axis=1).max()
         for (o_, ax), p, dat in zip(at, body.parts, body.data):
-            if p["cat"] in ("harness", "loop") or p["side"] == "r" and f.SIDE.get(o["child"]) and o["joint"] != "hip_roll" and p["link"] not in ("pelvis", "torso"):
+            if _cable(p) or p["side"] == "r" and f.SIDE.get(o["child"]) and o["joint"] != "hip_roll" and p["link"] not in ("pelvis", "torso"):
                 continue
             if np.linalg.norm(o_ - c) > r + dat[4] + min(out[0], 60):
                 continue
@@ -238,7 +243,7 @@ def posed(q, body, n=4):
         x = np.concatenate([place(o, line, e) for e in np.linspace(d / 2 - w / 2, w / 2 - d / 2, n)])
         rows.append((name, x @ m[:3, :3].T + m[:3, 3], d))
     for i, (name, x, d) in enumerate(rows):
-        got = [(f.distance(dat[2], (x - c) @ ax).min() - d / 2, p["name"]) for (c, ax), p, dat in zip(at, body.parts, body.data) if p["cat"] not in ("harness", "loop")]
+        got = [(f.distance(dat[2], (x - c) @ ax).min() - d / 2, p["name"]) for (c, ax), p, dat in zip(at, body.parts, body.data) if not _cable(p)]
         got += [(np.linalg.norm(x[:, None] - y[None], axis=2).min() - (d + e) / 2, "loop, " + k) for j, (k, y, e) in enumerate(rows) if j != i and {name, k} not in ON]
         out.append((*min(got), name))
     return min(out)
@@ -285,7 +290,7 @@ def swept(n, j, pts=4, step=10):
             c = x.mean(0)
             r = np.linalg.norm(x - c, axis=1).max()
             for (o_, ax), p, dat in zip(at, body.parts, body.data):
-                if p["cat"] in ("harness", "loop") or other and p["side"] == other or np.linalg.norm(o_ - c) > r + dat[4] + d:
+                if _cable(p) or other and p["side"] == other or np.linalg.norm(o_ - c) > r + dat[4] + d:
                     continue
                 g = f.distance(dat[2], (x - o_) @ ax).min() - d / 2
                 if g >= 0:

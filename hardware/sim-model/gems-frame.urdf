@@ -73,6 +73,15 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
+        <mesh filename="meshes/frame/pelvis-tray.stl"/>
+      </geometry>
+      <material name="tray">
+        <color rgba="0.767 0.865 0.916 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
         <mesh filename="meshes/frame/pelvis-pad.stl"/>
       </geometry>
       <material name="pad">
@@ -126,6 +135,15 @@
       </geometry>
       <material name="cable">
         <color rgba="0.190 0.190 0.190 1"/>
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/frame/waist-tray.stl"/>
+      </geometry>
+      <material name="tray">
+        <color rgba="0.767 0.865 0.916 1"/>
       </material>
     </visual>
     <collision>

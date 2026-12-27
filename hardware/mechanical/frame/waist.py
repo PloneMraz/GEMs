@@ -21,7 +21,7 @@ import frame as f
 import wires as w
 from wires import C, P15, S5, T
 
-LAYERS = 78.4, 86.6, 94.8                # mm from the yaw axis: each layer of the U stands on a cylinder of its own, 0.7 mm between two for a wall of 0.5
+LAYERS = 78.4, 86.6, 94.8                # mm from the yaw axis: each layer of the U stands on a cylinder of its own, 0.7 mm between two for a wall of 0.4
 TOP = 1263.0                             # the outermost cable's upper run; within a layer the cables share the bend's centre
 LOW, HIGH = (24.0, 33.0, 34.0), (33.0, 33.5, 37.0)         # deg from straight ahead, to the left: the clamps on the waist, and on the chest at rest
 OUTER = 37.5, 39.4, 37.5                 # mm: the outermost cable's bend; the middle layer holds four cables
@@ -183,11 +183,57 @@ def allowed(q):
     return q.get("trunk_pitch", 0) <= far or q.get("trunk_roll", 0) >= left
 
 
+# The stretch each clamp holds; at a loop's or the U's ends the cables lie in the clamp's own face, so the last 5 mm there are left out.
+HELD = {"cable clamp 1": "trunk roll's loop", "cable clamp 2": "behind the waist", "cable clamp 3": "behind the waist", "cable clamp 4": "round the belly",
+        "cable clamp 5": "round the belly", "cable clamp 6": "up to the board", "cable clamp 7": "up to the board"}
+
+
+def at_ends(x, far=5.0):
+    """Which points of a stretch, one cable after another, lie within `far` along it of a cable's end."""
+    out = []
+    for y in np.split(x, np.flatnonzero(np.linalg.norm(np.diff(x, axis=0), axis=1) > 10) + 1):
+        s = np.concatenate([[0], np.linalg.norm(np.diff(y, axis=0), axis=1).cumsum()])
+        out.append((s < far) | (s[-1] - s < far))
+    return np.concatenate(out)
+
+
+def holding(body, at, lines):
+    """What the cables come nearest to of the trays and clamps, but for the clamp that holds them."""
+    got, ends = [], {n: at_ends(x) for n, (x, _) in lines.items() if "loop" in n or n == "the U"}
+    for i, p in enumerate(body.parts):
+        if p["cat"] != "tray" or not p["name"].startswith(("cable tray", "cable clamp")):
+            continue
+        for n, (x, r) in lines.items():
+            if HELD.get(p["name"].split(",")[0]) == n:
+                continue
+            near = np.linalg.norm(x - at[i][0], axis=1) < body.data[i][4] + 12
+            if p["name"].startswith("cable clamp") and n in ends:
+                near &= ~ends[n]
+            if near.any():
+                got.append((float((f.distance(body.data[i][2], (x[near] - at[i][0]) @ at[i][1]) - r[near]).min()), n, p["name"]))
+    return got
+
+
+def beside(body, at):
+    """What the trays and clamps come nearest to, of the parts that move against them."""
+    got, c, r = [], np.array([o for o, _ in at]), np.array([d[4] for d in body.data])
+    for i, p in enumerate(body.parts):
+        if p["cat"] != "tray" or not p["name"].startswith(("cable tray", "cable clamp")):
+            continue
+        for j in np.flatnonzero(np.linalg.norm(c - c[i], axis=1) < r + r[i] + 3):
+            o = body.parts[j]
+            if o["link"] != p["link"] and o["cat"] not in ("harness", "loop") and (o["cat"] != "tray" or j > i):
+                g = body.gap(i, j, at, 3.0)
+                if g < 3:
+                    got.append((g, p["name"], o["name"]))
+    return got
+
+
 def nearest(q):
     """What each stretch comes nearest to in the posture q: room in mm, the stretch, the part or the other stretch."""
-    body, got = _body(), []
+    body = _body()
     at, lines = body.at(q), whole(q)
-    own = np.array([p["cat"] in ("harness", "loop", "tray") for p in body.parts])
+    got, own = holding(body, at, lines) + beside(body, at), np.array([p["cat"] in ("harness", "loop", "tray") for p in body.parts])
     mid, size = np.array([o for o, _ in at]), np.array([d[4] for d in body.data])
     for n, (x, r) in lines.items():
         c = x.mean(0)
@@ -258,21 +304,79 @@ def pieces():
 # The trays of the U: shelves under its lower run and walls between its layers on the waist, ceilings and walls on the chest. Each: link,
 # from and to in deg, height of the middle, width across, thickness; the outer shelf begins past where trunk pitch brings hip roll's lock.
 LOW_Z = [TOP - 2 * r - 3.75 for r in OUTER]
-SHELF, WALL = 1.4, 0.5
+SHELF, WALL = 1.2, 0.4                   # the walls are spring sheet of stainless steel (Plone, 2026-12-27)
 WALLS = [(a + b) / 2 for a, b in zip(LAYERS, LAYERS[1:])]
 
 
+def ring(name, link, r0, r1, a0, a1, z0, z1):
+    """An arc about the yaw axis between two radii, two angles in deg and two heights, in flat pieces of 7 deg."""
+    t, r = np.radians(np.linspace(a0, a1, math.ceil((a1 - a0) / 7.0) + 1)), (r0 + r1) / 2
+    for j, (u, v) in enumerate(zip(t, t[1:])):
+        p, q = ((r * math.cos(k), r * math.sin(k), (z0 + z1) / 2) for k in (u, v))
+        yield name + (", %d" % (j + 1) if len(t) > 2 else ""), link, p, q, r1 - r0, z1 - z0, (0.0, 0.0, 1.0)
+
+
+def block(name, link, lo, hi, turn=0.0, about=(0.0, 0.0, 0.0)):
+    """A box from lo to hi, turned by `turn` rad about x through `about`."""
+    c, s = math.cos(turn), math.sin(turn)
+    y, z = ((lo[i] + hi[i]) / 2 - about[i] for i in (1, 2))
+    p, q = ((float(x), about[1] + c * y - s * z, about[2] + s * y + c * z) for x in (lo[0], hi[0]))
+    yield name, link, p, q, float(hi[1] - lo[1]), float(hi[2] - lo[2]), (0.0, -s, c)
+
+
+def holders():
+    """What the shelves, ceilings and walls stand on, and the seven clamps at the ends of the ways (Plone, 2026-12-27), as trays() gives them.
+    Printed in PA 12; the clamps are in two halves, drawn as one, and their screws are not drawn."""
+    base, top, lower, upper = min(LOW_Z) - 0.1 - SHELF, TOP + 3.75 + 0.35 + SHELF, "cable tray, lower, ", "cable tray, upper, "
+    # on the waist, screwed to the outer face of the arm at trunk pitch's output
+    yield from ring(lower + "base", "waist_pitch", 72.6, 98.6, 70, 118, base - 1.8, base)
+    yield from ring(lower + "base at the front", "waist_pitch", 74.6, 90.4, 34, 46, base - 1.8, base)
+    yield from ring(lower + "inner wall", "waist_pitch", 72.6, 74.1, 52, 118, base, 1240.0)
+    yield from ring(lower + "lip", "waist_pitch", 98.85, 99.9, 80, 118, 1182.75, 1190.0)
+    for i, x in enumerate((-20, 0, 20)):
+        yield from block(lower + "rib %d" % (i + 1), "waist_pitch", (x - 1.5, 55, 1184), (x + 1.5, 71 if x else 73, 1232))
+    yield from block(lower + "pad", "waist_pitch", (-26, 52, 1184), (26, 55, 1232))
+    # on the chest, screwed up into its floor
+    yield from ring(upper + "lip", "torso", 98.8, 100.0, HIGH[2], 118, 1259.0, top)
+    yield from ring(upper + "pad at the front", "torso", 74.6, 90.4, 38, 47, top, 1277.0)
+    yield from ring(upper + "flange", "torso", 67.0, 74.6, 57, 120, top - 1.4, 1275.0)
+    for i, a in enumerate((57, 112)):
+        yield from ring(upper + "flange, boss %d" % (i + 1), "torso", 67.0, 74.6, a, a + 8, 1275.0, 1277.0)
+    # the clamps: 1 and 2 before and after trunk roll's loop, 3 and 4 before and after trunk pitch's, 5 and 6 at the U's ends, 7 under the board.
+    # Outside the cables 3 and 4 have only a strap of 0.6 mm, for the right arm
+    n = "cable clamp %d"
+    yield from block(n % 1, "pelvis", (-100.5, -21.5, 1054), (-79, 16, 1064))
+    yield from block(n % 1 + ", foot", "pelvis", (-79, -14, 1050), (-60, 14, 1064))
+    yield from block(n % 2, "waist_roll", (-100.5, -43.6, 1172.8), (-79, -35.6, 1212.2), -0.337, (0.0, -35.3, 1192.5))
+    yield from block(n % 2 + ", foot", "waist_roll", (-79, -46, 1178), (-74, -32, 1203))
+    yield from block(n % 3, "waist_roll", (-66.3, -104, 1174), (-58.3, -85.8, 1208.5))
+    yield from block(n % 3 + ", strap", "waist_roll", (-66.3, -104.6, 1174), (-58.3, -104, 1208.5))
+    yield from block(n % 3 + ", foot", "waist_roll", (-66.3, -85.8, 1178), (-50, -68, 1205))
+    h, m = np.array([0.977, 0.0, 0.214]), np.array([37.9, -94.9, 1224.4])
+    for k, y, thick in (("", 0.0, 18.2), (", strap", -9.4, 0.6)):
+        a, b = (m + (0.0, y, 0.0) + u * h for u in (0.4, 8.4))
+        yield n % 4 + k, "waist_pitch", tuple(map(float, a)), tuple(map(float, b)), 35.5, thick, (0.0, 1.0, 0.0)
+    yield from block(n % 4 + ", foot", "waist_pitch", (26, -85.7, 1208), (44, -80, 1230))
+    for k, r0, r1, a0, a1, z in (("inner", 73.0, 82.3, 17.0, 23.8, 1181.0), ("middle", 82.5, 90.6, 26.0, 32.8, 1179.0), ("outer", 90.6, 99.4, 26.0, 32.8, 1182.6)):
+        yield from ring(n % 5 + ", %s layer" % k, "waist_pitch", r0, r1, a0, a1, z, 1207.0)
+    yield from ring(n % 5 + ", foot", "waist_pitch", 80.0, 90.4, 20, 34, base - 1.6, base + 0.8)
+    for k, r0, r1, z in (("inner", 73.0, 82.3, 1246.6), ("middle", 82.3, 90.6, 1241.7), ("outer", 90.6, 100.0, 1246.6)):
+        yield from ring(n % 6 + ", %s layer" % k, "torso", r0, r1, 27.0, 32.8, z, 1277.0)
+    yield from block(n % 7, "torso", (58, -3, 1283), (87.8, 38, 1291))
+
+
 def trays():
-    """Flat pieces of 9 deg: name, link, ends, width, thickness, the way they are thin in."""
+    """Flat pieces of 9 deg, the walls' of 5, and what holds them: name, link, ends, width, thickness, the way they are thin in."""
+    yield from holders()
     out = []
     for i, r in enumerate(LAYERS):
         out.append(("shelf %d" % (i + 1), "waist_pitch", r, max(LOW[i], (30.0, 0.0, 50.0)[i]), HIGH[i] + REACH + 1, LOW_Z[i] - 0.1 - SHELF / 2, 7.6, SHELF))
         out.append(("ceiling %d" % (i + 1), "torso", r, HIGH[i], HIGH[i] + REACH + 1, TOP + 3.75 + 0.35 + SHELF / 2, 7.6, SHELF))
     for i, r in enumerate(WALLS):
         out.append(("lower wall %d" % (i + 1), "waist_pitch", r, LOW[1], 128.0, 1212.0, 56.0, WALL))
-        out.append(("upper wall %d" % (i + 1), "torso", r, HIGH[1], 128.0, 1255.25, 23.5, WALL))
+        out.append(("upper wall %d" % (i + 1), "torso", r, HIGH[1] + 1.5, 111.0, 1255.25, 23.5, WALL))       # no further back: turned 80 deg it meets clamp 2 and the cables behind the waist
     for n, link, r, a, b, z, wide, thick in out:
-        t = np.radians(np.linspace(a, b, math.ceil((b - a) / 9.0) + 1))
+        t = np.radians(np.linspace(a, b, math.ceil((b - a) / (5.0 if thick == WALL else 9.0)) + 1))
         for j, (u, v) in enumerate(zip(t, t[1:])):
             p, q = ((r * math.cos(k), r * math.sin(k), z) for k in (u, v))
             m = (u + v) / 2
@@ -297,9 +401,9 @@ def main():
         got = sorted((v for x in pool.map(nearest, todo, chunksize=6) for v in x), key=lambda v: v[0])
     first = {}
     for v in got:
-        first.setdefault(v[1:3], v)
+        first.setdefault(tuple(n.rstrip("0123456789").rstrip(", ") if n.startswith("cable tray") else n for n in v[1:3]), v)       # a tray's pieces as one
     print("the nearest over %d postures, trunk yaw to %d deg each way, the left lean to %d deg where the trunk bends beyond %d:" % (len(todo), REACH, -f.LEAN[1], f.LEAN[0]))
-    for g, a, b, q in list(first.values())[:14]:
+    for g, a, b, q in list(first.values())[:16]:
         print("  %5.1f mm  %s / %s, at %s" % (g, a, b, ", ".join("%s %.0f" % (k.replace("_", " "), v) for k, v in q.items() if v and k != "shoulder_roll") or "rest"))
     return bad + (got[0][0] < 0)
 

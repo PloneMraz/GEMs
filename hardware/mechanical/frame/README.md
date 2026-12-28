@@ -14,7 +14,7 @@ Every part GEMs-v0 carries inside, in its place, before any shell is drawn (Plon
 | [`cores.py`](cores.py), [`waist-cores.csv`](waist-cores.csv) | Those cables' forty cores past the last clamp, to the chest's boards: where each runs, how tightly it bends, what it comes nearest to. The check needs scipy too |
 | [`leads.py`](leads.py), [`leads.csv`](leads.csv) | The charging branch's three leads in the chest and the pre-charge branch's three in the pelvis: the same. The check needs scipy too |
 | [`bars.py`](bars.py), [`bars.csv`](bars.csv) | The three copper bars behind the pelvis, and the ways of the waist's and the legs' power cores to them and of two leads to the contactor: the same. The check needs scipy too |
-| [`junction.py`](junction.py), [`junction.csv`](junction.csv) | The connecting board in the pelvis, where the waist's thin cores end and the modules of hip roll and trunk roll take their current: its places and its cores' ways, the same. The check needs scipy too |
+| [`junction.py`](junction.py), [`junction.csv`](junction.csv) | The connecting board in the pelvis, where the thin cores of the waist and the legs end and the modules of hip roll and trunk roll take their current: its places and its cores' ways, the same. The check needs scipy too |
 | [`neck.py`](neck.py) | The neck's ten cables, from the chest to the head: the same, in 81 postures of the neck. The check needs scipy too |
 | [`shoulder.py`](shoulder.py) | The arm's three cables, from the chest to the splice in the forearm, and the two guides at the shoulder: the same, in 1,320 postures of the arm. Needs numpy |
 | [`generate_frame.py`](generate_frame.py) | Builds the list in FreeCAD, checks the solids against each other again, writes the two files below |
@@ -130,7 +130,7 @@ Until 2026-12-27 several boxes stood in the frame at sizes of our own guess. The
 
 **The microphones' flat cable** goes from the core board under the head's floor up through a slot in it, 2.5 × 16 mm, between the real-time PC and the depth camera, round the front of the router and onto the disc: about 164 mm of its 200. The router stands 5.5 mm higher for the real-time PC.
 
-**What is left**: of the plugs at the carrier's front only the outermost has room past the stop request button, 7 mm from it; the bridges' plugs, the wires of the relays' and the contactor's coils and the inlet's four signal wires are not drawn; [what the connecting board leaves open](#the-connecting-board); the real-time PC and the router, in the head, have no way for their air drawn.
+**What is left**: of the plugs at the carrier's front only the outermost has room past the stop request button, 7 mm from it; the plugs of the chest's three bridges, the wires of the charging relay's coil and the inlet's four signal wires are not drawn; [what the connecting board leaves open](#the-connecting-board); the real-time PC and the router, in the head, have no way for their air drawn.
 
 ## The pelvis' three bars
 
@@ -163,24 +163,34 @@ Until 2026-12-27 several boxes stood in the frame at sizes of our own guess. The
 
 ### The connecting board
 
-![The connecting board, green, from behind on the left and from behind on the right: the waist's cores, green CAN, yellow 24 and 5 V and the coils', blue EtherCAT; orange and black the feeds from the bars and the cores to the three modules; turquoise the edge guards on the pelvis' two webs and the cap over the motors' bar; violet the waist's clamp](media/gems-frame-junction.webp)
+![The connecting board, green, from behind on the left and from behind on the right: the waist's cores, green CAN, yellow 24 and 5 V and the coils', blue EtherCAT; orange and black the feeds from the bars and the cores to the three modules; pink the pelvis' fans'; turquoise the edge guards on the pelvis' two webs and the cap over the motors' bar; violet the waist's clamp](media/gems-frame-junction.webp)
 
-**The waist's 28 thin cores end on a board that joins wires and does nothing else** (Plone, 2026-12-27; [`junction.py`](junction.py)), 50 × 64.5 × 1.6 mm, on end over the keel between the pelvis' two webs. It feeds the modules of trunk roll and both hip rolls too, whose current comes from the bars.
+**The thin cores of the waist and the legs end on a board that joins wires and does nothing else** (Plone, 2026-12-27 and 28; [`junction.py`](junction.py)), 50 × 64.5 × 1.6 mm, on end over the keel between the pelvis' two webs. The CAN bridges, the coils of the pre-charge relay and the contactor and the pelvis' two fans hang on it as well, and it feeds the modules of trunk roll and both hip rolls, whose current comes from the bars. 98 cores in all.
 
 | At the board | Cores | From, to |
 |---|---|---|
 | Plug, left, 16 contacts | cables 3, 7 and 10, CAN, 0.25 mm²; cable 9, 24 and 5 V and the coils', 0.5 mm² | the waist's clamp, 66 to 78 mm |
 | Plug, right, 12 contacts | cables 2 and 5, 24 and 5 V and the coils', 0.5 mm²; cable 6, EtherCAT, 0.1 mm² | the same, 70 to 89 mm |
 | Two screw terminals, M3 | plus and minus, 2.5 mm² | the bars, 98 and 91 mm |
-| Three sockets XT30PW(2+2) on its upper edge | two of 1.0 mm² and CAN for each module | the hip rolls, 35 to 41 mm; trunk roll, 86 to 96 |
+| Three sockets XT30PW(2+2) on its upper edge | two for power and CAN for each module: 1.0 mm² for a hip roll, 1.5 for trunk roll | the hip rolls, 35 to 41 mm; trunk roll, 86 to 98 |
+| A plug on each side, 12 contacts | that leg's cables 1 and 4, CAN, 0.25 mm²; cable 3, 24 V and the locks', 0.5 mm² | the ends of the legs' jackets beside the board, 36 to 56 mm |
+| Plug, right, 16 contacts, 2 mm apart | 5 V, two lines of CAN and EtherCAT to each bridge, 0.13 mm² | the bridges, 81 to 150 mm; from one bridge to the other, 19 to 25 |
+| Plug, left, 4 contacts | the coils of the pre-charge relay, 0.5 mm², and of the contactor, 0.33 | 70 to 75 and 130 to 134 mm |
+| A plug on each side, 4 contacts | a fan's 24 V, speed and pulses, 0.13 mm² | 123 to 128 mm |
 
-- **The two plugs differ in size**, so neither goes into the other's place. The XT30's outlines are Amass's; a *candidate*, for ENCOS names that kind for its modules.
+![The same board without the bars: left, from behind on the left, violet the coils' leads to the pre-charge relay and the contactor; right, from behind on the right, the two CAN bridges with yellow 5 V, green CAN and blue EtherCAT; grey the legs' jackets, pink the fans' leads, red the fuse behind the right leg's plug](media/gems-frame-board.webp)
+
+- **The waist's two plugs differ in size**, so neither goes into the other's place; the legs' two are alike, and so are the fans', one on each side of the board. The XT30's outlines are Amass's; a *candidate*, for ENCOS names that kind for its modules.
+- **A fuse of 30 A stands on the board** (Plone, 2026-12-28), on its right side behind that leg's plug, between the plus terminal and all that the board feeds from the bars; [why it is that one](../../electrical/README.md#the-fuse-of-the-pelvis-connecting-board-2026-12-28). It does not guard the 98 mm of lead before it, and it stands behind the right leg's cables, where it is hard to change.
+- **The bridges' sockets stand where ENCOS's manual draws them** ([electrical 35](../../electrical/README.md#7-references), p. 123): eight of CAN, two of 5 V and two of EtherCAT, all [JST's GH](https://static.chipdip.ru/lib/522/DOC041522456.pdf) with four contacts. That plug takes cores of AWG 26 to 30 with 0.76 to 1.0 mm of insulation, so the waist's and the legs' 0.25 mm² cannot go into it, and leads of 0.13 lie between. The two bridges and their shelf stand 5 mm further forward for the plugs.
+- **The legs' jackets end beside the board**; until 2026-12-28 they were drawn on forward under the rack, whose room is free now.
+- **The contactor's coil leads** come 3 mm further forward than what stood foremost there, to 105 mm ahead of the hips' axis. They have no polarity by [the maker's sheet](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7158/ALEV100_DataSheet_05-Feb-2025.pdf).
 - **The cores bend** to at least 2.0 diameters, measured to the inner side, as at the bars.
-- **Edge guards of plastic, 1 mm, stand on the upright edges of both webs**, where the cores go round. Before them, and before the ways were sought again, 23 cores passed within 0.5 mm of a bare edge. Now every core keeps 1.2 mm or more from the webs, 0.6 from the hip roll modules and 1.1 from trunk roll's. The contactor's two leads as good as rest on the rear web's guards.
+- **Edge guards of plastic, 1 mm, stand on the upright edges of both webs**, where the cores go round. Before them, and before the ways were sought again, 23 cores passed within 0.5 mm of a bare edge. Now every core keeps 1.2 mm or more from the webs, 0.6 from the hip roll modules and their locks and 1.1 from trunk roll's. The contactor's two leads as good as rest on the rear web's guards.
 - **What the modules draw, in simulation at an empty pack's 30 V**: a hip roll 1.4 A steady, 9.0 over a second, 56 at a peak, in the step that catches the body after a push backward; trunk roll 0.8, 5.6 and 36; all three together 2.4, 16 and 80. The cores bear that. **The plug's sheet does not**: 15 A steady and [30 A for a minute](https://www.lcsc.com/datasheet/C19268030.pdf), and ENCOS gives 30 A as the peak. A hip roll passes 30 A for 28 ms in all in the worst of the runs. Nothing read says what so short a pulse does.
 - **A hip roll's module has two sockets**, one on each flat of its rear cap by ENCOS's drawing, either in or out by its debugging manual. The board feeds the inner one.
 
-*Assumed*: the board, its two plugs and its terminals; how far a plug stands out of its socket, 2.5 mm; the guards' and the cap's profile, for which no part is chosen; **the way trunk roll's lead leaves its module**, 58 mm ahead of the hips' axis on the right, for SEmotor's sheet names neither plug nor bus. *Not drawn*: the legs' 24 V, coils' and CAN cores, the CAN bridges, the coils of the relay and the contactor and the pelvis' fans, for which the board's lower half and front are left free.
+*Assumed*: the board, its plugs but the XT30s and the GHs, and its terminals; the diameters of the cores; how far a plug stands out of its socket, 2.5 mm; the guards' and the cap's profile, for which no part is chosen; **the way trunk roll's lead leaves its module**, 58 mm ahead of the hips' axis on the right, for SEmotor's sheet names neither plug nor bus. *Open*: its two cores of 1.5 mm², since the XT30's sheet lists wire to AWG 16 only, 1.31 mm²; the EtherCAT pairs' order from one bridge to the other; the line to the thighs' battery management, which branches at the board, and is to be tried. *Not drawn*: the leads of hip roll's and trunk roll's locks, for no lock is chosen.
 
 ## The parts placed last
 
@@ -248,7 +258,7 @@ The cables are chosen by what they carry ([electrical §6q](../../electrical/REA
 | Wrist pitch, on the module's rear face | 79 | 26 of 25 | 25 of 25 | 0.8 |
 | Wrist roll, behind the hand | 130 | 32 of 21 | 22 of 21 | 2.1 |
 
-- **The leg's cables pass behind the hip** (Plone, 2026-12-26), from the pelvis' front to the thigh in one drawn way; since 2026-12-27 the power cable of the four begins at [the bars](#the-pelvis-three-bars) at the rear, and a lead from there to the contactor lies in its old place. In the pelvis the four run two over two, tied, about 15 mm square, to the rear, and spread and bend down there between the two fans, which stand 42 mm further out for it. Behind the hip they lie flat in hip roll's loop, go round the rear corner of the hip roll link under its rod, and on into hip pitch's loop on the outer side and, almost straight, hip yaw's below it. In front there was no way: the raised thigh sweeps all that lies more than 99 mm before the joint. How the other three go on from there to the bridges is not drawn, nor on the right the first 14 mm, past the pre-charge resistor.
+- **The leg's cables pass behind the hip** (Plone, 2026-12-26), from the pelvis to the thigh in one drawn way: the power cable from [the bars](#the-pelvis-three-bars) since 2026-12-27, the other three from [the connecting board](#the-connecting-board) since 2026-12-28. They spread and bend down between the two fans, which stand 42 mm further out for it. Behind the hip they lie flat in hip roll's loop, go round the rear corner of the hip roll link under its rod, and on into hip pitch's loop on the outer side and, almost straight, hip yaw's below it. In front there was no way: the raised thigh sweeps all that lies more than 99 mm before the joint.
 - **They are tried with the hip's three joints turned at once**, 324 postures, of which 306 are clear of the body itself: nothing meets the cables, and the least room is 1.7 mm, to hip roll's rod. **Hip pitch keeps its radius over all its travel**, a deep squat among it; the loop before kept it only to 85° of flexion.
 - **Hip yaw's loop keeps to the thigh's outer side** (Plone, 2026-12-26). As first drawn the same day it hung behind the thigh, 90 mm from the hip's axis, and a seated body would have rested on it. Now it is 57 mm from the axis with the thigh level and the foot straight ahead, and [the seat's pads](#the-seat) touch first. The thigh's top is slimmer for it.
 - **Several loops pass a part at less than a millimetre.** That is clear on paper and too little for a real one, whose cables sag and are not all alike.

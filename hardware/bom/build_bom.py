@@ -469,9 +469,9 @@ def build(version="v0"):
         ("GEM-13165", "Fuse, charging branch", "OTS", "plan D-14, E-2", "20 A, 50.4 V DC; breaks the short circuit of the whole pack",
          "between the pack and the charging relay (Plone, 2026-12-27); in a holder GEM-13167; the pack gives at least 0.84 kA, no upper bound known"),
         ("GEM-13166", "Fuse, branch, blade", "OTS", "plan D-14, E-4", "50.4 V DC, 2 to 30 A by the branch",
-         "seven: the 12 and 24 V converters, the BMS with the 3.3 V, the motors of either arm and of the neck, the edge module at 12 V, 10.8 A; ratings IMPL (plan E-4); OPEN: whether one melts before the 12 V converter latches off"),
+         "eight: the 12 and 24 V converters, the BMS with the 3.3 V, the motors of either arm and of the neck, the edge module at 12 V, 10.8 A; the eighth, 30 A, 0997030, on the connecting board GEM-13198 (Plone, 2026-12-28); ratings IMPL (plan E-4); OPEN: whether one melts before the 12 V converter latches off"),
         ("GEM-13167", "Fuse holder, blade", "OTS", "plan D-14, E-4", "30 A; for mini blade fuses; on a circuit board",
-         "for GEM-13165 and GEM-13166; on the power connection board"),
+         "for GEM-13165 and GEM-13166; eight on the power connection board, one on GEM-13198"),
         ("GEM-13168", "Fuse and holder, small branch", "OTS", "plan D-14, E-4", "24 V DC, up to 10 A; changed without soldering",
          "the other branches of 12 and 24 V, by our own count; three lie under the board; ratings IMPL (plan E-4)"),
         ("GEM-13169", "Output capacitor, 12 V converter", "OTS", "plan D-14, E-4", "470 uF, 16 V, polymer; close to the converter's pins",
@@ -506,15 +506,15 @@ def build(version="v0"):
          "aluminium of 2 mm, two ears and a foot (Plone, 2026-12-27); OPEN: how it is held on the BMS"),
         ("GEM-13197", "Bus bar set, pelvis", "MFG", "plan D-14, E-12; hardware/mechanical/frame", "the pack's plus, the motors' plus and the common minus, 40.6 A steady, 122 A for 30 s; joins the power cables of the waist and the legs to the contactor and does nothing else",
          "three bars of copper 10 x 3 mm with pressed-in studs M4 and M5, on a plate of insulation on a bracket at the keel's rear end (Plone, 2026-12-27; bars.py); with a cap of insulation, 0.5 mm, over the motors' bar; OPEN: the plate's and the cap's material, a cover over the live copper"),
-        ("GEM-13198", "Connecting board, pelvis", "PCBA", "plan D-14, E-12; hardware/mechanical/frame", "about 50 x 64.5 x 1.6 mm; 2.4 A steady, 16 A over a second, 80 A at a peak in simulation to three modules; 28 thin cores",
-         "takes the waist's 28 thin cores in two plugs that differ in size, 16 and 12 contacts 3 mm apart, and feeds the modules of trunk roll and both hip rolls through three sockets XT30PW(2+2) (Plone, 2026-12-27; junction.py); does nothing but connect (CLAUDE.md 2); its places drawn, its circuit not; OPEN: the plugs, the two terminals M3, whether its feed needs a fuse, the legs' thin cores"),
+        ("GEM-13198", "Connecting board, pelvis", "PCBA", "plan D-14, E-12; hardware/mechanical/frame", "about 50 x 64.5 x 1.6 mm; 2.4 A steady, 16 A over a second, 80 A at a peak in simulation to three modules; 98 cores in all",
+         "takes the waist's 28 thin cores in two plugs that differ in size, 16 and 12 contacts 3 mm apart, and feeds the modules of trunk roll and both hip rolls through three sockets XT30PW(2+2) (Plone, 2026-12-27; junction.py); six more plugs take the legs' thin cores, two bridges GEM-13270, the coils of the pre-charge relay and the contactor and the pelvis' two fans, and a fuse of 30 A, GEM-13166 in GEM-13167, guards what it feeds (Plone, 2026-12-28); does nothing but connect (CLAUDE.md 2); its places drawn, its circuit not; OPEN: the plugs, the two terminals M3"),
     ]:
         if pn in (ONLY_V0 if v1 else ONLY_V1):
             continue
         m, mb_ = SOURCED_MASS.get(pn, ("", ""))
         b.use(power, b.part(pn, d, cat, "MAKE" if cat != "OTS" else "BUY",
                             uom="SET" if pn in ("GEM-13150", "GEM-13160") else "EA", level="L1",
-                            mass=m, basis=mb_, ref=ref, req=req, notes=n), {"GEM-13166": "7", "GEM-13167": "8", "GEM-13168": "10"}[pn] if pn in ("GEM-13166", "GEM-13167", "GEM-13168") else "2" if pn in ("GEM-13122", "GEM-13152", "GEM-13156", "GEM-13157", "GEM-13163") else "3" if pn == "GEM-13181" else "2" if pn == "GEM-13182" else "7" if pn == "GEM-13158" else "1")
+                            mass=m, basis=mb_, ref=ref, req=req, notes=n), {"GEM-13166": "8", "GEM-13167": "9", "GEM-13168": "10"}[pn] if pn in ("GEM-13166", "GEM-13167", "GEM-13168") else "2" if pn in ("GEM-13122", "GEM-13152", "GEM-13156", "GEM-13157", "GEM-13163") else "3" if pn == "GEM-13181" else "2" if pn == "GEM-13182" else "7" if pn == "GEM-13158" else "1")
 
     compute = b.part("GEM-13200", "Compute assembly", "ASSY", "MAKE", level="L1", ref="plan E-5")
     b.use(torso, compute)
@@ -783,8 +783,8 @@ def build(version="v0"):
                                     "the contactor's maker names no size of wire; OPEN: sleeves over the lugs"))
         b.use(harness, b.part("GEM-19090", "Lead set, connecting board in the pelvis", "CABLE", "MAKE", uom="SET", level="L0", ref="plan D-14, E-12",
                               req="30.0-50.4 V; the feed 2.4 A steady, 16 A over a second, 80 A at a peak in simulation; a hip roll 1.4, 9.0 and 56 A",
-                              notes="two cores of 2.5 mm2 from the bus bars GEM-13197 to the board GEM-13198, 98 and 91 mm, with two lugs 93R4 and two M3; from the board to each of three modules two cores of 1.0 mm2 and two of 0.25 for CAN, 35 to 96 mm (hardware/mechanical/frame/junction.py), with plugs XT30(2+2); "
-                                    "OPEN: the cores' maker; the plug's 30 A against pulses of 56 A; trunk roll's plug, which its maker does not name"))
+                              notes="two cores of 2.5 mm2 from the bus bars GEM-13197 to the board GEM-13198, 98 and 91 mm, with two lugs 93R4 and two M3; from the board to each of three modules two cores of 1.0 mm2, 1.5 for trunk roll (Plone, 2026-12-28), and two of 0.25 for CAN, 35 to 98 mm (hardware/mechanical/frame/junction.py), with plugs XT30(2+2); to two bridges 20 cores of 0.13 mm2, 19 to 150 mm, with JST GH plugs GHR-04V-S; to two coils four, 0.5 and 0.33 mm2, 70 to 134 mm, two of them with flag receptacles 6.3 x 0.8; to two fans eight, 123 to 128 mm; "
+                                    "OPEN: the cores' maker; the plug's 30 A against pulses of 56 A; 1.5 mm2 in that plug, whose sheet lists wire to AWG 16; trunk roll's plug, which its maker does not name"))
         b.use(harness, b.part("GEM-19065", "Edge guard set, pelvis webs", "OTS", "BUY", uom="SET", level="L0", ref="plan E-12",
                               req="over the upright edges of two plates 9 mm thick, four lengths of about 71 mm; wall about 1 mm, reaching back 4 mm; plastic, no metal inside",
                               notes="where the cores in the pelvis go round its two webs (Plone, 2026-12-27; hardware/mechanical/frame/junction.py); not chosen"))

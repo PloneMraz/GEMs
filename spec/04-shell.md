@@ -60,6 +60,8 @@ The body is ventilated: forced air enters through slots at the pelvis, passes th
 
 **Nine fans of one kind, and none of the modules' own** (Plone, 2026-12-25, [plan D-18](../plan/PLAN.md#3-decisions-that-block-everything-else)). Two draw in at the rear of the pelvis, two blow out at the upper back, one serves the computers, and each leg has two: one in the thigh for the knee, one in the calf for the ankle's modules, since no way was found for air past the knee ([the frame](../hardware/mechanical/frame/README.md#the-parts-placed-last)). There were seven until the calves were given theirs, the same day. In the trunk the cover is the duct, with one sheet between its two paths. The joints shed 479 W walking like people at 1.0 m/s and 722 on a robot's gait, the stress case, which asks 1.42 m³/min through the hips and trunk and 0.46 through a lower leg, half past the knee and half through the calf, for air that warms by 15 K; the computers' branch asks 0.94 for 10 K, and gets about 0.5 since the edge module's heat sink stands in it, which by our own estimate holds the module at 76 to 80 °C in air of 40 and asks for a filter of at least 190 cm² at that intake ([electrical §6p](../hardware/electrical/README.md#the-edge-modules-heat-sink-2026-12-27), 2026-12-27). The fans run from the regulated 24 V rail, before the main contactor, so they keep their speed as the pack empties and go on cooling after the motors are cut.
 
+**The legs' four fans cannot be slowed** (found 2026-12-28): the cables that cross the hip have no core left for a fan's speed, so these four run at full speed whenever the 24 V rail is on. The pelvis' two have such a core, and one for their pulses. That a fan of this model runs at full speed with its speed lead open is read for others of its series only.
+
 **Operating environment.** Ambient **20–40 °C**, indoors. No rain, no standing in water, no direct contact with strong heat. A replaceable filter behind each slot, checked before use.
 
 **Water is to be kept away from it** (Plone, 2026-12-26). The cover has slots, and nothing under it is protected against water, so GEMs-v0 claims no IP rating, and carries a warning that says so.
@@ -79,6 +81,6 @@ The body is ventilated: forced air enters through slots at the pelvis, passes th
 | Palms and the front of the trunk | **≤ 36 °C**, or no more than 2 K above ambient when ambient is above 34 °C — a comfort target | Plone, 2026-11-24 |
 | Any surface above its limit | Marked with ISO 7010 W017 [42] | — |
 
-**Noise: at most 57 dB(A) at 1 m** from all the fans together (Plone, 2026-11-24). The nine chosen give 54.5 at full speed in free air, before ducts and louvres change it, and less when they run slower.
+**Noise: at most 57 dB(A) at 1 m** from all the fans together (Plone, 2026-11-24). The nine chosen give 54.5 at full speed in free air, before ducts and louvres change it, and less when those that can be slowed run slower.
 
 **Operating point: `⟦CTRL⟧`.**

@@ -403,7 +403,7 @@ def corner():
 # place in the bundle (across, up) and in the row.
 OVER = dict(x=(-58.3, -44, -22, 2, 24, 48), y=(-66.4, -66.6, -68.6, -60.8, -52.1, -49.6), z=(107.5, 108.7, 107.5, 100.5, 92.1, 87.3), r=38.7, spread=63.6, part=0.8,
             row=((C, -4.0, -6.6, -9.75), (P4, -2.3, 2.1, -2.75), (S5, 5.2, 2.9, 4.25), (C, 4.5, -5.5, 9.75)))
-FROM = {"left": 48.0, "right": 34.0}     # mm: where the drawn part begins; the pre-charge resistor stands before the right one, and its way past it to the contactor is not known
+FROM = {"left": -42.0, "right": -42.0}   # mm: where the jackets end, beside the connecting board, whose plugs take the cores (junction.py)
 
 
 def smooth(k, v, x):

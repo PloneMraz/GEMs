@@ -174,7 +174,7 @@ chest string ─ fuse ─┬─────────────────�
 
 | Branches, by our own count | Fuse | What decided it |
 |---|---|---|
-| Eight: the 12 and 24 V converters, the BMS with the 3.3 V, the charging, the motors of either arm and of the neck, at the pack's voltage; the edge module at 12 V, 10.8 A at 130 W | Littelfuse MINI 58V, 2 to 30 A, in Keystone's 3568 holder, 30 A | 58 V DC, breaks 1000 A; 135% of its rating melts it in 0.75 to 600 s, 200% in 0.15 to 5 [97][99] |
+| Eight: the 12 and 24 V converters, the BMS with the 3.3 V, the charging, the motors of either arm and of the neck, at the pack's voltage; the edge module at 12 V, 10.8 A at 130 W. A ninth stands on [the pelvis' connecting board](#the-fuse-of-the-pelvis-connecting-board-2026-12-28) | Littelfuse MINI 58V, 2 to 30 A, in Keystone's 3568 holder, 30 A | 58 V DC, breaks 1000 A; 135% of its rating melts it in 0.75 to 600 s, 200% in 0.15 to 5 [97][99] |
 | Ten: the other branches of 12 and 24 V | Littelfuse 154 OMNI-BLOK, up to 10 A | 125 V, 10.6 × 5 × 4.2 mm, changed without soldering [100] |
 
 Whether the fuse of a shorted 12 V branch melts before the converter latches off, and all three computers with it, is not known: the converter's limit is not set, and may be set to 40 A at the most [86]. The 12 V converter's output capacitor has a *candidate* too, X-CON's ULR477M1CF1A, 470 µF, 16 V, 11 mΩ, 8 × 11.5 mm [101], of the series its maker names.
@@ -197,7 +197,25 @@ Whether the fuse of a shorted 12 V branch melts before the converter latches off
 
 **Looked at and left**, for the whole pack: Enepaq's Tiny BMS switches 50 A continuously and 150 A for under 10 s. Its smaller version is the candidate for a thigh's string since 2026-12-25. RoboteQ's BMS1060 does the BMS's, contactor's and charging relay's work in 0.25 kg, but a seller marks its current version as not for new designs.
 
-**Open.** At [the three bars](../mechanical/frame/README.md#the-pelvis-three-bars) that join the waist's and the legs' cables to the contactor: a cover over the live copper; the contactor's maker names no size of wire [46], and 10 mm² is [by our own reckoning](../mechanical/frame/README.md#the-pelvis-three-bars). At [the connecting board](../mechanical/frame/README.md#the-connecting-board) that feeds the modules of trunk roll and the hip rolls: whether its feeds of 2.5 mm² need a fuse of their own, for nothing nearer than the strings' fuses guards them. The pre-charge resistor's value, by measurement. What reads the driver's current, an analog signal, and whether its clamp bears the energy of the contactor's coil, whose inductance is not published. What keeps the 24 V rail on for the charging relay while a resting or empty body charges. How soon the voltage behind the contactor shows it open, which the last step but one of [the stop command](../../spec/07-firmware-and-software.md#78-the-stop-command) needs: a [monitor](#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25) reads it since 2026-12-26 (Plone). The contactor's maker sells it with an auxiliary contact too, rated from 100 mA at 8 V [46]; the version chosen has none. Where braking energy goes when the pack is full. What the 12 V converter really takes when switched off, of which its maker gives only the most. The part that clamps the charging relay's coil, and whether a branch's fuse melts before the 12 V converter [latches off](#gems-v0s-relays-and-the-branches-fuses-2026-12-27).
+#### The fuse of the pelvis' connecting board (2026-12-28)
+
+**The feed of 2.5 mm² to the modules of trunk roll and the hip rolls has a fuse of its own, 30 A** (Plone, 2026-12-28), Littelfuse's 0997030 [97] in Keystone's 3568 [99], on [the connecting board](../mechanical/frame/README.md#the-connecting-board). Before, nothing nearer than the strings' three fuses, 75, 50 and 50 A, guarded it: they let some 175 A pass between them, which by our own estimate warms that core by 27 K a second.
+
+The three modules' currents are those of the 16 tasks of the [simulation](../simulation/README.md) at an empty pack's 30 V. The worst is the step that catches the body after a push backward: 37 A RMS over 0.15 s. Against the current that may melt each fuse in the same time, by the least of its maker's melting times:
+
+| Fuse | Worst use |
+|---|---|
+| **30 A** | **0.62** |
+| 25 A | 0.74 |
+| 20 A | 0.93 |
+| 15 A | 1.23 |
+
+- **0.62 is a little over the 0.60 asked for the [strings' fuses](#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25)**, another maker's rule for its own kind. 30 A is the largest of the series and of the holder.
+- **A long overload**: at 135% of its rating, 40.5 A, it may hold for up to ten minutes. By our own estimate the feed is then 15 K warmer than its ends and a hip roll's 1.0 mm² 17 K. Trunk roll's cores, more than twice as long, would be 92 K warmer at 1.0 mm² and are 41 at 1.5, which they have for that reason (Plone, 2026-12-28).
+- **A short**: an empty pack gives at least 500 A by its cells' greatest resistance, a full one 840, and the fuse melts in 1.6 to 4.5 ms, while the feed warms by 1 K. It breaks up to 1000 A.
+- What it leaves unguarded: the 98 mm of feed between the bar and the board, and each module's lead singly.
+
+**Open.** At [the three bars](../mechanical/frame/README.md#the-pelvis-three-bars) that join the waist's and the legs' cables to the contactor: a cover over the live copper; the contactor's maker names no size of wire [46], and 10 mm² is [by our own reckoning](../mechanical/frame/README.md#the-pelvis-three-bars). At [the connecting board](../mechanical/frame/README.md#the-connecting-board): the 98 mm of feed before its [fuse](#the-fuse-of-the-pelvis-connecting-board-2026-12-28), which only the strings' fuses guard. The pre-charge resistor's value, by measurement. What reads the driver's current, an analog signal, and whether its clamp bears the energy of the contactor's coil, whose inductance is not published. What keeps the 24 V rail on for the charging relay while a resting or empty body charges. How soon the voltage behind the contactor shows it open, which the last step but one of [the stop command](../../spec/07-firmware-and-software.md#78-the-stop-command) needs: a [monitor](#6q-gems-v0s-wires-and-its-three-strings--e-12-d-14-2026-12-25) reads it since 2026-12-26 (Plone). The contactor's maker sells it with an auxiliary contact too, rated from 100 mA at 8 V [46]; the version chosen has none. Where braking energy goes when the pack is full. What the 12 V converter really takes when switched off, of which its maker gives only the most. The part that clamps the charging relay's coil, and whether a branch's fuse melts before the 12 V converter [latches off](#gems-v0s-relays-and-the-branches-fuses-2026-12-27).
 
 ## 4. Compute
 
@@ -238,6 +256,8 @@ The joint modules of ENCOS speak CAN at 1 Mbps, so ENCOS's own bridge joins them
 | Bridge 1, bridge 2 | a leg each: six |
 | Bridge 3, bridge 4 | an arm each: the six beyond shoulder pitch |
 | Bridge 5 | shoulder pitch of each arm, whose module stands in the chest, trunk pitch and yaw, neck yaw and pitch |
+
+**The bridge's sockets** are drawn in its maker's manual ([35], p. 123): four for each of its two CAN channels, two for 5 V, two for EtherCAT, in and out, all of the kind GH1.25, JST's [104]. In the pelvis its leads go to [the connecting board](../mechanical/frame/README.md#the-connecting-board); the three bridges in the chest have none drawn yet.
 
 **The feet's force sensors speak CAN, not EtherCAT** (2026-12-25). Their boards, M8123B2, have both by their maker's catalogue. EtherCAT's cable was the one of the leg's that bends least, 42 mm where the others need 22 to 34, and it alone made the loops at the hip, the knee and the ankle stand out of the body. Each board has a CAN line of its own; three frames of eight bytes carry six values of 32 bits, 0.41 ms of each at 1 Mbps. Which computer reads the line, and that the board gives 1 kHz on it, are open.
 
@@ -1095,7 +1115,7 @@ At the steady current one lost cable changes 72 mV, and at 52 A 0.2 V.
 - The neck's thin cables, candidates since 2026-12-26 (Plone), all of Dyden's RM205 [72]: two screened pairs of 0.1 mm², 5.4 mm, bent to 27, for EtherCAT, where igus's is 7 mm and 53; four screened pairs of 0.05 mm², 5.7 mm, bent to 29, for the network, since gigabit Ethernet needs four pairs and two carry 100 Mbit/s, less than the edge module sends up to the router; and four cores of 0.1 mm² for the stop request button, the inertial unit and neck pitch's CAN. Their maker prints no impedance and does not call them network cables: whether the line to the router holds a gigabit is to be tried.
 - The wrist's cables: CAN in cores with no stated impedance, the pulses, and the splice box.
 - **The hand on the wrist's line of CAN** ([§5](#gems-v0s-chain-2026-12-24-plan-d-3-and-d-13)), to be tried, and what the arm's modules do with 7 V lost in a fall's peak, above. A slip ring at shoulder pitch stays a [candidate](../mechanical/frame/README.md#the-harness-at-the-joints) (Plone, 2026-12-25), not needed since the cables have a way.
-- Connectors. ENCOS's debugging manual names the modules' power plug, AMASS's XT30, 15 A continuously and 30 A at a peak [80]; Amass's sheet gives 30 A for a minute [103]. The EC-A10020-P2-24 has two sockets for power and CAN by its drawing [35]. **In the simulation a hip roll asks for more**, 56 A at a peak at 30 V, over 30 A for 28 ms in all, against 1.4 A steady (2026-12-27); trunk roll 36 A. What the plug bears for milliseconds is not known, and the other joints' modules are not reckoned. SEmotor's sheet for trunk roll names no plug and no bus.
+- Connectors. ENCOS's debugging manual names the modules' power plug, AMASS's XT30, 15 A continuously and 30 A at a peak [80]; Amass's sheet gives 30 A for a minute [103]. The EC-A10020-P2-24 has two sockets for power and CAN by its drawing [35]. **In the simulation a hip roll asks for more**, 56 A at a peak at 30 V, over 30 A for 28 ms in all, against 1.4 A steady (2026-12-27); trunk roll 36 A. What the plug bears for milliseconds is not known, and the other joints' modules are not reckoned. Trunk roll's cores are of 1.5 mm² since 2026-12-28, and the plug's sheet lists wire to AWG 16 only, 1.31 mm². SEmotor's sheet for trunk roll names no plug and no bus.
 - The harness's mass: the loops alone are 0.6 kg; the rest has no length yet, and stays in the fixed mass's allowance.
 
 ## 7. References
@@ -1210,3 +1230,4 @@ Joint torque requirements used by the sizing script: ankle peak 1.4 Nm/kg at pus
 | 101 | X-CON, [catalogue of polymer capacitors](https://static.chipdip.ru/lib/925/DOC012925292.pdf), series ULR, at a distributor, read on 2026-12-27 |
 | 102 | Klauke, [general catalogue](https://astat.pl/katalogi/KLAUKE-Katalog_ogolny.pdf), at a distributor, read on 2026-12-27: outlines of its copper tube lugs for fine-stranded wire, 0.75 to 6 mm², and of the standard and the 90° type, 6 to 35 mm² |
 | 103 | Amass, [XT30PW(2+2)-M specification](https://www.lcsc.com/datasheet/C19268030.pdf), at a distributor, read on 2026-12-27: 15 A, 30 A for a minute under 80 °C, 1.2 mΩ, −20 to 120 °C, 100 matings, outline; with that of the [XT30(2+2)-F](https://www.lcsc.com/datasheet/C19268028.pdf) |
+| 104 | JST, [GH connector](https://static.chipdip.ru/lib/522/DOC041522456.pdf), 1.25 mm, at a distributor, read on 2026-12-27: outline, wire AWG 26 to 30 with insulation of 0.76 to 1.0 mm |

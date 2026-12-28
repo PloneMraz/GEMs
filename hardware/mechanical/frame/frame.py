@@ -652,7 +652,7 @@ def rack():
     p("web, left", (48.6, 86), (25, 27.3), (1003, 1040))
     p("tray, relay", (48.6, 95), (27.3, 55), (1015, 1017.5))     # the left leg's cables pass under it
     p("upright, right", (51, 86), (-49.2, -47), (1000, 1052))
-    p("upper shelf, right", (46, 86), (-108.5, -47), (1052, 1054.5))
+    p("upper shelf, right", (51, 91), (-108.5, -47), (1052, 1054.5))      # 5 mm further forward since the bridges' plugs are drawn
 
 
 def relay(name, link, at, way):
@@ -717,7 +717,7 @@ def boxes():
     for n, x in (("rear", (28.3, 40)), ("front", (89.1, 100.8))):          # 72.5 over both ends; how high and how wide these are is assumed
         box("resistor, pre-charge, %s end" % n, V, "box", (x[0], -41, 1019), (x[1], -37, 1025), typ="HS50 3R3")
     for i in range(2):
-        box("CAN bridges, pelvis, %d" % (i + 1), V, "box", (46, -108.5, 1056.5 + 12.2 * i), (86, -44.5, 1065.69 + 12.2 * i), typ="EtherCAT to CAN")
+        box("CAN bridges, pelvis, %d" % (i + 1), V, "box", (51, -108.5, 1056.5 + 12.2 * i), (91, -44.5, 1065.69 + 12.2 * i), typ="EtherCAT to CAN")
     box("real-time PC", H, "box", (-45.8, -50.8, 1632), (55.8, 50.8, 1677.15), typ="UPN-ADLNI3-A10-1664")
     # its sockets are on the two long faces: the network's to the front, the antennas' to the back; 5 mm under it for flat cables
     box("router", H, "box", (-13.5, -65.2, 1682.5), (81.5, 65.2, 1725.1), typ="RUTC50")

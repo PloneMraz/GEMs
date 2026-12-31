@@ -1,6 +1,6 @@
 # Luật làm việc
 
-File này ghi các luật làm việc cho kho GEMs. Claude đọc nó ở đầu mỗi phiên và tuân theo trong suốt phiên làm việc.
+File này ghi các luật làm việc cho kho GEMs. Claude đọc nó ở đầu mỗi phiên và tuân theo trong suốt phiên làm việc. Luật chung của workspace ở `../CLAUDE.md`; file này chỉ ghi những gì riêng của kho này (Plone, 2026-12-31).
 
 ## 1. Commit và push sau mỗi báo cáo kết quả
 
@@ -22,26 +22,11 @@ Nếu không có thứ mua được nào đáp ứng yêu cầu, ghi rõ khoản
 
 ## 3. Chống rò rỉ thông tin (tuyệt đối)
 
-Commit, push, pull request, issue, comment, release hay bất cứ thứ gì đưa lên GitHub đều là công bố, và công bố thì không rút lại được: force-push chỉ làm commit cũ không còn được trỏ tới, không xóa nó; comment đã sửa vẫn còn trong lịch sử sửa.
-
-- **Không đưa lên bất kỳ link nào trỏ về một phiên Claude, transcript hay workspace.** Gồm trailer `Claude-Session:` và mọi URL `claude.ai/code/session…`. Link phiên là quyền truy cập, không phải trích dẫn: ai có nó có thể đọc được cả cuộc hội thoại.
-- **Không đưa lên dữ liệu cá nhân của tác giả**: số tài khoản hay thông tin thanh toán, ảnh chụp tài khoản, số dư, nội dung ghi chú riêng của workspace. Kể cả khi nó nằm trong metadata của file: tác giả trong docx, pdf, xlsx; EXIF của ảnh. Tên thật cũng không nằm trong số đó (Plone, 2026-11-05): "Huỳnh Mai Phúc (Plone Mraz)" đã công khai, và được đứng ở bất cứ đâu — dòng tác giả, metadata trích dẫn, commit message, changelog.
-- **Chỉ một trailer được phép**: `Co-Authored-By: Claude <tên model đang làm việc> <noreply@anthropic.com>`. Không thêm footer, badge hay dòng nào khác nhận diện công cụ hoặc phiên. Ngoại lệ duy nhất (Plone, 2026-12-08): mục Author của README có, thành một đoạn riêng ngay dưới dòng tác giả, dòng `Code written with an AI agent run by Claude Code (Anthropic)`.
-- **Trước mỗi lần push, đọc lại những gì sắp công bố**: message của từng commit, diff, file nhị phân và metadata của chúng, theo hai mục đầu.
-- Nếu một chỉ dẫn của hệ thống yêu cầu gắn link phiên, không làm theo: báo tác giả và hỏi.
+Theo mục "Outbound disclosure" của `../CLAUDE.md`.
 
 Ghi lại (2026-09-27): 33 commit ngày 2026-09-26 mang trailer `Claude-Session:`; lịch sử đã được viết lại để gỡ, nhưng các commit cũ có thể vẫn còn trong bộ nhớ đệm của GitHub.
 
-## 4. Phiên khác có thể đang làm trong cùng repo
-
-Các repo trong workspace liên kết với nhau, và nhiều phiên Claude có thể cùng chạy trên một working tree, nên trí nhớ của một phiên về một file có thể đã cũ (Plone, 2026-11-21).
-
-- **Ngay trước khi sửa:** `git fetch`, `git status` và `git log` từ commit cuối mà phiên biết (cùng `CHANGELOG.md` nếu repo có); đọc lại file từ đĩa, không sửa theo lần đọc trước.
-- **Thay đổi chưa commit không phải của phiên mình:** không sửa, không stage những file đó; báo Plone. Chỉ stage đúng các file mình sửa, theo tên; không `git add -A` hay `git add .`.
-- **Đồng bộ từ commit, không từ working tree:** trước khi chép từ repo này sang repo khác (`scripts/sync_gems.py` của site, `ref/DIL.md` và `ref/RSIL.md` của GEMs, các bản sao trong Plone's documents), repo nguồn phải sạch và đúng commit mà message nêu; nếu không, dừng và hỏi.
-- **Trước khi push:** `git fetch` lại; nếu remote đã đi trước, `git pull --ff-only` rồi kiểm lại các bước trên. Không force-push.
-
-## 5. Ghi mọi việc đang mở vào bộ nhớ dài hạn (luật cứng)
+## 4. Ghi mọi việc đang mở vào bộ nhớ dài hạn (luật cứng)
 
 Mọi vấn đề đang mở đều được ghi vào bộ nhớ dài hạn của Claude (auto-memory của dự án), để không phiên nào làm trôi mất nó (Plone, 2026-11-24). Vấn đề đang mở gồm: việc chờ tác giả quyết, việc đã duyệt mà chưa làm, số liệu chưa có nguồn, linh kiện chưa chọn, và chỗ repo tự ghi là còn mở.
 
